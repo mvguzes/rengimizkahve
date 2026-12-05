@@ -1,5 +1,58 @@
 /* Rengimiz Kahve — ortak kabuk
-   Bütün sayfalar bu dosyayı kullanır. Sayfaya özel olan tek şey
-   sayfanın kendi <style> bloğunda ezdiği değişkenlerdir:
-     :root{ --accent:#c2693f; --bg-tint:#1a1410; --display-font:"Fraunces",Georgia,serif }
+   Bütün sayfalarda aynı kalan üst şerit, kırıntı menü, ilgili sayfalar ve alt bilgi.
+   Sınıflar rk- ile başlar; sayfaların kendi CSS'iyle çakışmaz.
+
+   Sayfaya özel olan tek şey, sayfanın kendi <style> bloğunda ezdiği değişkenlerdir:
+     :root{ --rk-accent:#3f8f5e }
    Buraya sayfaya özel kural YAZILMAZ. */
+
+:root{
+  --rk-hero:#1c120c; --rk-hero-ink:#f6efe4; --rk-hero-muted:#dccdb9;
+  --rk-bg:#f6efe4; --rk-card:#fffaf2; --rk-ink:#241810; --rk-muted:#6f5a49;
+  --rk-line:#e2d3bd; --rk-accent:#b8672a;
+  --rk-serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --rk-sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --rk-wrap:1120px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--rk-hero:#0f0804;--rk-bg:#150d08;--rk-card:#221710;--rk-ink:#f1e7d8;--rk-muted:#b9a58f;--rk-line:#35261b;--rk-accent:#d98a45}
+}
+
+.rk-wrap{width:min(var(--rk-wrap),92%);margin-inline:auto}
+
+/* üst şerit */
+.rk-top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--rk-hero) 92%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07);font-family:var(--rk-sans)}
+.rk-top .rk-wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:1rem}
+.rk-brand{display:flex;align-items:center;gap:.55rem;font-family:var(--rk-serif);font-size:1.15rem;font-weight:600;
+  color:var(--rk-hero-ink);text-decoration:none;letter-spacing:.01em}
+.rk-brand img{width:32px;height:32px;border-radius:50%;display:block;flex-shrink:0;box-shadow:0 0 0 2px rgba(217,138,69,.35)}
+.rk-nav{display:flex;align-items:center;gap:.35rem}
+.rk-nav a{color:var(--rk-hero-muted);font-size:.9rem;text-decoration:none;padding:.4rem .8rem;border-radius:999px;transition:.2s}
+.rk-nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.rk-nav a.rk-ig{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;background:rgba(255,255,255,.1);color:#fff}
+.rk-nav a.rk-ig:hover{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}
+@media (max-width:560px){ .rk-nav a.rk-hide{display:none} }
+
+/* kırıntı menü */
+.rk-crumb{font-family:var(--rk-sans);font-size:.85rem;color:var(--rk-muted);padding:.9rem 0 0}
+.rk-crumb a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rk-line)}
+.rk-crumb a:hover{color:var(--rk-accent);border-color:var(--rk-accent)}
+.rk-crumb span{color:var(--rk-accent);margin:0 .45rem}
+
+/* ilgili sayfalar */
+.rk-related{font-family:var(--rk-sans);margin:3.5rem 0 0;padding-top:1.6rem;border-top:1px solid var(--rk-line)}
+.rk-related h2{font-family:var(--rk-serif);font-weight:600;font-size:1.2rem;margin:0 0 1rem;color:var(--rk-ink)}
+.rk-related ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin:0;padding:0}
+.rk-related a{display:block;background:var(--rk-card);border:1px solid var(--rk-line);border-left:3px solid var(--rk-accent);
+  border-radius:12px;padding:.85rem 1rem;color:var(--rk-ink);text-decoration:none;transition:.2s}
+.rk-related a:hover{transform:translateY(-2px);border-color:var(--rk-accent)}
+.rk-related b{display:block;font-weight:600;font-size:.98rem}
+.rk-related small{color:var(--rk-muted);font-size:.84rem}
+
+/* alt bilgi */
+.rk-foot{font-family:var(--rk-sans);margin-top:2.5rem;padding:1.4rem 0 2.2rem;border-top:1px solid var(--rk-line);
+  color:var(--rk-muted);font-size:.86rem}
+.rk-foot .rk-wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem}
+.rk-foot a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rk-line)}
+.rk-foot a:hover{color:var(--rk-accent)}
