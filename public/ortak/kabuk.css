@@ -1,0 +1,5 @@
+/* Rengimiz Kahve — ortak kabuk
+   Bütün sayfalar bu dosyayı kullanır. Sayfaya özel olan tek şey
+   sayfanın kendi <style> bloğunda ezdiği değişkenlerdir:
+     :root{ --accent:#c2693f; --bg-tint:#1a1410; --display-font:"Fraunces",Georgia,serif }
+   Buraya sayfaya özel kural YAZILMAZ. */
