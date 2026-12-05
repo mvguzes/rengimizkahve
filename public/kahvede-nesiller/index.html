@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kahvede “nesil” (dalga) anlatısı: köken, kaynaklar, eleştiri</title>
+<meta name="description" content="Kahvede birinci, ikinci, üçüncü dalga (nesil) anlatısının kökeni, başka alanlardaki karşılıkları ve akademik eleştirisi. / The origin of coffee’s first-, second- and third-wave (generation) story, its counterparts in other fields, and academic critique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<script>
+(function(){try{var q=new URLSearchParams(location.search).get('lang')||'',s='';try{s=localStorage.getItem('rk_lang')||'';}catch(e){}
+var l=(q==='en'||q==='tr')?q:((s==='en'||s==='tr')?s:'tr');document.documentElement.lang=l;}catch(e){}})();
+</script>
+<style>
+:root{
+  --bg:#faf6ef; --card:#fffdf9; --ink:#2a1f17; --muted:#6f6154; --line:#e6dccd; --soft:#f3ece0;
+  --w1:#8a6a47; --w2:#c0532b; --w3:#2b7a66; --w4:#7a5fa8; --accent:#8c3b1c; --link:#8c3b1c;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#17120e; --card:#211a14; --ink:#f1e8dc; --muted:#b2a392; --line:#3a2f26; --soft:#2a2119;
+    --w1:#c9a577; --w2:#ee8a5e; --w3:#59c2a7; --w4:#b69be0; --accent:#f0a077; --link:#f0a077; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,6.2vw,46px);font-weight:600;letter-spacing:-.01em}
+h2{font-size:clamp(24px,4.6vw,32px);font-weight:600;margin-bottom:6px}
+h3{font-size:21px;font-weight:600}
+p{margin:.6em 0}
+a{color:var(--link)}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+header.hero{padding:44px 0 26px}
+.sub{font-family:Newsreader,Georgia,serif;font-size:clamp(18px,3.6vw,22px);color:var(--muted);margin-top:12px}
+.meta-line{font-size:13px;color:var(--muted);margin-top:14px}
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.top .wrap::-webkit-scrollbar{display:none}
+nav.top a{flex:none;font-size:13px;text-decoration:none;color:var(--ink);padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+nav.top a:hover{border-color:var(--accent)}
+section{padding:40px 0 8px;scroll-margin-top:54px}
+.lead{color:var(--muted);margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 14px;margin:14px 0}
+.card.flash{outline:3px solid var(--accent);outline-offset:2px;transition:outline-color .4s}
+.answers{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px;counter-reset:a}
+.answers li{counter-increment:a;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 14px 56px;position:relative}
+.answers li::before{content:counter(a);position:absolute;left:16px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--bg);display:grid;place-items:center;font-weight:600;font-size:14px}
+.answers b{font-weight:600}
+cite.r{font-style:normal;font-size:.78em;white-space:nowrap}
+cite.r a{text-decoration:none;color:var(--link);padding:0 1px}
+cite.r a:hover{text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.pin:focus-visible,.tab:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ruler{position:relative;height:130px;margin:10px 14px 0}
+.ruler::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--line)}
+.ruler .yr{position:absolute;top:calc(50% + 4px);font-size:11px;color:var(--muted)}
+.pin{position:absolute;top:0;height:100%;width:44px;margin-left:-22px;background:none;border:0;padding:0;cursor:pointer;color:var(--ink);font:inherit}
+.pin .dot{position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid var(--bg);transform:translate(-50%,-50%);transition:transform .15s}
+.pin:hover .dot{transform:translate(-50%,-50%) scale(1.3)}
+.pin.coffee .dot{background:var(--w2)}
+.pin .lab{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:500}
+.pin.up .lab{bottom:calc(50% + 14px)}
+.pin.down .lab{top:calc(50% + 14px)}
+.pin.first .lab{transform:translateX(-14%)}
+.pin.last .lab{transform:translateX(-86%)}
+.field{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+.tag{font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.card[data-cat="kahve"]{border-left:5px solid var(--w2)}
+.yearline{font-size:13px;color:var(--muted);margin:2px 0 0}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--accent);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"＋ ";font-weight:600}
+details[open] summary::before{content:"－ "}
+dl{margin:8px 0 0;display:grid;gap:8px}
+dt{font-weight:600;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+dd{margin:0}
+.callout{border-radius:var(--r);padding:16px 18px;margin:20px 0;background:var(--soft);border:1px solid var(--line)}
+.callout h3{font-size:19px;margin-bottom:6px}
+.callout ol,.callout ul{margin:.5em 0 0;padding-left:1.2em}
+.callout li{margin:.45em 0}
+.warn{border-left:5px solid var(--w4)}
+.wave{border-left:6px solid var(--c);}
+.wave[data-w="1"]{--c:var(--w1)} .wave[data-w="2"]{--c:var(--w2)} .wave[data-w="3"]{--c:var(--w3)} .wave[data-w="4"]{--c:var(--w4)}
+.wave .when{font-size:13px;color:var(--muted);margin:2px 0 4px}
+.wave h3 span{color:var(--c)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card);margin:12px 0}
+table{border-collapse:collapse;min-width:720px;width:100%;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td:first-child,th:first-child{position:sticky;left:0;background:var(--card);font-weight:600;min-width:120px;z-index:1}
+th:first-child{background:var(--soft)}
+th.c1{color:var(--w1)} th.c2{color:var(--w2)} th.c3{color:var(--w3)}
+.timeline{list-style:none;margin:14px 0 0;padding:0}
+.timeline li{position:relative;padding:0 0 18px 26px;border-left:2px solid var(--line);margin-left:8px}
+.timeline li::before{content:"";position:absolute;left:-8px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--c,var(--ink));border:2px solid var(--bg)}
+.timeline li[data-w="1"]{--c:var(--w1)} .timeline li[data-w="2"]{--c:var(--w2)} .timeline li[data-w="3"]{--c:var(--w3)} .timeline li[data-w="4"]{--c:var(--w4)}
+.timeline .y{font-weight:600;font-size:14px;color:var(--c,var(--ink))}
+.timeline .t{margin:2px 0 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tab{font:inherit;font-size:14px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px 18px 14px;margin-top:10px}
+.biblio h3{margin-top:26px;font-size:19px}
+.src{display:grid;grid-template-columns:34px 1fr;gap:6px;padding:10px 0;border-bottom:1px solid var(--line);scroll-margin-top:70px;font-size:14px}
+.src:target,.src.hl{background:var(--soft)}
+.src .n{color:var(--muted);font-weight:600}
+.src .b{display:inline-block;font-size:10px;letter-spacing:.05em;text-transform:uppercase;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--muted);margin-left:6px;white-space:nowrap}
+.src a{word-break:break-all}
+footer{padding:36px 0 70px;color:var(--muted);font-size:13px}
+@media (max-width:520px){
+  .ruler .lab{font-size:11px}
+  .card{padding:14px 14px 10px}
+}
+
+/* ---- dil ---- */
+html[lang="en"] .tr{display:none!important}
+html[lang="tr"] .en{display:none!important}
+
+/* ---- marka çubuğu ---- */
+.brandbar{border-bottom:1px solid var(--line);font-size:13px;background:var(--bg)}
+.brandbar .wrap{display:flex;gap:12px;align-items:center;padding-top:9px;padding-bottom:9px;flex-wrap:wrap}
+.brand{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:18px;color:var(--ink);text-decoration:none;letter-spacing:.01em}
+.brand i{font-style:normal;color:var(--w2)}
+.grow{flex:1}
+.ig{color:var(--ink);text-decoration:none;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);display:inline-flex;gap:7px;align-items:center;font-size:13px}
+.ig:hover{border-color:var(--accent)}
+.ig svg{width:15px;height:15px;flex:none}
+
+/* ---- nav düğmeleri ---- */
+nav.top .navbtn{flex:none;font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--accent);border-radius:999px;background:var(--accent);color:var(--bg);cursor:pointer;text-decoration:none}
+nav.top .navbtn.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
+nav.top .sep{flex:none;width:1px;background:var(--line);margin:2px 2px}
+
+/* ---- ses oynatıcı ---- */
+.player{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(0,0,0,.14);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.player[hidden]{display:none}
+.player .in{max-width:820px;margin:0 auto;display:grid;gap:8px}
+.prow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pb{font:inherit;font-size:15px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.pb.main{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.pb:focus-visible,.navbtn:focus-visible,.btn:focus-visible,.listen:focus-visible,.player select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.player select{font:inherit;font-size:13px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0;max-width:100%}
+#pStatus{font-size:12px;color:var(--muted);flex:1;min-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.speaking{background:color-mix(in srgb,var(--w2) 16%,transparent);box-shadow:0 0 0 5px color-mix(in srgb,var(--w2) 16%,transparent);border-radius:6px}
+.listen{font:inherit;font-size:12px;margin-left:10px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--accent);cursor:pointer;vertical-align:middle;font-family:Inter,system-ui,sans-serif;font-weight:500}
+body.playing{padding-bottom:140px}
+
+/* ---- paylaş ---- */
+.share{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{font:inherit;font-size:14px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.btn svg{width:16px;height:16px;flex:none}
+.hint{font-size:13px;color:var(--muted);margin-top:10px}
+#copyMsg{font-size:13px;color:var(--w3);margin-left:4px;align-self:center}
+
+@media (max-width:520px){
+  .brand{font-size:16px}
+  .listen{margin-left:6px}
+}
+
+[hidden]{display:none!important}
+.rulerwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+.rulerwrap .ruler{min-width:640px}
+</style>
+</head>
+<body>
+
+<div class="brandbar">
+  <div class="wrap">
+    <a class="brand" href="/" target="_blank" rel="noopener">Rengimiz <i>Kahve</i></a>
+    <span class="grow"></span>
+    <a class="ig" href="https://www.instagram.com/rengimizkahve/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>@rengimizkahve</span></a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="tr">Araştırma notu · Kahve · 29 Kasım 2026</span><span class="en">Research note · Coffee · 29 November 2026</span></div>
+    <h1 style="margin-top:10px"><span class="tr">Kahvede “nesil” nereden çıktı?</span><span class="en">Where does coffee’s “generation” come from?</span></h1>
+    <p class="sub"><span class="tr">Birinci, ikinci, üçüncü dalga (nesil) anlatısının kökeni, başka alanlardaki akrabaları ve akademide nasıl tartışıldığı.</span><span class="en">The origin of the first-, second- and third-wave (generation) story in coffee, its relatives in other fields, and how scholars have debated it.</span></p>
+    <p class="meta-line"><span class="tr">Kaynaklar 29 Kasım 2026’da çevrimiçi tarandı. Köşeli parantezli numaralar sayfanın sonundaki kaynakçaya götürür. Doğrulayamadığım noktalar <a href="#sinirlar">“Sınırlar”</a> bölümünde açıkça yazıyor.</span><span class="en">Sources were surveyed online on 29 November 2026. The bracketed numbers lead to the bibliography at the end of the page. What I could not verify is stated openly in the <a href="#sinirlar">“Limits”</a> section.</span></p>
+  </div>
+</header>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap">
+    <button class="navbtn" id="listenBtn" type="button">🔊 <span class="tr">Dinle</span><span class="en">Listen</span></button>
+    <button class="navbtn alt" id="langBtn" type="button" aria-label="Switch to English">EN</button>
+    <span class="sep"></span>
+    <a href="#kisa-cevap"><span class="tr">Kısa cevap</span><span class="en">Short answer</span></a>
+    <a href="#alanlar"><span class="tr">Başka alanlarda</span><span class="en">Other fields</span></a>
+    <a href="#dalgalar"><span class="tr">Kahvede dalgalar</span><span class="en">Waves in coffee</span></a>
+    <a href="#kokenler"><span class="tr">Kim söyledi?</span><span class="en">Who said it?</span></a>
+    <a href="#elestiri"><span class="tr">Çizgi mi, katman mı?</span><span class="en">Line or layers?</span></a>
+    <a href="#turkiye"><span class="tr">Türkiye</span><span class="en">Turkey</span></a>
+    <a href="#sinirlar"><span class="tr">Sınırlar</span><span class="en">Limits</span></a>
+    <a href="#paylas"><span class="tr">Paylaş</span><span class="en">Share</span></a>
+    <a href="#kaynakca"><span class="tr">Kaynakça</span><span class="en">Bibliography</span></a>
+  </div>
+</nav>
+
+<main class="wrap">
+<section id="kisa-cevap"><h2><span class="tr">Kısa cevap</span><span class="en">Short answer</span></h2><p class="lead"><span class="tr">Sorduğun dört şeyin (terim kimden, tarihsel çizgi mi, diğer alanlarda nasıl, akademik durum) özeti:</span><span class="en">A summary of the four things you asked (who coined the term, whether it is a historical line, how it works in other fields, the academic view):</span></p><ol class="answers"><li><span class="tr"><b>Önce terim.</b> Kahve literatüründe kavramın özgün adı <i>wave</i>, yani dalga. “Nesil” (<i>generation</i>) ise insan hakları, bilgisayar, mobil iletişim ve biyoyakıt gibi alanların kelimesi. Türkçede kahve için ikisi birlikte dolaşıyor: bir 2025 çalışması başlığında “üçüncü nesil kahve işletmeleri” diyor, 2021’deki bir makale “üçüncü dalga kahve akımı”. <cite class="r" data-k="suzer2025,telli2021,yemek"></cite></span><span class="en"><b>First, the term.</b> In the coffee literature the original word is <i>wave</i>. “Generation” is the vocabulary of other fields: human rights, computing, mobile networks, biofuels. In Turkish both circulate for coffee: a 2025 study uses “third-generation coffee businesses” in its title, while a 2021 article says “third-wave coffee movement”. <cite class="r" data-k="suzer2025,telli2021,yemek"></cite></span></li><li><span class="tr"><b>Kim söyledi?</b> Kahve için bilinen ilk basılı kaynak, Trish Rothgeb’in (o dönemki adıyla Skeie) Roasters Guild bülteni <i>The Flamekeeper</i>’daki “Norway and Coffee” yazısı (Bahar 2003). Kendi anlatımına göre fikri, yaklaşık 2000’de Oslo’da feminizmin “üçüncü dalga” yazılarını okurken buldu. Timothy Castle 1999’da kullandığını öne sürüyor; bunu doğrulayamadım. <cite class="r" data-k="flamekeeper,sprudge,imbibe,wiki_third"></cite></span><span class="en"><b>Who said it?</b> The earliest printed source I could trace is Trish Rothgeb’s (then Skeie) article “Norway and Coffee” in the Roasters Guild newsletter <i>The Flamekeeper</i> (Spring 2003). By her own account she got the idea around 2000 in Oslo while reading about feminism’s “third wave”. Timothy Castle claims he used it in 1999; I could not verify that. <cite class="r" data-k="flamekeeper,sprudge,imbibe,wiki_third"></cite></span></li><li><span class="tr"><b>Tarihsel çizgi mi?</b> Öyle anlatılıyor, ama numaralar geriye dönük verilmiş. Feminizmde “ikinci dalga” 1968’de adlandırılınca birincisi doğdu; insan haklarında “üçüncü kuşak” fikrine uymak için ilk ikisi sonradan kuruldu. Kahvede de adı konan şey üçüncü dalgaydı; öncekiler onun etrafında tanımlandı (bu son okuma benim çıkarımım, çünkü Flamekeeper metnine erişemedim). <cite class="r" data-k="lear1968,jensen2017,coffeebi"></cite></span><span class="en"><b>A historical line?</b> It is told as one, but the numbers were assigned retroactively. In feminism the “second wave” was named in 1968 and the first was born from that naming; in human rights the first two “generations” were built afterwards to fit the idea of a third. In coffee too, what got named was the third wave; the earlier ones were defined around it (that last reading is my inference, because I could not access the Flamekeeper text). <cite class="r" data-k="lear1968,jensen2017,coffeebi"></cite></span></li><li><span class="tr"><b>Akademide.</b> Çizgi olarak değil, “içeriden anlatı” ve pazar mantığı olarak tartışılıyor. Manzo (2015) bu tarihi gözden geçirilmiş, kesin olmayan ve Kuzey Amerika merkezli bulur; yalnızca terimi kullananları anlamak için yararlı sayar. Hämäläinen (2018) açıklayıcı gücünü sınırlı görür. Fischer ise dalgaları emtia → farklılaşmış → ilişkisel değer rejimleri olarak okuyup eşitsizlik sorusuna bağlar. <cite class="r" data-k="manzo2015,hamalainen2018,fischer2021,revista"></cite></span><span class="en"><b>In academia.</b> It is discussed not as a line but as an insider narrative and a logic of the market. Manzo (2015) finds the history revisionist, imprecise and North-America-focused, and useful only for understanding those who use the term. Hämäläinen (2018) sees limited explanatory power. Fischer reads the waves as commodity → differentiated → relational value regimes and ties them to the question of inequality. <cite class="r" data-k="manzo2015,hamalainen2018,fischer2021,revista"></cite></span></li><li><span class="tr"><b>Dördüncü dalga.</b> Fikir birliği yok; sektör yazılarında ölçeklenebilirlik, ticarileştirme, soğuk kahve gibi birbirinden farklı tanımlar var, akademik bir tanım bulamadım. <cite class="r" data-k="pdg_fourth"></cite></span><span class="en"><b>The fourth wave.</b> There is no consensus; trade articles offer different definitions (scalability, commercialization, cold coffee) and I found no academic definition. <cite class="r" data-k="pdg_fourth"></cite></span></li></ol></section><section id="alanlar"><h2><span class="tr">Başka alanlarda “nesil” ve “dalga”</span><span class="en">“Generation” and “wave” in other fields</span></h2><p class="lead"><span class="tr">Sıra fikri her alanda farklı bir ölçütle kurulmuş. Üzerine tıklayarak kartlara git, ya da filtrele.</span><span class="en">The idea of an order is built on a different criterion in every field. Click a pin to jump to its card, or use the filter.</span></p><div class="rulerwrap"><div class="ruler" id="ruler" aria-label="Timeline">
+    <button class="pin up first" style="left:7.5%" data-t="card-feminizm"><span class="dot"></span><span class="lab">Lear 1968</span></button>
+    <button class="pin down" style="left:12.5%" data-t="card-bilgisayar"><span class="dot"></span><span class="lab"><span class="tr">Bilgisayar ~1970</span><span class="en">Computing ~1970</span></span></button>
+    <button class="pin up" style="left:30%" data-t="card-haklar"><span class="dot"></span><span class="lab">Vašák 1977</span></button>
+    <button class="pin down" style="left:37.5%" data-t="card-toffler"><span class="dot"></span><span class="lab">Toffler 1980</span></button>
+    <button class="pin up" style="left:65%" data-t="card-huntington"><span class="dot"></span><span class="lab">Huntington 1991</span></button>
+    <button class="pin down" style="left:67.5%" data-t="card-feminizm"><span class="dot"></span><span class="lab">Walker 1992</span></button>
+    <button class="pin up last coffee" style="left:95%" data-t="card-kahve"><span class="dot"></span><span class="lab">Rothgeb 2003</span></button>
+  </div></div>
+  <div class="chips" role="group" aria-label="Filter">
+    <button class="chip" data-f="all" aria-pressed="true"><span class="tr">Hepsi</span><span class="en">All</span></button>
+    <button class="chip" data-f="toplum" aria-pressed="false"><span class="tr">Toplum ve düşünce</span><span class="en">Society and thought</span></button>
+    <button class="chip" data-f="hukuk" aria-pressed="false"><span class="tr">Hukuk ve siyaset</span><span class="en">Law and politics</span></button>
+    <button class="chip" data-f="teknoloji" aria-pressed="false"><span class="tr">Teknoloji</span><span class="en">Technology</span></button>
+    <button class="chip" data-f="kahve" aria-pressed="false"><span class="tr">Kahve</span><span class="en">Coffee</span></button>
+  </div>
+  <div id="cards"><article class="card" id="card-feminizm" data-cat="toplum"><div class="field"><h3><span class="tr">Feminizm: “dalgalar”</span><span class="en">Feminism: “waves”</span></h3><span class="tag">1968 · 1992</span></div><p class="tr">Dalga mecazı, gazeteci Martha Weinman Lear’ın <i>New York Times Magazine</i>’deki “The Second Feminist Wave” yazısıyla (10 Mart 1968) yaygınlaştı: 1960’ların hareketine “ikinci” diyerek suffrage dönemini geriye dönük “birinci” yaptı. “Üçüncü dalga” etiketi ise Rebecca Walker’ın <i>Ms.</i> dergisindeki “Becoming the Third Wave” yazısına (Ocak 1992) dayanır. <cite class="r" data-k="lear1968,hewitt2012,walker1992"></cite></p><p class="en">The wave metaphor spread through journalist Martha Weinman Lear’s article “The Second Feminist Wave” in the <i>New York Times Magazine</i> (10 March 1968): by calling the 1960s movement the “second”, she retroactively made the suffrage era the “first”. The “third wave” label rests on Rebecca Walker’s “Becoming the Third Wave” in <i>Ms.</i> (January 1992). <cite class="r" data-k="lear1968,hewitt2012,walker1992"></cite></p><details><summary><span class="tr">Ölçüt ve eleştiri</span><span class="en">Criterion and critique</span></summary><dl><dt><span class="tr">Ölçüt</span><span class="en">Criterion</span></dt><dd><span class="tr">Hareketin dönemi, gündemi ve kendini nasıl tanımladığı.</span><span class="en">The movement’s period, its agenda and how it defined itself.</span></dd><dt><span class="tr">Eleştiri</span><span class="en">Critique</span></dt><dd><span class="tr">Nicholson (2010): mecaz, 1960’ların hareketine köklü bir geçmişi olduğunu göstermek için yararlıydı; fakat farklı dönem ve grupları harekete geçiren farklı fikirleri gizliyor ve faydasını yitirdi. <cite class="r" data-k="nicholson2010"></cite></span><span class="en">Nicholson (2010): the metaphor was useful for showing that the 1960s movement had a deep history, but it hides the different ideas that drove different periods and groups, and it has outlived its usefulness. <cite class="r" data-k="nicholson2010"></cite></span></dd></dl></details></article><article class="card" id="card-bilgisayar" data-cat="teknoloji"><div class="field"><h3><span class="tr">Bilgisayarlar: “nesiller”</span><span class="en">Computers: “generations”</span></h3><span class="tag"><span class="tr">1960’ların sonu</span><span class="en">late 1960s</span></span></div><p class="tr">Columbia Üniversitesi’nin hesaplama tarihi sayfası, 1960’ların sonu ve 70’lerin başında “nesiller”in sık konuşulduğunu, o günkü yaygın anlatının üç nesil olduğunu aktarır: vakum tüpü (1940’ların ortası, ENIAC), transistör (1956), entegre devre (1964). <cite class="r" data-k="columbia"></cite></p><p class="en">Columbia University’s computing-history page says “generations” were widely discussed in the late 1960s and early ’70s, and that the common account then had three: vacuum tube (mid-1940s, ENIAC), transistor (1956), integrated circuit (1964). <cite class="r" data-k="columbia"></cite></p><details><summary><span class="tr">Ölçüt ve eleştiri</span><span class="en">Criterion and critique</span></summary><dl><dt><span class="tr">Ölçüt</span><span class="en">Criterion</span></dt><dd><span class="tr">Teknik bileşen. Bu, listedeki en “sert” ölçüt.</span><span class="en">Technical component: the “hardest” criterion on this list.</span></dd><dt><span class="tr">Yine de sınırlar oynak</span><span class="en">Yet the boundaries are loose</span></dt><dd><span class="tr">Bir ansiklopedi bugün dört nesil sayıyor, bir başvuru sitesi beş; birinci nesil için 1940–1956 ile 1946–1959 gibi farklı aralıklar veriliyor. Columbia sayfası IBM 360/91’i bile ikinci–üçüncü nesil melezi sayıyor. <cite class="r" data-k="encyc_gen,computerhope,columbia"></cite></span><span class="en">One encyclopedia counts four generations today and a reference site five; for the first generation, ranges such as 1940–1956 and 1946–1959 are given. Columbia’s page even treats the IBM 360/91 as a second–third-generation hybrid. <cite class="r" data-k="encyc_gen,computerhope,columbia"></cite></span></dd></dl></details></article><article class="card" id="card-haklar" data-cat="hukuk"><div class="field"><h3><span class="tr">İnsan hakları: “üç nesil (kuşak)”</span><span class="en">Human rights: “three generations”</span></h3><span class="tag">1977</span></div><p class="tr">Karel Vašák, UNESCO Courier’in Kasım 1977 sayısındaki yazısında hakları üçe böldü: medeni ve siyasi haklar, ekonomik-sosyal-kültürel haklar, dayanışma hakları. İlk ikisi 1948 İnsan Hakları Evrensel Bildirgesi’nde yer alır. Türkçe hukuk literatüründe genelde “kuşak” denir. <cite class="r" data-k="vasak1977,domaradzki2019"></cite></p><p class="en">In the November 1977 issue of the UNESCO Courier, Karel Vašák divided rights into three: civil and political rights, economic, social and cultural rights, and solidarity rights. The first two are found in the 1948 Universal Declaration of Human Rights. Turkish legal literature usually says “kuşak” (generation of rights). <cite class="r" data-k="vasak1977,domaradzki2019"></cite></p><p class="tr">Jensen’in anlatımına göre “üçüncü nesil” ifadesini Vašák, UNESCO Genel Direktörü M’Bow’a atfeder; birinci ve ikinci nesil, buna uymak için sonradan kurulmuş, “kategoriler” “nesil”e dönüşmüştür. Fransız Devrimi sloganlarıyla (özgürlük, eşitlik, kardeşlik) eşleştirme ise iki yıl sonraki bir konuşmada, yani 1979’da gelir. <cite class="r" data-k="jensen2017"></cite></p><p class="en">According to Jensen, Vašák attributes the phrase “third generation” to UNESCO Director-General M’Bow; the first and second generations were constructed afterwards to fit it, and “categories” turned into “generations”. The pairing with the slogans of the French Revolution (liberty, equality, fraternity) comes two years later, in a 1979 lecture. <cite class="r" data-k="jensen2017"></cite></p><details><summary><span class="tr">Ölçüt ve eleştiri</span><span class="en">Criterion and critique</span></summary><dl><dt><span class="tr">Ölçüt</span><span class="en">Criterion</span></dt><dd><span class="tr">Hakkın kavramsal türü (özgürlük, eşitlik, dayanışma); sonradan tarihsel sıra olarak okundu.</span><span class="en">The conceptual type of the right (freedom, equality, solidarity); later read as a chronological order.</span></dd><dt><span class="tr">Eleştiri</span><span class="en">Critique</span></dt><dd><span class="tr">Jensen (2017): tarihsel ve analitik temeli zayıf, zaman çerçevesi belirsiz; medeni-siyasi ile sosyal-ekonomik hakları ayırarak ikincisini geri plana itti. Domaradzki ve arkadaşları (2019): ilk günden sert eleştiri almasına rağmen alanda hâlâ yaygın; çağdaş söylemin bir kısmı bu sınıflamaya sığmıyor. <cite class="r" data-k="jensen2017,domaradzki2019"></cite></span><span class="en">Jensen (2017): its historical and analytical basis is weak and its time frame vague; by separating civil-political from socio-economic rights it pushed the latter into the background. Domaradzki and colleagues (2019): despite sharp criticism from the start, it is still widespread in the field; part of contemporary discourse does not fit the classification. <cite class="r" data-k="jensen2017,domaradzki2019"></cite></span></dd></dl></details></article><article class="card" id="card-toffler" data-cat="toplum"><div class="field"><h3><span class="tr">Toffler: “üç dalga”</span><span class="en">Toffler: “three waves”</span></h3><span class="tag">1980</span></div><p class="tr">Alvin Toffler <i>The Third Wave</i>’de tarihi üç dalgada okur: tarım (Kirkus’a göre M.Ö. 8000’den yaklaşık 1700’e), sanayi ve bilgisayar teknolojisinin sürüklediği yükselen üçüncü dalga. <cite class="r" data-k="toffler1980"></cite></p><p class="en">In <i>The Third Wave</i>, Alvin Toffler reads history as three waves: agriculture (from about 8000 BCE to about 1700, according to Kirkus), industry, and a rising third wave driven by computer technology. <cite class="r" data-k="toffler1980"></cite></p><details><summary><span class="tr">Ölçüt ve eleştiri</span><span class="en">Criterion and critique</span></summary><dl><dt><span class="tr">Ölçüt</span><span class="en">Criterion</span></dt><dd><span class="tr">Egemen üretim biçimi ve onun getirdiği toplumsal düzen.</span><span class="en">The dominant mode of production and the social order it brings.</span></dd><dt><span class="tr">Eleştiri</span><span class="en">Critique</span></dt><dd><span class="tr">Bu kaynak taramasında Toffler’e özel bir akademik eleştiri incelemedim.</span><span class="en">In this source survey I did not review any academic critique specific to Toffler.</span></dd></dl></details></article><article class="card" id="card-huntington" data-cat="hukuk"><div class="field"><h3><span class="tr">Siyaset bilimi: demokratikleşmenin “dalgaları”</span><span class="en">Political science: “waves” of democratization</span></h3><span class="tag">1991</span></div><p class="tr">Samuel Huntington, demokratikleşmeyi üç dalga ve iki “geri dönüş dalgası” olarak sınıfladı: 1820’lerden 1926’ya uzun birinci dalga, İkinci Dünya Savaşı sonrası ikinci dalga (1962’de zirve) ve 1974’ten itibaren üçüncü dalga. Burada geri çekilme, modelin parçası. <cite class="r" data-k="huntington1991"></cite></p><p class="en">Samuel Huntington classified democratization into three waves and two “reverse waves”: a long first wave from the 1820s to 1926, a post-World War II second wave (peaking in 1962) and a third wave from 1974. Retreat is part of the model here. <cite class="r" data-k="huntington1991"></cite></p><details><summary><span class="tr">Ölçüt ve eleştiri</span><span class="en">Criterion and critique</span></summary><dl><dt><span class="tr">Ölçüt</span><span class="en">Criterion</span></dt><dd><span class="tr">Belirli bir sürede rejim geçişlerinin, ters yöndeki geçişleri anlamlı biçimde aşması. Bu, listedeki en açık sayısal ölçütlerden biri.</span><span class="en">Transitions to democracy significantly outnumbering transitions in the opposite direction within a given period: one of the clearest numerical criteria on this list.</span></dd><dt><span class="tr">Eleştiri</span><span class="en">Critique</span></dt><dd><span class="tr">Doorenspleet (2000) sınıflamanın bazı yerlerde belirsiz ve tutarsız olduğunu gösterir. Larry Diamond (1997) ise “üçüncü dalganın sonu” tartışmasında bir “dördüncü dalga” ihtimalinden söz eder; kahvedeki dördüncü dalga tartışmasının siyaset bilimindeki ikizi. <cite class="r" data-k="doorenspleet2000,diamond1997"></cite></span><span class="en">Doorenspleet (2000) shows that the classification is ambiguous and inconsistent in places. Larry Diamond (1997), in the “end of the third wave” debate, raises the possibility of a “fourth wave”: political science’s twin of the fourth-wave debate in coffee. <cite class="r" data-k="doorenspleet2000,diamond1997"></cite></span></dd></dl></details></article><article class="card" id="card-mobil" data-cat="teknoloji"><div class="field"><h3><span class="tr">Mobil iletişim: 1G–5G</span><span class="en">Mobile communications: 1G–5G</span></h3><span class="tag"><span class="tr">resmî ad ≠ piyasa adı</span><span class="en">official name ≠ market name</span></span></div><p class="tr">ITU’nun belgesi, ilk analog hücresel sistemlerin “birinci nesil” sayıldığını anlatır. Resmî standart adları ise IMT-2000, IMT-Advanced ve IMT-2020’dir; 3G/4G/5G bunlara piyasanın taktığı adlardır. ITU, “4G” teriminin tanımsız kaldığını, bazı operatörlerin bunu daha eski teknolojilere (LTE, HSPA+, WiMAX) uyguladığını da belirtir. <cite class="r" data-k="itu3g,itu_hub"></cite></p><p class="en">An ITU document explains that the first analog cellular systems are counted as the “first generation”. The official standard names, though, are IMT-2000, IMT-Advanced and IMT-2020; 3G/4G/5G are names the market gave them. ITU also notes that the term “4G” was left undefined and that some operators applied it to older technologies (LTE, HSPA+, WiMAX). <cite class="r" data-k="itu3g,itu_hub"></cite></p><details><summary><span class="tr">Ölçüt ve eleştiri</span><span class="en">Criterion and critique</span></summary><dl><dt><span class="tr">Ölçüt</span><span class="en">Criterion</span></dt><dd><span class="tr">Standart ve performans eşikleri.</span><span class="en">Standards and performance thresholds.</span></dd><dt><span class="tr">Neden önemli</span><span class="en">Why it matters</span></dt><dd><span class="tr">“Nesil” etiketinin ticari bir kimliğe dönüşüp resmî tanımdan koptuğunu gösteren net örnek. Kahvedeki “üçüncü dalga” etiketinin başına gelenle yakın bir akrabalık var.</span><span class="en">A clear case of a “generation” label turning into a commercial identity and drifting from its official definition, closely related to what happened to the “third wave” label in coffee.</span></dd></dl></details></article><article class="card" id="card-biyoyakit" data-cat="teknoloji"><div class="field"><h3><span class="tr">Biyoyakıtlar: “birinci/ikinci nesil”</span><span class="en">Biofuels: “first/second generation”</span></h3><span class="tag"><span class="tr">2000’ler</span><span class="en">2000s</span></span></div><p class="tr">Naik ve arkadaşlarının derlemesine göre “birinci nesil” biyoyakıtlar, üretimlerinin gıda emtiaları üzerinde yarattığı baskı nedeniyle sürdürülemez görünüyor; ikinci nesil biyorafineriler ise biyokütleyi sürdürülebilir kimyasal ürünlere dönüştürmeyi hedefliyor. <cite class="r" data-k="naik2010"></cite></p><p class="en">In the review by Naik and colleagues, “first-generation” biofuels look unsustainable because their production puts pressure on food commodities; second-generation biorefineries aim to convert biomass into sustainable chemical products. <cite class="r" data-k="naik2010"></cite></p><details><summary><span class="tr">Ölçüt ve eleştiri</span><span class="en">Criterion and critique</span></summary><dl><dt><span class="tr">Ölçüt</span><span class="en">Criterion</span></dt><dd><span class="tr">Hammadde ve sürdürülebilirlik. Burada “nesil” gerçekten yerini alma anlamında: ikinci, birincinin sorununu çözmek için var.</span><span class="en">Feedstock and sustainability. Here “generation” really means replacement: the second exists to solve the first one’s problem.</span></dd></dl></details></article><article class="card" id="card-kahve" data-cat="kahve"><div class="field"><h3><span class="tr">Kahve: “dalgalar”</span><span class="en">Coffee: “waves”</span></h3><span class="tag">2003</span></div><p class="tr">Trish Rothgeb, <i>The Flamekeeper</i>’da (Bahar 2003) “üçüncü dalga” fikrini yazdı; kendi anlatımına göre feminizmin üçüncü dalgası üzerine okuduklarından esinlendi. Aynı çerçeve sonradan birinci (emtia), ikinci (Starbucks ve espresso kültürü) ve üçüncü (tek menşe, zanaat) dalga olarak popülerleşti. <cite class="r" data-k="flamekeeper,sprudge,imbibe,coffeebi"></cite></p><p class="en">Trish Rothgeb wrote the “third wave” idea in <i>The Flamekeeper</i> (Spring 2003); by her own account she was inspired by what she had read about feminism’s third wave. The same frame was later popularized as first (commodity), second (Starbucks and espresso culture) and third (single origin, craft) wave. <cite class="r" data-k="flamekeeper,sprudge,imbibe,coffeebi"></cite></p><details><summary><span class="tr">Ölçüt ve eleştiri</span><span class="en">Criterion and critique</span></summary><dl><dt><span class="tr">Ölçüt</span><span class="en">Criterion</span></dt><dd><span class="tr">Tüketim pratiği ve değer yaratma biçimi: evde, kafede, “fincanın içinde”. Fischer bunu emtia, farklılaşmış ve ilişkisel kahve diye adlandırır. <cite class="r" data-k="vanderbilt,revista"></cite></span><span class="en">Consumption practice and the way value is created: at home, in the café, “in the cup”. Fischer calls these commodity, differentiated and relational coffee. <cite class="r" data-k="vanderbilt,revista"></cite></span></dd><dt><span class="tr">Eleştiri</span><span class="en">Critique</span></dt><dd><span class="tr">Aşağıda ayrı bir bölüm var: <a href="#elestiri">Çizgi mi, katman mı?</a></span><span class="en">There is a separate section below: <a href="#elestiri">A line or layers?</a></span></dd></dl></details></article></div><div class="callout"><h3><span class="tr">Alanlar arası üç ortak örüntü</span><span class="en">Three patterns shared across fields</span></h3><ol><li><span class="tr"><b>Numaralar geriye dönük verilir.</b> Lear “ikinci”yi adlandırınca “birinci” doğdu; Vašák üçüncü kuşak fikrine uymak için ilk ikisini kurdu; ITU belgesi analog sistemleri “1G” sayar. Kahvede de çıkış noktası üçüncü dalgaydı. <cite class="r" data-k="lear1968,jensen2017,itu3g,flamekeeper"></cite></span><span class="en"><b>Numbers are assigned retroactively.</b> Lear named the “second” and the “first” was born; Vašák built the first two generations to fit the idea of a third; the ITU document counts analog systems as “1G”. In coffee too, the starting point was the third wave. <cite class="r" data-k="lear1968,jensen2017,itu3g,flamekeeper"></cite></span></li><li><span class="tr"><b>Ölçüt ne kadar nesnelse çizgi o kadar sağlam.</b> Bileşen, standart ve rejim geçişi sayısı gibi ölçütlerde tartışma teknik kalıyor; “kuşak”, “dalga” gibi kimlik ve yorum ölçütlerinde tartışma sertleşiyor. (Bu bir sentez, tek bir yazarın tespiti değil.)</span><span class="en"><b>The more objective the criterion, the sturdier the line.</b> Where the criterion is a component, a standard or a count of regime transitions, the dispute stays technical; where it is identity and interpretation, as with “generation” and “wave”, it gets heated. (This is a synthesis, not one author’s finding.)</span></li><li><span class="tr"><b>Eleştiri döngüsü aynı.</b> Tarihi düzleştirir (Nicholson), temelsiz bir sıralama dayatır (Jensen), sınıflama tutarsızlaşır (Doorenspleet), bir bölgeyi merkez alır (Manzo), etiket pazarlama diline kayar (ITU, Coffeebi). <cite class="r" data-k="nicholson2010,jensen2017,doorenspleet2000,manzo2015,itu_hub,coffeebi"></cite></span><span class="en"><b>The critique cycle is the same.</b> It flattens history (Nicholson), imposes an unfounded ordering (Jensen), the classification becomes inconsistent (Doorenspleet), it centres one region (Manzo), and the label slides into marketing language (ITU, Coffeebi). <cite class="r" data-k="nicholson2010,jensen2017,doorenspleet2000,manzo2015,itu_hub,coffeebi"></cite></span></li></ol><p class="tr" style="margin-bottom:0"><b>“Nesil” mi “dalga” mı?</b> Jensen, “kategorilerin” “nesillere” dönüşürken çok farklı çağrışımlar kazandığına dikkat çeker. <cite class="r" data-k="jensen2017"></cite> Benim yorumum: “nesil” ardışıklık ve yerini almayı çağrıştırır (ikinci nesil biyoyakıt birinciyi ikame etmek ister); “dalga” ise üst üste biner ve çekilir (Huntington’da geri dönüş dalgası modelin parçasıdır). Birinci dalga ürünleri hâlâ satıldığı için kahve için “dalga” daha uygun düşer.</p><p class="en" style="margin-bottom:0"><b>“Generation” or “wave”?</b> Jensen notes that “categories” took on very different connotations when they became “generations”. <cite class="r" data-k="jensen2017"></cite> My reading: “generation” suggests succession and replacement (second-generation biofuel wants to replace the first); “wave” overlaps and recedes (in Huntington the reverse wave is part of the model). Since first-wave products are still sold, “wave” fits coffee better.</p></div></section><section id="dalgalar"><h2><span class="tr">Kahvede dalgaların tarihsel içeriği</span><span class="en">The historical content of coffee’s waves</span></h2><p class="lead"><span class="tr">Önce her dalgada ne olduğu, sonra tarihlerin kaynaktan kaynağa nasıl değiştiği.</span><span class="en">First what happened in each wave, then how the dates change from source to source.</span></p><article class="card wave" data-w="1"><h3><span class="cw"><span class="tr">Birinci dalga</span><span class="en">First wave</span></span> · <span class="tr">emtia kahve</span><span class="en">commodity coffee</span></h3><p class="when"><span class="tr">Kaynağa göre: 19. yüzyıl sonu – 20. yüzyıl ortası</span><span class="en">Depending on the source: late 19th – mid-20th century</span></p><p class="tr">Kahve; ulusal markalarla paketlenmiş, önceden öğütülmüş, ucuz ve tutarlı bir tüketim ürünü olur. Chase &amp; Sanborn 1870’lerin sonunda kavrulmuş kahveyi mühürlü kutuda satan ilk firmalardan; Hills Brothers 1900’de vakum paketli öğütülmüş kahve sundu; Nestlé Nescafé’yi 1938’de piyasaya sürdü. <cite class="r" data-k="ucdavis,ebsco_instant"></cite> Hämäläinen bu dönemi tutarlılığın, fiyatın ve pazarlamanın kaliteden önde geldiği, bölgesel farkların harmanlarla silindiği bir dönem olarak özetler. <cite class="r" data-k="hamalainen2018"></cite> Rothgeb’in anlatımında birinci dalga “evde” yaşanandır. <cite class="r" data-k="vanderbilt"></cite></p><p class="en">Coffee becomes a packaged, pre-ground, cheap and consistent consumer product sold under national brands. Chase &amp; Sanborn was among the first firms to sell roasted coffee in sealed tins in the late 1870s; Hills Brothers offered vacuum-packed ground coffee in 1900; Nestlé launched Nescafé in 1938. <cite class="r" data-k="ucdavis,ebsco_instant"></cite> Hämäläinen summarizes this period as one in which consistency, price and marketing came before quality and regional differences were erased by blends. <cite class="r" data-k="hamalainen2018"></cite> In Rothgeb’s account, the first wave is the one lived “at home”. <cite class="r" data-k="vanderbilt"></cite></p><details><summary><span class="tr">İkinci dalgayı doğuran arka plan: tüketim düşüşü</span><span class="en">Background to the second wave: falling consumption</span></summary><p class="tr">Roseberry’ye göre ABD’de yetişkinlerin kahve içme oranı 1962’de %74,7 iken 1988’de %50’ye; kişi başı günlük fincan sayısı 1962’de 3,12’den 1980’de 2,02’ye ve 1991’de 1,75’e düştü. Yazarın tarif ettiği 1970’lerin kahvesi konserve, açık kavrulmuş ve sönüktü (s. 764–765). <cite class="r" data-k="roseberry1996"></cite></p><p class="en">According to Roseberry, the share of US adults who drank coffee fell from 74.7% in 1962 to 50% in 1988; daily cups per person fell from 3.12 in 1962 to 2.02 in 1980 and 1.75 in 1991. The author describes the 1970s coffee as canned, lightly roasted and dull (pp. 764–765). <cite class="r" data-k="roseberry1996"></cite></p></details></article><article class="card wave" data-w="2"><h3><span class="cw"><span class="tr">İkinci dalga</span><span class="en">Second wave</span></span> · <span class="tr">farklılaşan kahve</span><span class="en">differentiated coffee</span></h3><p class="when"><span class="tr">Kaynağa göre: 1960’ların sonu–70’ler (başlangıç), 1990’lar (patlama)</span><span class="en">Depending on the source: late 1960s–70s (start), 1990s (boom)</span></p><p class="tr">Alfred Peet 1 Nisan 1966’da Berkeley’de Peet’s’i açtı. Starbucks 1971’de Seattle’da başladı; ilk on yıl yalnızca çekirdek sattı, demlenmiş kahve 1982’de, ilk espresso barı 1984’te geldi, Schultz’un başını çektiği yatırımcı grubu şirketi 1987’de satın aldı. <cite class="r" data-k="peets,historylink"></cite> “Specialty coffee” terimi 1974’te Erna Knutsen’e atfedilir. <cite class="r" data-k="sca_knutsen"></cite> Fischer’a göre bu dalga 1990’larda ve 2000’lerin başında Starbucks öncülüğünde büyüdü ve etik/çevresel kaygıları (Fair Trade) da ekledi. <cite class="r" data-k="fischer2021"></cite></p><p class="en">Alfred Peet opened Peet’s in Berkeley on 1 April 1966. Starbucks began in Seattle in 1971; for its first decade it sold only beans, brewed coffee came in 1982, the first espresso bar in 1984, and the investor group led by Schultz bought the company in 1987. <cite class="r" data-k="peets,historylink"></cite> The term “specialty coffee” is attributed to Erna Knutsen in 1974. <cite class="r" data-k="sca_knutsen"></cite> According to Fischer this wave grew in the 1990s and early 2000s under Starbucks’ lead and added ethical and environmental concerns (Fair Trade). <cite class="r" data-k="fischer2021"></cite></p><details><summary><span class="tr">Yapısal arka plan: Roseberry (1996)</span><span class="en">Structural background: Roseberry (1996)</span></summary><p class="tr">Roseberry bu dönemi “dalga” sözcüğü ortaya çıkmadan yedi yıl önce, pazar yapısı üzerinden anlatır: 1975 Brezilya donu fiyatları yükseltince kıyı bölgelerindeki gurme dükkânlarda özel kahve talebi arttı; SCAA 1982’de kuruldu; 1981’de Ogilvy &amp; Mather yöneticisi Kenneth Roman, satışı fiyattan kalite ve imaja, sınıf ve kuşak çizgileriyle bölünmüş bir pazara kaydırmayı önerdi (s. 766–767). <cite class="r" data-k="roseberry1996"></cite> Hämäläinen, Starbucks’ın ambiyans ve yaşam tarzı sattığını, şirketin 2001’de Fair Trade kahve almayı kabul ettiğini aktarır. <cite class="r" data-k="hamalainen2018"></cite></p><p class="en">Roseberry describes this period through market structure, seven years before the word “wave” appeared: when the 1975 Brazilian frost pushed prices up, demand for specialty coffee grew in gourmet shops in coastal areas; the SCAA was founded in 1982; in 1981 Ogilvy &amp; Mather executive Kenneth Roman proposed shifting sales from price to quality and image, aimed at a market divided by class and generation (pp. 766–767). <cite class="r" data-k="roseberry1996"></cite> Hämäläinen reports that Starbucks sold ambience and lifestyle and that the company agreed to buy Fair Trade coffee in 2001. <cite class="r" data-k="hamalainen2018"></cite></p></details></article><article class="card wave" data-w="3"><h3><span class="cw"><span class="tr">Üçüncü dalga</span><span class="en">Third wave</span></span> · <span class="tr">ilişkisel kahve</span><span class="en">relational coffee</span></h3><p class="when"><span class="tr">Kaynağa göre: 1990’lardan bugüne; terim 2003’te</span><span class="en">Depending on the source: from the 1990s to today; the term dates from 2003</span></p><p class="tr">Intelligentsia 9 Ekim 1995’te Chicago’da, Stumptown 1999’da Portland’da, Blue Bottle 2002’de Oakland’da kuruldu. Intelligentsia’nın 2003’te Guatemala’ya yaptığı kaynak gezisi, aktif bir doğrudan ticaret programıyla yapılan ilk gezi olarak anılır. <cite class="r" data-k="wcp,pdg_brands"></cite> Fischer, üçüncü dalgayı çoğunlukla yaklaşık 1400 metrenin üzerindeki tek çiftlik mikro-lotları, premium fiyat ve köken anlatısı üzerine kurulu üst segment olarak tanımlar. <cite class="r" data-k="fischer2021"></cite></p><p class="en">Intelligentsia was founded in Chicago on 9 October 1995, Stumptown in Portland in 1999, Blue Bottle in Oakland in 2002. Intelligentsia’s 2003 sourcing trip to Guatemala is cited as the first made with an active direct-trade programme. <cite class="r" data-k="wcp,pdg_brands"></cite> Fischer defines the third wave as the upper segment built mostly on single-farm micro-lots above roughly 1,400 metres, premium prices and an origin story. <cite class="r" data-k="fischer2021"></cite></p><p class="tr">Rothgeb’in kendi vurgusu ise kişisel ifade ve müşteriyle ilişkiydi; kafelerin görünüşü bile değişti. <cite class="r" data-k="coffeebi"></cite></p><p class="en">Rothgeb’s own emphasis was personal expression and the relationship with the customer; even the look of cafés changed. <cite class="r" data-k="coffeebi"></cite></p><details><summary><span class="tr">Uyarı: kim kazanıyor?</span><span class="en">Caveat: who wins?</span></summary><p class="tr">Fischer’a göre bu pazarda değer, tadımcı, kavurucu ve anlatıcı aktörlerin tanımlarıyla biçimleniyor; Bartley’nin değerlendirmesi de daha iyi kahve üretmenin, üretici için daha iyi bir durum yaratmak anlamına gelmediği noktasına varır. Brezilya üzerine bir çalışma da değer zincirinin tüm aktörler için yüksek kullanım değerine ulaşmakta zorlandığını bulur. <cite class="r" data-k="fischer2022,bartley2024,boaventura2018"></cite></p><p class="en">According to Fischer, value in this market is shaped by the definitions of tasters, roasters and storytellers; Bartley’s review reaches the point that making better coffee does not mean creating a better situation for the producer. A study on Brazil also finds that the value chain struggles to reach high use value for all actors. <cite class="r" data-k="fischer2022,bartley2024,boaventura2018"></cite></p></details></article><article class="card wave" data-w="4"><h3><span class="cw"><span class="tr">Dördüncü dalga</span><span class="en">Fourth wave</span></span> · <span class="tr">tartışmalı</span><span class="en">contested</span></h3><p class="when"><span class="tr">Akademik bir tanımı yok</span><span class="en">No academic definition</span></p><p class="tr">Perfect Daily Grind’ın 2021 derlemesinde Brezilya Özel Kahve Derneği’nden bir yetkili ne olduğunu kimsenin bilmediğini söylüyor; Uluslararası Ticaret Merkezi’nden bir uzman özel kahveyi ticarileştirme ve erişimin demokratikleşmesi diyor; Nestlé’den bir yönetici soğuk kahveyi öne çıkarıyor. Yazar kendi sonucunu “ölçeklenebilirlik” olarak koyuyor; sektör yazısı olduğundan bunu uzlaşı saymıyorum. <cite class="r" data-k="pdg_fourth"></cite></p><p class="en">In Perfect Daily Grind’s 2021 roundup, an official of the Brazil Specialty Coffee Association says nobody knows what it is; an expert at the International Trade Centre points to the commercialization of specialty coffee and the democratization of access; a Nestlé executive highlights cold coffee. The author’s own conclusion is “scalability”; since it is a trade article, I do not count it as a consensus. <cite class="r" data-k="pdg_fourth"></cite></p></article><h3 style="margin-top:28px"><span class="tr">Sınırlar kime sorduğuna göre değişiyor</span><span class="en">The boundaries depend on whom you ask</span></h3><p class="lead"><span class="tr">Aynı üç etiket için farklı yazarların verdiği dönemlemeler:</span><span class="en">Periodizations given by different authors for the same three labels:</span></p><div class="tablewrap"><table><thead><tr><th><span class="tr">Kaynak</span><span class="en">Source</span></th><th class="c1"><span class="tr">1. dalga</span><span class="en">1st wave</span></th><th class="c2"><span class="tr">2. dalga</span><span class="en">2nd wave</span></th><th class="c3"><span class="tr">3. dalga</span><span class="en">3rd wave</span></th></tr></thead><tbody><tr><td><span class="tr">Gold (2008), Manzo’nun aktardığı</span><span class="en">Gold (2008), as relayed by Manzo</span></td><td><span class="tr">19. yüzyılın konserve kahve patlaması</span><span class="en">The 19th-century boom in canned coffee</span></td><td><span class="tr">1960’lardan itibaren espresso içeceklerinin yayılması</span><span class="en">From the 1960s, the spread of espresso drinks</span></td><td><span class="tr">Çiftlik kaynaklı çekirdek, daha açık kavurma</span><span class="en">Farm-sourced beans, lighter roasting</span> <cite class="r" data-k="manzo2015,gold2008"></cite></td></tr><tr><td>Manzo (2015)</td><td><span class="tr">Yaklaşık 1950’ler – 1990’ların başı; “kafein dağıtım sistemi”: perkolatör, ofis semaveri</span><span class="en">About the 1950s – early 1990s; a “caffeine delivery system”: percolator, office urn</span></td><td><span class="tr">1990’ların başından; Starbucks gibi zincirler</span><span class="en">From the early 1990s; chains such as Starbucks</span></td><td><span class="tr">Bağımsız ve küçük zincir kahveciler; başlangıç tarihi vermez</span><span class="en">Independent and small-chain coffeehouses; gives no start date</span> <cite class="r" data-k="manzo2015"></cite></td></tr><tr><td>Fischer (2021)</td><td><span class="tr">20. yüzyılın başı–ortası; ulusal markalar (Folgers, Maxwell House)</span><span class="en">Early to mid-20th century; national brands (Folgers, Maxwell House)</span></td><td><span class="tr">1960’ların sonu–70’ler küçük kavurucular; 1990’lar ve 2000’lerin başında büyüme</span><span class="en">Small roasters in the late 1960s–70s; growth in the 1990s and early 2000s</span></td><td><span class="tr">Güncel üst segment: mikro-lot, yaklaşık 1400 m üzeri tek çiftlik</span><span class="en">Current top segment: micro-lots, single farms above about 1,400 m</span> <cite class="r" data-k="fischer2021"></cite></td></tr><tr><td><span class="tr">UC Davis Kütüphanesi</span><span class="en">UC Davis Library</span></td><td><span class="tr">19. yüzyıl sonu–20. yüzyıl ortası; “emtia kahve”</span><span class="en">Late 19th–mid-20th century; “commodity coffee”</span></td><td><span class="tr">Peet’s (1966) ve Starbucks (1971) ile anlatılır</span><span class="en">Told through Peet’s (1966) and Starbucks (1971)</span></td><td><span class="tr">Bu çalışmada toplamadım</span><span class="en">I did not collect this here</span> <cite class="r" data-k="ucdavis"></cite></td></tr><tr><td>Hämäläinen (2018)</td><td><span class="tr">İkinci Dünya Savaşı çevresi</span><span class="en">Around World War II</span></td><td><span class="tr">1960’ların sonundan; Starbucks 1971, SCAA 1982</span><span class="en">From the late 1960s; Starbucks 1971, SCAA 1982</span></td><td><span class="tr">1990’lardan (metne göre)</span><span class="en">From the 1990s (according to the text)</span> <cite class="r" data-k="hamalainen2018"></cite></td></tr></tbody></table></div><p class="tr">Birinci dalganın başlangıcı için verilen tarihler 1870’lerden 1950’lere uzanıyor; yani çizgi, çizeni göre kayıyor.</p><p class="en">The dates given for the start of the first wave run from the 1870s to the 1950s; the line moves with whoever draws it.</p><h3 style="margin-top:28px"><span class="tr">Dönüm noktaları (olgular)</span><span class="en">Turning points (facts)</span></h3><p class="lead"><span class="tr">Tarihli olgular, dalganın rengiyle. Filtreleyebilirsin.</span><span class="en">Dated facts, colour-coded by wave. You can filter them.</span></p><div class="chips" role="group" aria-label="Wave filter" id="evchips">
+    <button class="chip" data-w="all" aria-pressed="true"><span class="tr">Hepsi</span><span class="en">All</span></button>
+    <button class="chip" data-w="1" aria-pressed="false"><span class="tr">1. dalga</span><span class="en">1st wave</span></button>
+    <button class="chip" data-w="2" aria-pressed="false"><span class="tr">2. dalga</span><span class="en">2nd wave</span></button>
+    <button class="chip" data-w="3" aria-pressed="false"><span class="tr">3. dalga</span><span class="en">3rd wave</span></button>
+    <button class="chip" data-w="4" aria-pressed="false"><span class="tr">4. dalga</span><span class="en">4th wave</span></button>
+  </div>
+  <ol class="timeline" id="events"></ol>
+</section><section id="kokenler"><h2><span class="tr">Kim söyledi? Kavramın kendi tarihi</span><span class="en">Who said it? The concept’s own history</span></h2><p class="lead"><span class="tr">Terimin doğum tarihi bile kaynağa göre değişiyor: 1999, 2002 ya da 2003.</span><span class="en">Even the term’s birth date varies by source: 1999, 2002 or 2003.</span></p><ol class="timeline" id="concept"><li data-w="0"><div class="y">1974</div><p class="t tr">Erna Knutsen “specialty coffee” terimini <i>Tea &amp; Coffee Trade Journal</i>’da kullanır; kaliteyi ayrı bir kategori olarak adlandıran ilk adım. <cite class="r" data-k="sca_knutsen,royal"></cite></p><p class="t en">Erna Knutsen uses the term “specialty coffee” in the <i>Tea &amp; Coffee Trade Journal</i>: the first step in naming quality as a separate category. <cite class="r" data-k="sca_knutsen,royal"></cite></p></li><li data-w="0"><div class="y"><span class="tr">1999 – 2000 (iddia)</span><span class="en">1999–2000 (claim)</span></div><p class="t tr">Timothy Castle, <i>Tea &amp; Coffee Asia</i>’da “Coffee’s Third Wave” başlıklı bir yazı yazdığını öne sürüyor. Bu bilgi, Wikipedia’nın Castle’ın kendi 2016 tarihli yazısına dayandırdığı bir aktarım; orijinali göremedim. <cite class="r" data-k="wiki_third"></cite></p><p class="t en">Timothy Castle claims he wrote a piece titled “Coffee’s Third Wave” in <i>Tea &amp; Coffee Asia</i>. This is Wikipedia’s relay of Castle’s own 2016 piece; I could not see the original. <cite class="r" data-k="wiki_third"></cite></p></li><li data-w="0"><div class="y"><span class="tr">Yaklaşık 2000</span><span class="en">Around 2000</span></div><p class="t tr">Rothgeb Oslo’da yaşarken feminizmin üçüncü dalgası üzerine yazılar okur ve bu fikri kahveye taşır (kendi anlatımı). <cite class="r" data-k="imbibe"></cite></p><p class="t en">Living in Oslo, Rothgeb reads about feminism’s third wave and carries the idea over to coffee (her own account). <cite class="r" data-k="imbibe"></cite></p></li><li data-w="3"><div class="y"><span class="tr">Bahar 2003</span><span class="en">Spring 2003</span></div><p class="t tr">“Norway and Coffee”, <i>The Flamekeeper</i>. Rothgeb sonradan bu fikri ilk kez 2003’te yazdığını kendisi söyler. Vanderbilt’in Fischer söyleşisi ve podcast tanıtımı ise 2002 yazar. <cite class="r" data-k="flamekeeper,sprudge,vanderbilt,tamper"></cite></p><p class="t en">“Norway and Coffee”, <i>The Flamekeeper</i>. Rothgeb herself later says she first wrote the idea in 2003. Vanderbilt’s Q&amp;A with Fischer and the podcast blurb, however, write 2002. <cite class="r" data-k="flamekeeper,sprudge,vanderbilt,tamper"></cite></p></li><li data-w="0"><div class="y">2008</div><p class="t tr">Jonathan Gold’un <i>LA Weekly</i> köşe yazısı; Manzo’nun dalgalar için alıntıladığı kaynak. Yani akademideki ilk dönemlendirmelerden biri bir gastronomi köşe yazısına yaslanıyor. <cite class="r" data-k="gold2008,manzo2015"></cite></p><p class="t en">Jonathan Gold’s <i>LA Weekly</i> column, the source Manzo cites for the waves. In other words, one of the earliest periodizations in academia rests on a food column. <cite class="r" data-k="gold2008,manzo2015"></cite></p></li><li data-w="0"><div class="y">2010</div><p class="t tr">Manzo, <i>Human Studies</i>’de “üçüncü dalga” hobicilerinin çevrimiçi anlatılarını inceler; hakemli literatürde terimi kullanan örneklerden. <cite class="r" data-k="manzo2010"></cite></p><p class="t en">In <i>Human Studies</i>, Manzo examines the online accounts of “third-wave” hobbyists; one of the examples in the peer-reviewed literature that uses the term. <cite class="r" data-k="manzo2010"></cite></p></li><li data-w="0"><div class="y">2015</div><p class="t tr">Manzo (<i>The Qualitative Report</i>) dalgaların tarihini “revisionist, imprecise, North-American-focused” diye nitelendirir; terimi, tarih olarak değil, kullananların kendini nasıl konumlandırdığı olarak değerli bulur (s. 750). <cite class="r" data-k="manzo2015"></cite></p><p class="t en">Manzo (<i>The Qualitative Report</i>) calls the history of the waves “revisionist, imprecise, North-American-focused”; he finds the term valuable not as history but for how its users position themselves (p. 750). <cite class="r" data-k="manzo2015"></cite></p></li><li data-w="0"><div class="y">2017 – 2018</div><p class="t tr">Rothgeb Tamper Tantrum’da fikrin kökenini anlatır; Coffeebi tarih belirsizliği, coğrafi farklar ve ticari kullanım üzerinden eleştirir; Hämäläinen ve Ayöz tezleri çerçeveyi akademiye taşır. <cite class="r" data-k="tamper,coffeebi,hamalainen2018,ayoz2018"></cite></p><p class="t en">Rothgeb tells the origin of the idea on Tamper Tantrum; Coffeebi critiques it through date vagueness, geographic differences and commercial use; the Hämäläinen and Ayöz theses carry the frame into academia. <cite class="r" data-k="tamper,coffeebi,hamalainen2018,ayoz2018"></cite></p></li><li data-w="0"><div class="y">2021 – 2022</div><p class="t tr">Fischer, üçüncü dalgayı değer ve eşitsizlik sorusuyla ele alan makale (2021) ve kitabı (2022) yayımlar. <cite class="r" data-k="fischer2021,fischer2022"></cite></p><p class="t en">Fischer publishes an article (2021) and a book (2022) that treat the third wave through the question of value and inequality. <cite class="r" data-k="fischer2021,fischer2022"></cite></p></li></ol><div class="callout"><h3><span class="tr">Rothgeb’in kendi tavrı</span><span class="en">Rothgeb’s own stance</span></h3><p class="tr">Rothgeb, terimin zamanla genişletildiğini, yanlış anlaşıldığını, alkışlandığını gördüğünü söyler (Sunset dergisine yazdığı mektup). Coffeebi’nin aktardığına göre onun için üçüncü dalga, teknik bir sınıflamadan çok kişisel ifade ve müşteriyle ilişki yenilenmesiydi; terimin ticari kullanımı bu fikri sığlaştırdı. <cite class="r" data-k="sprudge,coffeebi"></cite></p><p class="en">Rothgeb says she has seen the term expanded, misunderstood and applauded over time (letter to <i>Sunset</i> magazine). According to Coffeebi, for her the third wave was less a technical classification than a renewal of personal expression and of the relationship with the customer; commercial use of the term flattened that idea. <cite class="r" data-k="sprudge,coffeebi"></cite></p></div></section><section id="elestiri"><h2><span class="tr">Çizgi mi, katman mı?</span><span class="en">A line or layers?</span></h2><p class="lead"><span class="tr">Akademide dalga çerçevesi için üç ayrı okuma var. Üç sekme, kaynaklardan derlediğim bir sentez; tek bir yazarın sınıflaması değil.</span><span class="en">There are three distinct readings of the wave framework in academia. The three tabs are a synthesis I compiled from the sources, not one author’s classification.</span></p><div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true"><span class="tr">Tarihsel çizgi</span><span class="en">Historical line</span></button>
+    <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false"><span class="tr">Değer rejimi ve katman</span><span class="en">Value regime and layers</span></button>
+    <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false"><span class="tr">İçeriden anlatı</span><span class="en">Insider narrative</span></button>
+  </div><div class="panel" id="p1" role="tabpanel" aria-labelledby="t1"><p class="tr"><b>Dalgaları kronolojik evreler gibi okumak.</b> En yaygın ama en zayıf okuma. Birinci dalganın başlangıcı için verilen tarihler 1870’lerden 1950’lere uzanıyor (yukarıdaki tablo). Manzo, bu anlatının Kuzey Amerika dışındaki yüzyıllık kahve geçmişini yok saydığını yazar. Üstelik birinci dalganın ürünleri hâlâ satılıyor. <cite class="r" data-k="manzo2015,ucdavis"></cite></p><p class="en"><b>Reading the waves as chronological stages.</b> The most common but weakest reading. The dates given for the start of the first wave run from the 1870s to the 1950s (table above). Manzo writes that this narrative ignores century-old coffee histories outside North America. On top of that, first-wave products are still on sale. <cite class="r" data-k="manzo2015,ucdavis"></cite></p></div><div class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden><p class="tr"><b>Dalgalar farklı değer yaratma biçimleri.</b> Bir kitap değerlendirmesi Fischer’ın çerçevesini “ana akım”, “farklılaşmış” ve “ilişkisel” kahve diye özetler. Fischer çoğunlukla dalgaları kronolojik anlatsa da puanlama ölçeğinde örtüşme kabul eder: 85–89,99 arası mikro-lotlar “üçüncü dalga ve bir kısım ikinci dalga” sayılır. Hämäläinen de dalgaları “örtüşen” diye tarif eder. <cite class="r" data-k="revista,fischer2021,hamalainen2018"></cite></p><p class="en"><b>Waves as different ways of creating value.</b> A book review summarizes Fischer’s framework as mainstream, differentiated and relational coffee. Fischer mostly tells the waves chronologically, but on the scoring scale he accepts overlap: micro-lots scoring 85–89.99 count as part third wave and part second wave. Hämäläinen also describes the waves as overlapping. <cite class="r" data-k="revista,fischer2021,hamalainen2018"></cite></p><p class="tr"><i>Yararı:</i> “Kim değeri tanımlıyor, kim kazanıyor?” sorusunu açar. <i>Sınırı:</i> hâlâ Amerikan ve Guatemala örneğine dayanıyor.</p><p class="en"><i>Its use:</i> it opens the question “who defines value, and who wins?” <i>Its limit:</i> it still rests on American and Guatemalan examples.</p></div><div class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden><p class="tr"><b>Dalga, kendini anlatma biçimi.</b> Manzo’ya göre şema, tarih olarak yetersiz ama “üçüncü dalgacıların” terimi nasıl kullandığını anlamak için yararlı. Hämäläinen çerçeveyi bir “içeriden anlatı” sayar ve açıklayıcı gücünü sınırlı bulur. Coffeebi, tarihlerin belirsizliğini, coğrafi gecikmeyi (küçük şehirler hâlâ “üçüncü dalgaya” girerken büyük şehirler çoktan geçmiş sayar) ve terimin ticari etiketlere indirgenmesini sıralar. <cite class="r" data-k="manzo2015,hamalainen2018,coffeebi"></cite></p><p class="en"><b>The wave as a way of telling oneself.</b> For Manzo the scheme is inadequate as history but useful for understanding how “third-wavers” use the term. Hämäläinen treats the framework as an insider narrative and finds its explanatory power limited. Coffeebi lists the vagueness of dates, the geographic lag (small cities are still entering the “third wave” while big cities count it as long past) and the reduction of the term to commercial labels. <cite class="r" data-k="manzo2015,hamalainen2018,coffeebi"></cite></p><p class="tr">Mobil iletişimdeki 3G/4G/5G örneği, bu kaymanın başka bir alanda nasıl olduğunu gösteriyor: resmî tanım ve piyasa adı birbirinden ayrılıyor. <cite class="r" data-k="itu_hub"></cite></p><p class="en">The 3G/4G/5G example in mobile communications shows how this slide happens in another field: the official definition and the market name drift apart. <cite class="r" data-k="itu_hub"></cite></p></div></section><section id="turkiye"><h2><span class="tr">Türkiye’de bu çerçeve</span><span class="en">The framework in Turkey</span></h2><div class="card"><p class="tr"><b>Türk kahvesi dalgalardan önce ve ayrı.</b> Kültür ve Turizm Bakanlığı, Türk kahvesi geleneğinin 16. yüzyılda İstanbul kahvehanelerine uzandığını belirtir; gelenek 2013’te UNESCO Somut Olmayan Kültürel Miras Temsili Listesi’ne girdi. Manzo’nun dalga şemasına getirdiği itiraz da tam bu: Kuzey Amerika dışındaki yüzyıllık kahve kültürünü dışarıda bırakıyor. <cite class="r" data-k="yakegm,unesco,manzo2015"></cite></p><p class="en"><b>Turkish coffee predates the waves and stands apart.</b> The Ministry of Culture and Tourism says the Turkish coffee tradition reaches back to the coffeehouses of 16th-century Istanbul; the tradition was inscribed on UNESCO’s Representative List of the Intangible Cultural Heritage in 2013. Manzo’s objection to the wave scheme is exactly this: it leaves out century-old coffee cultures outside North America. <cite class="r" data-k="yakegm,unesco,manzo2015"></cite></p><p class="tr"><b>Türkçe akademik literatür.</b> Ayöz (2018), Ankara’da altı aylık bir etnografiyle üçüncü dalga kahve alanını inceler; Telli Danışmaz (2021) üçüncü dalganın tüketici alışkanlıklarına etkisini, Şeker ve Özata (2022) üçüncü dalga tüketicilerin değişen kahve algısını, Baruonü-Latif ve Örs (2018) ikinci dalga tercihini araştırır. Süzer ve Dinvar (2025) Karabük’te 15 işletmenin yöneticisiyle görüşüp sürdürülebilirlik uygulamalarının yetersiz olduğunu bulur; başlığında “nesil” kelimesini kullanır. <cite class="r" data-k="ayoz2018,telli2021,seker2022,baruonu2018,suzer2025"></cite></p><p class="en"><b>Turkish academic literature.</b> Ayöz (2018) studies the third-wave coffee field in Ankara through a six-month ethnography; Telli Danışmaz (2021) the effect of the third wave on consumer habits; Şeker and Özata (2022) third-wave consumers’ changing perception of coffee; Baruonü-Latif and Örs (2018) the preference for second-wave coffee. Süzer and Dinvar (2025) interview managers of 15 businesses in Karabük and find sustainability practices insufficient; their title uses the word “nesil” (generation). <cite class="r" data-k="ayoz2018,telli2021,seker2022,baruonu2018,suzer2025"></cite></p></div></section><section id="sinirlar"><h2><span class="tr">Sınırlar: neyi doğruladım, neyi doğrulayamadım</span><span class="en">Limits: what I verified and what I could not</span></h2><div class="callout warn"><ul><li><span class="tr"><b>Birincil kaynağa erişemedim.</b> Rothgeb’in <i>Flamekeeper</i> yazısı ve Castle’ın yazısı arşiv sitesi engellendiği için açılmadı; bu iki noktada Wikipedia ve ikincil aktarımlara, ve Rothgeb’in Sprudge’a yazdığı mektuba dayandım.</span><span class="en"><b>I could not access the primary sources.</b> Rothgeb’s <i>Flamekeeper</i> article and Castle’s piece did not open because the archive site was blocked; on these two points I relied on Wikipedia, secondary accounts and Rothgeb’s letter published by Sprudge.</span></li><li><span class="tr"><b>Manzo (2010) tam metni</b> ücretli; yalnızca özet ve kaynakça listesini gördüm. Dönemlendirme için tam metnini okuduğum Manzo (2015, s. 749–750) esas alındı.</span><span class="en"><b>Manzo (2010), full text</b> is paywalled; I saw only the abstract and reference list. For periodization I relied on Manzo (2015, pp. 749–750), which I read in full.</span></li><li><span class="tr"><b>Rothgeb’in Oslo anlatısı</b> Imbibe röportajının arama sonucu özetinden; sayfanın gövdesi açılmadı.</span><span class="en"><b>Rothgeb’s Oslo account</b> comes from the search-result summary of the Imbibe interview; the page body did not open.</span></li><li><span class="tr"><b>Lear (1968), Walker (1992), Vašák (1977)</b> yazılarını doğrudan okumadım; ikincil kaynaklar (Hewitt, Nicholson, Jensen, Domaradzki) üzerinden doğruladım. Gold (2008) için de Manzo’nun aktarımına dayandım.</span><span class="en"><b>Lear (1968), Walker (1992), Vašák (1977):</b> I did not read these directly; I verified them through secondary sources (Hewitt, Nicholson, Jensen, Domaradzki). For Gold (2008) I also relied on Manzo’s relay.</span></li><li><span class="tr"><b>Knutsen tarihi:</b> SCA 1974 der; bir sektör yazısı 1973 röportajından söz eder. 1974’ü kullandım.</span><span class="en"><b>Knutsen’s date:</b> the SCA says 1974; a trade article mentions a 1973 interview. I used 1974.</span></li><li><span class="tr"><b>Sektör kaynakları</b> (Perfect Daily Grind, World Coffee Portal, Peet’s şirket sayfası) tarih ve kuruluş yılı için yeterli ama akademik değil; “dördüncü dalga” hiç akademik değil.</span><span class="en"><b>Trade sources</b> (Perfect Daily Grind, World Coffee Portal, Peet’s company page) are good enough for dates and founding years but are not academic; the “fourth wave” is not academic at all.</span></li><li><span class="tr"><b>Bilgisayar nesilleri</b> için ders kitabı ve ansiklopedi düzeyinde kaynak kullandım; birincil teknik tarih taramadım.</span><span class="en"><b>Computer generations:</b> I used textbook- and encyclopedia-level sources; I did not survey primary technical histories.</span></li></ul></div></section><section id="paylas"><h2><span class="tr">Paylaş ve takip et</span><span class="en">Share and follow</span></h2><div class="card"><p class="tr">Beğendiysen bağlantıyı gönderebilir ya da yeni içerikler için Instagram’da takip edebilirsin.</p><p class="en">If you liked it, you can send the link along, or follow on Instagram for new content.</p><div class="share"><a class="btn primary" href="https://www.instagram.com/rengimizkahve/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span><span class="tr">Instagram: @rengimizkahve</span><span class="en">Instagram: @rengimizkahve</span></span></a><a class="btn" id="mailShare" href="mailto:" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><span class="tr">E-posta ile gönder</span><span class="en">Send by email</span></span></a><button class="btn" id="nativeShare" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span><span class="tr">Paylaş…</span><span class="en">Share…</span></span></button><button class="btn" id="copyLink" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span><span class="tr">Bağlantıyı kopyala</span><span class="en">Copy link</span></span></button><a class="btn" id="contactMail" href="mailto:" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><span class="tr">Yaz bize</span><span class="en">Write to us</span></span></a><span id="copyMsg" role="status"></span></div><p class="hint tr">Instagram bağlantı paylaşımını doğrudan kabul etmiyor: bağlantıyı kopyalayıp hikâyene (bağlantı çıkartması) ya da profil bağlantına ekleyebilirsin.</p><p class="hint en">Instagram does not accept direct link sharing: copy the link and add it to your story (link sticker) or to your profile link.</p></div></section><section id="kaynakca" class="biblio"><h2><span class="tr">Kaynakça</span><span class="en">Bibliography</span></h2><p class="lead"><span class="tr">Rozetler kaynağın türünü gösterir. Kaynak adına tıklayınca web sayfası açılır; metindeki [n] numaraları buraya getirir.</span><span class="en">Badges show the type of source. Click a title to open the web page; the [n] numbers in the text bring you here.</span></p><div id="bib"></div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="tr">Bu sayfa bir araştırma notudur. Hukuki ya da akademik atıf yapacaksan numaralı kaynakları orijinallerinden kontrol et.</p>
+    <p class="en">This page is a research note. If you plan to cite it legally or academically, check the numbered sources against the originals.</p>
+    <p><a href="/" target="_blank" rel="noopener">Rengimiz Kahve</a> · <a href="https://www.instagram.com/rengimizkahve/" target="_blank" rel="noopener">@rengimizkahve</a></p>
+  </div>
+</footer>
+
+<div class="player" id="player" hidden role="region" aria-label="Audio">
+  <div class="in">
+    <div class="prow">
+      <button class="pb" id="pPrev" type="button">⏮</button>
+      <button class="pb main" id="pPlay" type="button">▶</button>
+      <button class="pb" id="pNext" type="button">⏭</button>
+      <button class="pb" id="pStop" type="button">■</button>
+      <select id="pRate">
+        <option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option>
+        <option value="1.4">1.4×</option><option value="1.7">1.7×</option>
+      </select>
+      <button class="pb" id="pClose" type="button">✕</button>
+    </div>
+    <div class="prow"><select id="pVoice"></select><span id="pStatus" aria-live="polite"></span></div>
+  </div>
+</div>
+
+<script>
+var S = [
+  /* 0: kahve akademik */
+  {k:'fischer2021',g:0,t:'hakemli makale',h:'Fischer, E. F. (2021). Quality and inequality: creating value worlds with Third Wave coffee. <i>Socio-Economic Review</i>, 19(1), 111–131.',u:'https://doi.org/10.1093/ser/mwz044'},
+  {k:'fischer2022',g:0,t:'akademik kitap',h:'Fischer, E. F. (2022). <i>Making Better Coffee: How Maya Farmers and Third Wave Tastemakers Create Value</i>. University of California Press.',u:'https://www.ucpress.edu/books/making-better-coffee/paper'},
+  {k:'bartley2024',g:0,t:'kitap değerlendirmesi',h:'Bartley, T. (2024). The downside of relational supply chains [Fischer’ın <i>Making Better Coffee</i> kitabının değerlendirmesi]. <i>European Journal of Sociology / Archives européennes de sociologie</i>.',u:'https://doi.org/10.1017/S0003975624000249'},
+  {k:'revista',g:0,t:'kitap değerlendirmesi',h:'ReVista (Harvard DRCLAS). <i>A review of Making Better Coffee: How Maya Farmers and Third Wave Tastemakers Create Value</i>.',u:'https://revista.drclas.harvard.edu/a-review-of-making-better-coffee'},
+  {k:'manzo2010',g:0,t:'hakemli makale · özet ve kaynakça görüldü',h:'Manzo, J. (2010). Coffee, connoisseurship, and an ethnomethodologically-informed sociology of taste. <i>Human Studies</i>, 33(2–3), 141–155.',u:'https://doi.org/10.1007/s10746-010-9159-4'},
+  {k:'manzo2015',g:0,t:'hakemli makale · s. 749–750 okundu',h:'Manzo, J. (2015). “Third-wave” coffeehouses as venues for sociality: On encounters between employees and customers. <i>The Qualitative Report</i>, 20(6), 746–761.',u:'https://nsuworks.nova.edu/tqr/vol20/iss6/2'},
+  {k:'roseberry1996',g:0,t:'hakemli makale',h:'Roseberry, W. (1996). The rise of yuppie coffees and the reimagination of class in the United States. <i>American Anthropologist</i>, 98(4), 762–775.',u:'https://doi.org/10.1525/aa.1996.98.4.02a00070'},
+  {k:'hamalainen2018',g:0,t:'yüksek lisans tezi',h:'Hämäläinen, M. (2018). <i>Better Coffee? The Intertwining of Ethics and Quality in the Third-Wave Coffee Subculture</i>. Helsinki Üniversitesi, yüksek lisans tezi.',u:'https://core.ac.uk/download/224637475.pdf'},
+  {k:'boaventura2018',g:0,t:'hakemli makale',h:'Boaventura, P. S. M., Abdalla, C. C., Araújo, C. L., & Arakelian, J. S. (2018). Value co-creation in the specialty coffee value chain: The third-wave coffee movement. <i>RAE – Revista de Administração de Empresas</i>, 58(3), 254–266.',u:'https://doi.org/10.1590/S0034-759020180306'},
+  /* 1: tarih, köken, sektör */
+  {k:'flamekeeper',g:1,t:'birincil kaynak · erişemedim',h:'Skeie (Rothgeb), T. R. (2003). Norway and coffee. <i>The Flamekeeper</i> (Roasters Guild bülteni), Bahar 2003. (Arşiv bağlantısı.)',u:'https://web.archive.org/web/20031011091223/http://roastersguild.org/052003_norway.shtml'},
+  {k:'sprudge',g:1,t:'yazarın kendi beyanı',h:'Sprudge. Trish Rothgeb writes a letter to Sunset Magazine.',u:'https://sprudge.com/trish-rothgeb-writes-a-letter-to-sunset-magazine-10496.html'},
+  {k:'imbibe',g:1,t:'röportaj · özetten',h:'Imbibe (Mayıs/Haziran 2016 sayısı). Trish Rothgeb on the state of specialty coffee.',u:'https://imbibemagazine.com/?p=31350'},
+  {k:'tamper',g:1,t:'podcast tanıtımı',h:'Tamper Tantrum (22 Aralık 2017). TT SF: Trish Rothgeb (Wrecking Ball Coffee Roasters).',u:'https://www.podbean.com/ew/pb-6avep-805502'},
+  {k:'coffeebi',g:1,t:'blog · ikincil',h:'Coffeebi (25 Haziran 2018). Thinking about the “waves of coffee”.',u:'https://coffeebi.com/2018/06/25/the-waves-of-coffee/'},
+  {k:'gold2008',g:1,t:'gazete köşesi · Manzo üzerinden',h:'Gold, J. (13 Mart 2008). La Mill: The latest buzz. <i>LA Weekly</i>.',u:'http://www.laweekly.com/2008-03-13/eat-drink/the-latest-buzz'},
+  {k:'wiki_third',g:1,t:'ikincil · yönlendirme',h:'Wikipedia. Third-wave coffee.',u:'https://en.wikipedia.org/wiki/Third-wave_coffee'},
+  {k:'vanderbilt',g:1,t:'üniversite röportajı',h:'Vanderbilt News (23 Eylül 2022). Q&A with Ted Fischer: What defines quality in coffee and who gets to decide?',u:'https://news.vanderbilt.edu/2022/09/23/qa-with-ted-fischer-what-defines-quality-in-coffee-and-who-gets-to-decide'},
+  {k:'ucdavis',g:1,t:'üniversite kütüphanesi sergisi',h:'UC Davis Library. <i>Brewed Awakening</i> sergisi: “first wave” ve “second wave” sayfaları.',u:'https://library.ucdavis.edu/?p=30739'},
+  {k:'ebsco_instant',g:1,t:'ansiklopedik',h:'EBSCO Research Starters. Instant coffee invented.',u:'https://ebsco.com/research-starters/history/instant-coffee-invented'},
+  {k:'peets',g:1,t:'şirket kaynağı',h:'Peet’s Coffee. The history of Peet’s Coffee.',u:'https://www.peets.com/blogs/peets/the-history-of-peets-coffee'},
+  {k:'historylink',g:1,t:'tarih ansiklopedisi',h:'HistoryLink.org. Starbucks: The early years.',u:'https://historylink.org/file/20292'},
+  {k:'sca_knutsen',g:1,t:'meslek örgütü yayını',h:'Specialty Coffee Association. Celebrating Erna Knutsen’s specialty coffee. <i>25 Magazine</i>, 6. sayı.',u:'https://sca.coffee/sca-news/25-magazine/issue-6/english/celebrating-erna-knutsens-specialty-coffee'},
+  {k:'royal',g:1,t:'sektör yazısı',h:'Royal Coffee. The rise of specialty coffee.',u:'https://royalcoffee.com/?p=212091'},
+  {k:'wcp',g:1,t:'sektör yayını',h:'World Coffee Portal (Aralık 2020). In a class of their own: Celebrating 25 years of Intelligentsia.',u:'https://worldcoffeeportal.com/Latest/InsightAnalysis/2020/December/In-a-Class-of-Their-Own-Celebrating-25-years-of-In'},
+  {k:'pdg_brands',g:1,t:'sektör yayını',h:'Perfect Daily Grind (5 Haziran 2023). Öncü özel kahve markaları ve kuruluş yılları.',u:'https://perfectdailygrind.com/?p=104813'},
+  {k:'pdg_fourth',g:1,t:'sektör yayını',h:'Charles, S. (2 Aralık 2021). What is the fourth wave of coffee? Scalability, not science. <i>Perfect Daily Grind</i>.',u:'https://perfectdailygrind.com/2021/12/what-is-the-fourth-wave-of-coffee-scalability-not-science/'},
+  /* 2: diğer alanlar */
+  {k:'lear1968',g:2,t:'gazete · ikincil doğrulama',h:'Lear, M. W. (10 Mart 1968). The second feminist wave. <i>The New York Times Magazine</i>.',u:'https://www.nytimes.com/1968/03/10/archives/the-second-feminist-wave.html'},
+  {k:'walker1992',g:2,t:'dergi · ikincil doğrulama',h:'Walker, R. (Ocak 1992). Becoming the third wave. <i>Ms.</i>'},
+  {k:'nicholson2010',g:2,t:'makale',h:'Nicholson, L. (2010). Feminism in “waves”: Useful metaphor or not? <i>New Politics</i>, 12(4), toplam sayı 48.',u:'https://newpol.org/issue_post/feminism-waves-useful-metaphor-or-not/'},
+  {k:'hewitt2012',g:2,t:'hakemli makale',h:'Hewitt, N. A. (2012). Feminist frequencies: Regenerating the wave metaphor. <i>Feminist Studies</i>, 38(3), 658–680.',u:'http://www.jstor.org/stable/23720198'},
+  {k:'toffler1980',g:2,t:'kitap · değerlendirmelerle doğrulandı',h:'Toffler, A. (1980). <i>The Third Wave</i>. William Morrow. (Kirkus Reviews değerlendirmesi.)',u:'https://www.kirkusreviews.com/book-reviews/a/alvin-toffler-3/the-third-wave-2/'},
+  {k:'huntington1991',g:2,t:'hakemli makale',h:'Huntington, S. P. (1991). Democracy’s third wave. <i>Journal of Democracy</i>, 2(2), 12–34. (Kitap: <i>The Third Wave: Democratization in the Late Twentieth Century</i>, University of Oklahoma Press, 1991.)',u:'https://muse.jhu.edu/article/225602/summary'},
+  {k:'doorenspleet2000',g:2,t:'hakemli makale',h:'Doorenspleet, R. (2000). Reassessing the three waves of democratization. <i>World Politics</i>, 52 (Nisan), 384–406.',u:'https://library.fes.de/libalt/journals/swetsfulltext/10015460.pdf'},
+  {k:'diamond1997',g:2,t:'çalışma metni',h:'Diamond, L. (1997). <i>The End of the Third Wave and the Global Future of Democracy</i>. IHS Political Science Series, No. 45.',u:'https://ssoar.info/ssoar/bitstream/document/26394/1/ssoar-1997-diamond-the_end_of_the_third.pdf'},
+  {k:'vasak1977',g:2,t:'dergi · ikincil doğrulama',h:'Vašák, K. (1977). A 30-year struggle: The sustained efforts to give force of law to the Universal Declaration of Human Rights. <i>The UNESCO Courier</i>, 30(11), 29–32.'},
+  {k:'jensen2017',g:2,t:'makale',h:'Jensen, S. L. B. (15 Kasım 2017). Putting to rest the Three Generations Theory of human rights. <i>openGlobalRights</i>.',u:'https://www.openglobalrights.org/putting-to-rest-the-three-generations-theory-of-human-rights/'},
+  {k:'domaradzki2019',g:2,t:'hakemli makale',h:'Domaradzki, S., Khvostova, M., & Pupovac, D. (2019). Karel Vasak’s generations of rights and the contemporary human rights discourse. <i>Human Rights Review</i>, 20(4), 423–443.',u:'https://doi.org/10.1007/s12142-019-00565-x'},
+  {k:'columbia',g:2,t:'üniversite sayfası',h:'Columbia University Computing History. Computer generations.',u:'https://columbia.edu/cu/computinghistory/generations.html'},
+  {k:'computerhope',g:2,t:'başvuru sitesi',h:'Computer Hope. How many generations of computers are there?',u:'https://computerhope.com/issues/ch001921.htm'},
+  {k:'encyc_gen',g:2,t:'ansiklopedik',h:'Encyclopedia.com. Generations, computers.',u:'https://encyclopedia.com/computing/news-wires-white-papers-and-books/generations-computers'},
+  {k:'itu3g',g:2,t:'kurum belgesi',h:'ITU. What really is a third generation (3G) mobile technology.',u:'https://www.itu.int/ITU-D/tech/FORMER_PAGE_IMT2000/DocumentsIMT2000/What_really_3G.pdf'},
+  {k:'itu_hub',g:2,t:'kurum yayını',h:'ITU Hub (Şubat 2022). Mobile broadband standards: IMT and 5G.',u:'https://www.itu.int/hub/2022/02/mobile-broadband-standards-imt-5g/'},
+  {k:'naik2010',g:2,t:'hakemli derleme',h:'Naik, S. N., Goud, V. V., Rout, P. K., & Dalai, A. K. (2010). Production of first and second generation biofuels: A comprehensive review. <i>Renewable and Sustainable Energy Reviews</i>, 14(2), 578–597.',u:'https://doi.org/10.1016/j.rser.2009.10.003'},
+  /* 3: Türkçe */
+  {k:'ayoz2018',g:3,t:'yüksek lisans tezi',h:'Ayöz, S. (2018). <i>Yeni şarap olarak kahve: Ankara’daki üçüncü dalga kahvenin etnografik bir çalışması</i>. ODTÜ Sosyal Antropoloji yüksek lisans tezi (danışman: B. C. Zırh).',u:'https://open.metu.edu.tr/bitstream/handle/11511/27878/index.pdf'},
+  {k:'telli2021',g:3,t:'hakemli makale',h:'Telli Danışmaz, A. (2021). Üçüncü dalga kahve akımının tüketicilerin kahve tüketim alışkanlıkları üzerine etkisi. <i>Kesit Akademi Dergisi</i>, 7(27), 441–452.',u:'https://dergipark.org.tr/en/download/article-file/1849753'},
+  {k:'seker2022',g:3,t:'hakemli makale',h:'Şeker, G., & Özata, F. Z. (2022). Kahvenin ve kahve dükkânlarının değişen tüketim algısı: Üçüncü dalga kahve tüketicileri üzerine fenomenolojik bir araştırma. <i>Journal of Tourism and Gastronomy Studies</i>, 10(1), 193–224.'},
+  {k:'baruonu2018',g:3,t:'hakemli makale',h:'Baruonü-Latif, Ö., & Örs, M. (2018). İkinci dalga kahve tercihini etkileyen faktörler: İçtiğimiz kahveleri tanıyor muyuz? <i>Journal of Tourism and Gastronomy Studies</i>, 6(4), 150–173.'},
+  {k:'suzer2025',g:3,t:'hakemli makale',h:'Süzer, Ö., & Dinvar, Ş. (2025). Üçüncü nesil kahve işletmelerinin sürdürülebilirlik açısından incelenmesi: Karabük ilinde bir uygulama. <i>Dumlupınar Üniversitesi Sosyal Bilimler Dergisi</i>, (84), 122–136.',u:'https://doi.org/10.51290/dpusbe.1578562'},
+  {k:'yakegm',g:3,t:'resmî kurum',h:'T.C. Kültür ve Turizm Bakanlığı, Yaşayan Miras ve Kültürel Etkinlikler Genel Müdürlüğü. Turkish coffee culture and tradition.',u:'https://yakegm.ktb.gov.tr/TR-345121/turkish-coffee-culture-and-tradition.html'},
+  {k:'unesco',g:3,t:'resmî kurum',h:'UNESCO (2013). Turkish coffee culture and tradition. Somut Olmayan Kültürel Miras Temsili Listesi, 8.COM.',u:'https://ich.unesco.org/en/RL/turkish-coffee-culture-and-tradition-00645'},
+  {k:'yemek',g:3,t:'popüler yayın',h:'Yemek.com. Kahvede üçüncü dalgadan geriye nesil nesil kahve tüketimi.',u:'https://yemek.com/ucuncu-dalga-kahve/'}
+];
+/* ================= Arayüz metinleri ================= */
+var CONTACT_MAIL = '';   /* ör. 'merhaba@alanadin.com' — doldurulursa "Yaz bize" düğmesi görünür */
+var IG_URL = 'https://www.instagram.com/rengimizkahve/';
+var LANG = 'tr';
+var UI = {
+  tr:{
+    title:'Kahvede “nesil” (dalga) anlatısı: köken, kaynaklar, eleştiri',
+    shareText:'Kahvede “nesil” (dalga) anlatısının kökeni, başka alanlardaki karşılıkları ve akademik eleştirisi.',
+    mailSubject:'Kahvede “nesil” (dalga) anlatısı: köken, kaynaklar, eleştiri',
+    mailBody:'Bu sayfa ilgini çekebilir:\n\n',
+    play:'Oynat', pause:'Duraklat', stop:'Durdur', next:'Sonraki bölüm', prev:'Önceki bölüm', close:'Kapat',
+    rate:'Okuma hızı', voice:'Ses', langSwitch:'Switch to English',
+    nospeech:'Bu tarayıcı sesli okumayı desteklemiyor.',
+    novoice:'Bu cihazda Türkçe ses bulunamadı; varsayılan ses kullanılıyor.',
+    defaultVoice:'Varsayılan ses', done:'Okuma bitti.', copied:'Bağlantı kopyalandı',
+    tagFor:'', tagTr:''
+  },
+  en:{
+    title:'Coffee’s “generation” (wave) story: origin, sources, critique',
+    shareText:'Where coffee’s “generation” (wave) story comes from, its counterparts in other fields, and how scholars critique it.',
+    mailSubject:'Coffee’s “generation” (wave) story: origin, sources, critique',
+    mailBody:'You might find this page interesting:\n\n',
+    play:'Play', pause:'Pause', stop:'Stop', next:'Next section', prev:'Previous section', close:'Close',
+    rate:'Reading speed', voice:'Voice', langSwitch:'Türkçeye geç',
+    nospeech:'This browser does not support read-aloud.',
+    novoice:'No English voice found on this device; using the default voice.',
+    defaultVoice:'Default voice', done:'Finished reading.', copied:'Link copied',
+    tagFor:'', tagTr:' · in Turkish'
+  }
+};
+function $(id){ return document.getElementById(id); }
+
+/* ================= Kaynak kayıtları ================= */
+var GROUPS = [
+  ['Kahve: akademik ve hakemli yayınlar','Coffee: academic and peer-reviewed publications'],
+  ['Kahve: tarih, köken ve sektör kaynakları','Coffee: history, origin and trade sources'],
+  ['Diğer alanlar: nesil ve dalga çerçeveleri','Other fields: generation and wave frameworks'],
+  ['Türkçe literatür ve bağlam','Turkish literature and context']
+];
+var TAGEN = {
+  'hakemli makale':'peer-reviewed article','akademik kitap':'academic book','kitap değerlendirmesi':'book review',
+  'hakemli makale · özet ve kaynakça görüldü':'peer-reviewed article · abstract and references seen',
+  'hakemli makale · s. 749–750 okundu':'peer-reviewed article · pp. 749–750 read',
+  'yüksek lisans tezi':'master’s thesis','birincil kaynak · erişemedim':'primary source · could not access',
+  'yazarın kendi beyanı':'author’s own statement','röportaj · özetten':'interview · from summary',
+  'podcast tanıtımı':'podcast blurb','blog · ikincil':'blog · secondary',
+  'gazete köşesi · Manzo üzerinden':'newspaper column · via Manzo','ikincil · yönlendirme':'secondary · pointer',
+  'üniversite röportajı':'university Q&A','üniversite kütüphanesi sergisi':'university library exhibit',
+  'ansiklopedik':'encyclopedic','şirket kaynağı':'company source','tarih ansiklopedisi':'history encyclopedia',
+  'meslek örgütü yayını':'trade-association publication','sektör yazısı':'trade article','sektör yayını':'trade publication',
+  'gazete · ikincil doğrulama':'newspaper · verified secondarily','dergi · ikincil doğrulama':'magazine · verified secondarily',
+  'makale':'article','kitap · değerlendirmelerle doğrulandı':'book · verified via reviews','çalışma metni':'working paper',
+  'üniversite sayfası':'university page','başvuru sitesi':'reference site','kurum belgesi':'institutional document',
+  'kurum yayını':'institutional publication','hakemli derleme':'peer-reviewed review article','resmî kurum':'official body',
+  'popüler yayın':'popular publication'
+};
+var REPL = [
+  ['Mayıs/Haziran','May/June'],['Ocak','January'],['Şubat','February'],['Mart','March'],['Nisan','April'],['Mayıs','May'],
+  ['Haziran','June'],['Temmuz','July'],['Ağustos','August'],['Eylül','September'],['Ekim','October'],['Kasım','November'],['Aralık','December']
+];
+var REPL2 = [
+  ['sayısı','issue'],['toplam sayı','issue no.'],['Bahar 2003','Spring 2003'],['(Arşiv bağlantısı.)','(Archive link.)'],
+  ['(Kirkus Reviews değerlendirmesi.)','(see the Kirkus Reviews notice.)'],['(Kitap: ','(Book: '],
+  ['Öncü özel kahve markaları ve kuruluş yılları.','Pioneering specialty coffee brands and their founding years.'],
+  ['[Fischer’ın <i>Making Better Coffee</i> kitabının değerlendirmesi]','[review of Fischer’s <i>Making Better Coffee</i>]'],
+  ['Helsinki Üniversitesi, yüksek lisans tezi','University of Helsinki, master’s thesis'],
+  [' sergisi: “first wave” ve “second wave” sayfaları.',' exhibit: “first wave” and “second wave” pages.'],
+  [', 6. sayı.',', issue 6.'],
+  ['T.C. Kültür ve Turizm Bakanlığı, Yaşayan Miras ve Kültürel Etkinlikler Genel Müdürlüğü.','Republic of Türkiye Ministry of Culture and Tourism, General Directorate of Living Heritage and Cultural Events.'],
+  ['Somut Olmayan Kültürel Miras Temsili Listesi, 8.COM.','Representative List of the Intangible Cultural Heritage of Humanity, 8.COM.']
+];
+var NUM = {};
+S.forEach(function(s,i){ NUM[s.k] = i+1; });
+
+function renderCites(root){
+  (root||document).querySelectorAll('cite.r[data-k]').forEach(function(c){
+    var keys = c.getAttribute('data-k').split(',');
+    var out = keys.map(function(k){
+      k = k.trim();
+      if(!NUM[k]){ if(window.console) console.warn('Eksik kaynak:', k); return '[?]'; }
+      return '<a href="#src-'+k+'" data-src="'+k+'" aria-label="'+(LANG==='tr'?'Kaynak ':'Source ')+NUM[k]+'">'+NUM[k]+'</a>';
+    });
+    c.innerHTML = '[' + out.join(', ') + ']';
+  });
+}
+
+function enText(h,g){
+  var x = h;
+  if(g!==3){ REPL.forEach(function(p){ x = x.split(p[0]).join(p[1]); }); }
+  REPL2.forEach(function(p){ x = x.split(p[0]).join(p[1]); });
+  return x;
+}
+
+function renderBib(){
+  var box = $('bib'), html='';
+  GROUPS.forEach(function(g,gi){
+    html += '<h3>'+(LANG==='tr'?g[0]:g[1])+'</h3>';
+    S.forEach(function(s,i){
+      if(s.g!==gi) return;
+      var h = LANG==='en' ? enText(s.h,s.g) : s.h;
+      var title = s.u ? '<a href="'+s.u+'" target="_blank" rel="noopener">'+h+'</a>' : h;
+      var tag = LANG==='en' ? (TAGEN[s.t]||s.t) + (s.g===3 ? UI.en.tagTr : '') : s.t;
+      html += '<div class="src" id="src-'+s.k+'"><span class="n">'+(i+1)+'</span><span>'+title+'<span class="b">'+tag+'</span></span></div>';
+    });
+  });
+  box.innerHTML = html;
+}
+
+/* ================= Olgular ================= */
+var EV = [
+  {y:['1870’lerin sonu','Late 1870s'],w:1,t:['Chase &amp; Sanborn, kavrulmuş kahveyi mühürlü kutularda satan ilk firmalardan.','Chase &amp; Sanborn is among the first firms to sell roasted coffee in sealed tins.'],k:'ucdavis'},
+  {y:['1900','1900'],w:1,t:['Hills Brothers (San Francisco) vakum paketli, önceden öğütülmüş kahve sunar.','Hills Brothers (San Francisco) offers vacuum-packed, pre-ground coffee.'],k:'ucdavis'},
+  {y:['1938','1938'],w:1,t:['Nestlé, Nescafé’yi piyasaya sürer (ABD’de pazarlamaya 1939’da başlar).','Nestlé launches Nescafé (US marketing begins in 1939).'],k:'ebsco_instant'},
+  {y:['1962 → 1991','1962 → 1991'],w:1,t:['ABD’de yetişkinlerin kahve içme oranı %74,7’den (1962) %50’ye (1988) düşer; günlük fincan sayısı 3,12’den (1962) 1,75’e (1991) iner.','In the US the share of adults who drink coffee falls from 74.7% (1962) to 50% (1988); daily cups per person fall from 3.12 (1962) to 1.75 (1991).'],k:'roseberry1996'},
+  {y:['1 Nisan 1966','1 April 1966'],w:2,t:['Alfred Peet, Berkeley’de Peet’s Coffee &amp; Tea’yi açar.','Alfred Peet opens Peet’s Coffee &amp; Tea in Berkeley.'],k:'peets'},
+  {y:['30 Mart 1971','30 March 1971'],w:2,t:['Starbucks, Seattle’da Pike Place Market yakınında açılır; ilk on yıl yalnızca çekirdek satar.','Starbucks opens near Pike Place Market in Seattle; for its first decade it sells only beans.'],k:'historylink'},
+  {y:['1974','1974'],w:2,t:['Erna Knutsen, “specialty coffee” terimini <i>Tea &amp; Coffee Trade Journal</i>’da kullanır.','Erna Knutsen uses the term “specialty coffee” in the <i>Tea &amp; Coffee Trade Journal</i>.'],k:'sca_knutsen'},
+  {y:['1975','1975'],w:2,t:['Brezilya donu fiyatları yükseltir; kıyı bölgelerindeki gurme dükkânlarda özel kahve talebi artar.','A Brazilian frost pushes prices up; demand for specialty coffee grows in gourmet shops in coastal areas.'],k:'roseberry1996'},
+  {y:['1981','1981'],w:2,t:['Ogilvy &amp; Mather’dan Kenneth Roman, fiyattan kalite ve imaja, bölümlenmiş pazara geçişi önerir.','Kenneth Roman of Ogilvy &amp; Mather proposes a shift from price to quality and image, aimed at a segmented market.'],k:'roseberry1996'},
+  {y:['1982','1982'],w:2,t:['SCAA kurulur; aynı yıl Starbucks demlenmiş kahve satmaya başlar.','The SCAA is founded; the same year Starbucks begins selling brewed coffee.'],k:'roseberry1996,historylink'},
+  {y:['1984 – 1987','1984 – 1987'],w:2,t:['Starbucks ilk espresso barını açar (1984); Schultz’un yatırımcı grubu şirketi satın alır (1987).','Starbucks opens its first espresso bar (1984); Schultz’s investor group buys the company (1987).'],k:'historylink'},
+  {y:['9 Ekim 1995','9 October 1995'],w:3,t:['Intelligentsia, Chicago Lakeview’da açılır.','Intelligentsia opens in Lakeview, Chicago.'],k:'wcp'},
+  {y:['1999','1999'],w:3,t:['Stumptown, Portland’da kurulur.','Stumptown is founded in Portland.'],k:'pdg_brands'},
+  {y:['2002','2002'],w:3,t:['Blue Bottle, Oakland’da kurulur.','Blue Bottle is founded in Oakland.'],k:'pdg_brands'},
+  {y:['2003','2003'],w:3,t:['Rothgeb’in “Norway and Coffee” yazısı (Bahar); aynı yıl Intelligentsia’nın aktif doğrudan ticaret programıyla Guatemala gezisi.','Rothgeb’s “Norway and Coffee” article (Spring); the same year, Intelligentsia’s Guatemala trip under an active direct-trade programme.'],k:'flamekeeper,wcp'},
+  {y:['2021','2021'],w:4,t:['“Dördüncü dalga” tartışması: ölçeklenebilirlik, ticarileştirme, soğuk kahve.','The “fourth wave” debate: scalability, commercialization, cold coffee.'],k:'pdg_fourth'}
+];
+var curEvFilter = 'all';
+function renderEvents(f){
+  curEvFilter = f;
+  var ol = $('events'), html='', li = LANG==='tr'?0:1;
+  EV.forEach(function(e){
+    if(f!=='all' && String(e.w)!==f) return;
+    html += '<li data-w="'+e.w+'"><div class="y">'+e.y[li]+'</div><p class="t">'+e.t[li]+' <cite class="r" data-k="'+e.k+'"></cite></p></li>';
+  });
+  ol.innerHTML = html;
+  renderCites(ol);
+}
+
+/* ================= Dil ================= */
+function setLang(l, save){
+  LANG = l;
+  document.documentElement.lang = l;
+  document.title = UI[l].title;
+  if(save){ try{ localStorage.setItem('rk_lang', l); }catch(e){} }
+  var b = $('langBtn');
+  b.textContent = l==='tr' ? 'EN' : 'TR';
+  b.setAttribute('aria-label', UI[l].langSwitch);
+  stopSpeech();
+  renderEvents(curEvFilter);
+  renderBib();
+  renderCites(document);
+  updateShare();
+  applyPlayerLabels();
+  loadVoices();
+}
+
+/* ================= Etkileşimler ================= */
+$('evchips').addEventListener('click', function(ev){
+  var b = ev.target.closest('.chip'); if(!b) return;
+  this.querySelectorAll('.chip').forEach(function(x){ x.setAttribute('aria-pressed', x===b ? 'true':'false'); });
+  renderEvents(b.getAttribute('data-w'));
+});
+
+var fchips = document.querySelector('#alanlar .chips');
+function setFilter(f){
+  fchips.querySelectorAll('.chip').forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-f')===f ? 'true':'false'); });
+  document.querySelectorAll('#cards .card').forEach(function(c){
+    c.hidden = !(f==='all' || c.getAttribute('data-cat')===f);
+  });
+}
+fchips.addEventListener('click', function(ev){
+  var b = ev.target.closest('.chip'); if(!b) return;
+  setFilter(b.getAttribute('data-f'));
+});
+
+$('ruler').addEventListener('click', function(ev){
+  var p = ev.target.closest('.pin'); if(!p) return;
+  setFilter('all');
+  var el = $(p.getAttribute('data-t'));
+  if(!el) return;
+  el.scrollIntoView({behavior:'smooth', block:'center'});
+  el.classList.add('flash');
+  setTimeout(function(){ el.classList.remove('flash'); }, 1800);
+});
+
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(function(x){
+      var on = x===t;
+      x.setAttribute('aria-selected', on?'true':'false');
+      $(x.getAttribute('aria-controls')).hidden = !on;
+    });
+  });
+});
+
+document.addEventListener('click', function(ev){
+  var a = ev.target.closest('cite.r a[data-src]'); if(!a) return;
+  var el = $('src-'+a.getAttribute('data-src'));
+  if(el){ el.classList.add('hl'); setTimeout(function(){ el.classList.remove('hl'); }, 2200); }
+});
+
+/* ================= Paylaş ================= */
+function pageUrl(){ try{ return location.href.split('#')[0]; }catch(e){ return ''; } }
+function updateShare(){
+  var u = pageUrl();
+  var m = $('mailShare');
+  if(m){ m.href = 'mailto:?subject=' + encodeURIComponent(UI[LANG].mailSubject) + '&body=' + encodeURIComponent(UI[LANG].mailBody + u); }
+  var c = $('contactMail');
+  if(c){ c.hidden = !CONTACT_MAIL; if(CONTACT_MAIL){ c.href = 'mailto:' + CONTACT_MAIL; } }
+  var n = $('nativeShare'); if(n){ n.hidden = !navigator.share; }
+}
+function copyLink(){
+  var u = pageUrl(), done = function(){
+    var s = $('copyMsg'); s.textContent = UI[LANG].copied;
+    setTimeout(function(){ s.textContent=''; }, 2200);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(u).then(done, fallback);
+  } else { fallback(); }
+  function fallback(){
+    try{
+      var ta = document.createElement('textarea'); ta.value = u; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();
+    }catch(e){ window.prompt('URL', u); }
+  }
+}
+$('copyLink').addEventListener('click', copyLink);
+$('nativeShare').addEventListener('click', function(){
+  if(navigator.share){ navigator.share({title:UI[LANG].title, text:UI[LANG].shareText, url:pageUrl()}).catch(function(){}); }
+});
+
+/* ================= Sesli okuma ================= */
+var synth = window.speechSynthesis || null;
+var Q = [], qi = 0, token = 0, playing = false, paused = false, rate = 1, voices = [], markedEl = null, lastUnit = -1;
+
+function clean(el){
+  var c = el.cloneNode(true), other = LANG==='tr' ? 'en' : 'tr';
+  c.querySelectorAll('cite,.'+other+',.listen,button,svg').forEach(function(n){ n.remove(); });
+  var t = c.textContent;
+  t = t.replace(/[→]/g, ', ').replace(/·/g, ', ').replace(/≠/g, LANG==='tr' ? ' farklıdır ' : ' differs from ')
+       .replace(/&/g,' &').replace(/\s+/g,' ').trim();
+  return t;
+}
+function rowText(tr){
+  var tbl = tr.closest('table'), heads = [].slice.call(tbl.querySelectorAll('thead th')), parts = [];
+  [].slice.call(tr.cells).forEach(function(td,i){
+    var txt = clean(td); if(!txt) return;
+    if(i===0){ parts.push(txt+'.'); return; }
+    parts.push(clean(heads[i])+': '+txt+'.');
+  });
+  return parts.join(' ');
+}
+function collect(){
+  var sel = 'header.hero h1, header.hero .sub, main h2, main h3, main p, main li, main dt, main dd, main tbody tr';
+  var nodes = [].slice.call(document.querySelectorAll(sel)), other = LANG==='tr' ? 'en' : 'tr', out = [];
+  nodes.forEach(function(el){
+    if(el.closest('.'+other)) return;
+    if(el.closest('#kaynakca,#paylas,.player,nav')) return;
+    var hid = el.closest('[hidden]'); if(hid && !hid.classList.contains('panel')) return;
+    if(el.parentElement && el.parentElement.closest('li,dd,tbody tr')) return;
+    var txt = el.matches('tbody tr') ? rowText(el) : clean(el);
+    if(txt.length < 2) return;
+    out.push({el:el, text:txt});
+  });
+  return out;
+}
+function chunks(text){
+  var parts = text.replace(/([.!?…])\s+(?=[A-ZÇĞİÖŞÜ“‘(0-9])/g, '$1\u0001').split('\u0001'), out = [];
+  parts.forEach(function(s){
+    s = s.trim(); if(!s) return;
+    if(s.length > 240){
+      var sub = s.replace(/([,;:])\s+/g, '$1\u0001').split('\u0001'), cur = '';
+      sub.forEach(function(x){
+        if(cur && (cur+' '+x).length > 220){ out.push(cur.trim()); cur = x; }
+        else { cur = cur ? cur+' '+x : x; }
+      });
+      if(cur) out.push(cur.trim());
+    } else { out.push(s); }
+  });
+  return out;
+}
+function buildQueue(startEl){
+  var units = collect(), from = 0;
+  if(startEl){
+    for(var i=0;i<units.length;i++){
+      if(units[i].el===startEl || (startEl.compareDocumentPosition(units[i].el) & Node.DOCUMENT_POSITION_FOLLOWING)){ from = i; break; }
+    }
+  }
+  Q = [];
+  units.slice(from).forEach(function(u,ui){
+    chunks(u.text).forEach(function(c){ Q.push({el:u.el, text:c, u:ui}); });
+  });
+}
+
+function loadVoices(){
+  var sel = $('pVoice'); if(!synth || !sel) return;
+  var all = synth.getVoices() || [];
+  voices = all.filter(function(v){ return (v.lang||'').toLowerCase().replace('_','-').indexOf(LANG)===0; });
+  sel.innerHTML = '';
+  if(!voices.length){
+    var o = document.createElement('option'); o.value=''; o.textContent = UI[LANG].defaultVoice; sel.appendChild(o);
+  } else {
+    voices.forEach(function(v,i){ var o = document.createElement('option'); o.value=String(i); o.textContent = v.name; sel.appendChild(o); });
+  }
+  if(all.length && !voices.length){ $('pStatus').textContent = UI[LANG].novoice; }
+}
+function currentVoice(){
+  var sel = $('pVoice'); if(!sel || sel.value==='') return null;
+  return voices[parseInt(sel.value,10)] || null;
+}
+function applyPlayerLabels(){
+  var u = UI[LANG];
+  $('pPrev').setAttribute('aria-label', u.prev); $('pPrev').title = u.prev;
+  $('pNext').setAttribute('aria-label', u.next); $('pNext').title = u.next;
+  $('pStop').setAttribute('aria-label', u.stop); $('pStop').title = u.stop;
+  $('pClose').setAttribute('aria-label', u.close); $('pClose').title = u.close;
+  $('pRate').setAttribute('aria-label', u.rate); $('pVoice').setAttribute('aria-label', u.voice);
+  updatePlayBtn();
+}
+function updatePlayBtn(){
+  var b = $('pPlay'), u = UI[LANG];
+  b.textContent = playing ? '❚❚' : '▶';
+  b.setAttribute('aria-label', playing ? u.pause : u.play); b.title = playing ? u.pause : u.play;
+}
+function mark(el){
+  if(markedEl && markedEl!==el) markedEl.classList.remove('speaking');
+  markedEl = el; el.classList.add('speaking');
+  var d = el.closest('details'); if(d && !d.open) d.open = true;
+  var p = el.closest('.panel'); if(p && p.hidden){ var tb = $(p.getAttribute('aria-labelledby')); if(tb) tb.click(); }
+}
+function unmark(){ if(markedEl){ markedEl.classList.remove('speaking'); markedEl = null; } }
+
+function speakCurrent(){
+  if(!playing || !synth) return;
+  var item = Q[qi];
+  if(!item){ finish(); return; }
+  if(item.u !== lastUnit){
+    lastUnit = item.u; mark(item.el);
+    try{ item.el.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){}
+  }
+  $('pStatus').textContent = item.text;
+  var u = new SpeechSynthesisUtterance(item.text), v = currentVoice();
+  if(v){ u.voice = v; u.lang = v.lang; } else { u.lang = LANG==='tr' ? 'tr-TR' : 'en-US'; }
+  u.rate = rate;
+  var my = ++token;
+  u.onend = function(){ if(my!==token || !playing) return; qi++; speakCurrent(); };
+  u.onerror = function(e){
+    if(my!==token) return;
+    if(e && (e.error==='canceled' || e.error==='interrupted')) return;
+    qi++; speakCurrent();
+  };
+  synth.speak(u);
+}
+function restartSoon(){ token++; if(synth) synth.cancel(); setTimeout(speakCurrent, 80); }
+function openPlayer(){ $('player').hidden = false; document.body.classList.add('playing'); }
+function startFrom(el){
+  if(!synth) return;
+  buildQueue(el); qi = 0; lastUnit = -1; playing = true; paused = false;
+  openPlayer(); updatePlayBtn(); restartSoon();
+}
+function pauseSpeech(){ playing = false; paused = true; token++; if(synth) synth.cancel(); updatePlayBtn(); }
+function resumeSpeech(){ playing = true; paused = false; updatePlayBtn(); restartSoon(); }
+function stopSpeech(){
+  playing = false; paused = false; token++; if(synth) synth.cancel();
+  Q = []; qi = 0; lastUnit = -1; unmark();
+  if($('player')){ $('player').hidden = true; document.body.classList.remove('playing'); updatePlayBtn(); }
+}
+function finish(){
+  playing = false; token++; unmark(); updatePlayBtn(); $('pStatus').textContent = UI[LANG].done;
+}
+function skip(dir){
+  if(!Q.length) return;
+  var cur = Q[qi] ? Q[qi].u : Q[Q.length-1].u, target;
+  if(dir>0){ target = cur+1; } else {
+    var first = 0; for(var i=0;i<Q.length;i++){ if(Q[i].u===cur){ first = i; break; } }
+    target = (qi > first) ? cur : cur-1;
+  }
+  if(target<0) target = 0;
+  var idx = -1; for(var j=0;j<Q.length;j++){ if(Q[j].u===target){ idx = j; break; } }
+  if(idx<0){ if(dir>0){ finish(); } return; }
+  qi = idx; lastUnit = -1; playing = true; paused = false; updatePlayBtn(); restartSoon();
+}
+
+if(!synth){
+  ['listenBtn'].forEach(function(id){ var e = $(id); if(e) e.hidden = true; });
+} else {
+  loadVoices();
+  if(synth.addEventListener){ synth.addEventListener('voiceschanged', loadVoices); } else { synth.onvoiceschanged = loadVoices; }
+  $('listenBtn').addEventListener('click', function(){
+    if($('player').hidden){ startFrom(null); }
+    else if(playing){ pauseSpeech(); }
+    else if(paused){ resumeSpeech(); }
+    else { startFrom(null); }
+  });
+  $('pPlay').addEventListener('click', function(){
+    if(playing){ pauseSpeech(); } else if(paused){ resumeSpeech(); } else { startFrom(null); }
+  });
+  $('pStop').addEventListener('click', stopSpeech);
+  $('pClose').addEventListener('click', stopSpeech);
+  $('pNext').addEventListener('click', function(){ skip(1); });
+  $('pPrev').addEventListener('click', function(){ skip(-1); });
+  $('pRate').addEventListener('change', function(){ rate = parseFloat(this.value) || 1; if(playing){ restartSoon(); } });
+  $('pVoice').addEventListener('change', function(){ if(playing){ restartSoon(); } });
+  document.querySelectorAll('main section[id]').forEach(function(sec){
+    if(sec.id==='kaynakca' || sec.id==='paylas') return;
+    var h = sec.querySelector('h2'); if(!h) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'listen';
+    b.innerHTML = '<span class="tr">🔊 Buradan dinle</span><span class="en">🔊 Listen from here</span>';
+    b.addEventListener('click', function(){ startFrom(h); });
+    h.appendChild(b);
+  });
+}
+window.addEventListener('pagehide', function(){ if(synth) synth.cancel(); });
+
+/* ================= Başlat ================= */
+(function(){
+  var qs = ''; try{ qs = new URLSearchParams(location.search).get('lang') || ''; }catch(e){}
+  var saved = ''; try{ saved = localStorage.getItem('rk_lang') || ''; }catch(e){}
+  var init = (qs==='en' || qs==='tr') ? qs : ((saved==='en' || saved==='tr') ? saved : 'tr');
+  $('langBtn').addEventListener('click', function(){ setLang(LANG==='tr' ? 'en' : 'tr', true); });
+  renderBib(); renderEvents('all'); renderCites(document);
+  setLang(init, false);
+})();
+
+</script>
+</body>
+</html>

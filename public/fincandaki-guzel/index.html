@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="tr" data-ui="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fincandaki Güzel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Düzen fikri: tek okuma sütunu; sol kenarda kirazdan fincana uzanan renk omurgası.
+     Başlıklar Bodoni (estetiğin adını aldığı yüzyılın harfi), gövde ve etiketler Plex (tadım laboratuvarının harfi). */
+  --paper:#ECEEE6;
+  --surface:#F6F7F1;
+  --ink:#1E1C18;
+  --muted:#5A5D53;
+  --line:#CDD1C4;
+  --accent:#A3211B;
+  --on-accent:#FFF8F2;
+  --s1:#3E6A3B; --s2:#B3241D; --s3:#C4892E; --s4:#8C9C7C; --s5:#7A4A2A; --s6:#94421F; --s7:#2B1E18;
+  --ok:#2E6B3A; --no:#8A2A1F;
+  --display:"Bodoni Moda","Bodoni 72",Didot,"Times New Roman",serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#131510; --surface:#1B1E17; --ink:#E8E5DA; --muted:#A4A799; --line:#363A2D;
+    --accent:#EA6257; --on-accent:#1A0B09;
+    --s1:#5E9A58; --s2:#E5574B; --s3:#E0A848; --s4:#A9B89A; --s5:#B07A4E; --s6:#C8683C; --s7:#7A6352;
+    --ok:#7FC48A; --no:#F08A7C;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#131510; --surface:#1B1E17; --ink:#E8E5DA; --muted:#A4A799; --line:#363A2D;
+  --accent:#EA6257; --on-accent:#1A0B09;
+  --s1:#5E9A58; --s2:#E5574B; --s3:#E0A848; --s4:#A9B89A; --s5:#B07A4E; --s6:#C8683C; --s7:#7A6352;
+  --ok:#7FC48A; --no:#F08A7C;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.62}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important}}
+
+.spine{position:fixed;left:0;top:0;bottom:0;width:6px;z-index:6;
+  background:linear-gradient(to bottom,var(--s1),var(--s2) 17%,var(--s3) 34%,var(--s4) 50%,var(--s5) 67%,var(--s6) 84%,var(--s7))}
+.spine-dot{position:absolute;left:-3px;top:0;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);transform:translateY(var(--y,0px))}
+
+.wrap{max-width:44rem;margin:0 auto;padding:0 20px 0 28px}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:.18em}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Tipografi */
+h1,h2,.h-display{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.9rem,13vw,5.4rem);line-height:.98;letter-spacing:-.015em}
+h1 em{font-style:italic;color:var(--accent)}
+h2{font-size:clamp(1.85rem,6.4vw,2.7rem);line-height:1.08;margin-bottom:1.1rem}
+h3{font-family:var(--body);font-weight:600;font-size:1.16rem;line-height:1.3;margin:2.4rem 0 .6rem;text-wrap:balance}
+p{margin:0 0 1rem}
+ul,ol{margin:0 0 1rem;padding-left:1.2rem}
+li{margin-bottom:.5rem}
+.label,.kicker,.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+.src{font-family:var(--mono);font-size:.74rem;color:var(--muted);white-space:nowrap}
+i.t{font-style:italic}
+
+/* Açılış */
+.hero{padding-top:3.2rem;padding-bottom:2.2rem}
+.lede{font-size:1.2rem;line-height:1.5;margin:1.3rem 0 1.6rem;max-width:36rem}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:0 0 .35rem}
+.strip i{display:block;height:34px}
+.strip i:nth-child(1){background:var(--s1)}.strip i:nth-child(2){background:var(--s2)}.strip i:nth-child(3){background:var(--s3)}
+.strip i:nth-child(4){background:var(--s4)}.strip i:nth-child(5){background:var(--s5)}.strip i:nth-child(6){background:var(--s6)}.strip i:nth-child(7){background:var(--s7)}
+.strip-cap{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:1.8rem}
+.thesis{border-top:2px solid var(--ink);padding-top:.9rem}
+.thesis p:last-child{font-family:var(--display);font-size:clamp(1.3rem,4.6vw,1.6rem);line-height:1.3;margin:0;text-wrap:pretty}
+
+/* Gezinme */
+.toc{position:sticky;top:0;z-index:5;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.toc-in{max-width:44rem;margin:0 auto;padding:0 20px 0 28px;display:flex;gap:1.15rem;overflow-x:auto;scrollbar-width:none}
+.toc-in::-webkit-scrollbar{display:none}
+.toc a{font-family:var(--mono);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:.85rem 0;white-space:nowrap;border-bottom:2px solid transparent}
+.toc a:hover,.toc a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+
+section{padding:3.4rem 0 1.4rem;border-bottom:1px solid var(--line);scroll-margin-top:3.2rem}
+.kicker{display:flex;align-items:center;gap:.55rem}
+.kicker::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dot,var(--accent));flex:none}
+
+/* Tanım listeleri */
+.defs{margin:0 0 1.2rem;display:grid;gap:.9rem}
+.defs>div{border-left:2px solid var(--line);padding-left:.9rem}
+.defs dt{font-weight:600}
+.defs dd{margin:0}
+
+.tri{display:grid;gap:.9rem;margin:0 0 1.2rem}
+@media (min-width:640px){.tri{grid-template-columns:repeat(3,1fr)}}
+.tri>div{border-top:2px solid var(--ink);padding-top:.6rem}
+.tri b{font-family:var(--display);font-weight:500;font-size:1.55rem;display:block;line-height:1.1}
+.tri span.de{font-family:var(--mono);font-size:.74rem;color:var(--muted);display:block;margin:.15rem 0 .45rem}
+.tri p{margin:0;font-size:.98rem}
+
+.answer{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);padding:1rem 1rem .25rem;margin:1.4rem 0}
+.answer .q{font-family:var(--display);font-size:1.3rem;line-height:1.25;margin-bottom:.6rem}
+
+/* Zaman çizgisi */
+.ladder{list-style:none;padding:0;margin:0 0 1.2rem;display:grid;gap:.75rem}
+.ladder li{display:grid;grid-template-columns:6.2rem 1fr;gap:.8rem;margin:0;border-top:1px solid var(--line);padding-top:.7rem}
+.ladder .who{font-family:var(--mono);font-size:.76rem;line-height:1.35;color:var(--muted)}
+.ladder .who b{display:block;color:var(--ink);font-family:var(--body);font-size:.98rem}
+
+/* İtiraz – yanıt */
+.duel{display:grid;gap:1.1rem;margin:1.2rem 0}
+.duel article{border-top:2px solid var(--ink);padding-top:.7rem;display:grid;gap:.7rem}
+@media (min-width:640px){.duel article{grid-template-columns:1fr 1fr;gap:1.4rem}}
+.duel h4{margin:0 0 .3rem;font-size:1rem;font-weight:600}
+.duel p{margin:0;font-size:.99rem}
+.duel .re{border-left:2px solid var(--accent);padding-left:.8rem}
+
+/* Kaynak kartları */
+.works{list-style:none;padding:0;margin:0 0 1.2rem;display:grid;gap:.7rem}
+.works li{margin:0;border-top:1px solid var(--line);padding-top:.65rem}
+.works b{font-weight:600}
+.works .yr{font-family:var(--mono);font-size:.76rem;color:var(--muted);margin-left:.3rem}
+
+/* Etkileşim alanı */
+.lab{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);padding:1rem 1rem 1.1rem;margin:1.8rem 0}
+.lab>.label{color:var(--accent)}
+.lab h3{margin:.1rem 0 .5rem}
+.lab .hint{font-size:.95rem;color:var(--muted);margin-bottom:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{font-family:var(--mono);font-size:.78rem;line-height:1.2;padding:.6rem .8rem;min-height:42px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.panel{border-top:1px solid var(--line);margin-top:1rem;padding-top:.9rem}
+.panel h4{font-family:var(--display);font-weight:500;font-size:1.6rem;line-height:1.12;margin:0 0 .2rem;text-wrap:balance}
+.panel .meta{font-family:var(--mono);font-size:.74rem;color:var(--muted);margin-bottom:.8rem}
+.panel h5{font-family:var(--mono);font-weight:500;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:.9rem 0 .25rem}
+.panel p{font-size:1rem;margin-bottom:.6rem}
+.verdict{display:inline-block;font-family:var(--mono);font-size:.78rem;border:1px solid var(--ink);padding:.3rem .55rem;margin:.1rem 0 .7rem}
+
+/* Kant sınaması */
+.sc{border-top:1px solid var(--line);padding:.8rem 0}
+.sc p{margin:0 0 .55rem}
+.sc .fb{font-size:.95rem;margin:.6rem 0 0;padding-left:.8rem;border-left:2px solid var(--line)}
+.sc .fb b{font-family:var(--mono);font-size:.76rem;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:.15rem}
+.sc .fb.ok b{color:var(--ok)} .sc .fb.no b{color:var(--no)}
+.sc .fb.ok{border-left-color:var(--ok)} .sc .fb.no{border-left-color:var(--no)}
+.score{font-family:var(--mono);font-size:.82rem;border-top:1px solid var(--line);padding-top:.8rem;margin:0;font-variant-numeric:tabular-nums}
+
+/* Düşünürler */
+.grp{margin-bottom:.9rem}
+.grp .label{margin-bottom:.4rem}
+
+/* Yolculuk */
+.rail{position:relative;display:grid;grid-template-columns:repeat(7,1fr);margin:.4rem 0 .2rem}
+.rail::before{content:"";position:absolute;left:7%;right:7%;top:17px;height:3px;
+  background:linear-gradient(to right,var(--s1),var(--s2),var(--s3),var(--s4),var(--s5),var(--s6),var(--s7))}
+.stop{position:relative;background:none;border:0;padding:0 0 .3rem;cursor:pointer;display:grid;justify-items:center;gap:.35rem;color:var(--muted);font-family:var(--mono);font-size:.78rem;min-height:62px}
+.stop i{width:22px;height:22px;border-radius:50%;background:var(--c);margin-top:6px;border:3px solid var(--surface);box-shadow:0 0 0 1px var(--line)}
+.stop[aria-pressed="true"]{color:var(--ink);font-weight:500}
+.stop[aria-pressed="true"] i{width:34px;height:34px;margin-top:0;box-shadow:0 0 0 2px var(--ink)}
+.meter{display:grid;gap:.4rem;margin:.4rem 0 .2rem}
+.meter div{display:grid;grid-template-columns:4.4rem 1fr 2.6rem;gap:.6rem;align-items:center;font-family:var(--mono);font-size:.76rem}
+.meter .bar{height:8px;background:var(--line)}
+.meter .bar i{display:block;height:100%;background:var(--c)}
+.meter .v{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:.86rem;color:var(--muted);margin:.3rem 0 0}
+.pager{display:flex;justify-content:space-between;gap:.6rem;margin-top:1rem}
+.btn{font-family:var(--mono);font-size:.78rem;padding:.65rem .9rem;min-height:42px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn:disabled{opacity:.35;cursor:default;background:transparent;color:var(--ink)}
+
+/* Tablo */
+.tw{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;min-width:30rem;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.55rem .7rem .55rem 0;border-top:1px solid var(--line)}
+thead th{font-family:var(--mono);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:500;border-top:2px solid var(--ink)}
+tbody th{font-weight:600}
+
+.two{display:grid;gap:1.1rem;margin:1.2rem 0}
+@media (min-width:640px){.two{grid-template-columns:1fr 1fr;gap:1.6rem}}
+.two>div{border-top:2px solid var(--ink);padding-top:.6rem}
+.two ul{padding-left:1.1rem;margin:0;font-size:.99rem}
+
+/* Kendi yargın */
+fieldset{border:0;padding:0;margin:0 0 1.2rem}
+legend{font-weight:600;padding:0;margin-bottom:.5rem}
+.opt{display:flex;gap:.6rem;align-items:flex-start;border:1px solid var(--line);padding:.65rem .75rem;margin-bottom:.4rem;cursor:pointer;font-size:.98rem;line-height:1.4}
+.opt input{margin:.25rem 0 0;accent-color:var(--accent);flex:none;width:1rem;height:1rem}
+.opt:has(input:checked){border-color:var(--ink);background:var(--paper)}
+.out{border-top:2px solid var(--ink);margin-top:1.2rem;padding-top:.9rem}
+.out article{margin-bottom:1rem}
+.out h4{font-family:var(--mono);font-weight:500;font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 .25rem}
+.out .v{font-family:var(--display);font-size:1.4rem;line-height:1.2;margin:0 0 .3rem}
+.out p{font-size:.99rem;margin:0}
+
+/* Sonuç */
+.theses{list-style:none;counter-reset:t;padding:0;margin:1.2rem 0}
+.theses li{counter-increment:t;display:grid;grid-template-columns:2.4rem 1fr;gap:.4rem;border-top:1px solid var(--line);padding:.8rem 0;margin:0}
+.theses li::before{content:counter(t);font-family:var(--display);font-style:italic;font-size:1.7rem;line-height:1;color:var(--accent)}
+
+.refs h3{margin-top:1.8rem}
+.refs ul{list-style:none;padding:0;font-size:.95rem}
+.refs li{border-top:1px solid var(--line);padding-top:.55rem;margin-bottom:.55rem}
+footer{padding:2rem 0 4rem;font-size:.88rem;color:var(--muted)}
+
+/* ---------- İki dil ---------- */
+html[data-ui="en"] [data-l="tr"]{display:none !important}
+html:not([data-ui="en"]) [data-l="en"]{display:none !important}
+
+/* ---------- Okunan yerin vurgusu ---------- */
+:root{--say:rgba(163,33,27,.11)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--say:rgba(234,98,87,.2)}}
+:root[data-theme="dark"]{--say:rgba(234,98,87,.2)}
+.say-now{background:var(--say);box-shadow:0 0 0 6px var(--say)}
+tr.say-now{box-shadow:none}
+
+/* ---------- Üst araçlar ---------- */
+.hero{padding-top:1.2rem}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:2.4rem}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden}
+.segb{font-family:var(--mono);font-size:.78rem;padding:.55rem .95rem;min-height:42px;background:transparent;color:var(--ink);border:0;cursor:pointer}
+.segb[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.segb:focus-visible{outline-offset:-4px}
+.btn.listen{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px}
+.btn[hidden],.mini[hidden]{display:none}
+.ico{width:14px;height:14px;fill:currentColor;flex:none}
+.tts-note{font-size:.86rem;color:var(--muted);margin:-1.6rem 0 1.8rem}
+
+.toc-row{max-width:44rem;margin:0 auto;padding:0 12px 0 28px;display:flex;align-items:center;gap:.7rem}
+.toc-in{flex:1;min-width:0;max-width:none;margin:0;padding:0}
+.toc-tools{display:flex;gap:.35rem;flex:none}
+.mini{font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;min-width:40px;height:34px;padding:0 .55rem;border:1px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.mini:hover{background:var(--ink);color:var(--paper)}
+
+.kicker .sec-listen{margin-left:auto;font-family:var(--mono);font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:.35rem .7rem;min-height:36px;display:inline-flex;align-items:center;gap:.4rem;cursor:pointer}
+.kicker .sec-listen:hover{border-color:var(--accent);color:var(--accent)}
+.kicker .sec-listen .ico{width:11px;height:11px}
+
+/* ---------- Ağırlık çubukları (iki dilde hizalı) ---------- */
+.meter{grid-template-columns:max-content 1fr 2.8rem;gap:.4rem .6rem;align-items:center;font-family:var(--mono);font-size:.76rem}
+.lab>.btn{margin-top:.2rem}
+
+/* ---------- Oynatıcı ---------- */
+.player{position:fixed;left:6px;right:0;bottom:0;z-index:8;background:var(--ink);color:var(--paper);border-top:3px solid var(--accent);padding:.55rem .8rem .65rem}
+.player[hidden]{display:none}
+.p-in{max-width:44rem;margin:0 auto;display:grid;gap:.35rem}
+.p-info{display:flex;justify-content:space-between;gap:.8rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
+.p-info span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.p-msg{font-size:.84rem;line-height:1.35;margin:0}
+.p-ctl{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}
+.p-ctl .sp{flex:1}
+.pb{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--paper);border:1px solid transparent;border-radius:999px;cursor:pointer;font-family:var(--mono);font-size:.76rem;padding:0}
+.pb:hover{border-color:var(--paper)}
+.pb .ico{width:16px;height:16px}
+.pb.main{width:48px;height:48px;background:var(--accent);color:var(--on-accent)}
+.pb.txt{width:auto;min-width:44px;padding:0 .7rem;border-color:var(--muted)}
+.pb.txt[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.player :focus-visible{outline-color:var(--paper)}
+body.has-player{padding-bottom:7.5rem}
+
+/* ---------- Ses seçimi ---------- */
+.voice-wrap{display:flex;align-items:center;gap:.6rem;flex-basis:100%;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.voice-wrap[hidden]{display:none}
+.voice-sel{flex:1;min-width:0;max-width:26rem;min-height:42px;border:1px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);padding:0 .9rem;font-family:var(--body);font-size:.92rem;letter-spacing:0;text-transform:none;cursor:pointer}
+.player .voice-wrap{color:var(--paper)}
+.player .voice-sel{background:var(--ink);color:var(--paper);border-color:var(--muted);max-width:none}
+</style>
+</head>
+<body>
+<div class="spine" aria-hidden="true"><i class="spine-dot" id="dot"></i></div>
+
+<header class="wrap hero">
+  <div class="tools">
+    <div class="seg" role="group" aria-label="Dil · Language">
+      <button type="button" class="segb" id="lang-tr" lang="tr" aria-pressed="true">Türkçe</button>
+      <button type="button" class="segb" id="lang-en" lang="en" aria-pressed="false">English</button>
+    </div>
+    <button type="button" class="btn listen" id="listen-all" hidden><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><span data-l="tr" lang="tr">Baştan dinle</span><span data-l="en" lang="en">Listen from the start</span></button>
+    <label class="voice-wrap" hidden><span data-l="tr" lang="tr">Ses</span><span data-l="en" lang="en">Voice</span><select class="voice-sel" id="voice-top"></select></label>
+  </div>
+  <p class="tts-note" id="tts-note" hidden><span data-l="tr" lang="tr">Sesli anlatım bu görüntüleyicide kullanılamıyor. Sayfayı Chrome, Safari ya da Edge’de açınca çalışır.</span><span data-l="en" lang="en">Narration is not available in this viewer. It works when the page is opened in Chrome, Safari or Edge.</span></p>
+
+  <div data-l="tr" lang="tr">
+    <p class="eyebrow">Haz · estetik · sanat · zanaat</p>
+    <h1>Fincandaki <em>Güzel</em></h1>
+    <p class="lede">Bir fincan kahve güzel olabilir mi, yoksa yalnızca hoş mudur? Soruyu felsefenin 2.400 yıllık tartışmasından geçirip kirazdan fincana her durakta yeniden soran etkileşimli bir inceleme.</p>
+  </div>
+  <div data-l="en" lang="en">
+    <p class="eyebrow">Pleasure · aesthetics · art · craft</p>
+    <h1>The Beautiful <em>in the Cup</em></h1>
+    <p class="lede">Can a cup of coffee be beautiful, or is it only agreeable? An interactive inquiry that takes the question through philosophy’s 2,400-year debate and asks it again at every stop from cherry to cup.</p>
+  </div>
+
+  <div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="strip-cap" aria-hidden="true">
+    <span><span data-l="tr" lang="tr">Kiraz</span><span data-l="en" lang="en">Cherry</span></span>
+    <span><span data-l="tr" lang="tr">Yeşil çekirdek</span><span data-l="en" lang="en">Green coffee</span></span>
+    <span><span data-l="tr" lang="tr">Fincan</span><span data-l="en" lang="en">Cup</span></span>
+  </div>
+
+  <div class="thesis" data-l="tr" lang="tr">
+    <p class="label">Savunulan görüş</p>
+    <p>Estetik, fincanın içinde hazır beklemez. Fincana yöneltilen dikkatle, ayırt etmeyle ve paylaşılabilen yargıyla ortaya çıkar. Kahve zinciri bir zanaatlar zinciridir; kavurma ve demleme bu zincirin icra yorumu, tadım ise eleştirel yorumudur.</p>
+  </div>
+  <div class="thesis" data-l="en" lang="en">
+    <p class="label">The position defended</p>
+    <p>The aesthetic does not sit ready in the cup. It arises with the attention directed at the cup, with discrimination, and with judgment that can be shared. The coffee chain is a chain of crafts; roasting and brewing are its performative interpretations, and tasting is its critical interpretation.</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Bölümler · Sections">
+  <div class="toc-row">
+    <div class="toc-in">
+      <a href="#kavramlar"><span data-l="tr" lang="tr">Kavramlar</span><span data-l="en" lang="en">Concepts</span></a>
+      <a href="#sofra"><span data-l="tr" lang="tr">Sofra</span><span data-l="en" lang="en">The table</span></a>
+      <a href="#sarap"><span data-l="tr" lang="tr">Şarap</span><span data-l="en" lang="en">Wine</span></a>
+      <a href="#yolculuk"><span data-l="tr" lang="tr">Yolculuk</span><span data-l="en" lang="en">Journey</span></a>
+      <a href="#sanat-zanaat"><span data-l="tr" lang="tr">Sanat–zanaat</span><span data-l="en" lang="en">Art or craft</span></a>
+      <a href="#yorum"><span data-l="tr" lang="tr">Yorum</span><span data-l="en" lang="en">Interpretation</span></a>
+      <a href="#yargi"><span data-l="tr" lang="tr">Senin yargın</span><span data-l="en" lang="en">Your verdict</span></a>
+      <a href="#sonuc"><span data-l="tr" lang="tr">Sonuç</span><span data-l="en" lang="en">Conclusion</span></a>
+      <a href="#kaynaklar"><span data-l="tr" lang="tr">Kaynaklar</span><span data-l="en" lang="en">Sources</span></a>
+    </div>
+    <div class="toc-tools">
+      <button type="button" class="mini" id="toc-lang" aria-label="Switch to English">EN</button>
+      <button type="button" class="mini" id="toc-listen" hidden aria-label="Dinle · Listen"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+
+<!-- I -->
+<section id="kavramlar" style="--dot:var(--s1)">
+<div data-l="tr" lang="tr">
+  <p class="kicker">I · Kavramlar</p>
+  <h2>Üç sözcüğü ayırmak: estetik, haz, güzel</h2>
+
+  <h3>Estetik: duyulardan doğan kavram</h3>
+  <p>Sözcük Yunanca <i class="t">aisthesis</i>’ten, duyumdan gelir. Alexander Baumgarten terimi 1735’te önerdi, 1750’de <i class="t">Aesthetica</i>’yı yayımladı ve yeni alanı duyusal bilginin bilimi diye tanımladı. Estetik, doğduğunda sanat felsefesi değildi; duyuların felsefesiydi. Kant 1790’da ağırlığı beğeni yargısına taşıdı. Hegel alanı güzel sanatların felsefesine daralttı ve sanatı yalnızca göze ve kulağa emanet etti.</p>
+  <p>Kahve sorusunun düğümü bu daralmadadır. Duyulardan doğan bir kavram, duyuların üçünü (tat, koku, dokunma) sonradan kapı dışarı etti.</p>
+  <p>Bugün sözcük dört ayrı şeyi adlandırıyor:</p>
+  <dl class="defs">
+    <div><dt>Bir dikkat biçimi</dt><dd>Bir şeye yararı için değil; nasıl göründüğü, duyulduğu, tattığı için yönelmek. <span class="src">Stolnitz · Nanay</span></dd></div>
+    <div><dt>Bir yargı</dt><dd>“Bu güzel”, “bu dengeli”, “bu zarif” demek ve başkasından onay beklemek. <span class="src">Hume · Kant</span></dd></div>
+    <div><dt>Bir nitelik</dt><dd>Nesnede fark edilen denge, canlılık, zarafet, karmaşıklık. <span class="src">Sibley</span></dd></div>
+    <div><dt>Bir pratik</dt><dd>Bu dikkatin, yargının ve dilin birlikte öğrenildiği topluluk. <span class="src">Burnham ve Skilleås · Lopes</span></dd></div>
+  </dl>
+  <div class="answer">
+    <p class="label">Soru</p>
+    <p class="q">Estetik bir hareket mi, bir düşünce biçimi mi, bir yorum mu?</p>
+    <p>Önce bir dikkat ve yargı biçimidir. İçmek ya da kavurmak gibi bir hareket, bu dikkatle yapıldığında estetik olur. Yorum, aynı dikkatin dile dökülmüş halidir. Bu yüzden aynı fincan bir masada estetik deneyimin nesnesi, yan masada kafein kaynağıdır.</p>
+  </div>
+
+  <h3>Haz: her hoşlanma estetik değildir</h3>
+  <p>Kant üç ayrı hoşlanma tanımlar.</p>
+  <div class="tri">
+    <div><b>Hoş</b><span class="de">das Angenehme</span><p>Duyuya doğrudan iyi gelen. Arzuya bağlıdır ve “bana göre” diye söylenir. Kant’ın örneği Kanarya şarabıdır: “Bu şarap hoştur” diyen kişi, “bana hoş geliyor” diye düzeltilmeyi kabul eder.</p></div>
+    <div><b>Güzel</b><span class="de">das Schöne</span><p>Çıkarsız hoşlanma. Nesneye sahip olma ya da onu tüketme isteğine dayanmaz ve herkesten onay bekler.</p></div>
+    <div><b>İyi</b><span class="de">das Gute</span><p>Bir kavrama dayanan onay: nesne bir işe yaradığı ya da ahlaken doğru olduğu için beğenilir.</p></div>
+  </div>
+  <p>Kant yeme içme hazzını birinci türe yazar. Kahvenin estetiğini savunan herkes ya kahvenin Kant’ın ölçütlerini karşıladığını gösterecek ya da ölçütleri değiştirecektir.</p>
+  <p>Haz ile estetik arasındaki bağ için üç ana görüş var:</p>
+  <ul>
+    <li><b>Haz yeter.</b> Santayana (1896) güzelliği nesneleşmiş haz diye tanımlar: hazzı kendimizde değil, nesnenin bir niteliği gibi duyarız.</li>
+    <li><b>Özel bir haz gerekir.</b> Kant için estetik haz çıkarsızdır ve genel geçerlik iddia eder.</li>
+    <li><b>Haz şart değildir.</b> Telfer estetik tepkinin olumlu olmak zorunda olmadığını söyler; Dewey ölçüt olarak deneyimin bütünlüğünü alır. Trajedi de, acı kahve de bu görüşte yer bulur. Acıdan zevk almak öğrenilir.</li>
+  </ul>
+
+  <div class="lab" data-w="kant"></div>
+
+  <h3>Güzel: göreli mi?</h3>
+  <dl class="defs">
+    <div><dt>Nesnelcilik</dt><dd>Güzellik nesnededir: ölçü, oran, uyum. Pythagorasçılardan Platon’a, oradan Aquinas’ın bütünlük, oran ve parlaklık üçlüsüne uzanır.</dd></div>
+    <div><dt>Öznelcilik</dt><dd>Hume’un aktardığı görüşe göre güzellik şeylerin kendisinde bir nitelik değildir; onları seyreden zihinde bulunur. Beğeni tartışılmaz.</dd></div>
+    <div><dt>Orta yol</dt><dd>Hume burada durmaz. <i class="t">Don Kişot</i>’tan aldığı öyküde Sancho’nun iki akrabası bir fıçı şarabı tadar; biri deri, öbürü demir tadı aldığını söyler ve ikisiyle de alay edilir. Fıçı boşalınca dibinden deri kayışlı eski bir anahtar çıkar. İnce damak, gerçekten orada olanı yakalamıştır. Hume’un ölçütü, beş özelliği taşıyan gerçek yargıçların ortak kararıdır: ince duyarlılık, pratik, karşılaştırma, önyargısızlık, sağlam muhakeme. Kant da yargının öznede doğduğunu ama herkes adına konuştuğunu söyler.</dd></div>
+  </dl>
+  <p>Kahvede görelilik dört katmanlıdır. İlk üçünde beğeniler ayrışır, dördüncüsünde yakınsar:</p>
+  <ol>
+    <li><b>Beden.</b> Koku ve acı tat reseptörlerinin genleri kişiden kişiye değişir. Aynı molekülü herkes aynı şiddette almaz. Bu fark gerçektir ve eğitimle silinmez.</li>
+    <li><b>Kültür.</b> Cezvede pişmiş koyu kahveyle büyüyen biriyle açık kavrulmuş filtre kahveyle tanışan biri aynı “iyi kahve” şablonunu taşımaz.</li>
+    <li><b>Tercih.</b> “Ben meyvemsi sevmem.” Kanarya şarabının düzeyi burasıdır ve tartışılmaz.</li>
+    <li><b>Ayırt etme.</b> “Bu fincanda kusur var mı, asidite ne tür, tatlar birbirinden ayrışıyor mu?” sorularında eğitimli tadımcılar yakınsar. Liberman buna pratik nesnellik der: nesnelliğin zemini öznelerarasılıktır.</li>
+  </ol>
+  <p>SCA’nın 2024’te standart olarak kabul ettiği Coffee Value Assessment (CVA) bu ayrımı kurumsallaştırır. Betimleyici değerlendirme fincanda ne olduğunu, duygulanımsal değerlendirme ne kadar beğenildiğini kaydeder ve ikisi ayrı formlarda tutulur. Hume ile Kant’ın iki yüzyıl önce tartıştığı ayrım bugün tadım masasında iki ayrı kâğıttır.</p>
+
+  <h3>Duyuların merdiveni</h3>
+  <p>Batı felsefesi duyuları ikiye ayırdı: uzaktan çalışan “yüksek” duyular (görme, işitme) ve temasla çalışan “aşağı” duyular (tat, koku, dokunma).</p>
+  <ul class="ladder">
+    <li><span class="who"><b>Platon</b><span data-say="milattan önce dördüncü yüzyıl">MÖ 4. yy</span></span><span><i class="t">Büyük Hippias</i>’ta güzel, görme ve işitme yoluyla gelen haz olarak tanımlanmayı dener; yemek ya da koku için “güzel” denirse herkesin güleceği söylenir. <i class="t">Gorgias</i>’ta aşçılık bir <i class="t">techne</i> sayılmaz; hoşa gitmeye dayalı bir el alışkanlığıdır.</span></li>
+    <li><span class="who"><b>Aristoteles</b><span data-say="milattan önce dördüncü yüzyıl">MÖ 4. yy</span></span><span>Tat ve dokunma hazları hayvanlarla ortaktır; ölçüsüzlük bu hazlarda ortaya çıkar.</span></li>
+    <li><span class="who"><b>Aquinas</b><span data-say="on üçüncü yüzyıl">13. yy</span></span><span>Güzel görüntü, güzel ses deriz; güzel tat ya da güzel koku demeyiz. Güzellik en bilişsel duyulara aittir.</span></li>
+    <li><span class="who"><b>Kant</b>1790</span><span>Tat ve koku nesneyi tanıtmaktan çok hazzı bildirir. Sofranın hazırlanışı “hoş sanatlar” arasındadır, güzel sanatlar arasında değil.</span></li>
+    <li><span class="who"><b>Hegel</b>1820’ler</span><span>Sanat iki “teorik” duyuya, göze ve kulağa hitap eder. Tat nesnesini özgür bırakmaz; onu tüketerek tanır.</span></li>
+  </ul>
+  <p>Bu sıralamanın dört gerekçesi var: mesafe, kalıcılık, yapı ve iştah. Sonraki bölüm dördünü de sınıyor.</p>
+  <p>Karşı sesler erken başlar. Brillat-Savarin 1825’te tat ile kokunun tek bir duyu gibi çalıştığını yazdı. Sinirbilimci Gordon Shepherd bunu doğrular: lezzetin büyük bölümü ağızdan genze yükselen (retronazal) kokudur ve lezzet yiyecekte hazır bulunmaz; beyin onu kurar, tıpkı rengi dalga boylarından kurduğu gibi. Korsmeyer ise merdivenin kendisini inceler ve onu bir önyargının tarihi olarak okur.</p>
+</div>
+<div data-l="en" lang="en">
+  <p class="kicker">I · Concepts</p>
+  <h2>Three words to pull apart: aesthetic, pleasure, beautiful</h2>
+
+  <h3>The aesthetic: a concept born of the senses</h3>
+  <p>The word comes from the Greek <i class="t">aisthesis</i>, sensation. Alexander Baumgarten proposed the term in 1735, published his <i class="t">Aesthetica</i> in 1750, and defined the new field as the science of sensory knowledge. At its birth aesthetics was a philosophy of the senses; the philosophy of art came later. In 1790 Kant shifted the weight to the judgment of taste. Hegel narrowed the field to the philosophy of fine art and entrusted art to the eye and the ear alone.</p>
+  <p>The coffee question is knotted into that narrowing. A concept born of the senses later showed three of them (taste, smell, touch) the door.</p>
+  <p>Today the word names four different things:</p>
+  <dl class="defs">
+    <div><dt>A kind of attention</dt><dd>Turning to something for how it looks, sounds or tastes, and setting its usefulness aside. <span class="src">Stolnitz · Nanay</span></dd></div>
+    <div><dt>A judgment</dt><dd>Saying “this is beautiful”, “balanced”, “elegant”, and expecting others to agree. <span class="src">Hume · Kant</span></dd></div>
+    <div><dt>A quality</dt><dd>The balance, liveliness, elegance or complexity noticed in the object. <span class="src">Sibley</span></dd></div>
+    <div><dt>A practice</dt><dd>The community in which that attention, judgment and vocabulary are learned together. <span class="src">Burnham and Skilleås · Lopes</span></dd></div>
+  </dl>
+  <div class="answer">
+    <p class="label">Question</p>
+    <p class="q">Is the aesthetic an action, a way of thinking, or an interpretation?</p>
+    <p>First of all it is a way of attending and judging. An action such as drinking or roasting becomes aesthetic when it is carried out with that attention. Interpretation is the same attention put into words. That is why the same cup is the object of an aesthetic experience at one table and a source of caffeine at the next.</p>
+  </div>
+
+  <h3>Pleasure: liking something is not yet aesthetic</h3>
+  <p>Kant distinguishes three kinds of liking.</p>
+  <div class="tri">
+    <div><b>Agreeable</b><span class="de">das Angenehme</span><p>What gratifies the senses directly. It depends on desire and is said “for me”. Kant’s example is Canary wine: someone who says “this wine is agreeable” accepts being corrected to “it is agreeable to me”.</p></div>
+    <div><b>Beautiful</b><span class="de">das Schöne</span><p>Disinterested liking. It does not rest on wanting to own or consume the object, and it expects everyone’s agreement.</p></div>
+    <div><b>Good</b><span class="de">das Gute</span><p>Approval that rests on a concept: the object is liked because it serves a purpose or is morally right.</p></div>
+  </div>
+  <p>Kant files the pleasures of eating and drinking under the first kind. Anyone who defends an aesthetics of coffee must either show that coffee meets Kant’s criteria or change the criteria.</p>
+  <p>Three main views connect pleasure and the aesthetic:</p>
+  <ul>
+    <li><b>Pleasure is enough.</b> Santayana (1896) defines beauty as pleasure objectified: we feel the pleasure as if it were a quality of the thing.</li>
+    <li><b>A special pleasure is needed.</b> For Kant aesthetic pleasure is disinterested and claims general validity.</li>
+    <li><b>Pleasure is not required.</b> Telfer notes that an aesthetic reaction need not be favourable; Dewey takes the wholeness of the experience as the test. Tragedy fits this view, and so does bitter coffee. Enjoying bitterness is learned.</li>
+  </ul>
+
+  <div class="lab" data-w="kant"></div>
+
+  <h3>The beautiful: is it relative?</h3>
+  <dl class="defs">
+    <div><dt>Objectivism</dt><dd>Beauty is in the object: measure, proportion, harmony. The line runs from the Pythagoreans to Plato and on to Aquinas’s triad of integrity, proportion and clarity.</dd></div>
+    <div><dt>Subjectivism</dt><dd>On the view Hume reports, beauty is no quality in things themselves; it exists in the mind that contemplates them. There is no disputing taste.</dd></div>
+    <div><dt>The middle way</dt><dd>Hume does not stop there. In a story he takes from <i class="t">Don Quixote</i>, two of Sancho’s kinsmen taste a hogshead of wine; one detects leather, the other iron, and both are mocked. When the cask is emptied, an old key on a leather thong is found at the bottom. The delicate palate had caught what was really there. Hume’s standard is the joint verdict of true judges, who have five traits: delicate sentiment, practice, comparison, freedom from prejudice, and good sense. Kant likewise says that the judgment arises in the subject yet speaks for everyone.</dd></div>
+  </dl>
+  <p>In coffee, relativity has four layers. Tastes diverge in the first three and converge in the fourth:</p>
+  <ol>
+    <li><b>The body.</b> The genes for smell and bitter-taste receptors vary from person to person. Not everyone perceives the same molecule at the same strength. The difference is real and training does not erase it.</li>
+    <li><b>Culture.</b> Someone raised on dark coffee boiled in a cezve and someone who started with light-roast filter coffee do not carry the same template of “good coffee”.</li>
+    <li><b>Preference.</b> “I don’t like fruity coffees.” This is the level of the Canary wine, and it is beyond dispute.</li>
+    <li><b>Discrimination.</b> On questions such as “Is there a defect in this cup, what kind of acidity is this, do the flavours separate?” trained tasters converge. Liberman calls this practical objectivity: objectivity rests on intersubjectivity.</li>
+  </ol>
+  <p>The Coffee Value Assessment (CVA), which the SCA adopted as its standard in 2024, builds this distinction into the paperwork. The descriptive assessment records what is in the cup, the affective assessment records how much it is liked, and the two are kept on separate forms. A distinction Hume and Kant argued over two centuries ago is now two sheets of paper on the cupping table.</p>
+
+  <h3>The ladder of the senses</h3>
+  <p>Western philosophy split the senses in two: the “higher” senses that work at a distance (sight, hearing) and the “lower” senses that work by contact (taste, smell, touch).</p>
+  <ul class="ladder">
+    <li><span class="who"><b>Plato</b><span data-say="fourth century BC">4th c. BC</span></span><span>The <i class="t">Hippias Major</i> tries defining the beautiful as the pleasure that comes through sight and hearing, and remarks that everyone would laugh if eating or a scent were called “beautiful”. In the <i class="t">Gorgias</i>, cookery does not count as a <i class="t">techne</i>; it is a knack aimed at gratification.</span></li>
+    <li><span class="who"><b>Aristotle</b><span data-say="fourth century BC">4th c. BC</span></span><span>The pleasures of taste and touch are shared with animals; intemperance shows up in these pleasures.</span></li>
+    <li><span class="who"><b>Aquinas</b><span data-say="thirteenth century">13th c.</span></span><span>We speak of beautiful sights and beautiful sounds; we do not speak of beautiful tastes or beautiful smells. Beauty belongs to the most cognitive senses.</span></li>
+    <li><span class="who"><b>Kant</b>1790</span><span>Taste and smell report pleasure more than they inform us about the object. Setting a table belongs to the “agreeable arts”, not the fine arts.</span></li>
+    <li><span class="who"><b>Hegel</b>1820s</span><span>Art addresses the two “theoretical” senses, the eye and the ear. Taste does not leave its object free; it knows the object by consuming it.</span></li>
+  </ul>
+  <p>Four reasons stand behind this ranking: distance, permanence, structure and appetite. The next section tests all four.</p>
+  <p>The dissent starts early. In 1825 Brillat-Savarin wrote that taste and smell work like a single sense. The neuroscientist Gordon Shepherd confirms it: most of flavour is retronasal smell, rising from the mouth to the nasal cavity, and flavour does not sit ready in the food; the brain builds it, much as it builds colour from wavelengths. Korsmeyer examines the ladder itself and reads it as the history of a prejudice.</p>
+</div>
+</section>
+
+<!-- II -->
+<section id="sofra" style="--dot:var(--s2)">
+<div data-l="tr" lang="tr">
+  <p class="kicker">II · Sofra</p>
+  <h2>Yenen ve içilen şey estetik nesne olabilir mi?</h2>
+  <p>Soru felsefede yirminci yüzyılın sonunda ciddiye alınmaya başladı. Başlıca çalışmalar:</p>
+  <ul class="works">
+    <li><b>John Dewey</b><span class="yr">1934</span><br>Sanatı müzeden çıkarıp deneyime bağlar. Dağınık yaşantıdan ayrılan, başı ve sonu olan, doyuma ulaşan yaşantıya “bir deneyim” der; örnekleri arasında bir yemek de vardır.</li>
+    <li><b>Elizabeth Telfer</b><span class="yr">1996</span><br>Yemeğe estetik tepki mümkündür; ölçüt, tadı araç olarak değil kendisi için değerlendirmektir. Yemek bir sanat olabilir ama minör bir sanattır: geçicidir, anlam taşıma gücü sınırlıdır, duygu ifade edemez.</li>
+    <li><b>Carolyn Korsmeyer</b><span class="yr">1999</span><br>Tat yalnızca haz vermez, anlam da taşır. Yiyecek ve içecek temsil eder, ifade eder, örnekler: bayram sofrası, ikram, yas yemeği. “Bir fincan kahvenin kırk yıl hatırı vardır” sözü tam böyle bir anlamdır; fincan konukseverliği örnekler.</li>
+    <li><b>Frank Sibley</b><span class="yr">2001</span><br>Tatlar ve kokular estetik nitelik taşıyabilir. Bir koku zarif, kaba, zengin ya da yavan olabilir; bu sözcükler haz bildirmez, nitelik bildirir.</li>
+    <li><b>Yuriko Saito</b><span class="yr">2007</span><br>Gündelik estetik: yemek, temizlik, yürüyüş gibi sıradan etkinliklerin estetik boyutu. Japon çay töreni, bir içeceğin hazırlanışının başlı başına estetik bir disiplin olabildiğini gösterir.</li>
+    <li><b>C. Thi Nguyen</b><span class="yr">2020</span><br>Süreç sanatları: estetik nitelik nesnede değil, katılanın kendi eyleminde ortaya çıkar. Yemek pişirmek ve sofra ritüelleri örnekleri arasındadır.</li>
+  </ul>
+
+  <h3>Beş itiraz, beş yanıt</h3>
+  <div class="duel">
+    <article>
+      <div><h4>1 · İştah</h4><p>Tat hazzı çıkarlıdır. Açlığı, susuzluğu, isteği doyurur; çıkarsız seyir olamaz.</p></div>
+      <div class="re"><p>Tadım masasında kahve çoğu zaman yutulmaz; höpürdetilir ve tükürülür. Amaç doymak ya da uyanmak değildir. Telfer’in ölçütüyle bu, tadı kendisi için değerlendirmektir. Çıkarsızlık damakta da sağlanabilir.</p></div>
+    </article>
+    <article>
+      <div><h4>2 · Tüketim</h4><p>Nesne tadılırken yok olur. Eser kalmaz, karşısında özgürce durulamaz. <span class="src">Hegel</span></p></div>
+      <div class="re"><p>Konser de biter. Geriye kalan nota ve yorum geleneğidir. Kahvede kalıcı olan parti (lot), kavurma profili ve reçetedir. Her fincan bunların bir icrasıdır.</p></div>
+    </article>
+    <article>
+      <div><h4>3 · Yapı ve anlam</h4><p>Kokular sesler gibi düzenlenemez; karışınca kimliklerini yitirirler. Tat bir şeyi temsil etmez, bu yüzden yorumlanamaz. <span class="src">Scruton</span></p></div>
+      <div class="re"><p>Bir yudumun zamana yayılan yapısı vardır: koku, ilk temas, gövde, bitiş, soğudukça değişim. Denge, netlik ve karmaşıklık yapı kavramlarıdır. Anlam için Korsmeyer örneklemeyi, Todd kategoriyi öne sürer: bir kahve, ait olduğu köken ve işlem türüne göre doğru ya da yanlış değerlendirilebilir.</p></div>
+    </article>
+    <article>
+      <div><h4>4 · Öznellik</h4><p>Tat tartışılmaz. Herkesin damağı kendine.</p></div>
+      <div class="re"><p>Sancho’nun anahtarı bu itirazın yanıtıdır. Betimleme düzeyinde eğitimli tadımcılar yakınsar; ayrışan çoğu zaman beğenidir.</p></div>
+    </article>
+    <article>
+      <div><h4>5 · Gösteriş</h4><p>İnce damak bir sınıf işaretidir; estetik diye sunulan şey ayrım üretir. <span class="src">Bourdieu</span></p></div>
+      <div class="re"><p>İtirazın sosyolojik yanı doğrudur. Fischer, üçüncü dalgada değeri tadım dilini bilenlerin belirlediğini ve küçük üreticinin çoğu zaman dışarıda kaldığını gösterir. Yine de bir deneyimin statü için kullanılabilmesi, deneyimin sahte olduğunu göstermez. Aynı şey opera için de söylenebilir.</p></div>
+    </article>
+  </div>
+
+  <div class="lab" data-w="th"></div>
+</div>
+<div data-l="en" lang="en">
+  <p class="kicker">II · The table</p>
+  <h2>Can something eaten or drunk be an aesthetic object?</h2>
+  <p>Philosophy began to take the question seriously at the end of the twentieth century. The main works:</p>
+  <ul class="works">
+    <li><b>John Dewey</b><span class="yr">1934</span><br>Takes art out of the museum and ties it to experience. A stretch of living that stands out from the scattered flow, has a beginning and an end, and reaches fulfilment is what he calls “an experience”; a meal is among his examples.</li>
+    <li><b>Elizabeth Telfer</b><span class="yr">1996</span><br>An aesthetic response to food is possible; the test is valuing the taste for its own sake and not as a means. Food can be an art, but a minor one: it is transient, its capacity for meaning is limited, and it cannot express emotion.</li>
+    <li><b>Carolyn Korsmeyer</b><span class="yr">1999</span><br>Taste gives more than pleasure; it carries meaning. Food and drink represent, express and exemplify: the feast-day table, the offering to a guest, the funeral meal. The Turkish saying that a cup of coffee is remembered for forty years is exactly such a meaning; the cup exemplifies hospitality.</li>
+    <li><b>Frank Sibley</b><span class="yr">2001</span><br>Tastes and smells can have aesthetic qualities. A scent can be elegant, coarse, rich or flat; these words report a quality, not a pleasure.</li>
+    <li><b>Yuriko Saito</b><span class="yr">2007</span><br>Everyday aesthetics: the aesthetic side of ordinary activities such as eating, cleaning and walking. The Japanese tea ceremony shows that preparing a drink can be an aesthetic discipline in its own right.</li>
+    <li><b>C. Thi Nguyen</b><span class="yr">2020</span><br>Process arts: the aesthetic qualities arise in the participant’s own activity, with the object in a supporting role. Cooking and social food rituals are among his examples.</li>
+  </ul>
+
+  <h3>Five objections, five replies</h3>
+  <div class="duel">
+    <article>
+      <div><h4>1 · Appetite</h4><p>Gustatory pleasure is interested. It satisfies hunger, thirst and craving; it cannot be disinterested contemplation.</p></div>
+      <div class="re"><p>At the cupping table coffee is often not even swallowed; it is slurped and spat. The aim is neither to be fed nor to wake up. By Telfer’s test this is valuing taste for its own sake. Disinterestedness is available to the palate too.</p></div>
+    </article>
+    <article>
+      <div><h4>2 · Consumption</h4><p>The object vanishes as it is tasted. No work remains, and one cannot stand freely before it. <span class="src">Hegel</span></p></div>
+      <div class="re"><p>A concert ends too. What remains is the score and a tradition of interpretation. In coffee, what lasts is the lot, the roast profile and the recipe. Each cup is a performance of these.</p></div>
+    </article>
+    <article>
+      <div><h4>3 · Structure and meaning</h4><p>Smells cannot be organised as sounds can; mixed together, they lose their identity. Taste represents nothing and so cannot be interpreted. <span class="src">Scruton</span></p></div>
+      <div class="re"><p>A sip has a structure that unfolds in time: aroma, first contact, body, finish, change as it cools. Balance, clarity and complexity are structural concepts. On meaning, Korsmeyer points to exemplification and Todd to category: a coffee can be judged rightly or wrongly relative to the origin and process it belongs to.</p></div>
+    </article>
+    <article>
+      <div><h4>4 · Subjectivity</h4><p>There is no disputing taste. Every palate is its own.</p></div>
+      <div class="re"><p>Sancho’s key answers this objection. At the level of description trained tasters converge; what diverges is usually liking.</p></div>
+    </article>
+    <article>
+      <div><h4>5 · Display</h4><p>A refined palate is a class marker; what is presented as aesthetic produces distinction. <span class="src">Bourdieu</span></p></div>
+      <div class="re"><p>The sociological side of the objection is right. Fischer shows that in the Third Wave, value is set by those fluent in the language of tasting, and that smallholders are often left out. Still, the fact that an experience can be used for status does not make the experience fake. The same can be said of opera.</p></div>
+    </article>
+  </div>
+
+  <div class="lab" data-w="th"></div>
+</div>
+</section>
+
+<!-- III -->
+<section id="sarap" style="--dot:var(--s3)">
+<div data-l="tr" lang="tr">
+  <p class="kicker">III · Şarap aynası</p>
+  <h2>Kahve için yazılmamış kitabı şarap için yazdılar</h2>
+  <p>Kahve estetiği üzerine doğrudan felsefi yazın incedir. Şarap üzerine olan ise olgundur ve kahveye neredeyse satır satır uyarlanabilir.</p>
+  <ul class="works">
+    <li><b>Roger Scruton</b><span class="yr">2007 · 2009</span><br>Şarabı sever, sanat saymaz. Tat ve kokunun temsil gücü olmadığını savunur.</li>
+    <li><b>Barry C. Smith (der.), <i class="t">Questions of Taste</i></b><span class="yr">2007</span><br>Tadın nesnelliği tartışması: bir şarabın tadı şarabın mı, içenin mi?</li>
+    <li><b>Cain Todd, <i class="t">The Philosophy of Wine</i></b><span class="yr">2010</span><br>Şarap ifade edebilir; şarap hakkındaki yargılar, ait olduğu kategoriye göre doğru ya da yanlış olabilir.</li>
+    <li><b>Douglas Burnham ve Ole Martin Skilleås, <i class="t">The Aesthetics of Wine</i></b><span class="yr">2012</span><br>Şarap takdiri bir estetik pratiktir. Yetkinlik ister, öznelerarası geçerlik iddia eder ve kendi “şarap dünyası” içinde işler.</li>
+    <li><b>Steven Shapin</b><span class="yr">2016</span><br>Kaliforniya’da Maynard Amerine ve ekibi şarap dilini öznelden nesnele çevirmeye çalıştı. Aroma çarkı bu geleneğin ürünüdür. Kahvenin lezzet çarkı (1995; 2016’da 110 nitelikli duyusal sözlükle yenilendi) aynı soydan gelir.</li>
+  </ul>
+
+  <h3>Benzerlik</h3>
+  <p>İkisi de tarım ürünüdür, kökenle (terroir) konuşulur, fermantasyondan geçer, uçucu bileşik bakımından zengindir. İkisinin de uzman dili, puanlama düzeni, yarışmaları ve eleştirmenleri vardır.</p>
+
+  <h3>Üç fark</h3>
+  <dl class="defs">
+    <div><dt>Eser kimde biter?</dt><dd>Şarap şişede biter; içen yalnızca açar. Kahve yarım bırakılmış bir eserdir: kavurucu ve demleyen tamamlar. Şarap bu yönüyle resme, kahve müziğe yakındır. Nota vardır, icra gerekir.</dd></div>
+    <div><dt>Zaman</dt><dd>Şarap yıllanır. Kavrulmuş kahve haftalar içinde, fincan dakikalar içinde değişir. Kahvenin estetiği geçiciliğin estetiğidir.</dd></div>
+    <div><dt>Yazın</dt><dd>Şarabın felsefecisi çoktur. Kahvede en kapsamlı çalışma Kenneth Liberman’ın <i class="t">Tasting Coffee</i> (2022) kitabıdır: tohumdan fincana zincirin her halkasında tadım pratiğini fenomenolojik olarak inceler. <i class="t">Coffee – Philosophy for Everyone</i> (2011) derlemesinin bir bölümü kahve estetiğine ayrılmıştır. Manzo (2010) üçüncü dalga meraklılarının beğeniyi nasıl kurduğunu ele alır.</dd></div>
+  </dl>
+
+  <h3>Üçüncü dalganın iddiası</h3>
+  <p>Terim 2002–2003’te Trish Rothgeb’in bir yazısıyla yerleşti. Fischer’in özetiyle birinci dalga evde, ikincisi kahvecide, üçüncüsü fincanda geçer. Hareketin iddiası estetiktir: kahve bir uyarıcı ya da bir mekân deneyimi olarak değil, fincandaki nitelikleri için içilir. Açık kavurma, tek köken ve tadım notu bu iddianın araçlarıdır.</p>
+</div>
+<div data-l="en" lang="en">
+  <p class="kicker">III · The wine mirror</p>
+  <h2>The book not written for coffee was written for wine</h2>
+  <p>Philosophical writing directly on the aesthetics of coffee is thin. The writing on wine is mature and transfers to coffee almost line by line.</p>
+  <ul class="works">
+    <li><b>Roger Scruton</b><span class="yr">2007 · 2009</span><br>Loves wine and does not count it as art. He argues that tastes and smells have no power to represent.</li>
+    <li><b>Barry C. Smith (ed.), <i class="t">Questions of Taste</i></b><span class="yr">2007</span><br>The debate on the objectivity of taste: does a wine’s taste belong to the wine or to the drinker?</li>
+    <li><b>Cain Todd, <i class="t">The Philosophy of Wine</i></b><span class="yr">2010</span><br>Wine can be expressive; judgments about a wine can be correct or incorrect relative to the category it belongs to.</li>
+    <li><b>Douglas Burnham and Ole Martin Skilleås, <i class="t">The Aesthetics of Wine</i></b><span class="yr">2012</span><br>Wine appreciation is an aesthetic practice. It demands competence, claims intersubjective validity, and operates within its own “wineworld”.</li>
+    <li><b>Steven Shapin</b><span class="yr">2016</span><br>In California, Maynard Amerine and his colleagues tried to move wine talk from the subjective to the objective. The aroma wheel is a product of that tradition. Coffee’s flavour wheel (1995; renewed in 2016 with a sensory lexicon of 110 attributes) comes from the same lineage.</li>
+  </ul>
+
+  <h3>The likeness</h3>
+  <p>Both are agricultural products, both are talked about through origin (terroir), both pass through fermentation, and both are rich in volatile compounds. Both have an expert vocabulary, a scoring system, competitions and critics.</p>
+
+  <h3>Three differences</h3>
+  <dl class="defs">
+    <div><dt>Who finishes the work?</dt><dd>Wine is finished in the bottle; the drinker only opens it. Coffee is a work left half done: the roaster and the brewer complete it. In this respect wine is closer to painting and coffee to music. There is a score, and it needs performing.</dd></div>
+    <div><dt>Time</dt><dd>Wine ages. Roasted coffee changes within weeks, a cup within minutes. The aesthetics of coffee is an aesthetics of transience.</dd></div>
+    <div><dt>The literature</dt><dd>Wine has many philosophers. For coffee the most comprehensive study is Kenneth Liberman’s <i class="t">Tasting Coffee</i> (2022), a phenomenological account of tasting practice at every link of the chain from seed to cup. One part of the anthology <i class="t">Coffee – Philosophy for Everyone</i> (2011) is devoted to coffee aesthetics. Manzo (2010) studies how Third Wave enthusiasts construct taste.</dd></div>
+  </dl>
+
+  <h3>The Third Wave’s claim</h3>
+  <p>The term took hold in 2002–2003 with an article by Trish Rothgeb. In Fischer’s summary the first wave happens in the home, the second in the coffee shop, the third in the cup. The movement’s claim is an aesthetic one: coffee is drunk for the qualities in the cup, and its roles as a stimulant or a café experience come second. Light roasting, single origin and the tasting note are the tools of that claim.</p>
+</div>
+</section>
+
+<!-- IV -->
+<section id="yolculuk" style="--dot:var(--s4)">
+<div data-l="tr" lang="tr">
+  <p class="kicker">IV · Yolculuk</p>
+  <h2>Kirazdan fincana yedi durak</h2>
+  <p>Her durakta üç soru: Ne oluyor? Felsefe buna ne diyor? Resimde ve müzikte karşılığı ne?</p>
+
+  <div class="lab" data-w="st"></div>
+
+  <h3>Bin molekül, bin nota değildir</h3>
+  <p>Kahvede bugüne dek bine yakın uçucu bileşik bildirildi. Kokuyu asıl taşıyanlar birkaç düzinedir; gerisi algı eşiğinin altında kalır ya da arka planı kurar. Tadımcı bu molekülleri tek tek okumaz. Laing ve Francis’in deneylerinde insanlar bir koku karışımında en çok üç dört bileşeni ayırt edebildi; sonraki çalışmada eğitimli ve uzman paneller de aynı sınırda kaldı.</p>
+  <p>Demek ki tadım kimyasal çözümleme değildir. “Bergamot” demek bir molekülü saptamak değil, bütünlüklü bir izlenime ad koymaktır. Resme bakan da pigmentleri saymaz; tabloyu görür. Scruton’ın kokuların karışınca kimlik yitirdiği gözlemi bu noktada haklıdır. Yanıldığı yer, bundan yapı çıkmayacağı sonucudur: armoni de tek tek sesleri değil, akoru duymaktır.</p>
+</div>
+<div data-l="en" lang="en">
+  <p class="kicker">IV · The journey</p>
+  <h2>Seven stops from cherry to cup</h2>
+  <p>Three questions at each stop: What happens? What does philosophy say about it? What is its counterpart in painting and in music?</p>
+
+  <div class="lab" data-w="st"></div>
+
+  <h3>A thousand molecules are not a thousand notes</h3>
+  <p>Close to a thousand volatile compounds have been reported in coffee. A few dozen of them carry the aroma; the rest stay below the threshold of perception or form the background. The taster does not read these molecules one by one. In Laing and Francis’s experiments people could pick out at most three or four components of an odour mixture; in the follow-up study trained and expert panels hit the same limit.</p>
+  <p>So tasting is not chemical analysis. To say “bergamot” is to name a whole impression; no single molecule is being detected. A viewer does not count pigments either; she sees the painting. Scruton’s remark that smells lose their identity when mixed is right on this point. Where he goes wrong is in concluding that no structure can come of it: harmony, too, is a matter of hearing the chord.</p>
+</div>
+</section>
+
+<!-- V -->
+<section id="sanat-zanaat" style="--dot:var(--s5)">
+<div data-l="tr" lang="tr">
+  <p class="kicker">V · Sanat mı, zanaat mı</p>
+  <h2>Yanıt, “sanat” sözcüğünü hangi kuramla okuduğuna bağlı</h2>
+  <p>Antik <i class="t">techne</i> ve Latince <i class="t">ars</i>, kurala bağlı her ustalığı kapsıyordu: hekimlik, dümencilik, heykel. Güzel sanatlar ile zanaatların ayrılması 18. yüzyılın işidir. Kristeller ve Shiner bu ayrımın tarihini yazdı. “Kahve sanat mı, zanaat mı” sorusu ancak 250 yıllık bir ayrımın içinden sorulabilir.</p>
+
+  <div class="lab" data-w="ty"></div>
+
+  <h3>Bu sayfanın hükmü</h3>
+  <p>Eski ve geniş anlamıyla kahve yapmak bir sanattır. 18. yüzyılın güzel sanatlar anlamıyla değildir: bir fincan bir şey söylemez, bir dünya görüşü taşımaz, yanlış anlaşılamaz. En isabetli ad, estetik amaçla icra edilen zanaattır.</p>
+  <p>Bu küçültücü bir hüküm değildir. Sennett’in <i class="t">Zanaatkâr</i>’da savunduğu gibi, bir işi kendisi için iyi yapma isteği başlı başına bir insan erdemidir. Güzel bir resim yapmak ile güzel bir kahve yapmak aynı türden iş değildir; ama ikisi de aynı kaynaktan, iyi yapılmış şeyin verdiği hazdan beslenir.</p>
+</div>
+<div data-l="en" lang="en">
+  <p class="kicker">V · Art or craft</p>
+  <h2>The answer depends on which theory you read “art” through</h2>
+  <p>The ancient <i class="t">techne</i> and the Latin <i class="t">ars</i> covered every rule-governed skill: medicine, navigation, sculpture. The separation of the fine arts from the crafts is the work of the eighteenth century; Kristeller and Shiner wrote the history of that split. The question “is coffee art or craft” can only be asked from inside a distinction some 250 years old.</p>
+
+  <div class="lab" data-w="ty"></div>
+
+  <h3>This page’s verdict</h3>
+  <p>In the old, broad sense, making coffee is an art. In the eighteenth-century sense of the fine arts it is not: a cup says nothing, carries no view of the world, and cannot be misunderstood. The most accurate name is craft practised with an aesthetic aim.</p>
+  <p>That is no demotion. As Sennett argues in <i class="t">The Craftsman</i>, the desire to do a job well for its own sake is a human virtue in itself. Making a beautiful painting and making a beautiful coffee are different kinds of work; yet both draw on the same source, the pleasure of a thing well made.</p>
+</div>
+</section>
+
+<!-- VI -->
+<section id="yorum" style="--dot:var(--s6)">
+<div data-l="tr" lang="tr">
+  <p class="kicker">VI · Yapan ve yorumlayan</p>
+  <h2>“Yorum” sözcüğünün iki anlamı</h2>
+  <dl class="defs">
+    <div><dt>İcra yorumu</dt><dd>Piyanistin sonatı, çevirmenin romanı, kavurucunun çekirdeği yorumlaması. Yorum eseri ortaya çıkarır.</dd></div>
+    <div><dt>Eleştirel yorum</dt><dd>Eleştirmenin tabloyu, tadımcının fincanı yorumlaması. Yorum eser hakkında konuşur.</dd></div>
+  </dl>
+  <p>“Aromaları en açık verecek şekilde yorumlayarak kavurmak” birinci anlamdır. “Yudumlarken yorum yapmak” ikinci anlamdır. İkisi aynı sözcüğü paylaşır, ama biri piyanistin, öbürü dinleyicinin işidir.</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Rol</th><th>Resim</th><th>Müzik</th><th>Kahve</th></tr></thead>
+      <tbody>
+        <tr><th>Malzeme</th><td>Pigment, tuval</td><td>Çalgı, ses</td><td>Toprak, ağaç, kiraz</td></tr>
+        <tr><th>İlk yapan</th><td>Ressam</td><td>Besteci</td><td>Doğa ile birlikte yetiştirici ve işleyici</td></tr>
+        <tr><th>Kalıcı olan</th><td>Tablo</td><td>Nota</td><td>Parti ve kavurma profili</td></tr>
+        <tr><th>İcra eden</th><td>Yok</td><td>Yorumcu</td><td>Kavurucu ve demleyen</td></tr>
+        <tr><th>Karşılayan</th><td>İzleyici</td><td>Dinleyici</td><td>İçen</td></tr>
+        <tr><th>Eleştirel yorumcu</th><td>Eleştirmen</td><td>Eleştirmen</td><td>Tadımcı</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>İçmek mi, yorumlamak mı, yapmak mı estetik?</h3>
+  <dl class="defs">
+    <div><dt>İçmek</dt><dd>Kendiliğinden değil. Alışkanlıkla içilen kahve Kant’ın “hoş”udur. Dikkatle içilen fincan Dewey’nin “bir deneyim”i olabilir.</dd></div>
+    <div><dt>Yorumlamak</dt><dd>Estetik yargının kendisidir. Betimleme, yorum ve değerlendirme sırası resim eleştirisiyle aynı iskeleti taşır.</dd></div>
+    <div><dt>Yapmak</dt><dd>Estetik bir amaca göre yönlendirilen zanaattır. Yapana ayrıca süreç hazzı verir: suyu dökmenin ritmi, kabaran kahvenin kokusu.</dd></div>
+  </dl>
+
+  <div class="lab" data-w="sip"></div>
+
+  <h3>Fincanı yorumlamak, resmi yorumlamak gibi midir?</h3>
+  <div class="two">
+    <div>
+      <p class="label">Benzediği yerler</p>
+      <ul>
+        <li>Aynı üç adım: betimle, yorumla, değerlendir.</li>
+        <li>Kategori bilgisi ister. Walton’ın gösterdiği gibi bir yapıtın nitelikleri, hangi türün örneği olarak algılandığına bağlıdır. Yıkanmış bir Etiyopya ile doğal bir Brezilya aynı ölçüyle tartılmaz.</li>
+        <li>Eğitimle incelir. Hume’un beş özelliği tadımcı yetiştirmenin müfredatı gibidir.</li>
+        <li>Öznelerarası sınanır. Tadımcıların kalibrasyonu, eleştirmenlerin tartışmasının karşılığıdır.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="label">Ayrıldığı yerler</p>
+      <ul>
+        <li>Fincanın konusu yoktur. Tablo bir şey hakkındadır; fincan en fazla bir yeri ve bir işlemi örnekler.</li>
+        <li>Yorumlanacak niyet dardır: kavurucunun hedeflediği profil. Ressamın niyeti kadar katmanlı değildir.</li>
+        <li>Nesne yorum sırasında tükenir ve dakikalar içinde değişir. Geri dönüp yeniden bakılamaz; yeniden demlenir.</li>
+        <li>Karşılaştırma belleğe ve yan yana fincanlara dayanır. Bu yüzden tadım tek başına değil, masada yapılır.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Yorumlayan, sanatın neresinde durur?</h3>
+  <p>Kant’ın ayrımı açıktır: güzel nesneleri yargılamak için beğeni, üretmek için deha gerekir. Hume beğeninin eğitildiğini ekler. Dewey bir adım daha atar: algılamak edilgin değildir, izleyici eseri kendi deneyiminde yeniden kurar. Alımlama estetiği de eserin karşılayanda tamamlandığını söyler.</p>
+  <p>Yorumlayan sanatçı değildir, ama pratiğin dışında da değildir. Bir sanat dünyası yapanlar kadar bakmayı bilenlerden oluşur. Kahvede iki rol resimdekinden daha sık aynı kişide birleşir: iyi bir eleştirmen olmak için resim yapabilmek gerekmez, ama kavurucu her partiyi tadarak düzeltir. Kahvede yapan, ilk yorumlayandır.</p>
+</div>
+<div data-l="en" lang="en">
+  <p class="kicker">VI · Maker and interpreter</p>
+  <h2>Two meanings of “interpretation”</h2>
+  <dl class="defs">
+    <div><dt>Performative interpretation</dt><dd>A pianist interpreting a sonata, a translator a novel, a roaster a bean. The interpretation brings the work into being.</dd></div>
+    <div><dt>Critical interpretation</dt><dd>A critic interpreting a painting, a taster a cup. The interpretation speaks about the work.</dd></div>
+  </dl>
+  <p>“Roasting so as to interpret the bean and open up its aromas” is the first sense. “Commenting on the coffee while sipping it” is the second. They share a word, but one is the pianist’s job and the other the listener’s.</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Role</th><th>Painting</th><th>Music</th><th>Coffee</th></tr></thead>
+      <tbody>
+        <tr><th>Material</th><td>Pigment, canvas</td><td>Instrument, sound</td><td>Soil, tree, cherry</td></tr>
+        <tr><th>First maker</th><td>Painter</td><td>Composer</td><td>Grower and processor, together with nature</td></tr>
+        <tr><th>What lasts</th><td>The painting</td><td>The score</td><td>The lot and the roast profile</td></tr>
+        <tr><th>Performer</th><td>None</td><td>The performer</td><td>Roaster and brewer</td></tr>
+        <tr><th>Receiver</th><td>Viewer</td><td>Listener</td><td>Drinker</td></tr>
+        <tr><th>Critical interpreter</th><td>Critic</td><td>Critic</td><td>Taster</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Is it the drinking, the interpreting or the making that is aesthetic?</h3>
+  <dl class="defs">
+    <div><dt>Drinking</dt><dd>Not automatically. Coffee drunk out of habit is Kant’s “agreeable”. A cup drunk with attention can be Dewey’s “an experience”.</dd></div>
+    <div><dt>Interpreting</dt><dd>This is aesthetic judgment itself. The sequence of description, interpretation and evaluation has the same skeleton as art criticism.</dd></div>
+    <div><dt>Making</dt><dd>A craft steered by an aesthetic aim. It also gives the maker the pleasure of the process: the rhythm of the pour, the smell of the blooming coffee.</dd></div>
+  </dl>
+
+  <div class="lab" data-w="sip"></div>
+
+  <h3>Is interpreting a cup like interpreting a painting?</h3>
+  <div class="two">
+    <div>
+      <p class="label">Where it is alike</p>
+      <ul>
+        <li>The same three steps: describe, interpret, evaluate.</li>
+        <li>It needs knowledge of categories. As Walton showed, a work’s qualities depend on which kind it is perceived as an instance of. A washed Ethiopian and a natural Brazilian are not weighed on the same scale.</li>
+        <li>It is refined by training. Hume’s five traits read like a curriculum for training tasters.</li>
+        <li>It is tested between subjects. Calibration among tasters is the counterpart of debate among critics.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="label">Where it differs</p>
+      <ul>
+        <li>A cup has no subject matter. A painting is about something; a cup at most exemplifies a place and a process.</li>
+        <li>The intention to be interpreted is narrow: the profile the roaster was aiming for. It is less layered than a painter’s intention.</li>
+        <li>The object is used up in the act of interpreting and changes within minutes. One cannot go back and look again; one brews again.</li>
+        <li>Comparison relies on memory and on cups set side by side. That is why tasting is done at a table, in company.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Where does the interpreter stand in art?</h3>
+  <p>Kant’s distinction is clear: judging beautiful objects takes taste, producing them takes genius. Hume adds that taste can be educated. Dewey goes a step further: perceiving is not passive, and the viewer rebuilds the work in her own experience. Reception aesthetics likewise holds that the work is completed in the one who receives it.</p>
+  <p>The interpreter is not the artist, yet does not stand outside the practice. An artworld is made up of those who know how to look as much as of those who make. In coffee the two roles meet in one person more often than in painting: one need not paint to be a good critic, but a roaster corrects every batch by tasting it. In coffee the maker is the first interpreter.</p>
+</div>
+</section>
+
+<!-- VII -->
+<section id="yargi" style="--dot:var(--s7)">
+<div data-l="tr" lang="tr">
+  <p class="kicker">VII · Senin yargın</p>
+  <h2>Beş soruda kendi konumunu kur</h2>
+  <p>Başlangıçta bu sayfanın savunduğu yanıtlar seçili. Değiştir; üç hüküm buna göre yeniden yazılır.</p>
+
+  <div class="lab" data-w="q"></div>
+</div>
+<div data-l="en" lang="en">
+  <p class="kicker">VII · Your verdict</p>
+  <h2>Build your own position in five questions</h2>
+  <p>The answers this page defends are selected to begin with. Change them and the three verdicts are rewritten.</p>
+
+  <div class="lab" data-w="q"></div>
+</div>
+</section>
+
+<!-- VIII -->
+<section id="sonuc" style="--dot:var(--accent)">
+<div data-l="tr" lang="tr">
+  <p class="kicker">VIII · Sonuç</p>
+  <h2>Dokuz cümlede</h2>
+  <ol class="theses">
+    <li><span>Estetik duyulardan doğmuş bir kavramdır. Tat ve kokunun dışarıda bırakılması kavramın gereği değil, tarihin tercihidir.</span></li>
+    <li><span>Her haz estetik değildir. Estetik haz nesneye dikkat kesilmiş, tüketme isteğinden bağımsızlaşabilen ve başkasıyla paylaşılmak isteyen hazdır.</span></li>
+    <li><span>Güzellik beğeni düzeyinde görelidir; ayırt etme düzeyinde eğitilebilir ve sınanabilir.</span></li>
+    <li><span>Kahve içmek kendiliğinden estetik değildir. Estetik olan içme biçimidir.</span></li>
+    <li><span>Bin molekül bin nota değildir. Tadımcı molekül saymaz; bütünlüklü bir izlenimi adlandırır, karşılaştırır, değerlendirir.</span></li>
+    <li><span>Kirazdan yeşil çekirdeğe uzanan yol doğa ile zanaatın ortak işidir. Potansiyeli kurar ve korur.</span></li>
+    <li><span>Kavurma ve demleme icra yorumlarıdır. Kavurucunun çekirdekle ilişkisi müzisyenin notayla ilişkisine benzer.</span></li>
+    <li><span>Yudumdaki yorum eleştirel yorumdur. Resim eleştirisinin iskeletini taşır, ama bir anlamı değil, biçimi ve kökeni yorumlar.</span></li>
+    <li><span>Dar anlamıyla kahve sanat değildir. Geniş anlamıyla, estetik amaçla icra edilen bir zanaatlar zinciridir.</span></li>
+  </ol>
+  <div class="answer">
+    <p class="label">Açık kalan soru</p>
+    <p class="q">Fincan bir gün imza taşır mı?</p>
+    <p>Deneysel işleme yöntemleri ve yarışma kahveleri, fincanın yapanına özgü bir karakter kazanmaya başladığını gösteriyor. Bir fincan yalnızca iyi yapıldığı için değil, yapanının dünyaya bakışını ifade ettiği için de değerlendirilirse Collingwood’un zanaat ile sanat arasına çektiği çizgi aşılmış olur. Bugün o noktada değiliz; ama çizgiye en çok yaklaşan durak kavurma değil, işlemedir.</p>
+  </div>
+</div>
+<div data-l="en" lang="en">
+  <p class="kicker">VIII · Conclusion</p>
+  <h2>In nine sentences</h2>
+  <ol class="theses">
+    <li><span>The aesthetic is a concept born of the senses. Leaving out taste and smell was a choice of history; the concept did not require it.</span></li>
+    <li><span>Not every pleasure is aesthetic. Aesthetic pleasure attends to its object, can come apart from the wish to consume, and wants to be shared.</span></li>
+    <li><span>Beauty is relative at the level of liking; at the level of discrimination it can be trained and tested.</span></li>
+    <li><span>Drinking coffee is not aesthetic automatically. What is aesthetic is the manner of drinking.</span></li>
+    <li><span>A thousand molecules are not a thousand notes. The taster does not count molecules; she names, compares and evaluates a whole impression.</span></li>
+    <li><span>The road from cherry to green bean is the joint work of nature and craft. It builds the potential and protects it.</span></li>
+    <li><span>Roasting and brewing are performative interpretations. The roaster stands to the bean as the musician stands to the score.</span></li>
+    <li><span>The interpretation in the sip is critical interpretation. It has the skeleton of art criticism, and what it interprets is form and origin, with no meaning to decode.</span></li>
+    <li><span>In the narrow sense coffee is not art. In the broad sense it is a chain of crafts practised with an aesthetic aim.</span></li>
+  </ol>
+  <div class="answer">
+    <p class="label">Open question</p>
+    <p class="q">Will a cup one day carry a signature?</p>
+    <p>Experimental processing methods and competition coffees suggest that the cup is beginning to take on a character specific to its maker. If a cup comes to be valued for expressing its maker’s outlook on the world as well as for being well made, the line Collingwood drew between craft and art will have been crossed. We are not there today; and the stop that comes closest to that line is processing, ahead of roasting.</p>
+  </div>
+</div>
+</section>
+
+<!-- IX -->
+<section id="kaynaklar" class="refs" style="--dot:var(--muted)" data-nosay>
+<div data-l="tr" lang="tr">
+  <p class="kicker">IX · Kaynaklar</p>
+  <h2>Okuma listesi</h2>
+
+  <h3>Klasik metinler</h3>
+  <ul>
+    <li>Platon, <i class="t">Büyük Hippias</i> 297e–299. <a href="https://cts.perseids.org/read/greekLit/tlg0059/tlg025/perseus-eng2/297-300">İngilizce çeviri, Perseus</a></li>
+    <li>David Hume, “Of the Standard of Taste” (1757). <a href="https://philosophy.lander.edu/intro/artbook/x2942.htm">Tam metin</a></li>
+    <li>Immanuel Kant, <i class="t">Kritik der Urteilskraft</i> (1790), §§ 1–9, 16, 43–48. Giriş için: <a href="https://plato.stanford.edu/entries/aesthetic-judgment/">Stanford Encyclopedia, “Aesthetic Judgment”</a></li>
+    <li>G. W. F. Hegel, <i class="t">Estetik Üzerine Dersler</i>, Giriş. <a href="https://www.marxists.org/reference/archive/hegel/works/ae/introduction.htm">İngilizce çeviri</a></li>
+    <li>John Dewey, <i class="t">Art as Experience</i> (1934), 3. bölüm. <a href="https://people.wou.edu/~girodm/611/Dewey.pdf">“Having an Experience”</a></li>
+    <li>R. G. Collingwood, <i class="t">The Principles of Art</i> (1938). <a href="https://plato.stanford.edu/entries/collingwood-aesthetics/">Stanford Encyclopedia, “Collingwood’s Aesthetics”</a></li>
+  </ul>
+
+  <h3>Tat, yemek ve gündelik estetik</h3>
+  <ul>
+    <li>Carolyn Korsmeyer, <i class="t">Making Sense of Taste: Food and Philosophy</i> (Cornell, 1999). <a href="https://www.degruyterbrill.com/document/doi/10.7591/9780801471339/html">Yayıncı sayfası</a></li>
+    <li>Elizabeth Telfer, “Food as Art”, <i class="t">Food for Thought</i> (Routledge, 1996). <a href="https://hettingern.people.charleston.edu/Aesthetics_Fall_2010/Telfer_Food_as_Art.pdf">Bölüm</a></li>
+    <li>Frank Sibley, “Tastes, Smells, and Aesthetics”, <i class="t">Approach to Aesthetics</i> (Oxford, 2001). <a href="https://api.philpapers.org/rec/SIBATA">Künye</a></li>
+    <li>Yuriko Saito, “Aesthetics of the Everyday”. <a href="https://plato.stanford.edu/entries/aesthetics-of-everyday/">Stanford Encyclopedia</a></li>
+    <li>C. Thi Nguyen, “The Arts of Action”, <i class="t">Philosophers’ Imprint</i> 20 (2020). <a href="https://philarchive.org/rec/NGUTAO-8">Açık erişim</a></li>
+    <li>“Aesthetics and the senses”, <i class="t">Routledge Encyclopedia of Philosophy</i> (2021). <a href="https://rep.routledge.com/articles/thematic/aesthetics-and-the-senses/v-1">Madde</a></li>
+    <li>George Santayana, <i class="t">The Sense of Beauty</i> (1896). Jean Anthelme Brillat-Savarin, <i class="t">Physiologie du goût</i> (1825). Pierre Bourdieu, <i class="t">La Distinction</i> (1979).</li>
+  </ul>
+
+  <h3>Şarap</h3>
+  <ul>
+    <li>Roger Scruton, “The Philosophy of Wine”, <i class="t">Questions of Taste</i> içinde (der. Barry C. Smith, 2007); <i class="t">I Drink Therefore I Am</i> (2009).</li>
+    <li>Cain Todd, “Expression and Objectivity in the Case of Wine”, <i class="t">Rivista di Estetica</i> 51 (2012). <a href="https://doaj.org/article/0c7604d8c2524e258b75fbca446bb9b2">Özet</a></li>
+    <li>Douglas Burnham ve Ole Martin Skilleås, <i class="t">The Aesthetics of Wine</i> (Wiley-Blackwell, 2012). <a href="https://find.library.upenn.edu/catalog/9977060181703681">Künye</a></li>
+    <li>Steven Shapin, “A taste of science: Making the subjective objective in the California wine world”, <i class="t">Social Studies of Science</i> 46 (2016). <a href="https://journals.sagepub.com/doi/10.1177/0306312716651346">Makale</a></li>
+  </ul>
+
+  <h3>Kahve</h3>
+  <ul>
+    <li>Kenneth Liberman, <i class="t">Tasting Coffee: An Inquiry into Objectivity</i> (SUNY Press, 2022). <a href="https://sunypress.edu/Books/T/Tasting-Coffee">Yayıncı sayfası</a></li>
+    <li>Scott F. Parker ve Michael W. Austin (der.), <i class="t">Coffee – Philosophy for Everyone: Grounds for Debate</i> (Wiley-Blackwell, 2011). <a href="https://lehmanns.de/shop/sachbuch-ratgeber/17056055-9781444337129-coffee-philosophy-for-everyone">İçindekiler</a></li>
+    <li>John Manzo, “Coffee, Connoisseurship, and an Ethnomethodologically-Informed Sociology of Taste”, <i class="t">Human Studies</i> 33 (2010). <a href="https://emcawiki.net/Manzo2010a">Künye</a></li>
+    <li>Edward F. Fischer, <i class="t">Making Better Coffee</i> (University of California Press, 2022). <a href="https://revista.drclas.harvard.edu/?p=43596">Değerlendirme yazısı</a></li>
+    <li>Specialty Coffee Association, Coffee Value Assessment standartları (2024). <a href="https://sca.coffee/sca-news/sca-new-cva-cupping-standards">Duyuru</a> · <a href="https://sca.coffee/sca-news/read/evolving-the-sca-cupping-protocol-and-form-an-overview-of-the-pilot-testing-process">Betimleyici ve duygulanımsal ayrımın gerekçesi</a></li>
+    <li>Spencer, Sage, Velez ve Guinard, yeni Coffee Taster’s Flavor Wheel çalışması, <i class="t">Journal of Food Science</i> (2016). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5215420">Makale</a></li>
+    <li>“Üçüncü dalga” teriminin tarihi. <a href="https://en.wikipedia.org/wiki/Third-wave_coffee">Wikipedia</a></li>
+  </ul>
+
+  <h3>Duyu bilimi ve kimya</h3>
+  <ul>
+    <li>Gordon M. Shepherd, <i class="t">Neurogastronomy</i> (Columbia, 2012). <a href="https://flavourjournal.biomedcentral.com/articles/10.1186/2044-7248-1-21">Kitap değerlendirmesi, <i class="t">Flavour</i></a></li>
+    <li>Laing ve Francis (1989); Livermore ve Laing (1996). Özet için: <a href="https://chimia.ch/chimia/article/view/3430">Laing ve Jinks, “Psychophysical Analysis of Complex Odor Mixtures”, <i class="t">Chimia</i> (2001)</a></li>
+    <li>Kahvede uçucu bileşikler. <a href="https://newfoodmagazine.com/?p=2565">“The smell of coffee – an analytical perspective”</a> · <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11477549/">Obando ve Figueroa, <i class="t">Molecules</i> 29 (2024)</a></li>
+  </ul>
+
+  <h3>Sanat ve zanaat</h3>
+  <ul>
+    <li>Paul Oskar Kristeller, “The Modern System of the Arts” (1951–52); Larry Shiner, <i class="t">The Invention of Art</i> (2001). <a href="https://en.wikipedia.org/wiki/The_Invention_of_Art">Özet</a></li>
+    <li>Richard Sennett, <i class="t">The Craftsman</i> (2008). Kendall Walton, “Categories of Art” (1970). Dominic McIver Lopes, <i class="t">Being for Beauty</i> (2018).</li>
+  </ul>
+</div>
+<div data-l="en" lang="en">
+  <p class="kicker">IX · Sources</p>
+  <h2>Reading list</h2>
+
+  <h3>Classic texts</h3>
+  <ul>
+    <li>Plato, <i class="t">Hippias Major</i> 297e–299. <a href="https://cts.perseids.org/read/greekLit/tlg0059/tlg025/perseus-eng2/297-300">English translation, Perseus</a></li>
+    <li>David Hume, “Of the Standard of Taste” (1757). <a href="https://philosophy.lander.edu/intro/artbook/x2942.htm">Full text</a></li>
+    <li>Immanuel Kant, <i class="t">Critique of the Power of Judgment</i> (1790), §§ 1–9, 16, 43–48. For an introduction: <a href="https://plato.stanford.edu/entries/aesthetic-judgment/">Stanford Encyclopedia, “Aesthetic Judgment”</a></li>
+    <li>G. W. F. Hegel, <i class="t">Lectures on Aesthetics</i>, Introduction. <a href="https://www.marxists.org/reference/archive/hegel/works/ae/introduction.htm">English translation</a></li>
+    <li>John Dewey, <i class="t">Art as Experience</i> (1934), chapter 3. <a href="https://people.wou.edu/~girodm/611/Dewey.pdf">“Having an Experience”</a></li>
+    <li>R. G. Collingwood, <i class="t">The Principles of Art</i> (1938). <a href="https://plato.stanford.edu/entries/collingwood-aesthetics/">Stanford Encyclopedia, “Collingwood’s Aesthetics”</a></li>
+  </ul>
+
+  <h3>Taste, food and everyday aesthetics</h3>
+  <ul>
+    <li>Carolyn Korsmeyer, <i class="t">Making Sense of Taste: Food and Philosophy</i> (Cornell, 1999). <a href="https://www.degruyterbrill.com/document/doi/10.7591/9780801471339/html">Publisher’s page</a></li>
+    <li>Elizabeth Telfer, “Food as Art”, <i class="t">Food for Thought</i> (Routledge, 1996). <a href="https://hettingern.people.charleston.edu/Aesthetics_Fall_2010/Telfer_Food_as_Art.pdf">Chapter</a></li>
+    <li>Frank Sibley, “Tastes, Smells, and Aesthetics”, <i class="t">Approach to Aesthetics</i> (Oxford, 2001). <a href="https://api.philpapers.org/rec/SIBATA">Record</a></li>
+    <li>Yuriko Saito, “Aesthetics of the Everyday”. <a href="https://plato.stanford.edu/entries/aesthetics-of-everyday/">Stanford Encyclopedia</a></li>
+    <li>C. Thi Nguyen, “The Arts of Action”, <i class="t">Philosophers’ Imprint</i> 20 (2020). <a href="https://philarchive.org/rec/NGUTAO-8">Open access</a></li>
+    <li>“Aesthetics and the senses”, <i class="t">Routledge Encyclopedia of Philosophy</i> (2021). <a href="https://rep.routledge.com/articles/thematic/aesthetics-and-the-senses/v-1">Entry</a></li>
+    <li>George Santayana, <i class="t">The Sense of Beauty</i> (1896). Jean Anthelme Brillat-Savarin, <i class="t">Physiologie du goût</i> (1825). Pierre Bourdieu, <i class="t">La Distinction</i> (1979).</li>
+  </ul>
+
+  <h3>Wine</h3>
+  <ul>
+    <li>Roger Scruton, “The Philosophy of Wine”, in <i class="t">Questions of Taste</i> (ed. Barry C. Smith, 2007); <i class="t">I Drink Therefore I Am</i> (2009).</li>
+    <li>Cain Todd, “Expression and Objectivity in the Case of Wine”, <i class="t">Rivista di Estetica</i> 51 (2012). <a href="https://doaj.org/article/0c7604d8c2524e258b75fbca446bb9b2">Abstract</a></li>
+    <li>Douglas Burnham and Ole Martin Skilleås, <i class="t">The Aesthetics of Wine</i> (Wiley-Blackwell, 2012). <a href="https://find.library.upenn.edu/catalog/9977060181703681">Record</a></li>
+    <li>Steven Shapin, “A taste of science: Making the subjective objective in the California wine world”, <i class="t">Social Studies of Science</i> 46 (2016). <a href="https://journals.sagepub.com/doi/10.1177/0306312716651346">Article</a></li>
+  </ul>
+
+  <h3>Coffee</h3>
+  <ul>
+    <li>Kenneth Liberman, <i class="t">Tasting Coffee: An Inquiry into Objectivity</i> (SUNY Press, 2022). <a href="https://sunypress.edu/Books/T/Tasting-Coffee">Publisher’s page</a></li>
+    <li>Scott F. Parker and Michael W. Austin (eds.), <i class="t">Coffee – Philosophy for Everyone: Grounds for Debate</i> (Wiley-Blackwell, 2011). <a href="https://lehmanns.de/shop/sachbuch-ratgeber/17056055-9781444337129-coffee-philosophy-for-everyone">Contents</a></li>
+    <li>John Manzo, “Coffee, Connoisseurship, and an Ethnomethodologically-Informed Sociology of Taste”, <i class="t">Human Studies</i> 33 (2010). <a href="https://emcawiki.net/Manzo2010a">Record</a></li>
+    <li>Edward F. Fischer, <i class="t">Making Better Coffee</i> (University of California Press, 2022). <a href="https://revista.drclas.harvard.edu/?p=43596">Review</a></li>
+    <li>Specialty Coffee Association, Coffee Value Assessment standards (2024). <a href="https://sca.coffee/sca-news/sca-new-cva-cupping-standards">Announcement</a> · <a href="https://sca.coffee/sca-news/read/evolving-the-sca-cupping-protocol-and-form-an-overview-of-the-pilot-testing-process">Why descriptive and affective are separated</a></li>
+    <li>Spencer, Sage, Velez and Guinard, the study behind the new Coffee Taster’s Flavor Wheel, <i class="t">Journal of Food Science</i> (2016). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5215420">Article</a></li>
+    <li>History of the term “third wave”. <a href="https://en.wikipedia.org/wiki/Third-wave_coffee">Wikipedia</a></li>
+  </ul>
+
+  <h3>Sensory science and chemistry</h3>
+  <ul>
+    <li>Gordon M. Shepherd, <i class="t">Neurogastronomy</i> (Columbia, 2012). <a href="https://flavourjournal.biomedcentral.com/articles/10.1186/2044-7248-1-21">Book review, <i class="t">Flavour</i></a></li>
+    <li>Laing and Francis (1989); Livermore and Laing (1996). For a summary: <a href="https://chimia.ch/chimia/article/view/3430">Laing and Jinks, “Psychophysical Analysis of Complex Odor Mixtures”, <i class="t">Chimia</i> (2001)</a></li>
+    <li>Volatile compounds in coffee. <a href="https://newfoodmagazine.com/?p=2565">“The smell of coffee – an analytical perspective”</a> · <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11477549/">Obando and Figueroa, <i class="t">Molecules</i> 29 (2024)</a></li>
+  </ul>
+
+  <h3>Art and craft</h3>
+  <ul>
+    <li>Paul Oskar Kristeller, “The Modern System of the Arts” (1951–52); Larry Shiner, <i class="t">The Invention of Art</i> (2001). <a href="https://en.wikipedia.org/wiki/The_Invention_of_Art">Summary</a></li>
+    <li>Richard Sennett, <i class="t">The Craftsman</i> (2008). Kendall Walton, “Categories of Art” (1970). Dominic McIver Lopes, <i class="t">Being for Beauty</i> (2018).</li>
+  </ul>
+</div>
+</section>
+
+
+<footer>
+  <p data-l="tr" lang="tr">Yedi durak panelindeki doğa, zanaat ve yorum çubukları ölçüm değil, bu sayfanın değerlendirmesidir. Felsefi görüşler özetlenerek aktarılmıştır; ayrıntı için kaynak metinlere bakınız.</p>
+  <p data-l="en" lang="en">The nature, craft and interpretation bars in the seven-stop panel are this page’s assessment, not measurements. Philosophical positions are given in summary; see the source texts for detail.</p>
+</footer>
+</main>
+
+<div class="player" id="player" hidden role="region" aria-label="Sesli anlatım">
+  <div class="p-in">
+    <div class="p-info"><span id="p-sec"></span><span id="p-count"></span></div>
+    <p class="p-msg" id="p-msg" hidden></p>
+    <div class="p-ctl">
+      <button type="button" class="pb" id="p-prev"></button>
+      <button type="button" class="pb main" id="p-play"></button>
+      <button type="button" class="pb" id="p-next"></button>
+      <span class="sp"></span>
+      <button type="button" class="pb txt" id="p-rate">1×</button>
+      <button type="button" class="pb txt" id="p-follow" aria-pressed="true"></button>
+      <button type="button" class="pb" id="p-close"></button>
+    </div>
+    <label class="voice-wrap" hidden><span data-l="tr" lang="tr">Ses</span><span data-l="en" lang="en">Voice</span><select class="voice-sel" id="p-voice"></select></label>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- Veri (iki dil) ---------- */
+var D={tr:(function(){
+var KANT_LABEL={hos:"Hoş",guzel:"Güzel",iyi:"İyi"};
+var KANT=[
+ {t:"Canın çektiği için içtiğin, sana iyi gelen sütlü kahve.",a:"hos",
+  f:"Arzuya bağlı ve kişiye özel. “Bana hoş geliyor” diye söylenir; kimseden onay beklenmez."},
+ {t:"Tadım masasında bir fincanı yutmadan değerlendirip “dengeli ve zarif” demek; masadakilerin de bunu görmesini beklemek.",a:"guzel",
+  f:"Çıkarsız dikkat ve genel onay beklentisi: Kant’ın güzel için koyduğu iki ölçüt. Kant’ın kendisi damağa bu hakkı tanımaz; bugün Sibley ve Korsmeyer tanır."},
+ {t:"Üreticisine adil ödeme yapıldığını bildiğin için bu kahveyi seçmek.",a:"iyi",
+  f:"Hoşlanma bir kavrama, burada ahlaki bir amaca dayanıyor. Güzelin değil, iyinin alanı."},
+ {t:"Dikkatini artırsın diye toplantıdan önce bir espresso içmek.",a:"iyi",
+  f:"Bir şey için iyi, yani yararlı. Kant’ta bu da iyinin bir türüdür; haz araca duyulur."},
+ {t:"Sütün yüzeyindeki rozet desenine bakıp simetrisinden hoşlanmak.",a:"guzel",
+  f:"Görmeye dayalı, kavramsız, desenin kendisinden alınan haz. Kant’ın serbest güzellik örneklerine, süsleme desenlerine en yakın durum."},
+ {t:"En sevdiğin kupada içince kahvenin daha lezzetli gelmesi.",a:"hos",
+  f:"Özel koşullara ve alışkanlığa bağlı. Kimse senin kupandan aynı hazzı almak zorunda değil."}
+];
+
+var TH_GROUPS=[["no","Hayır"],["mid","Koşullu ya da şüpheci"],["yes","Evet"]];
+var TH=[
+ {id:"platon",g:"no",n:"Platon",m:"MÖ 4. yy · Büyük Hippias, Gorgias",
+  c:"Güzeli görme ve işitme yoluyla gelen haz olarak tanımlamayı dener; yeme ve koklama hazlarına “güzel” denmesini gülünç bulur. Aşçılığı bilgiye değil hoşa gitmeye dayalı bir alışkanlık sayar.",
+  k:"Kahve yapmak hekimliğin değil aşçılığın yanında dururdu: neden iyi geldiğinin hesabını veremeyen bir hoşa gitme becerisi."},
+ {id:"aquinas",g:"no",n:"Aquinas",m:"13. yy · Summa Theologiae",
+  c:"Güzellik bilmeye en yakın duyulara, görme ve işitmeye aittir. Tatlar ve kokular için “güzel” sözcüğünü kullanmayız.",
+  k:"Fincana “güzel” demek bir dil yanlışı olurdu. Doğru sözcük “lezzetli”dir."},
+ {id:"kant",g:"no",n:"Kant",m:"1790 · Yargı Gücünün Eleştirisi",
+  c:"Hoş, güzel ve iyi ayrı hoşlanmalardır. Yeme içme hazzı hoşa aittir: arzuya bağlıdır ve yalnızca kişinin kendisi için geçerlidir. Güzel ise çıkarsızdır ve herkesten onay bekler.",
+  k:"“Bu kahve güzel” diyemezsin; “bana hoş geliyor” dersin. Yine de koyduğu iki ölçüt, çıkarsızlık ve genel onay beklentisi, tadım masasında şaşırtıcı ölçüde karşılanır."},
+ {id:"hegel",g:"no",n:"Hegel",m:"1820’ler · Estetik Üzerine Dersler",
+  c:"Sanat tinin duyusal görünüşüdür ve iki teorik duyuya hitap eder. Tat, koku ve dokunma nesneyle pratik bir ilişki kurar; onu çözer, tüketir.",
+  k:"İçilen şey eser olamaz. Eser karşısında özgür kalınmalıdır; kahve ise yok edilerek tanınır."},
+ {id:"scruton",g:"no",n:"Scruton",m:"2007, 2009 · The Philosophy of Wine; I Drink Therefore I Am",
+  c:"Tatlar ve kokular bir şeyi temsil etmez ve sesler gibi düzenlenemez. Bu yüzden eleştirel yoruma konu olamazlar. Şarabın değeri kültürel ve toplumsaldır.",
+  k:"Kahve bir sofranın merkezi olabilir, derin bir alışkanlık ve dostluk anlamı taşıyabilir. Ama tadı bir şey söylemediği için bir tablo gibi yorumlanamaz."},
+ {id:"hume",g:"mid",n:"Hume",m:"1757 · Beğeni Ölçütü Üzerine",
+  c:"Bedensel tat ile zihinsel beğeni arasında büyük bir benzerlik vardır. İncelik, bir bileşimdeki en küçük öğeyi kaçırmamaktır. Ölçüt, gerçek yargıçların ortak kararıdır.",
+  k:"Fıçıdaki anahtarın kahvedeki karşılığı kusurdur: fermente, küflü, fenolik. İnce damak bunları herkesten önce bulur ve sonradan doğrulanır."},
+ {id:"telfer",g:"mid",n:"Telfer",m:"1996 · Food for Thought",
+  c:"Yemeğe estetik tepki verilebilir ve yemek bir sanat biçimi olabilir. Ama minör bir sanattır: geçicidir, anlamı sınırlıdır, duygu ifade edemez.",
+  k:"İyi hazırlanmış bir fincan estetik olarak değerlendirilmeyi hak eder. Bir sonat ya da roman ile aynı rafa konmaz."},
+ {id:"bourdieu",g:"mid",n:"Bourdieu",m:"1979 · Ayrım",
+  c:"Beğeni masum değildir; toplumsal konumu hem yansıtır hem yeniden üretir. Kant’ın çıkarsız bakışı, zorunluluktan uzak yaşayanların bakışıdır.",
+  k:"Tadım notu bir yetkinlik olduğu kadar bir aidiyet işaretidir. Kimin “iyi kahve”yi tanımladığı, kimin ondan pay aldığını da belirler."},
+ {id:"brillat",g:"yes",n:"Brillat-Savarin",m:"1825 · Lezzetin Fizyolojisi",
+  c:"Tat ve koku birlikte çalışan tek bir duyu gibidir. Gastronomi, insanı beslenen bir varlık olarak ele alan düzenli bir bilgidir.",
+  k:"Kitabında kahveye ayrı bir bölüm ayırır ve hazırlama yöntemlerini karşılaştırır. Damağın ciddiye alınmasını isteyen ilk modern yazarlardandır."},
+ {id:"dewey",g:"yes",n:"Dewey",m:"1934 · Deneyim Olarak Sanat",
+  c:"Estetik, müzeye kapatılmış bir alan değildir; gündelik yaşantının yoğunlaşmış, bütünlüğe ulaşmış halidir. Ölçüt nesnenin türü değil, deneyimin niteliğidir.",
+  k:"Dikkatle hazırlanıp dikkatle içilen bir fincan “bir deneyim”dir. Telefona bakarken içilen fincan değildir."},
+ {id:"sibley",g:"yes",n:"Sibley",m:"2001 · Tastes, Smells, and Aesthetics",
+  c:"Estetik nitelikler görme ve işitmeyle sınırlı değildir. Tatlar ve kokular da zarif, kaba, zengin ya da yavan olabilir; bunları fark etmek beğeni ister.",
+  k:"“Temiz”, “dengeli”, “canlı”, “yapılı” gibi tadım sözcükleri haz bildirimi değil, estetik nitelik yüklemidir."},
+ {id:"korsmeyer",g:"yes",n:"Korsmeyer",m:"1999 · Making Sense of Taste",
+  c:"Duyular hiyerarşisi bir önyargıdır. Tat bilişsel açıdan zengindir; yiyecek ve içecek anlam taşır, bir şeyi örnekler ve ifade eder.",
+  k:"Tek kökenli bir fincan yetiştiği yeri ve gördüğü işlemi örnekler. İkram edilen fincan konukseverliği ifade eder. Kahve yalnızca tat değil, anlamdır."},
+ {id:"bs",g:"yes",n:"Burnham ve Skilleås",m:"2012 · The Aesthetics of Wine",
+  c:"Şarap takdiri bir estetik pratiktir: bilgi, tadım becerisi ve estetik duyarlılık ister; yargıları bir topluluk içinde sınanır.",
+  k:"Kahve tadımı aynı yapıyı taşır: köken ve işlem bilgisi, eğitilmiş damak, ortak dil ve kalibrasyon. Bir “kahve dünyası” vardır."},
+ {id:"nguyen",g:"yes",n:"Nguyen",m:"2020 · The Arts of Action",
+  c:"Bazı sanatlarda estetik nitelik nesnede değil, katılanın kendi eylemindedir: oyun, dans, yemek pişirmek. Bunlar süreç sanatlarıdır.",
+  k:"Demlemenin kendisi estetik olabilir. Reçete ve ekipman, demleyenin eylemini biçimlendiren bir tasarımdır."},
+ {id:"liberman",g:"yes",n:"Liberman",m:"2022 · Tasting Coffee",
+  c:"Tadımcılar öznel deneyimi birlikte çalışarak nesnel bilgiye çevirir. Nesnellik hazır bulunmaz; masada, ortak dille kurulur.",
+  k:"Lezzet çarkı ve tadım formu tadı sabitlemez; tadımcının fincanla temasını yoğunlaştırır. Tadım bir keşif işidir."}
+];
+
+var ST=[
+ {n:"Toprak ve ağaç",tag:"Doğa ve tarım",c:"var(--s1)",b:[70,30,0],
+  w:"Tür, varyete, rakım, toprak, iklim. Kiraz yavaş olgunlaştıkça çekirdekte şekerler, asitler ve aroma öncülleri birikir. Fincandaki lezzetin potansiyeli burada kurulur; sonraki duraklar onu korur, açar ya da harcar.",
+  p:"Kant için doğa güzelliği sanat güzelliğinden önce gelir, çünkü arkasında bir niyet aramayız. Kahve ağacı ise yabani doğa değildir: seçilmiş varyete, gölge ağacı, budama. “Yetiştirilmiş doğa” demek daha doğrudur. Köken fikri, yani fincanın bir yeri ifade ettiği iddiası burada doğar.",
+  a:"Resimde pigmentin çıktığı toprak. Müzikte kemanın yapıldığı ladin."},
+ {n:"Hasat",tag:"Zanaat: seçme",c:"var(--s2)",b:[30,65,5],
+  w:"Yalnızca olgun kirazlar elle toplanır. Aynı dalda ham, olgun ve geçkin kiraz yan yanadır; toplayıcı her elde renge ve dokuya bakarak karar verir.",
+  p:"Zincirdeki ilk beğeni yargısı gözle ve parmakla verilir. Aristoteles’in techne tanımına uyar: tekrarla kazanılmış, gerekçesi verilebilen yapma bilgisi. Burada estetik ile işlev örtüşür; kiraz kırmızısı hem güzeldir hem doğru işarettir.",
+  a:"Resimde pigmentin ayıklanıp elenmesi. Müzikte akort."},
+ {n:"İşleme ve fermantasyon",tag:"Zanaat ve deney",c:"var(--s3)",b:[25,55,20],
+  w:"Yıkanmış, doğal, bal ve anaerobik yöntemler. Meyve eti ya ayrılır ya çekirdeğin üzerinde bırakılır; mayalar ve bakteriler şekeri dönüştürür. Yıkanmış işlem berraklığı ve asiditeyi, doğal işlem meyvemsiliği ve gövdeyi öne çıkarır.",
+  p:"Zincirdeki ilk gerçek üslup tercihi. Collingwood’un zanaat ölçütleri hâlâ geçerlidir: sonuç önceden tasarlanır. Ama şaraptan ödünç alınan karbonik maserasyon gibi deneysel partiler, sonucu bilinmeyen arayışlardır. Bir tartışma da burada başlar: yoğun işleme kökeni açar mı, yoksa örter mi? Bu, sanattaki malzemeye sadakat tartışmasının kahvedeki halidir.",
+  a:"Resimde zeminin ve astarın hazırlanması. Müzikte eserin tonunu seçmek."},
+ {n:"Kurutma ve yeşil çekirdek",tag:"Zanaat: koruma",c:"var(--s4)",b:[20,75,5],
+  w:"Nem yaklaşık yüzde 10–12’ye iner, parşömen dinlenir, kabuk soyulur, çekirdek boyuta ve kusura göre ayıklanır. Yeşil çekirdek kahve gibi kokmaz. Taşıdığı şey aromanın kendisi değil, öncülleridir: şekerler, amino asitler, klorojenik asitler, trigonelin.",
+  p:"Yeşil çekirdek bir notadır. Nota müzik değildir, ama icranın neye sadık kalacağını belirler. Felsefede buna tür ile örnek ayrımı denir: parti türdür, her fincan onun bir örneğidir. Bu durakta yenilik aranmaz; değer korumaktadır. Zanaatın en saf hali budur.",
+  a:"Resimde gerilmiş ve astarlanmış boş tuval. Müzikte yazılmış ama çalınmamış nota."},
+ {n:"Kavurma",tag:"Zanaat ve icra yorumu",c:"var(--s5)",b:[5,55,40],
+  w:"Kuruma, Maillard tepkimeleri, karamelizasyon, birinci çıtlama, gelişim süresi. Kahvenin uçucu bileşiklerinin büyük bölümü bu dakikalarda oluşur. Kükürtlü bir bileşik olan 2-furfuriltiyol, kavrulmuş kahve kokusunun başlıca taşıyıcısı sayılır.",
+  p:"Kavurucu yorumcudur; eleştirmen anlamında değil, icracı anlamında. Aynı partiden açık bir kavurma asiditeyi ve çiçeksi notaları, koyu bir kavurma kavrulmuşluk tadını öne çıkarır. Üçüncü dalganın “çekirdeği konuşturmak” ilkesi, müzikteki esere sadakat idealinin karşılığıdır. Kant’ın ayrımıyla burada deha değil beğeni çalışır: kavurucu yeni bir kural koymaz, var olanı en iyi biçimde ortaya çıkarır. Yine de iki usta aynı çekirdekten iki ayrı fincan çıkarır. Bu fark üsluptur.",
+  a:"Müzikte piyanistin tempo ve vurgu seçimi. Edebiyatta çeviri."},
+ {n:"Öğütme ve demleme",tag:"Zanaat ve ikinci icra",c:"var(--s6)",b:[0,60,40],
+  w:"Öğütüm boyutu, suyun sıcaklığı ve mineral içeriği, oran, süre. Demleme, kavrulmuş çekirdeğin kütlesinin yaklaşık beşte birini suya geçirir. Az çözünme ekşi ve ince, fazla çözünme acı ve kuru bir fincan verir.",
+  p:"İkinci icracı. Kavurucunun yorumunu fincana taşır ya da bozar. Nguyen’in süreç estetiği burada devreye girer: suyu dökmenin ritmi, kabaran kahvenin kokusu, tartının yavaşça dolması, yapan kişinin kendi eyleminden aldığı estetik hazdır. Japon çay töreni bu fikrin en işlenmiş halidir. Demleyen hem icracıdır hem ilk dinleyici.",
+  a:"Müzikte konser akşamı: aynı eser, bu salonda, bu gece. Resimde karşılığı zayıftır; tablo bir kez yapılır."},
+ {n:"Yudum ve yorum",tag:"Takdir ve eleştirel yorum",c:"var(--s7)",b:[0,45,55],
+  w:"Önce burundan gelen koku, sonra ağızda tat ve doku, ardından ağızdan genze yükselen koku. Lezzet bu üçünün beyinde birleşmesidir. Fincan soğudukça asidite ve tatlılık algısı değişir; yorum tek bir ana değil, dakikalara yayılır.",
+  p:"Yapma burada biter, takdir başlar. Tadımcı fincandaki izlenimi adlandırır, bir kategoriye bağlar ve değerlendirir. Hume’un gerçek yargıcı tam burada iş görür: ince duyarlılık, pratik, karşılaştırma, önyargısızlık, sağlam muhakeme. Dewey’ye göre bu edilgin bir alış değildir; içen, fincanı kendi deneyiminde yeniden kurar.",
+  a:"Resimde izleyici ve eleştirmen. Müzikte dinleyici."}
+];
+
+var TY=[
+ {id:"mimesis",n:"Taklit ve temsil",who:"Platon, Aristoteles; bugün Scruton",v:"Sanat değil",
+  t:"Sanat bir şeyi temsil eder, bir şey hakkındadır. Bir fincan kahve hiçbir şey hakkında değildir. Bu kuramda kahve en fazla çok iyi yapılmış bir üründür.",
+  x:"Zayıf nokta: aynı ölçüt çalgı müziğini ve soyut resmi de dışarıda bırakır."},
+ {id:"craft",n:"Zanaat ölçütü",who:"Collingwood",v:"Zanaat; ders kitabı örneği",
+  t:"Collingwood zanaatı altı özellikle tanımlar. Başlıcaları: araç ile amaç ayrıdır; planlama uygulamadan önce gelir; ham madde ile bitmiş ürün ayrıdır; zanaatlar bir zincir kurar ve birinin ürünü ötekinin ham maddesidir. Kahve zinciri bu tanıma neredeyse kusursuz uyar: çiftçinin ürünü kavurucunun, kavurucunun ürünü demleyenin ham maddesidir.",
+  x:"Collingwood için asıl sanat, sonucu baştan bilinmeyen bir duygu ifadesidir. Hedef profile göre kavurmak bunun tersidir."},
+ {id:"form",n:"Biçim",who:"Kant’ın serbest güzelliği, Bell",v:"Estetik nesne: evet · Sanat: tartışmalı",
+  t:"Biçimci için önemli olan öğeler arasındaki ilişkidir. Fincanda asidite, tatlılık, acılık ve gövdenin dengesi; tatların birbirinden ayrışması; bitişin uzunluğu biçimsel niteliklerdir. Tadımcıların “temiz fincan”, “yapı” ve “denge” sözcükleri biçimci bir dildir.",
+  x:"Zayıf nokta: Kant biçimi mekânda ve zamanda kurulan düzen olarak düşünür; tat bu düzene dirençlidir."},
+ {id:"inst",n:"Kurum",who:"Danto, Dickie",v:"Kendi dünyası olan bir pratik",
+  t:"Bir şeyi sanat yapan, onu sanat olarak sunan bir sanat dünyasıdır. Kahvenin de bir dünyası var: yarışmalar, jüriler, standartlar, eleştiri dili, okullar. Burnham ve Skilleås şarap için aynı yapıyı “şarap dünyası” diye adlandırır.",
+  x:"Fark şu: kahve dünyası ürünlerini sanat eseri diye değil, nitelikli kahve diye sunar. Kurumsal kuramda statüyü veren bu sunuştur."},
+ {id:"exp",n:"Deneyim",who:"Dewey",v:"Evet, deneyim bütünlüğe ulaştığında",
+  t:"Sanat nesnede değil, nesneyle kurulan deneyimdedir. Hazırlanışından son yuduma kadar dikkatle yaşanan bir fincan başı, gelişimi ve doyumu olan bir bütündür. Dewey için güzel sanat ile yararlı sanat arasındaki duvar yapaydır.",
+  x:"Zayıf nokta: ölçüt çok geniştir. İyi bir yürüyüş ve iyi bir sohbet de aynı tanıma girer."},
+ {id:"process",n:"Süreç ve pratik",who:"Nguyen, Lopes, Saito",v:"Evet: süreç sanatı ve estetik pratik",
+  t:"Estetik değer tek bir büyük Sanat kavramına değil, çok sayıda pratiğe dağılmıştır; her pratiğin kendi ustaları ve ölçütleri vardır. Kahve iki yönden uyar: demleyenin kendi eyleminden aldığı haz bakımından bir süreç sanatı, tadım topluluğu bakımından bir estetik pratiktir.",
+  x:"Bu görüşte “sanat mı” sorusu önemini yitirir. Asıl soru, pratiğin içinde neyin iyi yapıldığıdır."},
+ {id:"minor",n:"Minör sanat",who:"Telfer",v:"Sanat, ama minör",
+  t:"Bir şey esas olarak estetik değerlendirme için yapılıyor ya da kullanılıyorsa sanat eseridir. Nitelikli kahve bu ölçütü karşılar. Ama geçicidir, biçimi basittir, duygu ifade edemez. Bu yüzden büyük sanatlarla aynı ağırlıkta değildir.",
+  x:"Telfer bir uyarı da ekler: yemeği öteki sanatlarla aynı ağırlıkta görmemek gerekir."}
+];
+
+var SIP=[
+ {n:"Koku",d:"Kuru ve ıslak kahvenin uçucuları havadan buruna ulaşır. Henüz ağız devrede değildir.",
+  s:"Yasemin, bergamot, kayısı.",k:"Betimleme",
+  e:"Tablonun önünde ilk bakış: renk, konu, genel izlenim. Henüz hüküm yok."},
+ {n:"İlk temas",d:"Dil asiditeyi ve tatlılığı alır; tükürük artar. Asidin türü ayırt edilir: narenciye gibi keskin mi, elma gibi yuvarlak mı.",
+  s:"Canlı, limonumsu bir asidite; belirgin tatlılık.",k:"Betimleme",
+  e:"Çizgiye ve kontura bakmak: yapının ilk iskeleti."},
+ {n:"Gövde ve doku",d:"Dokunma duyusu devreye girer: ağırlık, yağlılık, burukluk, pürüzsüzlük.",
+  s:"İpeksi, çay gibi hafif bir gövde.",k:"Betimleme",
+  e:"Boyanın kalınlığına ve fırça izine bakmak: yüzeyin dokusu."},
+ {n:"Açılım",d:"Yutarken ve nefes verirken koku ağızdan genze yükselir. Lezzetin büyük bölümü bu yoldan gelir.",
+  s:"Siyah çay ve şeftali; yıkanmış bir Etiyopya gibi davranıyor.",k:"Yorum",
+  e:"İzlenimleri birleştirip bir türe ve geleneğe bağlamak: “Bu bir geç dönem natürmort.”"},
+ {n:"Bitiş ve soğuma",d:"Tat ağızda ne kadar ve nasıl kalıyor? Fincan soğudukça denge kayar; gizli kusurlar ya da gizli tatlılık ortaya çıkar.",
+  s:"Uzun ve tatlı bir bitiş; dengeli, temiz, karmaşık.",k:"Değerlendirme",
+  e:"Hüküm: yapıt başarılı mı? CVA’da bu adım duygulanımsal forma, önceki adımlar betimleyici forma yazılır."}
+];
+
+
+return {KANT_LABEL:KANT_LABEL,KANT:KANT,TH_GROUPS:TH_GROUPS,TH:TH,ST:ST,TY:TY,SIP:SIP};})(),
+en:(function(){
+var KANT_LABEL={hos:"Agreeable",guzel:"Beautiful",iyi:"Good"};
+var KANT=[
+ {t:"A milky coffee you drink because you crave it and it feels good.",a:"hos",
+  f:"Tied to desire and to the person. It is said as “it is agreeable to me”; nobody’s agreement is expected."},
+ {t:"At the cupping table, assessing a cup without swallowing, calling it “balanced and elegant”, and expecting the others at the table to see it too.",a:"guzel",
+  f:"Disinterested attention and the expectation of general agreement: Kant’s two marks of the beautiful. Kant himself does not grant this to the palate; Sibley and Korsmeyer do."},
+ {t:"Choosing this coffee because you know its producer was paid fairly.",a:"iyi",
+  f:"The liking rests on a concept, here a moral purpose. This is the territory of the good, not of the beautiful."},
+ {t:"Drinking an espresso before a meeting to sharpen your attention.",a:"iyi",
+  f:"Good for something, that is, useful. For Kant this too is a kind of the good; the pleasure is taken in a means."},
+ {t:"Looking at the rosetta on the milk’s surface and liking its symmetry.",a:"guzel",
+  f:"Visual, concept-free pleasure taken in the pattern itself. The nearest case to Kant’s examples of free beauty, such as ornamental designs."},
+ {t:"Coffee tasting better when you drink it from your favourite mug.",a:"hos",
+  f:"Tied to private circumstances and habit. Nobody else is obliged to get the same pleasure from your mug."}
+];
+
+var TH_GROUPS=[["no","No"],["mid","Qualified or sceptical"],["yes","Yes"]];
+var TH=[
+ {id:"platon",g:"no",n:"Plato",m:"4th c. BC · Hippias Major, Gorgias",
+  c:"Tries defining the beautiful as pleasure through sight and hearing, and finds it laughable to call the pleasures of eating and smelling “beautiful”. He treats cookery as a habit aimed at gratification, with no knowledge behind it.",
+  k:"Making coffee would stand beside cookery, not medicine: a knack for pleasing that cannot give an account of why it works."},
+ {id:"aquinas",g:"no",n:"Aquinas",m:"13th c. · Summa Theologiae",
+  c:"Beauty belongs to the senses closest to knowing, sight and hearing. We do not use the word “beautiful” of tastes and smells.",
+  k:"Calling a cup “beautiful” would be a misuse of language. The right word is “delicious”."},
+ {id:"kant",g:"no",n:"Kant",m:"1790 · Critique of the Power of Judgment",
+  c:"The agreeable, the beautiful and the good are distinct likings. The pleasure of eating and drinking belongs to the agreeable: it depends on desire and holds only for oneself. The beautiful is disinterested and expects everyone’s agreement.",
+  k:"You cannot say “this coffee is beautiful”; you say “it is agreeable to me”. Even so, his two criteria, disinterestedness and the expectation of general agreement, are met at the cupping table to a surprising degree."},
+ {id:"hegel",g:"no",n:"Hegel",m:"1820s · Lectures on Aesthetics",
+  c:"Art is the sensuous appearing of spirit and addresses the two theoretical senses. Taste, smell and touch relate to the object practically; they dissolve and consume it.",
+  k:"What is drunk cannot be a work. One must remain free before a work; coffee is known by being destroyed."},
+ {id:"scruton",g:"no",n:"Scruton",m:"2007, 2009 · The Philosophy of Wine; I Drink Therefore I Am",
+  c:"Tastes and smells represent nothing and cannot be organised as sounds are. So they cannot be objects of critical interpretation. Wine’s value is cultural and social.",
+  k:"Coffee can be the centre of a table and carry deep meanings of habit and friendship. But because its taste says nothing, it cannot be interpreted as a painting can."},
+ {id:"hume",g:"mid",n:"Hume",m:"1757 · Of the Standard of Taste",
+  c:"There is a great resemblance between bodily taste and mental taste. Delicacy means missing not even the smallest ingredient in a composition. The standard is the joint verdict of true judges.",
+  k:"The counterpart in coffee of the key in the cask is the defect: ferment, mould, phenol. The delicate palate finds these before anyone else and is confirmed afterwards."},
+ {id:"telfer",g:"mid",n:"Telfer",m:"1996 · Food for Thought",
+  c:"Food can be responded to aesthetically, and food can be an art form. But it is a minor art: transient, limited in meaning, unable to express emotion.",
+  k:"A well-prepared cup deserves aesthetic appraisal. It does not go on the same shelf as a sonata or a novel."},
+ {id:"bourdieu",g:"mid",n:"Bourdieu",m:"1979 · Distinction",
+  c:"Taste is not innocent; it both reflects and reproduces social position. Kant’s disinterested gaze is the gaze of those who live at a distance from necessity.",
+  k:"A tasting note is a mark of belonging as much as a competence. Who defines “good coffee” also settles who gets a share of it."},
+ {id:"brillat",g:"yes",n:"Brillat-Savarin",m:"1825 · The Physiology of Taste",
+  c:"Taste and smell work together like a single sense. Gastronomy is the reasoned knowledge of everything that concerns man as a being who eats.",
+  k:"His book gives coffee a section of its own and compares methods of preparing it. He is among the first modern writers to ask that the palate be taken seriously."},
+ {id:"dewey",g:"yes",n:"Dewey",m:"1934 · Art as Experience",
+  c:"The aesthetic is not an area shut inside the museum; it is everyday experience intensified and brought to wholeness. The test is the quality of the experience, whatever the kind of object.",
+  k:"A cup prepared with attention and drunk with attention is “an experience”. A cup drunk while looking at a phone is not."},
+ {id:"sibley",g:"yes",n:"Sibley",m:"2001 · Tastes, Smells, and Aesthetics",
+  c:"Aesthetic qualities are not confined to sight and hearing. Tastes and smells can also be elegant, coarse, rich or flat; noticing this takes taste.",
+  k:"Cupping words such as “clean”, “balanced”, “lively” and “structured” ascribe aesthetic qualities; they are not reports of pleasure."},
+ {id:"korsmeyer",g:"yes",n:"Korsmeyer",m:"1999 · Making Sense of Taste",
+  c:"The hierarchy of the senses is a prejudice. Taste is cognitively rich; food and drink carry meaning, exemplify and express.",
+  k:"A single-origin cup exemplifies the place it grew and the process it went through. A cup offered to a guest expresses hospitality. Coffee is meaning as well as flavour."},
+ {id:"bs",g:"yes",n:"Burnham and Skilleås",m:"2012 · The Aesthetics of Wine",
+  c:"Wine appreciation is an aesthetic practice: it calls for knowledge, tasting skill and aesthetic sensibility, and its judgments are tested within a community.",
+  k:"Coffee tasting has the same structure: knowledge of origin and process, a trained palate, a shared vocabulary and calibration. There is a “coffeeworld”."},
+ {id:"nguyen",g:"yes",n:"Nguyen",m:"2020 · The Arts of Action",
+  c:"In some arts the aesthetic qualities lie in the participant’s own activity: games, dance, cooking. These are the process arts.",
+  k:"Brewing itself can be aesthetic. The recipe and the equipment are a design that shapes the brewer’s activity."},
+ {id:"liberman",g:"yes",n:"Liberman",m:"2022 · Tasting Coffee",
+  c:"Tasters turn subjective experience into objective knowledge by working together. Objectivity is not found ready-made; it is built at the table, in a shared language.",
+  k:"The flavour wheel and the cupping form do not pin the taste down; they intensify the taster’s contact with the cup. Tasting is a work of discovery."}
+];
+
+var ST=[
+ {n:"Soil and tree",tag:"Nature and farming",c:"var(--s1)",b:[70,30,0],
+  w:"Species, variety, altitude, soil, climate. As the cherry ripens slowly, sugars, acids and aroma precursors build up in the seed. The potential of the cup is set here; the later stops protect it, open it up or waste it.",
+  p:"For Kant natural beauty comes before the beauty of art, because we look for no intention behind it. A coffee tree, though, is not wild nature: a selected variety, shade trees, pruning. “Cultivated nature” is the better name. The idea of origin, the claim that a cup expresses a place, is born here.",
+  a:"In painting, the earth the pigment comes from. In music, the spruce a violin is made of."},
+ {n:"Harvest",tag:"Craft: selecting",c:"var(--s2)",b:[30,65,5],
+  w:"Only ripe cherries are picked, by hand. Unripe, ripe and overripe cherries sit side by side on the same branch; the picker decides handful by handful, by colour and feel.",
+  p:"The first judgment of taste in the chain is made with the eye and the fingers. It fits Aristotle’s definition of techne: a knowledge of making, gained by repetition, that can give its reasons. Here the aesthetic and the functional coincide; cherry red is both beautiful and the right signal.",
+  a:"In painting, sorting and sieving the pigment. In music, tuning."},
+ {n:"Processing and fermentation",tag:"Craft and experiment",c:"var(--s3)",b:[25,55,20],
+  w:"Washed, natural, honey and anaerobic methods. The fruit is either removed or left on the seed; yeasts and bacteria transform the sugars. Washed processing brings out clarity and acidity, natural processing fruitiness and body.",
+  p:"The first real choice of style in the chain. Collingwood’s marks of craft still apply: the result is planned in advance. But experimental lots, such as carbonic maceration borrowed from wine, are searches whose outcome is unknown. A debate begins here as well: does heavy processing open up the origin or cover it? It is coffee’s version of the debate about truth to materials in art.",
+  a:"In painting, preparing the ground and the primer. In music, choosing the key of the piece."},
+ {n:"Drying and green coffee",tag:"Craft: preserving",c:"var(--s4)",b:[20,75,5],
+  w:"Moisture falls to about 10–12 per cent, the parchment rests, the husk is removed, and the beans are sorted by size and defect. Green coffee does not smell like coffee. What it carries is the precursors of aroma: sugars, amino acids, chlorogenic acids, trigonelline.",
+  p:"Green coffee is a score. A score is not music, but it fixes what a performance must be faithful to. Philosophy calls this the distinction between type and token: the lot is the type and each cup is one of its tokens. Novelty is not wanted at this stop; the value lies in preserving. This is craft in its purest form.",
+  a:"In painting, the stretched and primed blank canvas. In music, the score written but not yet played."},
+ {n:"Roasting",tag:"Craft and performative interpretation",c:"var(--s5)",b:[5,55,40],
+  w:"Drying, Maillard reactions, caramelisation, first crack, development time. Most of coffee’s volatile compounds form in these minutes. One sulphur compound, 2-furfurylthiol, is regarded as the main carrier of the smell of roasted coffee.",
+  p:"The roaster is an interpreter in the performer’s sense, not the critic’s. From the same lot, a light roast brings forward acidity and floral notes, a dark roast the taste of the roast itself. The Third Wave principle of “letting the bean speak” corresponds to the ideal of fidelity to the work in music. In Kant’s terms what is at work here is taste, not genius: the roaster lays down no new rule and brings out what is there as well as it can be brought out. Even so, two masters draw two different cups from the same bean. That difference is style.",
+  a:"In music, the pianist’s choice of tempo and emphasis. In literature, translation."},
+ {n:"Grinding and brewing",tag:"Craft and second performance",c:"var(--s6)",b:[0,60,40],
+  w:"Grind size, the temperature and mineral content of the water, ratio, time. Brewing moves roughly a fifth of the roasted bean’s mass into the water. Under-extraction gives a sour, thin cup; over-extraction a bitter, dry one.",
+  p:"The second performer, who carries the roaster’s interpretation into the cup or spoils it. Nguyen’s process aesthetics comes in here: the rhythm of the pour, the smell of the blooming coffee, the scale slowly filling are aesthetic pleasures the maker takes in her own activity. The Japanese tea ceremony is the most developed form of this idea. The brewer is both performer and first listener.",
+  a:"In music, the night of the concert: the same work, in this hall, tonight. The counterpart in painting is weak; a painting is made once."},
+ {n:"Sip and interpretation",tag:"Appreciation and critical interpretation",c:"var(--s7)",b:[0,45,55],
+  w:"First the smell through the nose, then taste and texture in the mouth, then the smell rising from the mouth to the nasal cavity. Flavour is the brain’s fusion of the three. As the cup cools, the perception of acidity and sweetness shifts; interpretation is spread over minutes.",
+  p:"Making ends here and appreciation begins. The taster names the impression in the cup, ties it to a category and evaluates it. This is exactly where Hume’s true judge does his work: delicate sentiment, practice, comparison, freedom from prejudice, good sense. For Dewey this is no passive reception; the drinker rebuilds the cup in her own experience.",
+  a:"In painting, the viewer and the critic. In music, the listener."}
+];
+
+var TY=[
+ {id:"mimesis",n:"Imitation and representation",who:"Plato, Aristotle; today Scruton",v:"Not art",
+  t:"Art represents something; it is about something. A cup of coffee is about nothing. On this theory coffee is at most a very well-made product.",
+  x:"Weak point: the same test also shuts out instrumental music and abstract painting."},
+ {id:"craft",n:"The craft criterion",who:"Collingwood",v:"Craft; a textbook case",
+  t:"Collingwood defines craft by six features. The main ones: means and end are distinct; planning comes before execution; raw material and finished product are distinct; and crafts form a chain in which the product of one is the raw material of the next. The coffee chain fits the definition almost perfectly: the farmer’s product is the roaster’s raw material, and the roaster’s product is the brewer’s.",
+  x:"For Collingwood art proper is the expression of an emotion whose outcome is not known in advance. Roasting to a target profile is the opposite."},
+ {id:"form",n:"Form",who:"Kant’s free beauty, Bell",v:"Aesthetic object: yes · Art: disputed",
+  t:"For the formalist what matters is the relation among the elements. In a cup, the balance of acidity, sweetness, bitterness and body, the separation of flavours and the length of the finish are formal qualities. The tasters’ words “clean cup”, “structure” and “balance” are a formalist vocabulary.",
+  x:"Weak point: Kant thinks of form as an order laid out in space and time; taste resists that kind of order."},
+ {id:"inst",n:"Institution",who:"Danto, Dickie",v:"A practice with a world of its own",
+  t:"What makes something art is an artworld that presents it as art. Coffee has a world too: competitions, juries, standards, a critical vocabulary, schools. Burnham and Skilleås call the same structure for wine the “wineworld”.",
+  x:"The difference is that the coffee world presents its products as specialty coffee, not as works of art. On the institutional theory it is that presentation which confers the status."},
+ {id:"exp",n:"Experience",who:"Dewey",v:"Yes, when the experience reaches wholeness",
+  t:"Art lies in the experience had with the object. A cup lived through with attention, from its preparation to the last sip, is a whole with a beginning, a development and a fulfilment. For Dewey the wall between fine art and useful art is artificial.",
+  x:"Weak point: the test is very broad. A good walk and a good conversation fall under the same definition."},
+ {id:"process",n:"Process and practice",who:"Nguyen, Lopes, Saito",v:"Yes: a process art and an aesthetic practice",
+  t:"Aesthetic value is spread across many practices, each with its own experts and standards, with no single grand concept of Art above them. Coffee fits on two counts: as a process art, in the pleasure the brewer takes in her own activity, and as an aesthetic practice, in the community of tasters.",
+  x:"On this view the question “is it art” loses its importance. The real question is what is done well within the practice."},
+ {id:"minor",n:"Minor art",who:"Telfer",v:"Art, but minor",
+  t:"Something is a work of art if it is made or used mainly for aesthetic consideration. Specialty coffee meets that test. But it is transient, simple in form, and cannot express emotion. So it does not carry the weight of the major arts.",
+  x:"Telfer adds a caution: food should not be given the same weight as the other arts."}
+];
+
+var SIP=[
+ {n:"Aroma",d:"The volatiles of the dry and the wet coffee reach the nose through the air. The mouth is not yet involved.",
+  s:"Jasmine, bergamot, apricot.",k:"Description",
+  e:"The first look in front of a painting: colour, subject, overall impression. No verdict yet."},
+ {n:"First contact",d:"The tongue registers acidity and sweetness; saliva flows. The kind of acid is told apart: sharp like citrus or round like apple.",
+  s:"A lively, lemony acidity; marked sweetness.",k:"Description",
+  e:"Looking at line and contour: the first skeleton of the structure."},
+ {n:"Body and texture",d:"The sense of touch comes in: weight, oiliness, astringency, smoothness.",
+  s:"A silky, tea-like light body.",k:"Description",
+  e:"Looking at the thickness of the paint and the brushwork: the texture of the surface."},
+ {n:"Opening",d:"On swallowing and breathing out, the aroma rises from the mouth to the nasal cavity. Most of flavour arrives by this route.",
+  s:"Black tea and peach; it behaves like a washed Ethiopian.",k:"Interpretation",
+  e:"Pulling the impressions together and tying them to a kind and a tradition: “This is a late still life.”"},
+ {n:"Finish and cooling",d:"How long does the taste stay in the mouth, and how? As the cup cools the balance shifts; hidden defects or hidden sweetness come out.",
+  s:"A long, sweet finish; balanced, clean, complex.",k:"Evaluation",
+  e:"The verdict: does the work succeed? In the CVA this step goes on the affective form and the earlier steps on the descriptive form."}
+];
+
+return {KANT_LABEL:KANT_LABEL,KANT:KANT,TH_GROUPS:TH_GROUPS,TH:TH,ST:ST,TY:TY,SIP:SIP};})()};
+
+var UI={
+ tr:{
+  lab_kant:"Etkileşim · Kant’ın üç hazzı",kant_h:"Bu hoşlanma hangi türden?",
+  kant_hint:"Altı durumun her biri için bir seçenek işaretle. Yanıt Kant’ın ölçütlerine göre değerlendirilir.",
+  kant_ok:"Kant’la aynı fikirdesin",kant_no:"Kant’a göre: ",
+  kant_none:"Henüz yanıt yok · 0 / ",kant_done:" yanıtlandı · ",kant_hit:" tanesinde Kant’la aynı fikirdesin",
+  lab_th:"Etkileşim · Düşünürler masası",th_h:"Tat ve koku estetik olabilir mi?",
+  th_hint:"Bir isme dokun; savını ve kahveye uygulanınca ne dediğini gör.",th_c:"Sav",th_k:"Kahveye uygulanınca",
+  lab_st:"Etkileşim · Yedi durak",st_group:"Duraklar",st_meta:"Durak",st_pre:"",st_mid:". durak: ",
+  st_w:"Ne oluyor",st_p:"Felsefi mercek",st_a:"Resimde ve müzikte",st_b:"Ağırlık",
+  st_names:["Doğa","Zanaat","Yorum"],st_note:"Çubuklar ölçüm değil, bu sayfanın değerlendirmesidir.",
+  prev:"← Önceki durak",next:"Sonraki durak →",pct_pre:"%",pct_post:"",
+  lab_ty:"Etkileşim · Yedi kuram, bir fincan",ty_h:"Kuramı seç, hükmü gör",ty_group:"Sanat kuramları",verdict:"Hüküm: ",
+  lab_sip:"Etkileşim · Bir yudumun anatomisi",sip_h:"Yudum beş evrede açılır",
+  sip_hint:"Her evrede duyuda ne olduğunu, tadımcının ne dediğini ve bunun eleştirideki karşılığını gör.",
+  sip_group:"Yudumun evreleri",sip_meta:"Evre",sip_d:"Duyuda",sip_s:"Tadımcının dili",sip_e:"Eleştirideki karşılığı",
+  lab_q:"Etkileşim · Konum kurucu",q_reset:"Sayfanın konumuna dön",
+  q:{
+   q1:{l:"1 · Güzellik nerede durur?",o:{obj:"Nesnede: oran, yapı, denge",subj:"Öznede: herkesin hazzı kendine",inter:"Arada: öznede doğar, eğitimle paylaşılır"}},
+   q2:{l:"2 · Tat ve koku estetik yargının konusu olur mu?",o:{no:"Olmaz; yalnızca hoş ya da nahoş olurlar",yes:"Olur; dikkat ve ayırt etme varsa"}},
+   q3:{l:"3 · Bir şeyi sanat yapan nedir?",o:{meaning:"Bir anlam taşıması, bir şey söylemesi",form:"Biçimi ve verdiği deneyim",inst:"Onu sanat sayan bir topluluk ve kurum",techne:"Ustalık; sanat–zanaat ayrımı sonradan icat edildi"}},
+   q4:{l:"4 · Tüketilince yok olan şey estetik nesne olur mu?",o:{no:"Olmaz; eser kalıcı olmalı",yes:"Olur; konser de biter"}},
+   q5:{l:"5 · Tadımcının yargısı sıradan içicininkinden üstün mü?",o:{expert:"Evet, her bakımdan",equal:"Hayır; beğeni tartışılmaz",split:"Betimlemede evet, beğenide hayır"}}
+  },
+  heads:["Kahve içmek estetik bir deneyim olabilir mi?","Kahve yapmak sanat mı?","Tadım notu, resim eleştirisi gibi bir yorum mu?"],
+  /* seslendirme */
+  listen_sec:"Dinle",a_listen_sec:"Bu bölümü dinle",a_listen:"Baştan dinle",a_play:"Sürdür",a_pause:"Duraklat",
+  a_prev:"Önceki parça",a_next:"Sonraki parça",a_rate:"Okuma hızı",a_close:"Anlatımı kapat",
+  follow:"İzle",a_follow:"Okunan yeri ekranda izle",player:"Sesli anlatım",top:"Giriş",a_lang:"Switch to English",
+  msg_blocked:"Ses burada başlatılamadı. Bu görüntüleyici seslendirmeye izin vermiyor olabilir; sayfayı doğrudan tarayıcıda açmayı dene.",
+  msg_silent:"Ses duyulmuyorsa bu görüntüleyici seslendirmeye izin vermiyor olabilir. Sayfayı doğrudan tarayıcıda açmayı dene.",
+  msg_novoice:"Cihazda Türkçe ses bulunamadı; metin başka bir sesle okunabilir. Cihazın metin okuma ayarlarından Türkçe ses ekleyebilirsin.",
+  msg_wait:"Çok sık istek gönderildi. Birkaç saniye sonra sürdür.",msg_busy:"Dikte açıkken anlatım başlamaz.",
+  say_obj:"İtiraz",say_reply:"Yanıt: ",say_kant:"Kant’a göre: ",say_applied:"Kahveye uygulanınca: ",say_stop:"Durak ",
+  say_art:"Resimde ve müzikte: ",say_taster:"Tadımcının dili: ",say_crit:"Eleştirideki karşılığı: ",say_verdict:"Hüküm: ",
+  say_q:"Seçili yanıtlara göre üç hüküm.",
+  a_voice:"Anlatım sesi",v_auto:"Otomatik (cihazın Türkçe sesi)",v_sample:"Merhaba. Fincandaki güzeli bu sesle okuyacağım.",
+  cv:{buttery:"Claude · Yumuşak",airy:"Claude · Hafif",glassy:"Claude · Berrak",rounded:"Claude · Yuvarlak"}
+ },
+ en:{
+  lab_kant:"Interactive · Kant’s three likings",kant_h:"Which kind of liking is this?",
+  kant_hint:"Pick one option for each of the six cases. Answers are checked against Kant’s criteria.",
+  kant_ok:"You agree with Kant",kant_no:"For Kant: ",
+  kant_none:"No answers yet · 0 / ",kant_done:" answered · you agree with Kant on ",kant_hit:"",
+  lab_th:"Interactive · The thinkers’ table",th_h:"Can taste and smell be aesthetic?",
+  th_hint:"Tap a name to see the claim and what it implies for coffee.",th_c:"Claim",th_k:"Applied to coffee",
+  lab_st:"Interactive · Seven stops",st_group:"Stops",st_meta:"Stop",st_pre:"Stop ",st_mid:": ",
+  st_w:"What happens",st_p:"Philosophical lens",st_a:"In painting and music",st_b:"Weighting",
+  st_names:["Nature","Craft","Interpretation"],st_note:"The bars are this page’s assessment, not measurements.",
+  prev:"← Previous stop",next:"Next stop →",pct_pre:"",pct_post:"%",
+  lab_ty:"Interactive · Seven theories, one cup",ty_h:"Pick a theory, see the verdict",ty_group:"Theories of art",verdict:"Verdict: ",
+  lab_sip:"Interactive · Anatomy of a sip",sip_h:"A sip opens in five phases",
+  sip_hint:"For each phase, see what happens in the senses, what the taster says, and its counterpart in criticism.",
+  sip_group:"Phases of the sip",sip_meta:"Phase",sip_d:"In the senses",sip_s:"The taster’s words",sip_e:"Counterpart in criticism",
+  lab_q:"Interactive · Position builder",q_reset:"Back to this page’s position",
+  q:{
+   q1:{l:"1 · Where does beauty lie?",o:{obj:"In the object: proportion, structure, balance",subj:"In the subject: each to their own pleasure",inter:"In between: it arises in the subject and is shared through training"}},
+   q2:{l:"2 · Can taste and smell be objects of aesthetic judgment?",o:{no:"No; they can only be agreeable or disagreeable",yes:"Yes; where there is attention and discrimination"}},
+   q3:{l:"3 · What makes something art?",o:{meaning:"That it carries a meaning, says something",form:"Its form and the experience it gives",inst:"A community and institution that count it as art",techne:"Skill; the art–craft divide was invented later"}},
+   q4:{l:"4 · Can something that vanishes when consumed be an aesthetic object?",o:{no:"No; a work must last",yes:"Yes; a concert ends too"}},
+   q5:{l:"5 · Is the taster’s judgment better than the ordinary drinker’s?",o:{expert:"Yes, in every respect",equal:"No; there is no disputing taste",split:"In description yes, in liking no"}}
+  },
+  heads:["Can drinking coffee be an aesthetic experience?","Is making coffee an art?","Is a tasting note an interpretation, like art criticism?"],
+  listen_sec:"Listen",a_listen_sec:"Listen to this section",a_listen:"Listen from the start",a_play:"Resume",a_pause:"Pause",
+  a_prev:"Previous passage",a_next:"Next passage",a_rate:"Reading speed",a_close:"Close narration",
+  follow:"Follow",a_follow:"Keep the passage being read on screen",player:"Narration",top:"Opening",a_lang:"Türkçeye geç",
+  msg_blocked:"Audio could not start here. This viewer may not allow speech; try opening the page directly in a browser.",
+  msg_silent:"If you hear nothing, this viewer may not allow speech. Try opening the page directly in a browser.",
+  msg_novoice:"No English voice was found on this device; the text may be read with another voice.",
+  msg_wait:"Too many requests. Resume in a few seconds.",msg_busy:"Narration cannot start while dictation is on.",
+  say_obj:"Objection",say_reply:"Reply: ",say_kant:"For Kant: ",say_applied:"Applied to coffee: ",say_stop:"Stop ",
+  say_art:"In painting and music: ",say_taster:"The taster’s words: ",say_crit:"Counterpart in criticism: ",say_verdict:"Verdict: ",
+  say_q:"Three verdicts for the selected answers.",
+  a_voice:"Narration voice",v_auto:"Automatic (device English voice)",v_sample:"Hello. I will read the beautiful in the cup in this voice.",
+  cv:{buttery:"Claude · Buttery",airy:"Claude · Airy",glassy:"Claude · Glassy",rounded:"Claude · Rounded"}
+ }
+};
+
+var J={
+ tr:{
+  a_no:{v:"Hayır",t:"Sana göre fincan hoş olabilir, güzel olamaz. Kant ve Hegel ile aynı masadasın."},
+  b_no:{v:"Hayır; iyi yapılmış bir hoşluk",t:"Kant’ın hoş sanatlar rafı: amacı yalnızca keyif olan ustalıklar."},
+  c_no:{v:"Hayır",t:"Yorumlanacak bir estetik nesne yoksa geriye tercih bildirmek kalır."},
+  a_exp:{v:"Deneyim olarak evet, eser olarak hayır",t:"Damağın yargısını kabul ediyorsun ama kalıcı bir nesne arıyorsun. Telfer’in “minör” kaydına yakınsın."},
+  a_yes:{v:"Evet",t:"Dikkatle içilen fincan tam anlamıyla estetik deneyimin nesnesidir. Sibley, Korsmeyer ve Dewey ile aynı masadasın."},
+  b_meaning:{v:"Güzel sanat değil; estetik amaçlı zanaat",t:"Fincan bir şey söylemez; ama iyi yapılır ve iyi yapıldığı tadılır. Collingwood’a ve Scruton’a yakın bir çizgi."},
+  b_form_no:{v:"Minör sanat",t:"Biçim var, ama eser kalmıyor. Telfer’in vardığı yer."},
+  b_form_yes:{v:"Evet",t:"Denge, yapı ve netlik senin için yeterli. Biçimci gelenektesin."},
+  b_inst:{v:"Henüz değil, ama olabilir",t:"Kahve dünyasının kurumları var. Eksik olan, ürünlerini sanat diye sunması. Danto ve Dickie’ye göre statü bir karar meselesidir."},
+  b_techne:{v:"Eski ve geniş anlamıyla evet",t:"Sana göre “sanat mı, zanaat mı” sorusu yanlış kurulmuş. Kristeller, Shiner ve Sennett aynı şeyi söyler."},
+  c_equal:{v:"Bir itiraf gibi",t:"Tadım notu içenin kendini anlatmasıdır: geçerli, ama bağlayıcı değil. Hume’un yola çıktığı, sonra terk ettiği öznelci konum."},
+  c_tension:{v:"Burada bir gerilim var",t:"Güzellik tümüyle öznedeyse tadımcının üstünlüğü neye dayanıyor? Hume aynı gerilimi gerçek yargıçlar fikriyle çözmeye çalıştı."},
+  c_split:{v:"Evet; iki katmanlı bir yorum",t:"Fincanda ne olduğu konusunda uzman bağlayıcıdır; ne kadar sevileceği konusunda değildir. CVA ile aynı ayrımı yapıyorsun; Liberman’ın pratik nesnelliği de burada durur."},
+  c_obj:{v:"Evet; doğru ya da yanlış olabilen bir yorum",t:"Fıçıdaki anahtar gibi, fincanda bulunacak bir şey var. Todd’un ve Smith’in savunduğu nesnelciliğe yakınsın."},
+  c_hume:{v:"Evet; eğitimli yargı ölçüttür",t:"Hume’un gerçek yargıçları: ince duyarlılık, pratik, karşılaştırma, önyargısızlık, sağlam muhakeme."}
+ },
+ en:{
+  a_no:{v:"No",t:"On your view a cup can be agreeable but not beautiful. You are at the same table as Kant and Hegel."},
+  b_no:{v:"No; a well-made pleasantness",t:"Kant’s shelf of agreeable arts: skills whose only aim is enjoyment."},
+  c_no:{v:"No",t:"With no aesthetic object to interpret, what is left is stating a preference."},
+  a_exp:{v:"As an experience yes, as a work no",t:"You accept the palate’s judgment but want a lasting object. You are close to Telfer’s “minor”."},
+  a_yes:{v:"Yes",t:"A cup drunk with attention is fully an object of aesthetic experience. You are at the same table as Sibley, Korsmeyer and Dewey."},
+  b_meaning:{v:"Not fine art; craft with an aesthetic aim",t:"A cup says nothing; but it is well made, and that can be tasted. A line close to Collingwood and Scruton."},
+  b_form_no:{v:"Minor art",t:"There is form, but no work remains. This is where Telfer ends up."},
+  b_form_yes:{v:"Yes",t:"Balance, structure and clarity are enough for you. You are in the formalist tradition."},
+  b_inst:{v:"Not yet, but it could be",t:"The coffee world has its institutions. What is missing is presenting its products as art. For Danto and Dickie the status is a matter of decision."},
+  b_techne:{v:"Yes, in the old and broad sense",t:"For you the question “art or craft” is wrongly posed. Kristeller, Shiner and Sennett say the same."},
+  c_equal:{v:"Something like a confession",t:"A tasting note is the drinker describing herself: valid, but not binding. The subjectivist position Hume set out from and then left."},
+  c_tension:{v:"There is a tension here",t:"If beauty lies wholly in the subject, what does the taster’s authority rest on? Hume tried to resolve the same tension with the idea of true judges."},
+  c_split:{v:"Yes; an interpretation in two layers",t:"On what is in the cup the expert is authoritative; on how much it should be liked, she is not. You draw the same line as the CVA; Liberman’s practical objectivity sits here too."},
+  c_obj:{v:"Yes; an interpretation that can be right or wrong",t:"Like the key in the cask, there is something in the cup to be found. You are close to the objectivism defended by Todd and Smith."},
+  c_hume:{v:"Yes; trained judgment is the standard",t:"Hume’s true judges: delicate sentiment, practice, comparison, freedom from prejudice, good sense."}
+ }
+};
+
+var QS=[{k:"q1",o:["obj","subj","inter"]},{k:"q2",o:["no","yes"]},{k:"q3",o:["meaning","form","inst","techne"]},{k:"q4",o:["no","yes"]},{k:"q5",o:["expert","equal","split"]}];
+var Q_DEFAULT={q1:"inter",q2:"yes",q3:"meaning",q4:"yes",q5:"split"};
+var RATES=[0.85,1,1.15,1.3];
+var IC={
+ play:'<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>',
+ pause:'<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>',
+ prev:'<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h2v11H3zM13.5 2.5v11L6 8z"/></svg>',
+ next:'<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2.5h2v11h-2zM2.5 2.5v11L10 8z"/></svg>',
+ close:'<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 2.1 8 6.9l4.8-4.8 1.1 1.1L9.1 8l4.8 4.8-1.1 1.1L8 9.1l-4.8 4.8-1.1-1.1L6.9 8 2.1 3.2z"/></svg>'
+};
+
+/* ---------- Yardımcılar ---------- */
+function $(id){return document.getElementById(id);}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function roots(w){return [].slice.call(document.querySelectorAll('.lab[data-w="'+w+'"]'));}
+function langOf(n){var c=n.closest("[data-l]");return c?c.getAttribute("data-l"):"tr";}
+function chip(label,key,pressed,fn){
+  var b=el("button","chip",label);b.type="button";b.setAttribute("data-k",key);
+  b.setAttribute("aria-pressed",pressed?"true":"false");b.addEventListener("click",fn);return b;
+}
+
+var state={lang:"tr",kant:{},th:"kant",st:0,ty:"craft",sip:0,q:Object.assign({},Q_DEFAULT)};
+
+/* ---------- Etkileşimler ---------- */
+var R={};
+
+R.kant=function(root,lang){
+  var L=UI[lang],d=D[lang];
+  root.innerHTML="<p class='label'>"+L.lab_kant+"</p><h3>"+L.kant_h+"</h3><p class='hint'>"+L.kant_hint+"</p>";
+  var done=0,hit=0;
+  d.KANT.forEach(function(s,i){
+    var row=el("div","sc");
+    row.appendChild(el("p",null,(i+1)+". "+s.t));
+    var ch=el("div","chips");
+    ["hos","guzel","iyi"].forEach(function(k){
+      ch.appendChild(chip(d.KANT_LABEL[k],"k"+i+k,state.kant[i]===k,function(){state.kant[i]=k;render("kant");}));
+    });
+    row.appendChild(ch);
+    if(state.kant[i]){
+      var ok=state.kant[i]===s.a;done++;if(ok)hit++;
+      row.appendChild(el("p","fb "+(ok?"ok":"no"),"<b>"+(ok?L.kant_ok:L.kant_no+d.KANT_LABEL[s.a])+"</b>"+s.f));
+    }
+    root.appendChild(row);
+  });
+  var sc=el("p","score");
+  sc.textContent=done===0?L.kant_none+d.KANT.length:done+" / "+d.KANT.length+L.kant_done+hit+L.kant_hit;
+  root.appendChild(sc);
+};
+
+R.th=function(root,lang){
+  var L=UI[lang],d=D[lang];
+  root.innerHTML="<p class='label'>"+L.lab_th+"</p><h3>"+L.th_h+"</h3><p class='hint'>"+L.th_hint+"</p>";
+  d.TH_GROUPS.forEach(function(gr){
+    var g=el("div","grp");g.appendChild(el("p","label",gr[1]));
+    var ch=el("div","chips");
+    d.TH.forEach(function(t){
+      if(t.g!==gr[0])return;
+      ch.appendChild(chip(t.n,"th"+t.id,state.th===t.id,function(){state.th=t.id;render("th");}));
+    });
+    g.appendChild(ch);root.appendChild(g);
+  });
+  var t=d.TH.filter(function(x){return x.id===state.th;})[0]||d.TH[0];
+  root.appendChild(el("div","panel","<h4>"+t.n+"</h4><p class='meta'>"+t.m+"</p><h5>"+L.th_c+"</h5><p>"+t.c+"</p><h5>"+L.th_k+"</h5><p>"+t.k+"</p>"));
+};
+
+R.st=function(root,lang){
+  var L=UI[lang],d=D[lang];
+  root.innerHTML="<p class='label'>"+L.lab_st+"</p>";
+  var rail=el("div","rail");rail.setAttribute("role","group");rail.setAttribute("aria-label",L.st_group);
+  d.ST.forEach(function(s,i){
+    var b=el("button","stop","<i></i><span>"+(i+1)+"</span>");
+    b.type="button";b.style.setProperty("--c",s.c);b.setAttribute("data-k","st"+i);
+    b.setAttribute("aria-pressed",state.st===i?"true":"false");
+    b.setAttribute("aria-label",L.st_pre+(i+1)+L.st_mid+s.n);
+    b.addEventListener("click",function(){state.st=i;render("st");});
+    rail.appendChild(b);
+  });
+  root.appendChild(rail);
+  var s=d.ST[state.st],m="";
+  s.b.forEach(function(v,i){
+    m+="<span>"+L.st_names[i]+"</span><span class='bar'><i style='width:"+v+"%;--c:"+s.c+"'></i></span><span class='v'>"+L.pct_pre+v+L.pct_post+"</span>";
+  });
+  root.appendChild(el("div","panel",
+    "<p class='meta'>"+L.st_meta+" "+(state.st+1)+" / "+d.ST.length+" · "+s.tag+"</p><h4>"+s.n+"</h4>"+
+    "<h5>"+L.st_w+"</h5><p>"+s.w+"</p><h5>"+L.st_p+"</h5><p>"+s.p+"</p><h5>"+L.st_a+"</h5><p>"+s.a+"</p>"+
+    "<h5>"+L.st_b+"</h5><div class='meter'>"+m+"</div><p class='note'>"+L.st_note+"</p>"));
+  var pg=el("div","pager");
+  var p=el("button","btn",L.prev);p.type="button";p.setAttribute("data-k","st-prev");p.disabled=state.st===0;
+  p.addEventListener("click",function(){if(state.st>0){state.st--;render("st");}});
+  var n=el("button","btn",L.next);n.type="button";n.setAttribute("data-k","st-next");n.disabled=state.st===d.ST.length-1;
+  n.addEventListener("click",function(){if(state.st<d.ST.length-1){state.st++;render("st");}});
+  pg.appendChild(p);pg.appendChild(n);root.appendChild(pg);
+};
+
+R.ty=function(root,lang){
+  var L=UI[lang],d=D[lang];
+  root.innerHTML="<p class='label'>"+L.lab_ty+"</p><h3>"+L.ty_h+"</h3>";
+  var ch=el("div","chips");ch.setAttribute("role","group");ch.setAttribute("aria-label",L.ty_group);
+  d.TY.forEach(function(t){ch.appendChild(chip(t.n,"ty"+t.id,state.ty===t.id,function(){state.ty=t.id;render("ty");}));});
+  root.appendChild(ch);
+  var t=d.TY.filter(function(x){return x.id===state.ty;})[0]||d.TY[0];
+  root.appendChild(el("div","panel","<h4>"+t.n+"</h4><p class='meta'>"+t.who+"</p><span class='verdict'>"+L.verdict+t.v+"</span><p>"+t.t+"</p><p>"+t.x+"</p>"));
+};
+
+R.sip=function(root,lang){
+  var L=UI[lang],d=D[lang];
+  root.innerHTML="<p class='label'>"+L.lab_sip+"</p><h3>"+L.sip_h+"</h3><p class='hint'>"+L.sip_hint+"</p>";
+  var ch=el("div","chips");ch.setAttribute("role","group");ch.setAttribute("aria-label",L.sip_group);
+  d.SIP.forEach(function(s,i){ch.appendChild(chip((i+1)+" · "+s.n,"sip"+i,state.sip===i,function(){state.sip=i;render("sip");}));});
+  root.appendChild(ch);
+  var s=d.SIP[state.sip];
+  root.appendChild(el("div","panel","<p class='meta'>"+L.sip_meta+" "+(state.sip+1)+" / "+d.SIP.length+"</p><h4>"+s.n+"</h4>"+
+    "<h5>"+L.sip_d+"</h5><p>"+s.d+"</p><h5>"+L.sip_s+"</h5><p>"+s.s+"</p><h5>"+L.sip_e+"</h5><span class='verdict'>"+s.k+"</span><p>"+s.e+"</p>"));
+};
+
+function judge(q,lang){
+  var j=J[lang],a,b,c;
+  if(q.q2==="no")return [j.a_no,j.b_no,j.c_no];
+  a=q.q4==="no"?j.a_exp:j.a_yes;
+  if(q.q3==="meaning")b=j.b_meaning;
+  else if(q.q3==="form")b=q.q4==="no"?j.b_form_no:j.b_form_yes;
+  else if(q.q3==="inst")b=j.b_inst;
+  else b=j.b_techne;
+  if(q.q5==="equal")c=j.c_equal;
+  else if(q.q1==="subj")c=j.c_tension;
+  else if(q.q5==="split")c=j.c_split;
+  else if(q.q1==="obj")c=j.c_obj;
+  else c=j.c_hume;
+  return [a,b,c];
+}
+
+R.q=function(root,lang){
+  var L=UI[lang];
+  if(!root.querySelector("form")){
+    var h="<p class='label'>"+L.lab_q+"</p><form>";
+    QS.forEach(function(q){
+      h+="<fieldset><legend>"+L.q[q.k].l+"</legend>";
+      q.o.forEach(function(o){
+        var id=lang+"-"+q.k+"-"+o;
+        h+="<label class='opt'><input type='radio' name='"+lang+"-"+q.k+"' id='"+id+"' value='"+o+"' data-q='"+q.k+"'><span>"+L.q[q.k].o[o]+"</span></label>";
+      });
+      h+="</fieldset>";
+    });
+    h+="</form><div class='out' aria-live='polite'></div><button class='btn' type='button' data-k='q-reset'>"+L.q_reset+"</button>";
+    root.innerHTML=h;
+    var f=root.querySelector("form");
+    f.addEventListener("change",function(e){
+      var t=e.target,k=t&&t.getAttribute?t.getAttribute("data-q"):null;
+      if(k){state.q[k]=t.value;render("q");}
+    });
+    f.addEventListener("submit",function(e){e.preventDefault();});
+    root.querySelector("[data-k='q-reset']").addEventListener("click",function(){state.q=Object.assign({},Q_DEFAULT);render("q");});
+  }
+  QS.forEach(function(q){var i=$(lang+"-"+q.k+"-"+state.q[q.k]);if(i)i.checked=true;});
+  var r=judge(state.q,lang),o="";
+  r.forEach(function(x,i){o+="<article><h4>"+L.heads[i]+"</h4><p class='v'>"+x.v+"</p><p>"+x.t+"</p></article>";});
+  root.querySelector(".out").innerHTML=o;
+};
+
+function render(w){
+  var ae=document.activeElement,key=ae&&ae.getAttribute?ae.getAttribute("data-k"):null,host=key?ae.closest(".lab"):null;
+  roots(w).forEach(function(r){R[w](r,langOf(r));});
+  if(key&&host){var n=host.querySelector('[data-k="'+key+'"]');if(n&&!n.disabled){try{n.focus({preventScroll:true});}catch(e){n.focus();}}}
+}
+
+/* ---------- Dil ---------- */
+function setLang(l,first){
+  l=l==="en"?"en":"tr";
+  var anchor=null,top=0,i,r;
+  if(!first){
+    var ss=document.querySelectorAll("main section");
+    for(i=0;i<ss.length;i++){r=ss[i].getBoundingClientRect();if(r.bottom>80){anchor=ss[i];top=r.top;break;}}
+    ttsClose();
+  }
+  state.lang=l;
+  var h=document.documentElement;h.setAttribute("data-ui",l);h.lang=l;
+  $("lang-tr").setAttribute("aria-pressed",l==="tr"?"true":"false");
+  $("lang-en").setAttribute("aria-pressed",l==="en"?"true":"false");
+  var tl=$("toc-lang");tl.textContent=l==="tr"?"EN":"TR";tl.setAttribute("aria-label",UI[l].a_lang);
+  $("player").setAttribute("aria-label",UI[l].player);
+  if(ttsReady)fillVoices();
+  try{window.localStorage.setItem("fg-lang",l);}catch(e){}
+  if(anchor){
+    var dy=anchor.getBoundingClientRect().top-top;
+    try{window.scrollBy({top:dy,left:0,behavior:"instant"});}catch(e2){window.scrollBy(0,dy);}
+  }
+  place();
+}
+
+/* ---------- Omurgadaki nokta ---------- */
+var tick=false;
+function place(){
+  tick=false;
+  var d=document.documentElement,dot=$("dot");
+  var max=d.scrollHeight-window.innerHeight;
+  var p=max>0?Math.min(1,Math.max(0,(window.pageYOffset||d.scrollTop)/max)):0;
+  dot.style.setProperty("--y",(p*(window.innerHeight-12))+"px");
+}
+
+/* ============================================================
+   Sesli anlatım
+   İki motor: Claude görüntüleyicisinin sesi (varsa) ve tarayıcının
+   kendi metin okuma özelliği (speechSynthesis).
+   ============================================================ */
+var CLOSERS="”’\")";
+
+function say(node){
+  if(node.nodeType===3)return node.nodeValue;
+  if(node.nodeType!==1)return "";
+  if(node.hasAttribute("data-say"))return " "+node.getAttribute("data-say")+" ";
+  var cl=node.classList,tag=node.tagName;
+  if(node.getAttribute("aria-hidden")==="true"||cl.contains("de")||tag==="BUTTON")return "";
+  if(tag==="BR")return ". ";
+  var s="",i;
+  for(i=0;i<node.childNodes.length;i++)s+=say(node.childNodes[i]);
+  var pc=node.parentNode&&node.parentNode.classList;
+  if(cl.contains("yr"))return ", "+s+". ";
+  if(cl.contains("who"))return s+". ";
+  if(cl.contains("src"))return " "+s+". ";
+  if(tag==="DT"||tag==="H4")return s+". ";
+  if(tag==="TH"||tag==="TD")return s+", ";
+  if(tag==="B"&&pc&&pc.contains("who"))return s+", ";
+  if(tag==="B"&&pc&&node.parentNode.parentNode&&node.parentNode.parentNode.classList&&node.parentNode.parentNode.classList.contains("tri"))return s+". ";
+  return s;
+}
+function clean(t){
+  t=t.replace(/\s+/g," ").replace(/[←→]/g,"").replace(/\s*·\s*/g,", ");
+  t=t.replace(/\s+([.,;:!?])/g,"$1");
+  t=t.replace(/([.!?…])(?:\s*[.,])+/g,"$1");
+  t=t.replace(/,(?:\s*,)+/g,",");
+  t=t.replace(/[,;:]\s*$/,".");
+  return t.trim();
+}
+function sentences(t){
+  var out=[],buf="",i=0,n=t.length,ch,j,k,nx,lower;
+  while(i<n){
+    ch=t.charAt(i);buf+=ch;
+    if(".!?…".indexOf(ch)>-1){
+      j=i+1;
+      while(j<n&&CLOSERS.indexOf(t.charAt(j))>-1){buf+=t.charAt(j);j++;}
+      if(j>=n){i=j;break;}
+      if(/\s/.test(t.charAt(j))){
+        k=j;while(k<n&&/\s/.test(t.charAt(k)))k++;
+        nx=t.charAt(k);
+        lower=!!nx&&nx.toLowerCase()===nx&&nx.toUpperCase()!==nx;
+        if(!lower){out.push(buf.trim());buf="";i=k;continue;}
+      }
+      i=j;continue;
+    }
+    i++;
+  }
+  if(buf.trim())out.push(buf.trim());
+  return out;
+}
+function splitLong(s,max){
+  var out=[],win,m,cut;
+  while(s.length>max){
+    win=s.slice(0,max);
+    m=Math.max(win.lastIndexOf(", "),win.lastIndexOf("; "),win.lastIndexOf(": "));
+    if(m>max*0.4)cut=m+1;else{m=win.lastIndexOf(" ");cut=m>0?m:max;}
+    out.push(s.slice(0,cut).trim());s=s.slice(cut).trim();
+  }
+  if(s)out.push(s);
+  return out;
+}
+function chunk(text,max){
+  var out=[],cur="";
+  sentences(text).forEach(function(s){
+    splitLong(s,max).forEach(function(p){
+      if(cur&&cur.length+1+p.length>max){out.push(cur);cur=p;}
+      else cur=cur?cur+" "+p:p;
+    });
+  });
+  if(cur)out.push(cur);
+  return out;
+}
+
+var BLOCK="h1,h2,h3,h4,p,li,tr";
+function isBlock(n){
+  if(n.matches(BLOCK))return true;
+  var pc=n.parentNode&&n.parentNode.classList;
+  return n.tagName==="DIV"&&!!pc&&(pc.contains("defs")||pc.contains("tri"));
+}
+function skip(n){
+  if(n.getAttribute("aria-hidden")==="true")return true;
+  var t=n.tagName.toUpperCase();
+  if(t==="BUTTON"||t==="SCRIPT"||t==="NAV"||t==="SVG")return true;
+  var c=n.classList;
+  return c.contains("kicker")||c.contains("eyebrow")||c.contains("tools")||c.contains("tts-note")||c.contains("note");
+}
+
+function widgetItems(root,sec,lang,push){
+  var w=root.getAttribute("data-w"),L=UI[lang],d=D[lang];
+  var self=function(){return root;};
+  var panel=function(){return root.querySelector(".panel")||root;};
+  if(w==="kant"){
+    push(sec,L.lab_kant+". "+L.kant_h,self);
+    d.KANT.forEach(function(s,i){
+      push(sec,(i+1)+". "+s.t+" "+L.say_kant+d.KANT_LABEL[s.a]+". "+s.f,function(){return root.querySelectorAll(".sc")[i]||root;});
+    });
+  }else if(w==="th"){
+    push(sec,L.lab_th+". "+L.th_h,self);
+    d.TH.forEach(function(t){push(sec,t.n+". "+t.c+" "+L.say_applied+t.k,panel,function(){state.th=t.id;render("th");});});
+  }else if(w==="st"){
+    d.ST.forEach(function(s,i){push(sec,L.say_stop+(i+1)+": "+s.n+". "+s.w+" "+s.p+" "+L.say_art+s.a,panel,function(){state.st=i;render("st");});});
+  }else if(w==="ty"){
+    push(sec,L.lab_ty+". "+L.ty_h,self);
+    d.TY.forEach(function(t){push(sec,t.n+". "+L.say_verdict+t.v+". "+t.t+" "+t.x,panel,function(){state.ty=t.id;render("ty");});});
+  }else if(w==="sip"){
+    push(sec,L.lab_sip+". "+L.sip_h,self);
+    d.SIP.forEach(function(s,i){push(sec,(i+1)+". "+s.n+". "+s.d+" "+L.say_taster+s.s+" "+L.say_crit+s.k+". "+s.e,panel,function(){state.sip=i;render("sip");});});
+  }else if(w==="q"){
+    var r=judge(state.q,lang),t=L.say_q;
+    r.forEach(function(x,i){t+=" "+L.heads[i]+" "+x.v+". "+x.t;});
+    push(sec,t,function(){return root.querySelector(".out")||root;});
+  }
+}
+
+function buildQueue(lang,max){
+  var q=[],L=UI[lang];
+  function push(sec,text,get,before){
+    text=clean(text);if(!text)return;
+    q.push({sec:sec,text:text,get:get,before:before||null,chunks:chunk(text,max)});
+  }
+  function walk(node,sec){
+    var kids=node.children,i,ch,dl,text;
+    for(i=0;i<kids.length;i++){
+      ch=kids[i];
+      if(skip(ch))continue;
+      dl=ch.getAttribute("data-l");
+      if(dl&&dl!==lang)continue;
+      if(ch.classList.contains("lab")&&ch.hasAttribute("data-w")){widgetItems(ch,sec,lang,push);continue;}
+      if(isBlock(ch)){
+        text=say(ch);
+        if(ch.tagName==="H4"&&ch.closest(".duel"))text=L.say_obj+" "+text;
+        else if(ch.tagName==="P"&&ch.parentNode.classList.contains("re"))text=L.say_reply+text;
+        (function(node2){push(sec,text,function(){return node2;});})(ch);
+        continue;
+      }
+      walk(ch,sec);
+    }
+  }
+  walk(document.querySelector("header.hero"),"top");
+  [].forEach.call(document.querySelectorAll("main section"),function(s){
+    if(s.hasAttribute("data-nosay"))return;
+    walk(s,s.id);
+  });
+  return q;
+}
+
+/* --- Tarayıcı motoru --- */
+var synth=("speechSynthesis" in window&&typeof window.SpeechSynthesisUtterance==="function")?window.speechSynthesis:null;
+var VP={tr:"",en:""};
+try{var _vp=JSON.parse(window.localStorage.getItem("fg-voice")||"{}");if(_vp&&typeof _vp==="object"){VP.tr=_vp.tr||"";VP.en=_vp.en||"";}}catch(e){}
+function norm(l){return String(l||"").replace("_","-").toLowerCase();}
+function voices(){try{return synth.getVoices()||[];}catch(e){return [];}}
+function pickVoice(lang){
+  var vs=voices(),pref=lang==="tr"?["tr"]:["en-gb","en-us","en"],i,j,vl,want=VP[lang];
+  if(want&&want.indexOf("ws:")===0){want=want.slice(3);for(j=0;j<vs.length;j++){if((vs[j].voiceURI||vs[j].name)===want)return vs[j];}}
+  for(i=0;i<pref.length;i++){
+    for(j=0;j<vs.length;j++){
+      vl=String(vs[j].lang||"").replace("_","-").toLowerCase();
+      if(vl.indexOf(pref[i])===0)return vs[j];
+    }
+  }
+  return null;
+}
+var WS=synth?{
+  max:170,started:false,keep:null,
+  speak:function(text,lang,rate){
+    return new Promise(function(res,rej){
+      var u=new window.SpeechSynthesisUtterance(text),v=pickVoice(lang),done=false;
+      u.lang=lang==="tr"?"tr-TR":"en-GB";
+      if(v){u.voice=v;u.lang=v.lang;}
+      u.rate=rate;
+      u.onstart=function(){WS.started=true;};
+      u.onend=function(){if(done)return;done=true;res();};
+      u.onerror=function(e){if(done)return;done=true;rej({code:(e&&e.error)||"error"});};
+      WS.keep=u;
+      synth.speak(u);
+    });
+  },
+  cancel:function(){try{synth.cancel();}catch(e){}},
+  hasVoice:function(lang){return !voices().length||!!pickVoice(lang);}
+}:null;
+
+/* --- Claude görüntüleyicisinin sesi --- */
+var CL=null;
+function wrapClaude(t){
+  return {
+    max:1500,
+    speak:function(text,lang,rate){var v=VP[lang];return t.speak(text,{language:lang,rate:rate,voice:(v&&v.indexOf("cl:")===0)?v.slice(3):"buttery"});},
+    cancel:function(){try{t.stop();}catch(e){}},
+    pause:function(){try{t.pause();return true;}catch(e){return false;}},
+    resume:function(){try{t.resume();return true;}catch(e){return false;}},
+    setRate:function(r){try{t.setRate(r);}catch(e){}}
+  };
+}
+
+var T={q:[],i:0,c:0,gen:0,on:false,playing:false,nativePaused:false,rate:1,follow:true,eng:null,lang:"tr",tm:0,hint:0,fast:0};
+
+function unmark(){[].forEach.call(document.querySelectorAll(".say-now"),function(n){n.classList.remove("say-now");});}
+function mark(it){
+  unmark();
+  var n=null;try{n=it.get();}catch(e){}
+  if(!n)return;
+  n.classList.add("say-now");
+  if(T.follow){
+    var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    try{n.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"});}catch(e2){n.scrollIntoView();}
+  }
+}
+function msg(t){var m=$("p-msg");if(!t){m.hidden=true;m.textContent="";return;}m.textContent=t;m.hidden=false;}
+function secName(sec,lang){
+  if(sec==="top")return UI[lang].top;
+  var a=document.querySelector('.toc a[href="#'+sec+'"] [data-l="'+lang+'"]');
+  return a?a.textContent:sec;
+}
+function ui(){
+  var L=UI[state.lang],p=$("player");
+  p.hidden=!T.on;
+  document.body.classList.toggle("has-player",T.on);
+  if(!T.on)return;
+  var it=T.q[T.i];
+  $("p-sec").textContent=it?secName(it.sec,T.lang):"";
+  $("p-count").textContent=(T.i+1)+" / "+T.q.length;
+  var pl=$("p-play");pl.innerHTML=T.playing?IC.pause:IC.play;pl.setAttribute("aria-label",T.playing?L.a_pause:L.a_play);
+  $("p-prev").setAttribute("aria-label",L.a_prev);$("p-next").setAttribute("aria-label",L.a_next);
+  var rt=$("p-rate");rt.textContent=String(T.rate)+"×";rt.setAttribute("aria-label",L.a_rate+": "+T.rate);
+  var fo=$("p-follow");fo.textContent=L.follow;fo.setAttribute("aria-label",L.a_follow);fo.setAttribute("aria-pressed",T.follow?"true":"false");
+  $("p-close").setAttribute("aria-label",L.a_close);
+}
+function halt(){
+  T.gen++;window.clearTimeout(T.tm);window.clearTimeout(T.hint);
+  if(T.eng)T.eng.cancel();
+}
+function speakNow(){
+  var it=T.q[T.i];
+  if(!it){ttsClose();return;}
+  if(T.c===0&&it.before){try{it.before();}catch(e){}}
+  mark(it);
+  var g=++T.gen,L=UI[T.lang],txt=it.chunks[T.c],t0=Date.now(),p;
+  try{p=T.eng.speak(txt,T.lang,T.rate);}catch(e2){p=Promise.reject(e2);}
+  window.clearTimeout(T.hint);
+  if(T.eng===WS&&!WS.started){
+    T.hint=window.setTimeout(function(){if(g===T.gen&&T.playing&&!WS.started)msg(L.msg_silent);},6000);
+  }
+  Promise.resolve(p).then(function(){
+    if(g!==T.gen)return;
+    if(T.eng===WS){
+      /* Ses çıkmadan "bitti" diyen bir ortamda kuyruğu sessizce tüketme */
+      if(Date.now()-t0<120&&txt.length>40){T.fast++;}else{T.fast=0;WS.started=true;msg("");}
+      if(T.fast>=3){T.fast=0;T.playing=false;msg(L.msg_blocked);ui();return;}
+    }
+    T.c++;
+    if(T.c>=it.chunks.length){T.c=0;T.i++;}
+    if(T.i>=T.q.length){ttsClose();return;}
+    speakNow();
+  },function(e){
+    if(g!==T.gen)return;
+    var code=String((e&&e.code)||"");
+    if(T.eng===CL&&CL&&(code==="not_granted"||code==="unavailable")){
+      CL=null;fillVoices();
+      if(WS){
+        T.eng=WS;T.q.forEach(function(x){x.chunks=chunk(x.text,WS.max);});T.c=0;
+        speakNow();return;
+      }
+    }
+    T.playing=false;T.nativePaused=false;
+    if(code==="interrupted"||code==="canceled"||code==="viewer_stopped"||code==="time_limit"){ui();return;}
+    msg(code==="rate_limited"?L.msg_wait:code==="busy"?L.msg_busy:L.msg_blocked);
+    ui();
+  });
+  ui();
+}
+function later(){
+  window.clearTimeout(T.tm);
+  T.tm=window.setTimeout(function(){if(T.on&&T.playing)speakNow();},90);
+}
+function ttsStart(sec){
+  var e=CL||WS;if(!e)return;
+  var was=T.on&&T.playing;
+  halt();
+  T.eng=e;T.lang=state.lang;T.q=buildQueue(T.lang,e.max);
+  var i=0,k;
+  if(sec){for(k=0;k<T.q.length;k++){if(T.q[k].sec===sec){i=k;break;}}}
+  T.i=i;T.c=0;T.on=true;T.playing=true;T.nativePaused=false;T.fast=0;
+  msg(e===WS&&!WS.hasVoice(T.lang)?UI[T.lang].msg_novoice:"");
+  if(was){ui();later();}else speakNow();
+}
+function ttsToggle(){
+  if(!T.on)return;
+  if(T.playing){
+    T.playing=false;
+    if(T.eng.pause&&T.eng.pause()){T.nativePaused=true;}
+    else{T.nativePaused=false;halt();}
+    ui();
+  }else{
+    T.playing=true;msg("");
+    if(T.nativePaused&&T.eng.resume&&T.eng.resume()){T.nativePaused=false;ui();}
+    else{T.nativePaused=false;speakNow();}
+  }
+}
+function ttsJump(d){
+  if(!T.on)return;
+  var n=Math.min(T.q.length-1,Math.max(0,T.i+d));
+  halt();T.nativePaused=false;T.i=n;T.c=0;
+  if(T.playing){ui();later();}
+  else{var it=T.q[T.i];if(it.before){try{it.before();}catch(e){}}mark(it);ui();}
+}
+function ttsRate(){
+  var i=RATES.indexOf(T.rate);T.rate=RATES[(i+1)%RATES.length];
+  if(T.on&&T.playing&&!T.nativePaused){
+    if(T.eng.setRate)T.eng.setRate(T.rate);
+    else{halt();later();}
+  }
+  ui();
+}
+function ttsClose(){
+  if(!T.on&&!T.playing){return;}
+  halt();T.on=false;T.playing=false;T.nativePaused=false;T.q=[];T.i=0;T.c=0;
+  unmark();msg("");ui();
+}
+function fillVoices(){
+  var lang=state.lang,L=UI[lang],e=CL||WS,opts=[],k;
+  if(e&&e===CL){["buttery","airy","glassy","rounded"].forEach(function(v){opts.push(["cl:"+v,L.cv[v]]);});}
+  else if(e===WS){
+    var vs=voices(),pre=lang==="tr"?"tr":"en",m=vs.filter(function(v){return norm(v.lang).indexOf(pre)===0;});
+    opts.push(["",L.v_auto]);
+    (m.length?m:vs).forEach(function(v){opts.push(["ws:"+(v.voiceURI||v.name),v.name+" · "+v.lang]);});
+  }
+  var cur=VP[lang]||(e===CL?"cl:buttery":""),ok=false;
+  for(k=0;k<opts.length;k++)if(opts[k][0]===cur)ok=true;
+  if(!ok)cur=opts.length?opts[0][0]:"";
+  [].forEach.call(document.querySelectorAll(".voice-sel"),function(s){
+    s.innerHTML="";
+    opts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s.appendChild(op);});
+    s.value=cur;s.setAttribute("aria-label",L.a_voice);
+  });
+  [].forEach.call(document.querySelectorAll(".voice-wrap"),function(w){w.hidden=!ttsReady||opts.length<2;});
+}
+function onVoice(ev){
+  var v=ev.target.value,lang=state.lang,e=CL||WS;
+  VP[lang]=v;
+  try{window.localStorage.setItem("fg-voice",JSON.stringify(VP));}catch(x){}
+  fillVoices();
+  if(!e)return;
+  if(T.on&&T.playing){halt();T.nativePaused=false;later();}
+  else if(!T.on){try{Promise.resolve(e.speak(UI[lang].v_sample,lang,T.rate)).catch(function(){});}catch(x2){}}
+}
+var ttsReady=false;
+function enableTTS(){
+  if(ttsReady)return;ttsReady=true;
+  $("tts-note").hidden=true;
+  $("listen-all").hidden=false;$("toc-listen").hidden=false;
+  fillVoices();
+  [].forEach.call(document.querySelectorAll("main section"),function(s){
+    if(s.hasAttribute("data-nosay"))return;
+    [].forEach.call(s.querySelectorAll(".kicker"),function(k){
+      var lang=langOf(k),b=el("button","sec-listen",IC.play+"<span>"+UI[lang].listen_sec+"</span>");
+      b.type="button";b.setAttribute("aria-label",UI[lang].a_listen_sec);
+      b.addEventListener("click",function(){ttsStart(s.id);});
+      k.appendChild(b);
+    });
+  });
+}
+function ttsUnsupported(){if(!ttsReady)$("tts-note").hidden=false;}
+
+/* ---------- Başlat ---------- */
+function start(saved){
+  var l=null;
+  if(saved&&typeof saved==="object"){
+    ["th","ty"].forEach(function(k){if(typeof saved[k]==="string")state[k]=saved[k];});
+    ["st","sip"].forEach(function(k){if(typeof saved[k]==="number")state[k]=saved[k];});
+    if(saved.kant&&typeof saved.kant==="object")state.kant=saved.kant;
+    if(saved.q&&typeof saved.q==="object")state.q=Object.assign({},Q_DEFAULT,saved.q);
+    if(saved.lang==="tr"||saved.lang==="en")l=saved.lang;
+  }
+  if(!l){try{l=window.localStorage.getItem("fg-lang");}catch(e){}}
+  if(!(state.st>=0&&state.st<D.tr.ST.length))state.st=0;
+  if(!(state.sip>=0&&state.sip<D.tr.SIP.length))state.sip=0;
+  QS.forEach(function(q){if(q.o.indexOf(state.q[q.k])<0)state.q[q.k]=Q_DEFAULT[q.k];});
+
+  ["kant","th","st","ty","sip","q"].forEach(render);
+  setLang(l==="en"?"en":"tr",true);
+
+  $("lang-tr").addEventListener("click",function(){if(state.lang!=="tr")setLang("tr");});
+  $("lang-en").addEventListener("click",function(){if(state.lang!=="en")setLang("en");});
+  $("toc-lang").addEventListener("click",function(){setLang(state.lang==="tr"?"en":"tr");});
+
+  $("listen-all").addEventListener("click",function(){ttsStart(null);});
+  $("toc-listen").addEventListener("click",function(){if(T.on)ttsToggle();else ttsStart(null);});
+  $("p-play").addEventListener("click",ttsToggle);
+  $("p-prev").addEventListener("click",function(){ttsJump(-1);});
+  $("p-next").addEventListener("click",function(){ttsJump(1);});
+  $("p-rate").addEventListener("click",ttsRate);
+  $("p-follow").addEventListener("click",function(){T.follow=!T.follow;ui();});
+  $("p-close").addEventListener("click",ttsClose);
+  $("p-prev").innerHTML=IC.prev;$("p-next").innerHTML=IC.next;$("p-close").innerHTML=IC.close;$("p-play").innerHTML=IC.play;
+
+  [].forEach.call(document.querySelectorAll(".voice-sel"),function(s){s.addEventListener("change",onVoice);});
+  if(WS){WS.cancel();enableTTS();try{synth.addEventListener("voiceschanged",fillVoices);}catch(e5){}}
+  if(window.claude&&typeof window.claude.use==="function"){
+    try{
+      window.claude.use("tts").then(function(t){
+        if(t){CL=wrapClaude(t);enableTTS();}else if(!WS)ttsUnsupported();
+      },function(){if(!WS)ttsUnsupported();});
+    }catch(e3){if(!WS)ttsUnsupported();}
+  }else if(!WS){ttsUnsupported();}
+  window.addEventListener("pagehide",function(){halt();});
+
+  window.addEventListener("scroll",function(){if(!tick){tick=true;window.requestAnimationFrame(place);}},{passive:true});
+  window.addEventListener("resize",place);
+  place();
+
+  var links=[].slice.call(document.querySelectorAll(".toc a"));
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+en.target.id?"true":"false");});
+        }
+      });
+    },{rootMargin:"-45% 0px -50% 0px"});
+    [].forEach.call(document.querySelectorAll("main section"),function(s){io.observe(s);});
+  }
+}
+
+try{
+  if(window.claude&&window.claude.hot&&window.claude.hot.snapshot){
+    window.claude.hot.snapshot(function(){return JSON.parse(JSON.stringify(state));});
+  }
+}catch(e){}
+if(window.claude&&window.claude.hot&&window.claude.hot.ready){window.claude.hot.ready(start);}
+else{start((window.claude&&window.claude.hot&&window.claude.hot.data)||{});}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suyun Payı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+    html { -webkit-text-size-adjust: 100%; }
+    :root {
+      color-scheme: light;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    body { margin: 0; font: 14px system-ui, -apple-system, "Segoe UI", sans-serif; }
+    img { max-width: 100%; }
+    [hidden] { display: none !important; }
+
+  /* Layout: tek sütun — renk kodlu öncelik merdiveni üstte, her bölüm kendi hue'suyla bantlı */
+  :root {
+    --paper: #F4F6F7;
+    --surface: #FFFFFF;
+    --sunken: #EAEEF0;
+    --ink: #13181C;
+    --muted: #59646C;
+    --line: #D7DDE1;
+
+    --h-ember: #B8431F;   /* belirleyici */
+    --h-amber: #9A6708;   /* yüksek */
+    --h-teal:  #0E6B82;   /* orta / su */
+    --h-blue:  #35539E;   /* ince ayar */
+    --h-green: #35704A;   /* onaylı */
+    --h-plum:  #7A3A74;   /* kavurma */
+
+    --w-ember: #FAE7E0;
+    --w-amber: #F8EEDA;
+    --w-teal:  #DFEEF2;
+    --w-blue:  #E4E9F6;
+    --w-green: #E0EFE5;
+    --w-plum:  #F3E6F2;
+
+    --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --body: "Newsreader", Georgia, "Times New Roman", serif;
+    --data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0D1114; --surface: #151A1E; --sunken: #1C2328;
+      --ink: #E7ECEF; --muted: #96A1A9; --line: #273036;
+      --h-ember: #F08A66; --h-amber: #E0AA55; --h-teal: #4FBDD6;
+      --h-blue: #8CA4E8; --h-green: #74C08A; --h-plum: #D295CC;
+      --w-ember: #36201A; --w-amber: #332816; --w-teal: #14303A;
+      --w-blue: #1D2440; --w-green: #19301F; --w-plum: #301C2E;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0D1114; --surface: #151A1E; --sunken: #1C2328;
+    --ink: #E7ECEF; --muted: #96A1A9; --line: #273036;
+    --h-ember: #F08A66; --h-amber: #E0AA55; --h-teal: #4FBDD6;
+    --h-blue: #8CA4E8; --h-green: #74C08A; --h-plum: #D295CC;
+    --w-ember: #36201A; --w-amber: #332816; --w-teal: #14303A;
+    --w-blue: #1D2440; --w-green: #19301F; --w-plum: #301C2E;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 42rem; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 2.5rem 4rem;
+    display: flex; flex-direction: column; gap: 3rem;
+  }
+
+  h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15; }
+  h1 { font-size: clamp(2.2rem, 9vw, 3.3rem); font-weight: 700; letter-spacing: -0.025em; }
+  h2 { font-size: 1.45rem; font-weight: 600; letter-spacing: -0.01em; }
+  h3 { font-size: 0.98rem; font-weight: 600; }
+  p { margin: 0; }
+
+  .eyebrow {
+    font-family: var(--data); font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--hue, var(--h-teal));
+  }
+  .lede { font-size: 1.1rem; color: var(--muted); max-width: 33rem; }
+
+  header { display: flex; flex-direction: column; gap: 0.9rem; }
+  .rule {
+    height: 4px; border-radius: 2px;
+    background: linear-gradient(90deg, var(--h-ember), var(--h-amber) 38%, var(--h-teal) 72%, var(--h-blue));
+  }
+  .meta {
+    font-family: var(--data); font-size: 0.72rem; color: var(--muted);
+    display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem;
+  }
+
+  section { display: flex; flex-direction: column; gap: 1.1rem; }
+  .sec-head { display: flex; flex-direction: column; gap: 0.35rem; }
+
+  /* --- öncelik merdiveni --- */
+  .ladder { display: flex; flex-direction: column; gap: 0.5rem; }
+  .rung {
+    --hue: var(--h-teal); --wash: var(--w-teal);
+    display: grid; grid-template-columns: 2.4rem 1fr; gap: 0 0.85rem;
+    background: var(--surface); border: 1px solid var(--line);
+    border-left: 4px solid var(--hue); border-radius: 6px;
+    padding: 0.85rem 0.95rem; align-items: start;
+  }
+  .rung.e { --hue: var(--h-ember); --wash: var(--w-ember); }
+  .rung.a { --hue: var(--h-amber); --wash: var(--w-amber); }
+  .rung.t { --hue: var(--h-teal);  --wash: var(--w-teal); }
+  .rung.b { --hue: var(--h-blue);  --wash: var(--w-blue); }
+  .rung.is-water { background: var(--wash); }
+
+  .rung-n {
+    font-family: var(--display); font-size: 1.5rem; font-weight: 700;
+    color: var(--hue); line-height: 1; padding-top: 0.15rem; font-variant-numeric: tabular-nums;
+  }
+  .rung-main { display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
+  .rung-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.6rem; }
+  .rung-title { font-family: var(--display); font-weight: 600; font-size: 1.02rem; line-height: 1.3; }
+  .band {
+    font-family: var(--data); font-size: 0.62rem; letter-spacing: 0.1em;
+    text-transform: uppercase; font-weight: 600; color: var(--hue);
+    background: var(--wash); padding: 0.15rem 0.4rem; border-radius: 3px;
+  }
+  .bar { height: 6px; border-radius: 3px; background: var(--sunken); overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--hue); border-radius: 3px; }
+  .rung-note { font-size: 0.93rem; color: var(--muted); line-height: 1.5; }
+
+  .rung-detail {
+    background: var(--sunken); border-radius: 5px; padding: 0.75rem 0.85rem;
+    display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.2rem;
+  }
+  .rd-head {
+    font-family: var(--data); font-size: 0.62rem; letter-spacing: 0.1em;
+    text-transform: uppercase; font-weight: 600; color: var(--hue);
+  }
+  .rd-note { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+  .rd-note b { color: var(--ink); }
+
+  .films { display: flex; flex-direction: column; gap: 0.55rem; }
+  .film {
+    display: flex; flex-direction: column; gap: 0.2rem;
+    padding-bottom: 0.55rem; border-bottom: 1px solid var(--line);
+  }
+  .film:last-child { border-bottom: 0; padding-bottom: 0; }
+  .ftop { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.5rem; }
+  .fname { font-family: var(--display); font-weight: 600; font-size: 0.92rem; }
+  .fflow {
+    font-family: var(--data); font-size: 0.58rem; letter-spacing: 0.08em;
+    text-transform: uppercase; font-weight: 600; padding: 0.12rem 0.35rem; border-radius: 3px;
+  }
+  .f-fast { color: var(--h-green); background: var(--w-green); }
+  .f-mid  { color: var(--h-amber); background: var(--w-amber); }
+  .f-slow { color: var(--h-blue);  background: var(--w-blue); }
+  .fdesc { font-size: 0.87rem; color: var(--muted); line-height: 1.45; }
+
+  /* --- kartlar --- */
+  .card {
+    --hue: var(--h-teal); --wash: var(--w-teal);
+    background: var(--surface); border: 1px solid var(--line);
+    border-top: 3px solid var(--hue); border-radius: 6px;
+    padding: 1.05rem; display: flex; flex-direction: column; gap: 0.55rem;
+  }
+  .card.washed { background: var(--wash); }
+  .card.e { --hue: var(--h-ember); --wash: var(--w-ember); }
+  .card.a { --hue: var(--h-amber); --wash: var(--w-amber); }
+  .card.g { --hue: var(--h-green); --wash: var(--w-green); }
+  .card.p { --hue: var(--h-plum);  --wash: var(--w-plum); }
+  .card.b { --hue: var(--h-blue);  --wash: var(--w-blue); }
+  .card p, .card li { font-size: 0.95rem; }
+  .tag {
+    font-family: var(--data); font-size: 0.63rem; letter-spacing: 0.1em;
+    text-transform: uppercase; font-weight: 600; color: var(--hue);
+  }
+
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.9rem; }
+  .grid2 > * { min-width: 0; }
+
+  .targets { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .pill {
+    font-family: var(--data); font-size: 0.78rem; font-weight: 600;
+    color: var(--h-teal); background: var(--w-teal);
+    border-radius: 4px; padding: 0.3rem 0.6rem; font-variant-numeric: tabular-nums;
+  }
+  .pill span { color: var(--muted); font-weight: 400; }
+
+  /* --- mit listesi --- */
+  .myths { display: flex; flex-direction: column; gap: 0.6rem; }
+  .myth {
+    --hue: var(--h-ember); --wash: var(--w-ember);
+    display: flex; flex-direction: column; gap: 0.3rem;
+    background: var(--surface); border: 1px solid var(--line);
+    border-left: 4px solid var(--hue); border-radius: 6px; padding: 0.8rem 0.95rem;
+  }
+  .myth.part { --hue: var(--h-amber); --wash: var(--w-amber); }
+  .myth.yes  { --hue: var(--h-green); --wash: var(--w-green); }
+  .chip {
+    font-family: var(--data); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 600; align-self: flex-start; padding: 0.15rem 0.4rem; border-radius: 3px;
+    color: var(--hue); background: var(--wash);
+  }
+  .myth-t { font-family: var(--display); font-weight: 600; font-size: 0.97rem; line-height: 1.35; }
+  .myth-b { font-size: 0.92rem; color: var(--muted); }
+
+  /* --- duyusal eksen --- */
+  .axis { display: flex; flex-direction: column; gap: 0.45rem; }
+  .axis-label { font-family: var(--data); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+  .axis-track { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 3px; }
+  .axis-track > div {
+    padding: 0.55rem 0.5rem; border-radius: 4px; text-align: center;
+    font-family: var(--data); font-size: 0.72rem; line-height: 1.35;
+  }
+  .axis-track b { display: block; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.2rem; }
+  .z-low { background: var(--w-blue); color: var(--h-blue); }
+  .z-mid { background: var(--w-green); color: var(--h-green); font-weight: 600; }
+  .z-hi  { background: var(--w-amber); color: var(--h-amber); }
+  .axis-foot { font-size: 0.9rem; color: var(--muted); }
+
+  .scroller { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-family: var(--data); font-size: 0.82rem; }
+  th, td { padding: 0.55rem 0.7rem; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line); }
+  thead th {
+    font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted); font-weight: 600; background: var(--sunken);
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  .rowkey { font-weight: 600; color: var(--h-plum); }
+
+  .verdict {
+    font-family: var(--display); font-size: 1.05rem; font-weight: 500; line-height: 1.45;
+    background: var(--w-plum); border-radius: 6px; padding: 0.9rem 1rem;
+  }
+  .verdict b { color: var(--h-plum); }
+
+  .navlinks { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .navlink {
+    font-family: var(--data); font-size: 0.75rem; font-weight: 600;
+    color: var(--h-plum); background: var(--w-plum);
+    border-radius: 4px; padding: 0.4rem 0.7rem; text-decoration: none;
+  }
+  .navlink:hover { text-decoration: underline; }
+  .navlink:focus-visible { outline: 2px solid var(--h-plum); outline-offset: 2px; }
+
+  footer { border-top: 1px solid var(--line); padding-top: 1.1rem; font-size: 0.88rem; color: var(--muted); display: flex; flex-direction: column; gap: 0.8rem; }
+  @media (prefers-reduced-motion: no-preference) { .bar i { transition: width .4s ease; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="rule"></div>
+    <p class="eyebrow">Demleme kayıt defteri</p>
+    <h1>Suyun Payı</h1>
+    <p class="lede">Fincanı neyin belirlediğinin sırası, ve su o sırada gerçekte nerede duruyor.</p>
+    <div class="meta">
+      <span>29 Ekim 2026</span>
+      <span>Açık kavrum · filtre</span>
+      <span>Hedef: SCA bandı</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow" style="--hue:var(--h-ember)">01 — Önem sırası</p>
+      <h2>Fincanı ne belirliyor</h2>
+      <p class="lede">Kadranlar etki büyüklüğüne göre sıralı. Üsttekiler telafi edilemez; alttakiler ancak üsttekiler oturduktan sonra fark yaratır.</p>
+    </div>
+
+    <div class="ladder">
+      <div class="rung e">
+        <div class="rung-n">1</div>
+        <div class="rung-main">
+          <div class="rung-top"><span class="rung-title">Yeşil kahve kalitesi ve tazeliği</span><span class="band">Belirleyici</span></div>
+          <div class="bar"><i style="width:100%"></i></div>
+          <p class="rung-note">Fincandaki tavan burada kurulur. Hiçbir kavurma veya demleme bu tavanı yükseltmez.</p>
+        </div>
+      </div>
+
+      <div class="rung e">
+        <div class="rung-n">2</div>
+        <div class="rung-main">
+          <div class="rung-top"><span class="rung-title">Kavurma profili</span><span class="band">Belirleyici</span></div>
+          <div class="bar"><i style="width:92%"></i></div>
+          <p class="rung-note">Aromatik envanter Maillard fazında yazılır. Demleme onu yaratmaz, sadece alır ya da kaybeder.</p>
+        </div>
+      </div>
+
+      <div class="rung a">
+        <div class="rung-n">3</div>
+        <div class="rung-main">
+          <div class="rung-top"><span class="rung-title">Öğütüm: boyut, anı, homojenlik</span><span class="band">Yüksek</span></div>
+          <div class="bar"><i style="width:74%"></i></div>
+          <p class="rung-note">Öğütülmüş kahve aromatiklerini dakikalar içinde kaybeder. İnce toz ise acılıkla aromayı örter.</p>
+
+          <div class="rung-detail">
+            <p class="rd-head">Boyut — en güçlü ekstraksiyon kolu</p>
+            <p class="rd-note">İnceltmek aynı anda iki şey yapar: temas yüzeyini büyütür <b>ve</b> akışı yavaşlatır. Bu yüzden tek bir kademe, suda yapabileceğin her ayardan daha çok fark eder.</p>
+            <div class="axis">
+              <div class="axis-track">
+                <div class="z-low"><b>Kaba</b>Ekşi, ince, boş. Su yataktan kaçar, temas yetersiz.</div>
+                <div class="z-mid"><b>Hedef</b>V60'ta kabaca 600–800 µm. Döküş 2:30–3:30 arasında biter.</div>
+                <div class="z-hi"><b>İnce</b>Acı ve buruk. Yatak tıkanır, süre kontrolden çıkar.</div>
+              </div>
+            </div>
+            <p class="rd-note"><b>Homojenlik ayrı bir mesele.</b> Her değirmen bir miktar toz üretir; toz hızla aşırı-çözünür ve acılıkla aromayı örter. 200 µm elekten geçirip tozu ayırır, sonra bir kademe iri öğütüp daha uzun demlersen berraklık belirgin şekilde artar.</p>
+            <p class="rd-note"><b>Tek seferde tek kademe.</b> İki değişkeni birden oynatırsan hangisinin ne yaptığını öğrenemezsin — su için de geçerli olan kural.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rung a">
+        <div class="rung-n">4</div>
+        <div class="rung-main">
+          <div class="rung-top"><span class="rung-title">Oran, sıcaklık, döküş tekniği</span><span class="band">Yüksek</span></div>
+          <div class="bar"><i style="width:68%"></i></div>
+          <p class="rung-note">"Çözünmüyor" şikâyetinin karşılığı burada; suda değil.</p>
+        </div>
+      </div>
+
+      <div class="rung t">
+        <div class="rung-n">5</div>
+        <div class="rung-main">
+          <div class="rung-top"><span class="rung-title">Servis sıcaklığı</span><span class="band">Orta</span></div>
+          <div class="bar"><i style="width:48%"></i></div>
+          <p class="rung-note">Aromanın çoğu retronazal algıdır ve 55–65 °C'de en zengindir. Fincanı ilk dakikada değerlendirme.</p>
+        </div>
+      </div>
+
+      <div class="rung t">
+        <div class="rung-n">6</div>
+        <div class="rung-main">
+          <div class="rung-top"><span class="rung-title">Filtre ortamı ve kağıt cinsi</span><span class="band">Orta</span></div>
+          <div class="bar"><i style="width:36%"></i></div>
+          <p class="rung-note">Kağıt, yağda çözünen aromatiklerin bir kısmını tutar. Metal veya gözenekli kağıt daha çok geçirir — berraklık pahasına.</p>
+
+          <div class="rung-detail">
+            <p class="rd-head">Kağıt aslında bir akış ayarı</p>
+            <p class="rd-note">Kağıdın işi sadece süzmek değil, <b>akış hızını belirlemek</b>. Hızlı bir kağıt, toplam süreyi uzatmadan daha ince öğütmene izin verir — yani 3. maddeyi açar. Bu yüzden kağıt ile öğütüm tek bir karardır, ayrı ayrı seçilmez.</p>
+
+            <div class="films">
+              <div class="film">
+                <div class="ftop"><span class="fname">Cafec Abaca</span><span class="fflow f-fast">Hızlı</span></div>
+                <p class="fdesc">Abaca (Manila keneviri) lifinden. İnce ama dayanıklı gözenek yapısı tıkanmaya direnir, bu yüzden normalden bir kademe ince öğütebilirsin. Kağıt tadı düşük.</p>
+              </div>
+              <div class="film">
+                <div class="ftop"><span class="fname">Cafec kavrum serisi</span><span class="fflow f-fast">Hızlı–orta</span></div>
+                <p class="fdesc">Açık / orta / koyu kavrum için ayrılmış üçlü. Mantık şu: açık kavrum daha ince öğütüm ister, o da akışı yavaşlatır — bu yüzden açık kavrum kağıdı daha gözenekli dokunmuş. Üçünü aynı kahveyle karşılaştırmadan hangisinin sana uyduğu belli olmaz.</p>
+              </div>
+              <div class="film">
+                <div class="ftop"><span class="fname">Sibarist FAST</span><span class="fflow f-fast">Çok hızlı</span></div>
+                <p class="fdesc">Yarışma kökenli, dokuma benzeri gözenekli yapı. Çok ince öğütümde bile tıkanmaz, ekstraksiyon tavanını yükseltir. Berraklık yüksek, gövde hafif. Pahalı ve tek kullanımlık — her gün değil, iyi lotlarda.</p>
+              </div>
+              <div class="film">
+                <div class="ftop"><span class="fname">Hario V60</span><span class="fflow f-mid">Orta</span></div>
+                <p class="fdesc">Referans nokta; çoğu reçete buna göre yazılmış. Japonya basımı ile diğer basımlar arasında akış farkı var, aynı reçeteyi verdiklerini varsayma. Beyaz kağıtta kağıt tadı pratikte yok; o şöhret ağartılmamış kahverengi kağıttan kalma.</p>
+              </div>
+              <div class="film">
+                <div class="ftop"><span class="fname">Kalita Wave</span><span class="fflow f-slow">Orta–yavaş</span></div>
+                <p class="fdesc">Düz taban ve dalgalı duvar sayesinde yatak düz oturur. Kalın kağıt. Tekrarlanabilirliği yüksek: döküş tekniğindeki küçük hataları yutar. Karşılığında kalın kağıt ve yavaş akış çok ince öğütüme izin vermiyor, yani ulaşabileceğin en yüksek ekstraksiyon Abaca veya Sibarist'e göre sınırlı kalıyor.</p>
+              </div>
+              <div class="film">
+                <div class="ftop"><span class="fname">Chemex</span><span class="fflow f-slow">Çok yavaş</span></div>
+                <p class="fdesc">En kalın kağıt. Yağların çoğunu ve tozu tutar: maksimum berraklık, en hafif gövde. Aromatiklerin yağda çözünen kısmından da feragat edersin.</p>
+              </div>
+              <div class="film">
+                <div class="ftop"><span class="fname">Metal (Able Kone vb.)</span><span class="fflow f-fast">Hızlı</span></div>
+                <p class="fdesc">Yağı da tozu da geçirir. Gövde ağır, ağız hissi dolu, berraklık düşük. Aromatik transfer en yüksek seçenek — ama tozla gelen burukluğu da alırsın.</p>
+              </div>
+              <div class="film">
+                <div class="ftop"><span class="fname">Bez (nel)</span><span class="fflow f-mid">Orta</span></div>
+                <p class="fdesc">Tek ortam: yağı geçirip tozu tutuyor. İpeksi gövde ile berraklığı aynı anda verir. Bakımı zahmetli — kuruyunca kokar, buzdolabında suda saklanır.</p>
+              </div>
+            </div>
+
+            <p class="rd-note"><b>Durulama.</b> Demlemeden önce sıcak suyla geçir. Asıl kazanç dripper'ı ısıtmak; kağıt tadı ancak Chemex gibi kalın ve ağartılmamış kağıtlarda gerçekten sorun.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rung b is-water">
+        <div class="rung-n">7</div>
+        <div class="rung-main">
+          <div class="rung-top"><span class="rung-title">Su kimyası — GH ve KH</span><span class="band">İnce ayar</span></div>
+          <div class="bar"><i style="width:24%"></i></div>
+          <p class="rung-note">Doku ve asidite dengesi kadranı. İyi demlemeyi mükemmele taşır, kötüyü kurtarmaz. Bir kez kur, sabitle, unut.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow" style="--hue:var(--h-blue)">02 — Su</p>
+      <h2>GH ve KH, kısaca</h2>
+    </div>
+
+    <div class="grid2">
+      <div class="card b washed">
+        <span class="tag">GH · Gesamthärte</span>
+        <h3>Toplam sertlik</h3>
+        <p>Sudaki Ca²⁺ ve Mg²⁺ toplamı — katyonları sayar. Bir miktar ölçüsüdür. Kahvede <b>doku ve denge</b> kadranı: düşükse fincan ince ve boş, yüksekse tebeşirimsi.</p>
+      </div>
+      <div class="card b washed">
+        <span class="tag">KH · Karbonathärte</span>
+        <h3>Alkalinite</h3>
+        <p>Suyun aside direnme kapasitesi — anyonları sayar. Adında "sertlik" geçmesi tarihsel bir kazadır. Kahvede <b>asidite algısı</b> kadranı ve ekstraksiyon kimyasının asıl sürücüsü.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag">Hedef bant</span>
+      <div class="targets">
+        <div class="pill">GH <span>60–76</span></div>
+        <div class="pill">KH <span>35–40</span></div>
+        <div class="pill">Na <span>&lt;10 mg/L</span></div>
+        <div class="pill">pH <span>6.5–7.5</span></div>
+      </div>
+      <p>İkisi bağımsız kadranlardır: sıfırdan kurduğun için ayrı ayarlayabilirsin. Alkalinitesi tamamen bikarbonat olan sularda KH'ı 45'in üstüne çıkarma — aynı sayı fincanda daha sert bastırır.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="eyebrow" style="--hue:var(--h-green)">03 — Duyusal karşılık</p>
+      <h2>Fincanda ne hissettirir</h2>
+      <p class="lede">İki kadranın ağızdaki karşılığı farklı: GH dokuyu, KH asiditenin nasıl duyulduğunu belirler.</p>
+    </div>
+
+    <div class="card g">
+      <span class="tag">GH · doku ekseni</span>
+      <div class="axis">
+        <div class="axis-track">
+          <div class="z-low"><b>Az · &lt;40</b>İnce, sulu, silik. Bitiş kısa, notalar tutunmaz.</div>
+          <div class="z-mid"><b>Hedef · 60–76</b>Dolgun ve kremsi. Meyve "sulu" algılanır.</div>
+          <div class="z-hi"><b>Çok · &gt;100</b>Tebeşirimsi, ağır. Dilde kuru mineral kaplaması.</div>
+        </div>
+      </div>
+      <p class="axis-foot"><b>Kalsiyum ağırlıklı</b> su gövde ve yuvarlak ağız kaplaması verir; <b>magnezyum ağırlıklı</b> su daha hafif bir doku ama daha canlı bir aroma algısı. Aynı GH sayısı, iki farklı ağız hissi.</p>
+    </div>
+
+    <div class="card g">
+      <span class="tag">KH · asidite ekseni</span>
+      <div class="axis">
+        <div class="axis-track">
+          <div class="z-low"><b>Az · &lt;25</b>Keskin, sivri, batıcı. Bazen rahatsız edici parlaklık.</div>
+          <div class="z-mid"><b>Hedef · 35–40</b>Canlı ama taşınabilir asidite.</div>
+          <div class="z-hi"><b>Çok · &gt;60</b>Yuvarlak ama düz. Kartonumsu, tatlılık da bulanır.</div>
+        </div>
+      </div>
+      <p class="axis-foot">KH asidi yok etmez, <b>bastırır</b>. Fazlası sadece ekşiliği değil, onunla birlikte okunan meyveyi ve tatlılığı da siler.</p>
+    </div>
+
+    <div class="card g washed">
+      <span class="tag">Aroma ile asit</span>
+      <h3>Kimyada ayrı, algıda birleşik</h3>
+      <p>Kahvedeki asitlerin çoğu — sitrik, malik, kinik, klorojenik — <b>uçucu değildir</b>: koklanmaz, tadılır. Aromayı kuran bileşikler ise uçucu ve yüksüzdür. Yani ikisi farklı duyu kanallarından gelir.</p>
+      <p>Ama fincanda ayrı okunmazlar. Üç yerden birleşiyorlar:</p>
+      <ul style="margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:0.35rem;font-size:0.95rem">
+        <li><b>Çapraz-modal füzyon.</b> Meyve aroması ile asidite birbirini güçlendirir. Asidi bastırırsan aromatikler yerinde dursa bile meyve sönük okunur.</li>
+        <li><b>Birkaç asit zaten aromadır.</b> Asetik (sirke), bütirik ve izovalerik (fermente, peynirimsi) hem tat hem koku. Doğal işlenmiş lotlarda belirgin.</li>
+        <li><b>pH uçuculuğu değiştirir.</b> Bazı bileşikler düşük pH'ta daha kolay buharlaşır, yani burna daha çok ulaşır.</li>
+      </ul>
+      <p><b>Pratik sonuç:</b> "aroma az" dediğinde iki ayrı sebep olabilir — gerçek aromatik eksikliği (kavurma veya tazelik), ya da asidin fazla tamponlanması. Önce KH'ı 5 ppm düşür; fark varsa sorun aromada değildi.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="navlinks">
+      <a class="navlink" href="kavurma-ve-mitler.html">Kavurma ve Mitler &rarr;</a>
+    </div>
+    <p>29 Ekim 2026 tarihli çalışma notlarından derlendi.</p>
+  </footer>
+
+</div>
+
+</body>
+</html>

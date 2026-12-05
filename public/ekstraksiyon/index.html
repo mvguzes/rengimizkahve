@@ -1,0 +1,1363 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Kahvenin ne kadarı fincana girer? Filtre ve espresso için SCA referansları, TDS ve EY hesaplayıcı, demleme kontrol grafiği ve espresso sepetleri. Türkçe ve İngilizce.">
+<meta property="og:title" content="Kahvede Çözünme">
+<meta property="og:description" content="Kahvenin ne kadarı fincana girer? Filtre ve espresso için SCA referansları, TDS ve EY hesaplayıcı, demleme kontrol grafiği ve espresso sepetleri. Türkçe ve İngilizce.">
+<meta property="og:type" content="article">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Kahvede Çözünme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: one reading column (~68ch) on a brushed-steel ground; the instruments (yield bar, calculator, control chart, basket sections) sit on raised surfaces up to 1072px. Display type is expanded Archivo like a machine nameplate; readouts are mono like a refractometer screen. */
+:root{
+  --bg:#EDEFED;
+  --surface:#F9FAF9;
+  --ink:#191613;
+  --ink-2:#4B4743;
+  --muted:#6F6A63;
+  --line:#D9DCD8;
+  --line-2:#BFC3BE;
+  --accent:#A85607;
+  --accent-wash:rgba(168,86,7,.10);
+  --s-blue:#2a78d6;
+  --s-aqua:#1baf7a;
+  --s-cup:#A85607;
+  --ramp-2:#D9A066;
+  --ramp-rest:#A9AEA8;
+  --band:rgba(111,106,99,.14);
+  --puck:#C9A57F;
+  --readout-bg:#1D201E;
+  --readout-fg:#E6EDE3;
+  --readout-dim:#9AA597;
+  --font-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111312; --surface:#1A1D1C; --ink:#ECEAE6; --ink-2:#C2BFB8; --muted:#8F8A83;
+    --line:#2B2F2D; --line-2:#3A3F3D; --accent:#C9772A; --accent-wash:rgba(201,119,42,.14);
+    --s-blue:#3987e5; --s-aqua:#1fa679; --s-cup:#C9772A; --ramp-2:#8A5A2B; --ramp-rest:#4A4F4C;
+    --band:rgba(143,138,131,.14); --puck:#5E4329; --readout-bg:#0A0C0B; --readout-fg:#E6EDE3; --readout-dim:#8A9587;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111312; --surface:#1A1D1C; --ink:#ECEAE6; --ink-2:#C2BFB8; --muted:#8F8A83;
+  --line:#2B2F2D; --line-2:#3A3F3D; --accent:#C9772A; --accent-wash:rgba(201,119,42,.14);
+  --s-blue:#3987e5; --s-aqua:#1fa679; --s-cup:#C9772A; --ramp-2:#8A5A2B; --ramp-rest:#4A4F4C;
+  --band:rgba(143,138,131,.14); --puck:#5E4329; --readout-bg:#0A0C0B; --readout-fg:#E6EDE3; --readout-dim:#8A9587;
+  color-scheme:dark;
+}
+
+:root:not([data-lang="en"]) .en{display:none!important}
+:root[data-lang="en"] .tr{display:none!important}
+
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1072px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent);text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+section,[id^="s"]{scroll-margin-top:72px}
+
+/* top bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.mark{display:flex;align-items:center;gap:10px;min-width:0;font-family:var(--font-display);font-stretch:118%;font-weight:760;font-size:.98rem;letter-spacing:.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mark svg{flex:none;color:var(--ink)}
+.lang{display:inline-flex;flex:none;border:1px solid var(--line-2);border-radius:999px;padding:2px}
+.lang button{font:600 .76rem/1 var(--font-mono);letter-spacing:.08em;padding:8px 12px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{padding-block:clamp(28px,6vw,72px) clamp(24px,4vw,44px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(22px,4vw,52px);align-items:end}
+@media (max-width:880px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.eyebrow{font:500 .78rem/1.3 var(--font-mono);letter-spacing:.04em;color:var(--muted);margin:0 0 14px}
+h1{font-family:var(--font-display);font-stretch:116%;font-weight:820;font-size:clamp(2.15rem,6.2vw,4.1rem);line-height:1.02;letter-spacing:-.012em;margin:0 0 20px;text-wrap:balance}
+.lede{font-size:clamp(1.05rem,2.1vw,1.22rem);line-height:1.58;color:var(--ink-2);margin:0;max-width:58ch}
+
+.instrument{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:clamp(14px,2.6vw,22px)}
+.mass-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.mass-head label{font-weight:600}
+.mass-head .sub{display:block;font:400 .78rem/1.3 var(--font-mono);color:var(--muted);margin-top:2px}
+.mass-out{font:600 1.7rem/1 var(--font-mono);color:var(--ink)}
+.range{width:100%;margin:14px 0 4px;accent-color:var(--accent);height:28px}
+.mass-track{position:relative;padding-top:30px;margin-top:2px}
+.bracket{position:absolute;top:0;height:30px;left:18%;width:4%}
+.bracket::before{content:"";position:absolute;left:0;right:0;top:19px;height:9px;border:1.5px solid var(--ink-2);border-bottom:0;border-radius:2px 2px 0 0}
+.bracket span{position:absolute;top:0;left:50%;transform:translateX(-50%);white-space:nowrap;font:500 .72rem/1.2 var(--font-mono);color:var(--ink-2)}
+.mass-bar{display:grid;column-gap:2px;height:30px}
+.mass-bar .seg{display:block;min-width:0}
+.mass-bar .seg:first-child{border-radius:4px 0 0 4px}
+.mass-bar .seg:last-child{border-radius:0 4px 4px 0}
+.seg-cup{background:var(--s-cup)}
+.seg-left{background:var(--ramp-2)}
+.seg-rest{background:var(--ramp-rest)}
+.mass-scale{position:relative;height:18px;margin-top:6px;font:400 .72rem/1 var(--font-mono);color:var(--muted)}
+.mass-scale>span{position:absolute;top:3px;white-space:nowrap}
+.mass-scale .s0{left:0}
+.mass-scale .s30{left:30%;transform:translateX(-50%)}
+.mass-scale .s100{right:0}
+.mass-legend{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.mass-legend li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.95rem}
+.sw{width:12px;height:12px;border-radius:3px;display:block}
+.sw-cup{background:var(--s-cup)}
+.sw-left{background:var(--ramp-2)}
+.sw-rest{background:var(--ramp-rest)}
+.mass-legend .v{font:500 .9rem var(--font-mono);font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.fig-note{font-size:.84rem;line-height:1.5;color:var(--muted);margin:12px 0 0}
+.warn-note{font-size:.86rem;line-height:1.45;color:var(--ink);background:var(--accent-wash);border-radius:6px;padding:8px 10px;margin:12px 0 0}
+@media (prefers-reduced-motion: no-preference){.mass-bar{transition:grid-template-columns .18s ease}}
+
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(24px,4vw,40px);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line)}
+.spec{padding:16px 16px 16px 0;min-width:0}
+.spec + .spec{border-left:1px solid var(--line);padding-left:16px}
+.spec-num{display:block;font-family:var(--font-display);font-stretch:112%;font-weight:760;font-size:clamp(1.4rem,3.1vw,2rem);line-height:1.05;letter-spacing:-.01em}
+.spec-cap{display:block;margin-top:6px;font-size:.84rem;line-height:1.4;color:var(--ink-2)}
+@media (max-width:680px){
+  .specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spec:nth-child(3){border-left:0;padding-left:0}
+  .spec:nth-child(n+3){border-top:1px solid var(--line)}
+}
+
+/* sections */
+.block{padding-block:clamp(40px,7vw,80px);border-top:1px solid var(--line)}
+.prose{max-width:68ch}
+.prose p{font-size:1.0625rem;margin:0 0 14px}
+h2{font-family:var(--font-display);font-stretch:112%;font-weight:780;font-size:clamp(1.6rem,3.9vw,2.4rem);line-height:1.08;letter-spacing:-.008em;margin:0 0 18px;text-wrap:balance}
+h3{font-weight:600;font-size:1.14rem;line-height:1.3;margin:30px 0 10px;text-wrap:balance}
+.c{font:500 .64em/0 var(--font-mono);vertical-align:super;white-space:nowrap;margin-left:1px}
+.c a{color:var(--muted);text-decoration:none;padding:0 1px}
+.c a:hover,.c a:focus-visible{color:var(--accent)}
+.small{font-size:.9rem;color:var(--ink-2)}
+
+.eq{margin:24px 0 12px;font:500 clamp(1.05rem,2.6vw,1.4rem)/1.35 var(--font-mono);background:var(--readout-bg);color:var(--readout-fg);border-radius:8px;padding:14px 18px;overflow-x:auto;white-space:nowrap;max-width:68ch}
+.eq .dim{color:var(--readout-dim)}
+.examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px;max-width:68ch}
+.example{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}
+.example .k{display:block;font:600 .72rem/1.2 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.example p{margin:0 0 8px;font-size:.95rem}
+.example .r{font:500 .92rem/1.4 var(--font-mono);color:var(--ink);overflow-wrap:anywhere;margin:0}
+@media (max-width:640px){.examples{grid-template-columns:minmax(0,1fr)}}
+
+.seq{list-style:none;padding:0;margin:14px 0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;max-width:68ch}
+.seq li{position:relative;border-top:2px solid var(--line-2);padding-top:10px;min-width:0}
+.seq li:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:-14px;font:500 1rem var(--font-mono);color:var(--muted)}
+.seq .k{display:block;font:600 .72rem/1.2 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.seq .t{display:block;font-weight:600;margin-top:4px;line-height:1.35}
+.seq .d{display:block;font-size:.92rem;color:var(--ink-2);margin-top:2px}
+@media (max-width:640px){.seq{grid-template-columns:minmax(0,1fr);gap:16px}.seq li:not(:last-child)::after{content:none}}
+
+.pull{margin:28px 0 4px;padding-block:18px;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);font-family:var(--font-display);font-stretch:106%;font-weight:620;font-size:clamp(1.15rem,2.5vw,1.45rem);line-height:1.38;max-width:52ch;text-wrap:pretty}
+
+/* comparison table */
+.tbl{margin:22px 0 16px}
+.cmp{width:100%;border-collapse:collapse;font-size:.95rem}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+.cmp thead th{font:600 .74rem/1.2 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line-2);padding-bottom:10px}
+.cmp tbody th{font-weight:600;width:19%;padding-right:18px}
+.cmp td{width:40.5%}
+.cmp .lbl{display:none}
+.cmp tr.span td{color:var(--ink-2)}
+@media (max-width:720px){
+  .cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .cmp,.cmp tbody{display:block}
+  .cmp tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px;row-gap:4px;padding-block:12px;border-bottom:1px solid var(--line)}
+  .cmp th,.cmp td{display:block;border:0;padding:0;width:auto}
+  .cmp tbody th{grid-column:1/-1;margin-bottom:4px;width:auto}
+  .cmp td[colspan]{grid-column:1/-1}
+  .cmp .lbl{display:block;font:600 .68rem/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+
+/* calculator + chart */
+.lab{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:18px;margin-top:22px;align-items:start}
+@media (max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+.calc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.seg-ctl{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--line-2);border-radius:9px;background:var(--bg)}
+.seg-ctl button{font:600 .9rem/1 var(--font-body);padding:9px 14px;border-radius:7px;border:0;background:transparent;color:var(--ink-2);cursor:pointer}
+.seg-ctl button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line-2)}
+.tag{font:500 .7rem/1 var(--font-mono);letter-spacing:.05em;color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:5px 9px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.field{min-width:0}
+.field label{display:block;font:500 .74rem/1.2 var(--font-mono);color:var(--muted);margin-bottom:5px}
+.field input{width:100%;font:500 1.05rem/1.2 var(--font-mono);padding:10px;border:1px solid var(--line-2);border-radius:7px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.field input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-wash)}
+.readout{background:var(--readout-bg);color:var(--readout-fg);border-radius:9px;padding:14px 16px;font-family:var(--font-mono)}
+.readout .rk{font:500 .72rem/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--readout-dim)}
+.readout .big{display:block;font:500 2.7rem/1.05 var(--font-mono);margin-top:6px;letter-spacing:-.01em}
+.readout dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 12px;margin:12px 0 0;font-size:.82rem;line-height:1.35;border-top:1px solid rgba(230,237,227,.16);padding-top:10px}
+.readout dt{color:var(--readout-dim)}
+.readout dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.verdict{margin:12px 0 0;font-size:.92rem;line-height:1.5;color:var(--ink-2)}
+.chart-card{min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--ink-2);margin:0 0 8px}
+.key{display:inline-flex;align-items:center;gap:7px}
+.k-blue,.k-aqua{width:14px;height:10px;border-radius:2px}
+.k-blue{background:color-mix(in srgb,var(--s-blue) 18%,transparent);border:1.5px solid var(--s-blue)}
+.k-aqua{background:color-mix(in srgb,var(--s-aqua) 18%,transparent);border:1.5px solid var(--s-aqua)}
+.k-seg{width:16px;height:5px;border-radius:3px;background:var(--s-aqua)}
+.k-dot{width:11px;height:11px;border-radius:50%;background:var(--s-cup);box-shadow:0 0 0 2px var(--surface)}
+.k-band{width:14px;height:10px;border-radius:2px;background:var(--band)}
+.k-line{width:18px;border-top:1.5px solid var(--muted)}
+#bcc{position:relative;min-height:300px}
+#bcc svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.chart-read{font:500 .8rem/1.45 var(--font-mono);color:var(--ink-2);margin:6px 0 0;min-height:1.45em;font-variant-numeric:tabular-nums}
+.g-l{stroke:var(--line);stroke-width:1}
+.a-l{stroke:var(--line-2);stroke-width:1}
+.t-tick{font:400 11px var(--font-mono);fill:var(--muted)}
+.t-axis{font:500 11px var(--font-mono);fill:var(--ink-2)}
+.band-r{fill:var(--band)}
+.t-band{font:500 10.5px var(--font-mono);fill:var(--muted)}
+.z-blue{fill:var(--s-blue);fill-opacity:.13;stroke:var(--s-blue);stroke-width:1.5}
+.z-aqua{fill:var(--s-aqua);fill-opacity:.13;stroke:var(--s-aqua);stroke-width:1.5}
+.t-zone{font:600 11px var(--font-body);fill:var(--ink-2)}
+.r-l{stroke:var(--muted);stroke-width:1;opacity:.6}
+.t-ratio{font:500 10.5px var(--font-mono);fill:var(--muted);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+.rao{stroke:var(--s-aqua);stroke-width:6;stroke-linecap:round}
+.cup{fill:var(--s-cup);stroke:var(--surface);stroke-width:2}
+.cup-out{fill:var(--surface);stroke:var(--s-cup);stroke-width:2}
+.t-cup{font:600 12px var(--font-body);fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3.5px;stroke-linejoin:round}
+.xh{stroke:var(--ink-2);stroke-width:1;opacity:.55}
+.hit{fill:transparent;cursor:crosshair}
+.pin-l{stroke:var(--ink);stroke-width:1;opacity:.5}
+.pin-dot{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.t-pin{font:600 11.5px var(--font-mono);fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3.5px;stroke-linejoin:round}
+.t-pin2{font-weight:500;fill:var(--ink-2)}
+.k-pin{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);background:var(--surface)}
+.read-row{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.linkbtn{font:500 .82rem/1.4 var(--font-body);color:var(--accent);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+
+/* variables */
+.groups{display:grid;gap:clamp(26px,4vw,40px);margin-top:26px}
+.group{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:18px;border-top:1px solid var(--line-2);padding-top:16px}
+@media (max-width:760px){.group{grid-template-columns:minmax(0,1fr);gap:10px}}
+.group-h{font-family:var(--font-display);font-stretch:108%;font-weight:740;font-size:1.25rem;line-height:1.15;margin:0}
+.group-h .eyebrow{display:block;margin:0 0 6px}
+.vars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;margin:0}
+@media (max-width:760px){.vars{grid-template-columns:minmax(0,1fr)}}
+.var{min-width:0}
+.var dt{font-weight:600;margin:0 0 4px}
+.var dd{margin:0;font-size:.98rem}
+.water{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:12px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.water div{background:var(--surface);padding:8px 10px;min-width:0}
+.water b{display:block;font:500 .72rem/1.3 var(--font-mono);letter-spacing:.02em;color:var(--muted)}
+.water span{display:block;font:500 .88rem/1.3 var(--font-mono)}
+.water-h{font:500 .72rem/1.3 var(--font-mono);color:var(--muted);margin:12px 0 0}
+@media (max-width:420px){.water{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* basket */
+.points{list-style:none;padding:0;margin:20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
+@media (max-width:700px){.points{grid-template-columns:minmax(0,1fr)}}
+.points li{min-width:0;font-size:.98rem}
+.points b{display:block;font-weight:600;margin-bottom:2px}
+.dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0 10px}
+@media (max-width:640px){.dg{grid-template-columns:minmax(0,1fr)}}
+.dg figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 14px 8px;min-width:0}
+.dg h4{margin:0;font-weight:600;font-size:1rem;line-height:1.3}
+.dg .sub{display:block;font:500 .74rem/1.3 var(--font-mono);color:var(--muted);margin-top:2px}
+.dg svg{display:block;width:100%;height:auto;margin-top:6px}
+.dg-cap{font-size:.86rem;line-height:1.5;color:var(--ink-2);margin:6px 0 0;max-width:86ch}
+.dg-wall{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.dg-puck{fill:var(--puck)}
+.dg-surf{stroke:var(--ink-2);stroke-width:1}
+.dg-hole{stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+.dg-flow{stroke:var(--ink-2);stroke-width:1.5;fill:none}
+.dg-ahead{fill:var(--ink-2)}
+.dg-mark{fill:var(--accent-wash);stroke:var(--accent);stroke-width:1.5}
+.dg-lead{stroke:var(--ink-2);stroke-width:1}
+.dg-t{font:500 12px var(--font-body);fill:var(--ink-2)}
+.dg-tin{font:600 12px var(--font-mono);fill:var(--ink);letter-spacing:.04em}
+.holes{margin:6px 0 8px}
+.hrows{display:grid;gap:12px}
+.hrow{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);column-gap:12px;row-gap:4px;align-items:center}
+.hname{font-weight:600;font-size:.92rem;line-height:1.25;min-width:0}
+.hname small{display:block;font:500 .72rem/1.35 var(--font-mono);color:var(--muted)}
+.hline{display:flex;align-items:center;gap:10px;min-width:0}
+.htrack{flex:1 1 auto;height:16px;border-left:1px solid var(--line-2);min-width:0}
+.hbar{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--ramp-rest)}
+.hrow.hl .hbar{background:var(--s-cup)}
+.hval{flex:none;min-width:4.8rem;text-align:right;font:500 .92rem/1.2 var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hval .c{vertical-align:baseline;position:relative;top:-.55em}
+.hnone{font-size:.84rem;line-height:16px;color:var(--muted);border-left:1px solid var(--line-2);padding-left:10px}
+.nw{white-space:nowrap}
+.hrow.est .hbar{background:transparent;border:1.5px dashed var(--muted);border-left:0}
+@media (max-width:480px){.hrow{grid-template-columns:minmax(0,1fr)}}
+
+.bk{width:100%;border-collapse:collapse;font-size:.92rem;margin:18px 0}
+.bk th,.bk td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+.bk thead th{font:600 .72rem/1.2 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line-2)}
+.bk tbody th{font-weight:600;white-space:nowrap}
+.bk .lbl{display:none}
+@media (max-width:760px){
+  .bk thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .bk,.bk tbody,.bk tr,.bk th,.bk td{display:block;width:auto}
+  .bk tr{padding-block:12px;border-bottom:1px solid var(--line)}
+  .bk th,.bk td{border:0;padding:0 0 6px}
+  .bk tbody th{font-size:1rem;padding-bottom:8px;white-space:normal}
+  .bk .lbl{display:block;font:600 .66rem/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+}
+
+.note{margin:26px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,3vw,24px);max-width:78ch}
+.note .eyebrow{margin-bottom:10px}
+.note p{margin:0 0 12px;font-size:1.0625rem}
+.note .voice{font-family:var(--font-display);font-stretch:104%;font-weight:560;font-size:clamp(1.1rem,2.4vw,1.32rem);line-height:1.42;color:var(--ink)}
+.note h3{margin:18px 0 8px;font-size:1rem}
+.tip{font-size:.92rem;color:var(--ink-2);border-top:1px solid var(--line);padding-top:12px;margin:4px 0 0}
+
+/* trade-offs */
+.dirs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+@media (max-width:640px){.dirs{grid-template-columns:minmax(0,1fr)}}
+.dir{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.dir h3{margin:0 0 10px;font-family:var(--font-display);font-stretch:110%;font-weight:740;font-size:1.3rem}
+.dir dl{margin:0;display:grid;gap:8px}
+.dir dt{font:600 .7rem/1.2 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dir dd{margin:0;font-size:.96rem}
+.methods{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:12px 18px;margin:14px 0 0;max-width:78ch}
+.methods dt{font:600 .9rem/1.5 var(--font-mono)}
+.methods dd{margin:0;font-size:.98rem}
+@media (max-width:560px){.methods{grid-template-columns:minmax(0,1fr);gap:2px}.methods dd{margin-bottom:12px}}
+
+/* sources */
+.sources{columns:2 320px;column-gap:34px;font-size:.84rem;line-height:1.45;padding-left:1.7em;margin:16px 0 0}
+.sources li{break-inside:avoid;margin:0 0 7px;color:var(--ink-2);padding:0 4px 0 2px;border-radius:4px}
+.sources a{color:var(--ink);overflow-wrap:anywhere}
+.sources li.flash{background:var(--accent-wash)}
+@media (prefers-reduced-motion: no-preference){.sources li{transition:background-color .4s ease}}
+footer{border-top:1px solid var(--line);padding-block:24px 44px;color:var(--muted);font-size:.84rem}
+footer p{margin:0;max-width:78ch}
+</style>
+
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="mark">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="1.1" fill="currentColor"/><circle cx="14.5" cy="10" r="1.1" fill="currentColor"/><circle cx="12.25" cy="13.9" r="1.1" fill="currentColor"/><circle cx="7.75" cy="13.9" r="1.1" fill="currentColor"/><circle cx="5.5" cy="10" r="1.1" fill="currentColor"/><circle cx="7.75" cy="6.1" r="1.1" fill="currentColor"/><circle cx="12.25" cy="6.1" r="1.1" fill="currentColor"/></svg>
+      <span class="tr" lang="tr">Kahvede Çözünme</span><span class="en" lang="en">Extraction in Coffee</span>
+    </div>
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button type="button" id="lang-tr" data-set-lang="tr" aria-pressed="true">TR</button>
+      <button type="button" id="lang-en" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow"><span class="tr" lang="tr">Çözünme · TDS · EY · SCA</span><span class="en" lang="en">Extraction · TDS · EY · SCA</span></p>
+        <h1><span class="tr" lang="tr">Kahvenin ne kadarı fincana girer?</span><span class="en" lang="en">How much of the coffee reaches the cup?</span></h1>
+        <p class="lede tr" lang="tr">Kavrulmuş kahvenin yalnızca yaklaşık %30'u suda çözünür<sup class="c"><a href="#s1">1</a></sup>. Gerisi lifli bir iskelettir ve telvede kalır. İyi bir fincan bu çözünür kısmın en lezzetli bölümünü alır; SCA filtre kahve için bu payı %18–22 olarak tanımlar<sup class="c"><a href="#s2">2</a></sup>. Espressoda amaç aynı kahveyi çok daha az suyla, yarım dakika içinde ve eşit biçimde çözmektir.</p>
+        <p class="lede en" lang="en">Only about 30% of roasted coffee dissolves in water<sup class="c"><a href="#s1">1</a></sup>. The rest is a fibrous structure that stays behind in the grounds. A good cup takes the best-tasting part of that soluble share; for filter coffee the SCA puts it at 18–22%<sup class="c"><a href="#s2">2</a></sup>. Espresso tries to dissolve the same coffee with far less water, within about half a minute, and evenly.</p>
+      </div>
+
+      <div class="instrument" id="mass">
+        <div class="mass-head">
+          <label for="ey-range"><span class="tr" lang="tr">Çözünme oranı (EY)</span><span class="en" lang="en">Extraction yield (EY)</span><span class="sub"><span class="tr" lang="tr">18 g kahvenin dağılımı</span><span class="en" lang="en">Where 18 g of coffee goes</span></span></label>
+          <output id="ey-out" class="mass-out" for="ey-range">%20</output>
+        </div>
+        <input class="range" id="ey-range" type="range" min="10" max="32" step="0.5" value="20">
+        <div class="mass-track" aria-hidden="true">
+          <div class="bracket"><span>SCA 18–22</span></div>
+          <div class="mass-bar" id="mass-bar" style="grid-template-columns:20fr 10fr 70fr">
+            <span class="seg seg-cup"></span><span class="seg seg-left"></span><span class="seg seg-rest"></span>
+          </div>
+          <div class="mass-scale">
+            <span class="s0">0</span>
+            <span class="s30"><span class="tr" lang="tr">≈30 tavan</span><span class="en" lang="en">≈30 ceiling</span></span>
+            <span class="s100"><span class="tr" lang="tr">%100</span><span class="en" lang="en">100%</span></span>
+          </div>
+        </div>
+        <ul class="mass-legend">
+          <li><span class="sw sw-cup"></span><span><span class="tr" lang="tr">Fincana geçen</span><span class="en" lang="en">In the cup</span></span><span class="v" id="mv-cup">3,6 g · %20</span></li>
+          <li><span class="sw sw-left"></span><span><span class="tr" lang="tr">Çözünebilir, telvede kalan</span><span class="en" lang="en">Soluble, left in the grounds</span></span><span class="v" id="mv-left">1,8 g · %10</span></li>
+          <li><span class="sw sw-rest"></span><span><span class="tr" lang="tr">Çözünmeyen iskelet</span><span class="en" lang="en">Insoluble structure</span></span><span class="v" id="mv-rest">12,6 g · %70</span></li>
+        </ul>
+        <p class="warn-note" id="mass-warn" hidden><span class="tr" lang="tr">Bu değer çözünür tavanın üstünde. Gerçek bir ölçümde böyle bir sonuç büyük olasılıkla ölçüm hatasıdır.</span><span class="en" lang="en">This is above the soluble ceiling. In a real measurement it most likely points to a measurement error.</span></p>
+        <p class="fig-note"><span class="tr" lang="tr">Çözünür tavan %30 alındı; ölçümler %28–32 veriyor<sup class="c"><a href="#s1">1</a></sup>. Kaydırıcıyla çözünme oranını değiştirin.</span><span class="en" lang="en">The soluble ceiling is set at 30%; measurements give 28–32%<sup class="c"><a href="#s1">1</a></sup>. Use the slider to change the yield.</span></p>
+      </div>
+    </div>
+
+    <div class="specs">
+      <div class="spec"><span class="spec-num"><span class="tr" lang="tr">≈ %30</span><span class="en" lang="en">≈ 30%</span></span><span class="spec-cap"><span class="tr" lang="tr">suda çözünebilen en fazla pay</span><span class="en" lang="en">the most water can dissolve</span><sup class="c"><a href="#s1">1</a></sup></span></div>
+      <div class="spec"><span class="spec-num"><span class="tr" lang="tr">%18–22</span><span class="en" lang="en">18–22%</span></span><span class="spec-cap"><span class="tr" lang="tr">SCA'nın filtre için çözünme hedefi</span><span class="en" lang="en">SCA extraction target, filter</span><sup class="c"><a href="#s2">2</a></sup></span></div>
+      <div class="spec"><span class="spec-num"><span class="tr" lang="tr">%1,15–1,35</span><span class="en" lang="en">1.15–1.35%</span></span><span class="spec-cap"><span class="tr" lang="tr">filtre yoğunluğu (TDS), SCA</span><span class="en" lang="en">filter strength (TDS), SCA</span><sup class="c"><a href="#s2">2</a></sup></span></div>
+      <div class="spec"><span class="spec-num"><span class="tr" lang="tr">%8–12</span><span class="en" lang="en">8–12%</span></span><span class="spec-cap"><span class="tr" lang="tr">espresso yoğunluğu (TDS), yaygın referans</span><span class="en" lang="en">espresso strength (TDS), common reference</span><sup class="c"><a href="#s3">3</a></sup></span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1. What is extraction -->
+  <section class="block" id="what">
+    <div class="wrap">
+      <div class="prose">
+        <p class="eyebrow">EY % · TDS %</p>
+        <h2><span class="tr" lang="tr">Çözünme nedir?</span><span class="en" lang="en">What is extraction?</span></h2>
+        <p class="tr" lang="tr">Demlemede su bir çözücüdür. Öğütülmüş kahvedeki asitleri, şekerleri, kavurma ürünlerini, kafeini ve aroma bileşiklerini çözüp fincana taşır. Bunu iki sayıyla ölçeriz. Çözünme oranı (EY, extraction yield), kuru kahvenin yüzde kaçının fincana geçtiğini söyler. Yoğunluk (TDS, total dissolved solids) ise içeceğin yüzde kaçının çözünmüş kahve olduğunu gösterir.</p>
+        <p class="en" lang="en">In brewing, water is a solvent. It dissolves the acids, sugars, roast products, caffeine and aroma compounds in the ground coffee and carries them into the cup. Two numbers measure this. Extraction yield (EY) tells you what share of the dry coffee ended up in the cup. Strength (TDS, total dissolved solids) tells you what share of the drink is dissolved coffee.</p>
+        <p class="tr" lang="tr">İkisi farklı şeylerdir. Az suyla yapılan bir ristretto çok yoğun olup az çözünmüş olabilir. Uzun bir filtre ise hafif olup çok çözünmüş olabilir. İkisini birbirine bağlayan şey orandır.</p>
+        <p class="en" lang="en">They are different things. A ristretto made with little water can be very strong and still under-extracted. A long filter can be light and highly extracted. The brew ratio links the two.</p>
+      </div>
+
+      <div class="eq">EY = TDS × <span class="tr" lang="tr">içecek</span><span class="en" lang="en">beverage</span> <span class="dim">÷</span> <span class="tr" lang="tr">doz</span><span class="en" lang="en">dose</span></div>
+      <div class="examples">
+        <div class="example">
+          <span class="k">Espresso</span>
+          <p class="tr" lang="tr">18 g kahve → 40 g içecek, TDS %9,5</p>
+          <p class="en" lang="en">18 g coffee → 40 g beverage, TDS 9.5%</p>
+          <p class="r"><span class="tr" lang="tr">EY = 9,5 × 40 ÷ 18 = %21,1</span><span class="en" lang="en">EY = 9.5 × 40 ÷ 18 = 21.1%</span></p>
+        </div>
+        <div class="example">
+          <span class="k"><span class="tr" lang="tr">Filtre</span><span class="en" lang="en">Filter</span></span>
+          <p class="tr" lang="tr">15 g kahve, 250 g su. Telve gramı başına yaklaşık 2 g su tutar<sup class="c"><a href="#s4">4</a></sup>; fincana ~220 g düşer. TDS %1,35</p>
+          <p class="en" lang="en">15 g coffee, 250 g water. The grounds hold about 2 g of water per gram<sup class="c"><a href="#s4">4</a></sup>, so ~220 g reaches the cup. TDS 1.35%</p>
+          <p class="r"><span class="tr" lang="tr">EY = 1,35 × 220 ÷ 15 = %19,8</span><span class="en" lang="en">EY = 1.35 × 220 ÷ 15 = 19.8%</span></p>
+        </div>
+      </div>
+      <div class="prose">
+        <p class="small tr" lang="tr">TDS refraktometreyle ölçülür. Örneği iyice karıştırıp soğuttuktan sonra okuyun<sup class="c"><a href="#s5">5</a></sup>.</p>
+        <p class="small en" lang="en">TDS is read with a refractometer. Stir the sample well and let it cool before reading<sup class="c"><a href="#s5">5</a></sup>.</p>
+
+        <h3><span class="tr" lang="tr">Ne zaman ne çözünür?</span><span class="en" lang="en">What dissolves when?</span></h3>
+      </div>
+      <ol class="seq">
+        <li><span class="k"><span class="tr" lang="tr">Önce</span><span class="en" lang="en">First</span></span><span class="t"><span class="tr" lang="tr">Asitler ve uçucu aromalar</span><span class="en" lang="en">Acids and volatile aromatics</span></span><span class="d"><span class="tr" lang="tr">Ekşi, parlak, meyvemsi</span><span class="en" lang="en">Sour, bright, fruity</span></span></li>
+        <li><span class="k"><span class="tr" lang="tr">Sonra</span><span class="en" lang="en">Then</span></span><span class="t"><span class="tr" lang="tr">Şekerler ve karamelleşme ürünleri</span><span class="en" lang="en">Sugars and caramelisation products</span></span><span class="d"><span class="tr" lang="tr">Tatlılık, yuvarlaklık, gövde</span><span class="en" lang="en">Sweetness, roundness, body</span></span></li>
+        <li><span class="k"><span class="tr" lang="tr">En son</span><span class="en" lang="en">Last</span></span><span class="t"><span class="tr" lang="tr">Ağır, acı ve buruk bileşikler</span><span class="en" lang="en">Heavy, bitter and astringent compounds</span></span><span class="d"><span class="tr" lang="tr">Acılık, kuruluk, odunsuluk</span><span class="en" lang="en">Bitterness, dryness, woodiness</span></span></li>
+      </ol>
+      <div class="prose">
+        <p class="tr" lang="tr">Az çözünmüş bir fincan ekşi, otsu ve zayıf; fazla çözünmüş bir fincan acı, buruk ve dengesiz gelir<sup class="c"><a href="#s6">6</a></sup>. Ama EY bir ortalamadır. Aynı fincanda bazı parçacıklar fazla, bazıları az çözünmüş olabilir. İnce parçacıklar hızla tükenir; iri parçacıklar ve suyun az uğradığı bölgeler geride kalır. Böyle bir fincanda ekşilik ve acılık birlikte gelir. Bu yüzden bazı uzmanlar "aşırı çözünme" terimini artık yalnızca kanallanan, yerel bölgeler için kullanıyor<sup class="c"><a href="#s7">7</a></sup>. Asıl hedef, çözünmenin bütün puck (kahve keki) boyunca eşit olmasıdır.</p>
+        <p class="en" lang="en">An under-extracted cup tastes sour, grassy and thin; an over-extracted one bitter, astringent and unbalanced<sup class="c"><a href="#s6">6</a></sup>. But EY is an average. In one cup some particles can be over-extracted while others are under-extracted. Fines are exhausted quickly; large particles and areas the water barely reaches lag behind. Such a cup is sour and bitter at once. That is why some experts now use "over-extraction" only for local, channelled spots<sup class="c"><a href="#s7">7</a></sup>. The real goal is even extraction through the whole puck.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. How much can dissolve -->
+  <section class="block" id="limit">
+    <div class="wrap">
+      <div class="prose">
+        <p class="eyebrow"><span class="tr" lang="tr">% çözünür</span><span class="en" lang="en">% soluble</span></p>
+        <h2><span class="tr" lang="tr">Kahvenin ne kadarı çözünebilir?</span><span class="en" lang="en">How much of the coffee can dissolve?</span></h2>
+        <p class="tr" lang="tr">Kavrulmuş çekirdeğin kütlesinin yaklaşık %68–72'si suda çözünmeyen yapıdır; çoğu hücre duvarı ve liftir. Kahve laboratuvarda tükenene kadar demlendiğinde çözünür pay %28–32 çıkıyor. Eski ölçümler kökene göre %29–36 aralığı veriyor<sup class="c"><a href="#s1">1</a></sup>.</p>
+        <p class="en" lang="en">About 68–72% of a roasted bean's mass is structure that water cannot dissolve, mostly cell walls and fibre. When coffee is extracted to exhaustion in the lab, the soluble share comes out at 28–32%. Older measurements give 29–36% depending on origin<sup class="c"><a href="#s1">1</a></sup>.</p>
+        <p class="tr" lang="tr">Bu payın tamamı lezzetli değildir. En son çözünen kısım çoğunlukla acı, buruk ve odunsu tatlar getirir. Bu yüzden nitelikli kahvede hedef tavanın altında kalır; geleneksel aralık %18–22'dir<sup class="c"><a href="#s2">2</a>,<a href="#s6">6</a></sup>.</p>
+        <p class="en" lang="en">Not all of it tastes good. The last part to dissolve brings mostly bitter, astringent and woody flavours. So specialty brewing stays below the ceiling; the traditional range is 18–22%<sup class="c"><a href="#s2">2</a>,<a href="#s6">6</a></sup>.</p>
+        <p class="tr" lang="tr">Hazır kahve üretimi bu sınırı aşar. 160 °C'nin üzerindeki basınçlı su, hücre duvarındaki karbonhidratları parçalayıp çözünür hâle getirir. Verim böylece %50 civarına, bazı patentlerde %55–68'e çıkar<sup class="c"><a href="#s8">8</a>,<a href="#s9">9</a></sup>. Verim arttıkça tat kalitesi düşer<sup class="c"><a href="#s10">10</a></sup>. Bu, ev demlemesinin çok ötesinde bir kimya işlemidir.</p>
+        <p class="en" lang="en">Instant-coffee production goes past this limit. Pressurised water above 160 °C breaks down cell-wall carbohydrates into soluble material, pushing yields to around 50%, and in some patents to 55–68%<sup class="c"><a href="#s8">8</a>,<a href="#s9">9</a></sup>. Flavour quality falls as yield rises<sup class="c"><a href="#s10">10</a></sup>. This is chemistry far beyond home brewing.</p>
+        <p class="tr" lang="tr">Espressoda ulaşılan uç değerler de artık bu tavana yaklaşıyor. Scott Rao, puck'ın altına ve üstüne kâğıt filtre koyarak 1:3 oranında %24–25 çözünme ölçtüğünü<sup class="c"><a href="#s11">11</a></sup>, başka yöntemlerle birleştirince %27'yi geçtiğini anlatıyor. Rao'ya göre %26'nın üzerindeki her shot iyi değil; önce tavanı yükseltmek, sonra bu yüksek değerlerde tadı geliştirmek gerekiyor<sup class="c"><a href="#s7">7</a></sup>.</p>
+        <p class="en" lang="en">The extremes reached in espresso now approach that ceiling too. Scott Rao reports 24–25% at a 1:3 ratio with paper filters above and below the puck<sup class="c"><a href="#s11">11</a></sup>, and over 27% when he combines this with other methods. He notes that not every shot above 26% tastes great; the work is to raise the ceiling first, then make coffee taste good up there<sup class="c"><a href="#s7">7</a></sup>.</p>
+        <p class="tr" lang="tr">2020'de Matter dergisinde yayımlanan bir çalışma, espressoda çok ince öğütmenin çözünmeyi düşürebildiğini gösterdi. İnce parçacıklar akışı tıkayınca su puck'ın bazı bölgelerine uğramıyor; verim düşüyor ve shot'lar birbirini tutmuyor. Araştırmacılar 20 g yerine 15 g kahveyi biraz daha iri öğütünce aynı çözünmeyi çok daha tekrarlanabilir biçimde elde etti<sup class="c"><a href="#s12">12</a>,<a href="#s13">13</a></sup>.</p>
+        <p class="en" lang="en">A 2020 study in the journal Matter showed that grinding very fine can lower espresso extraction. When fines clog the flow, water bypasses parts of the puck; yield drops and shots stop matching each other. Using 15 g instead of 20 g and grinding somewhat coarser, the researchers reached the same extraction far more reproducibly<sup class="c"><a href="#s12">12</a>,<a href="#s13">13</a></sup>.</p>
+        <p class="pull tr" lang="tr">Hedef, belli bir sürede ve en az suyla kahveden alınabilecek en iyi kısmı eşit biçimde almaktır. Süreyi uzatarak çözünmeyi artırmak bu hedefe hizmet etmez. Espresso bu sorunun en zor hâlidir.</p>
+        <p class="pull en" lang="en">The goal is to take the best a coffee can give, evenly, in a set time and with the least water. Raising extraction by stretching the contact time does not serve that goal. Espresso is the hardest version of the problem.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. References + calculator -->
+  <section class="block" id="refs">
+    <div class="wrap">
+      <div class="prose">
+        <p class="eyebrow">% TDS · g/L · °C · bar</p>
+        <h2><span class="tr" lang="tr">Filtre ve espresso: referanslar</span><span class="en" lang="en">Filter and espresso: the references</span></h2>
+        <p class="tr" lang="tr">SCA'nın filtre kahve için ölçülebilir bir hedefi var: Golden Cup<sup class="c"><a href="#s2">2</a></sup>. Espresso için ise mirası bir tanımı var; bu tanım doz, hacim, sıcaklık, basınç ve süre verir, TDS ya da EY vermez<sup class="c"><a href="#s14">14</a></sup>. Sektörde yaygın kullanılan espresso aralıkları tabloda ayrıca belirtildi.</p>
+        <p class="en" lang="en">The SCA has a measurable target for filter coffee, the Golden Cup<sup class="c"><a href="#s2">2</a></sup>. For espresso it has a heritage definition that gives dose, volume, temperature, pressure and time, with no TDS or EY figure<sup class="c"><a href="#s14">14</a></sup>. The espresso ranges commonly used in the industry are marked separately in the table.</p>
+      </div>
+
+      <div class="tbl">
+        <table class="cmp">
+          <thead>
+            <tr><th scope="col"><span class="tr" lang="tr">Ölçü</span><span class="en" lang="en">Measure</span></th><th scope="col"><span class="tr" lang="tr">Filtre</span><span class="en" lang="en">Filter</span></th><th scope="col">Espresso</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="tr" lang="tr">Yoğunluk (TDS)</span><span class="en" lang="en">Strength (TDS)</span></th>
+              <td><span class="lbl"><span class="tr" lang="tr">Filtre</span><span class="en" lang="en">Filter</span></span><span class="tr" lang="tr">%1,15–1,35 (11,5–13,5 g/L), SCA<sup class="c"><a href="#s2">2</a></sup>. Avrupa grafiği (ECBC): %1,30–1,55<sup class="c"><a href="#s15">15</a></sup>.</span><span class="en" lang="en">1.15–1.35% (11.5–13.5 g/L), SCA<sup class="c"><a href="#s2">2</a></sup>. European chart (ECBC): 1.30–1.55%<sup class="c"><a href="#s15">15</a></sup>.</span></td>
+              <td><span class="lbl">Espresso</span><span class="tr" lang="tr">Yaygın referans %8–12<sup class="c"><a href="#s3">3</a></sup>. SCA tanımında yer almaz<sup class="c"><a href="#s14">14</a></sup>.</span><span class="en" lang="en">Common reference 8–12%<sup class="c"><a href="#s3">3</a></sup>. Not part of the SCA definition<sup class="c"><a href="#s14">14</a></sup>.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="tr" lang="tr">Çözünme (EY)</span><span class="en" lang="en">Extraction (EY)</span></th>
+              <td><span class="lbl"><span class="tr" lang="tr">Filtre</span><span class="en" lang="en">Filter</span></span><span class="tr" lang="tr">%18–22, SCA<sup class="c"><a href="#s2">2</a></sup></span><span class="en" lang="en">18–22%, SCA<sup class="c"><a href="#s2">2</a></sup></span></td>
+              <td><span class="lbl">Espresso</span><span class="tr" lang="tr">Yaygın referans %18–22. Modern yüksek çözünme %22–25 ve üzeri<sup class="c"><a href="#s13">13</a>,<a href="#s7">7</a></sup>.</span><span class="en" lang="en">Common reference 18–22%. Modern high extraction 22–25% and above<sup class="c"><a href="#s13">13</a>,<a href="#s7">7</a></sup>.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="tr" lang="tr">Oran</span><span class="en" lang="en">Ratio</span></th>
+              <td><span class="lbl"><span class="tr" lang="tr">Filtre</span><span class="en" lang="en">Filter</span></span><span class="tr" lang="tr">Litre suya 55 g ±%10, yani su ağırlığına göre yaklaşık 1:16,5–1:20<sup class="c"><a href="#s16">16</a></sup></span><span class="en" lang="en">55 g per litre of water ±10%, about 1:16.5–1:20 by water weight<sup class="c"><a href="#s16">16</a></sup></span></td>
+              <td><span class="lbl">Espresso</span><span class="tr" lang="tr">SCA mirası tanım: 7–9 g kahveden 25–35 mL (çift: 14–18 g). Bugünkü ortalama 18–20 g → ~36,5 g (≈1:2); yaygın aralık 1:1,5–1:2,5<sup class="c"><a href="#s14">14</a></sup>.</span><span class="en" lang="en">SCA heritage definition: 25–35 mL from 7–9 g (double: 14–18 g). Today's average 18–20 g → ~36.5 g (≈1:2); common range 1:1.5–1:2.5<sup class="c"><a href="#s14">14</a></sup>.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="tr" lang="tr">Su sıcaklığı</span><span class="en" lang="en">Water temperature</span></th>
+              <td><span class="lbl"><span class="tr" lang="tr">Filtre</span><span class="en" lang="en">Filter</span></span><span class="tr" lang="tr">92–96 °C (SCA sertifikalı demleyiciler)<sup class="c"><a href="#s17">17</a></sup></span><span class="en" lang="en">92–96 °C (SCA-certified brewers)<sup class="c"><a href="#s17">17</a></sup></span></td>
+              <td><span class="lbl">Espresso</span><span class="tr" lang="tr">90,5–96,1 °C (SCA mirası tanım)<sup class="c"><a href="#s14">14</a></sup></span><span class="en" lang="en">90.5–96.1 °C (SCA heritage definition)<sup class="c"><a href="#s14">14</a></sup></span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="tr" lang="tr">Basınç</span><span class="en" lang="en">Pressure</span></th>
+              <td><span class="lbl"><span class="tr" lang="tr">Filtre</span><span class="en" lang="en">Filter</span></span><span class="tr" lang="tr">Yer çekimi; ek basınç yok</span><span class="en" lang="en">Gravity; no added pressure</span></td>
+              <td><span class="lbl">Espresso</span><span class="tr" lang="tr">9–10 atm (SCA)<sup class="c"><a href="#s14">14</a></sup>; İtalyan INEI: 9 ± 1 bar<sup class="c"><a href="#s18">18</a></sup>. Modern yöntemler: ~6 bar turbo, ön ıslatma, akış profili<sup class="c"><a href="#s19">19</a></sup>.</span><span class="en" lang="en">9–10 atm (SCA)<sup class="c"><a href="#s14">14</a></sup>; Italian INEI: 9 ± 1 bar<sup class="c"><a href="#s18">18</a></sup>. Modern methods: ~6 bar turbo, pre-infusion, flow profiles<sup class="c"><a href="#s19">19</a></sup>.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="tr" lang="tr">Süre</span><span class="en" lang="en">Time</span></th>
+              <td><span class="lbl"><span class="tr" lang="tr">Filtre</span><span class="en" lang="en">Filter</span></span><span class="tr" lang="tr">Otomatik demleyicide 4–8 dk (SCA)<sup class="c"><a href="#s17">17</a></sup>; elle demlemede yönteme göre birkaç dakika.</span><span class="en" lang="en">4–8 min in an automatic brewer (SCA)<sup class="c"><a href="#s17">17</a></sup>; a few minutes by hand, depending on method.</span></td>
+              <td><span class="lbl">Espresso</span><span class="tr" lang="tr">20–30 s (SCA); bugünkü ortalama 25–30 s<sup class="c"><a href="#s14">14</a></sup>. Turbo shot ~15 s<sup class="c"><a href="#s19">19</a></sup>.</span><span class="en" lang="en">20–30 s (SCA); today's average 25–30 s<sup class="c"><a href="#s14">14</a></sup>. Turbo shot ~15 s<sup class="c"><a href="#s19">19</a></sup>.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="tr" lang="tr">Fincanda ne var</span><span class="en" lang="en">What's in the cup</span></th>
+              <td><span class="lbl"><span class="tr" lang="tr">Filtre</span><span class="en" lang="en">Filter</span></span><span class="tr" lang="tr">Kâğıt, yağların ve ince parçacıkların çoğunu tutar. Berrak, katmanlı, aromaları ayrışan demleme tatları.</span><span class="en" lang="en">Paper holds back most oils and fines. Clear, layered brew flavours with separated aromatics.</span></td>
+              <td><span class="lbl">Espresso</span><span class="tr" lang="tr">Çözünmüş maddelerin yanında emülsiyon hâlinde yağlar, krema ve askıda ince parçacıklar. Yoğun tat, gövde ve doku.</span><span class="en" lang="en">Besides dissolved solids: emulsified oils, crema and suspended fines. Intense flavour, body and texture.</span></td>
+            </tr>
+            <tr class="span">
+              <th scope="row"><span class="tr" lang="tr">Tavan</span><span class="en" lang="en">Ceiling</span></th>
+              <td colspan="2"><span class="tr" lang="tr">İkisi için de aynı: çözünür pay ~%28–32<sup class="c"><a href="#s1">1</a></sup>. Espressoda bugünkü uç ölçümler %24–27 civarında<sup class="c"><a href="#s11">11</a>,<a href="#s7">7</a></sup>.</span><span class="en" lang="en">The same for both: the soluble share is ~28–32%<sup class="c"><a href="#s1">1</a></sup>. Today's extreme espresso measurements sit around 24–27%<sup class="c"><a href="#s11">11</a>,<a href="#s7">7</a></sup>.</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose">
+        <p class="small tr" lang="tr">Yeni araştırmalar tek bir ideal aralık fikrini zayıflatıyor. UC Davis Kahve Merkezi'nin SCA ve Coffee Science Foundation desteğiyle geliştirdiği yeni demleme kontrol grafiği (2023), tatları TDS ve EY'ye göre haritalıyor ve beğenileri farklı iki tüketici grubu buluyor<sup class="c"><a href="#s20">20</a></sup>. Bu çalışmalarda en çok beğenilen filtreler %19–24 çözünme ve %1,1–1,3 TDS aralığındaydı; SCA'nın 2013 Avrupa çalışmasında da tüketiciler aynı yoğunlukta genellikle %22 çözünmeyi tercih etti<sup class="c"><a href="#s21">21</a></sup>.</p>
+        <p class="small en" lang="en">Newer research weakens the idea of a single ideal range. The new brewing control chart developed by the UC Davis Coffee Center with support from the SCA and the Coffee Science Foundation (2023) maps flavours across TDS and EY and finds two consumer groups with different likes<sup class="c"><a href="#s20">20</a></sup>. In that work the best-liked filters sat at 19–24% extraction and 1.1–1.3% TDS; in the SCA's 2013 European study consumers generally preferred 22% at equal strength<sup class="c"><a href="#s21">21</a></sup>.</p>
+
+        <h3><span class="tr" lang="tr">Kendi fincanını grafiğe yerleştir</span><span class="en" lang="en">Put your own cup on the chart</span></h3>
+        <p class="tr" lang="tr">Doz, içecek ağırlığı ve ölçtüğün TDS'yi gir. Grafik, 1957'den beri kullanılan demleme kontrol grafiğinin mantığıyla çizildi<sup class="c"><a href="#s20">20</a></sup>: yatayda çözünme, dikeyde yoğunluk, çaprazda oran.</p>
+        <p class="en" lang="en">Enter dose, beverage weight and your measured TDS. The chart follows the brewing control chart in use since 1957<sup class="c"><a href="#s20">20</a></sup>: extraction across, strength up, ratio on the diagonals.</p>
+      </div>
+
+      <div class="lab">
+        <div class="instrument calc">
+          <div class="calc-top">
+            <div class="seg-ctl" role="group" aria-label="Yöntem / Method">
+              <button type="button" id="mode-filter" aria-pressed="false"><span class="tr" lang="tr">Filtre</span><span class="en" lang="en">Filter</span></button>
+              <button type="button" id="mode-espresso" aria-pressed="true">Espresso</button>
+            </div>
+            <span class="tag" id="ex-tag"><span class="tr" lang="tr">Örnek değerler</span><span class="en" lang="en">Example values</span></span>
+          </div>
+          <div class="fields">
+            <div class="field"><label for="in-dose"><span class="tr" lang="tr">Doz (g)</span><span class="en" lang="en">Dose (g)</span></label><input id="in-dose" type="text" inputmode="decimal" autocomplete="off" value="18"></div>
+            <div class="field"><label for="in-bev"><span class="tr" lang="tr">İçecek (g)</span><span class="en" lang="en">Beverage (g)</span></label><input id="in-bev" type="text" inputmode="decimal" autocomplete="off" value="40"></div>
+            <div class="field"><label for="in-tds">TDS (%)</label><input id="in-tds" type="text" inputmode="decimal" autocomplete="off" value="9,5"></div>
+          </div>
+          <div class="readout" aria-live="polite">
+            <span class="rk"><span class="tr" lang="tr">Çözünme · EY</span><span class="en" lang="en">Extraction · EY</span></span>
+            <span class="big" id="out-ey">%21,1</span>
+            <dl>
+              <dt><span class="tr" lang="tr">Oran (kahve : içecek)</span><span class="en" lang="en">Ratio (coffee : beverage)</span></dt><dd id="out-ratio">1:2,2</dd>
+              <dt><span class="tr" lang="tr">Fincandaki çözünmüş kahve</span><span class="en" lang="en">Dissolved coffee in the cup</span></dt><dd id="out-cup">3,80 g</dd>
+              <dt><span class="tr" lang="tr">Telvede kalan çözünür (tavan %30)</span><span class="en" lang="en">Soluble left in the grounds (30% ceiling)</span></dt><dd id="out-left">1,60 g</dd>
+              <dt><span class="tr" lang="tr">Tavanda TDS (aynı oran)</span><span class="en" lang="en">TDS at the ceiling (same ratio)</span></dt><dd id="out-ceil">%13,5</dd>
+            </dl>
+          </div>
+          <p class="verdict" id="out-verdict"></p>
+        </div>
+
+        <figure class="instrument chart-card" style="margin:0">
+          <div class="legend" id="bcc-legend"></div>
+          <div id="bcc"></div>
+          <div class="read-row">
+            <p class="chart-read" id="bcc-read"></p>
+            <button type="button" class="linkbtn" id="bcc-clear" hidden><span class="tr" lang="tr">İşareti kaldır</span><span class="en" lang="en">Clear marker</span></button>
+          </div>
+          <figcaption class="fig-note"><span class="tr" lang="tr">Çapraz çizgiler kahve : içecek oranıdır. Filtrede su ağırlığı, telvenin tuttuğu su kadar fazladır (~2 g/g)<sup class="c"><a href="#s4">4</a></sup>. Gri bant çözünür tavanı gösterir<sup class="c"><a href="#s1">1</a></sup>. Espresso kutusu yaygın bir referanstır, SCA standardı değildir<sup class="c"><a href="#s3">3</a></sup>. Bir noktaya dokunun ya da tıklayın; işaret orada kalır ve o noktanın oranını gösterir.</span><span class="en" lang="en">Diagonal lines are coffee : beverage ratios. In filter brewing the water weight is higher by what the grounds retain (~2 g/g)<sup class="c"><a href="#s4">4</a></sup>. The grey band marks the soluble ceiling<sup class="c"><a href="#s1">1</a></sup>. The espresso box is a common reference, not an SCA standard<sup class="c"><a href="#s3">3</a></sup>. Tap or click a point; the marker stays there and shows that point's ratio.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Variables -->
+  <section class="block" id="vars">
+    <div class="wrap">
+      <div class="prose">
+        <p class="eyebrow">mg/L · °C · µm · bar · s</p>
+        <h2><span class="tr" lang="tr">Çözünmeyi ne belirler?</span><span class="en" lang="en">What controls extraction?</span></h2>
+        <p class="tr" lang="tr">Değişkenler birbirine bağlıdır; birini değiştirince diğerlerini yeniden ayarlamak gerekir. Burada dört başlıkta toplandı: çözücü, parçacık, akış, zaman ve oran.</p>
+        <p class="en" lang="en">The variables are linked; change one and the others need re-tuning. They are grouped here under four headings: the solvent, the particles, the flow, and time and ratio.</p>
+      </div>
+
+      <div class="groups">
+        <div class="group">
+          <h3 class="group-h"><span class="eyebrow">mg/L · °C</span><span class="tr" lang="tr">Çözücü</span><span class="en" lang="en">The solvent</span></h3>
+          <dl class="vars">
+            <div class="var">
+              <dt><span class="tr" lang="tr">Su</span><span class="en" lang="en">Water</span></dt>
+              <dd>
+                <span class="tr" lang="tr">Su, kahveden ne çıkacağını da belirler. Hesaplamalı bir çalışma, magnezyum iyonlarının meyvemsi asitlere ve aroma bileşiklerine en güçlü bağlandığını ve çözünmeyi artırdığını, kalsiyumun biraz daha az, sodyumun en az etki ettiğini gösterdi<sup class="c"><a href="#s22">22</a></sup>. Bikarbonat (alkalinite) asitliği tamponlar; yükseldikçe fincan donuklaşır<sup class="c"><a href="#s23">23</a></sup>, çok düşük olunca kazanda korozyon riski artar<sup class="c"><a href="#s24">24</a></sup>. Arıtılmış (RO) suya mineral ekleyerek tarifi kendiniz kurabilirsiniz.</span>
+                <span class="en" lang="en">Water also decides what comes out of the coffee. A computational study found that magnesium ions bind most strongly to fruity acids and aroma compounds and raise extraction, calcium slightly less, sodium least<sup class="c"><a href="#s22">22</a></sup>. Bicarbonate (alkalinity) buffers acidity; the higher it goes, the flatter the cup<sup class="c"><a href="#s23">23</a></sup>, and when it is very low, corrosion risk rises in a boiler<sup class="c"><a href="#s24">24</a></sup>. Adding minerals to RO water lets you build the recipe yourself.</span>
+                <p class="water-h"><span class="tr" lang="tr">SCA su hedefi (kabul aralığı)</span><span class="en" lang="en">SCA water target (accepted range)</span><sup class="c"><a href="#s25">25</a></sup></p>
+                <div class="water">
+                  <div><b>TDS</b><span>150 mg/L (75–250)</span></div>
+                  <div><b><span class="tr" lang="tr">Ca sertliği</span><span class="en" lang="en">Ca hardness</span></b><span>51–68 mg/L (17–85)</span></div>
+                  <div><b><span class="tr" lang="tr">Alkalinite</span><span class="en" lang="en">Alkalinity</span></b><span>≈40 mg/L</span></div>
+                  <div><b>pH</b><span><span class="tr" lang="tr">7 (6,5–7,5)</span><span class="en" lang="en">7 (6.5–7.5)</span></span></div>
+                  <div><b><span class="tr" lang="tr">Sodyum</span><span class="en" lang="en">Sodium</span></b><span>≈10 mg/L</span></div>
+                  <div><b><span class="tr" lang="tr">Klor</span><span class="en" lang="en">Chlorine</span></b><span>0</span></div>
+                </div>
+              </dd>
+            </div>
+            <div class="var">
+              <dt><span class="tr" lang="tr">Sıcaklık</span><span class="en" lang="en">Temperature</span></dt>
+              <dd><span class="tr" lang="tr">Sıcak su daha hızlı çözer. SCA espresso için 90,5–96,1 °C<sup class="c"><a href="#s14">14</a></sup>, filtre için 92–96 °C kullanır<sup class="c"><a href="#s17">17</a></sup>. Açık kavrumlar genellikle aralığın üst ucunu ister.</span><span class="en" lang="en">Hotter water extracts faster. The SCA uses 90.5–96.1 °C for espresso<sup class="c"><a href="#s14">14</a></sup> and 92–96 °C for filter<sup class="c"><a href="#s17">17</a></sup>. Light roasts usually want the top of the range.</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="group">
+          <h3 class="group-h"><span class="eyebrow">µm</span><span class="tr" lang="tr">Parçacık</span><span class="en" lang="en">The particles</span></h3>
+          <dl class="vars">
+            <div class="var">
+              <dt><span class="tr" lang="tr">Değirmen: düz mü, konik mi?</span><span class="en" lang="en">Grinder: flat or conical?</span></dt>
+              <dd><span class="tr" lang="tr">Düz bıçaklar daha tek tip (unimodal) bir öğütme verir; ince toz azdır, tatlar ayrışır, fincan berraklaşır. Konik bıçaklar iki tepeli (bimodal) bir dağılım üretir; ince parçacıklar gövde ve doku katar, tatlar iç içe geçer ve ayar daha affedicidir<sup class="c"><a href="#s26">26</a>,<a href="#s27">27</a></sup>.</span><span class="en" lang="en">Flat burrs give a more uniform (unimodal) grind; fewer fines, separated flavours, a clearer cup. Conical burrs produce a two-peak (bimodal) spread; the fines add body and texture, flavours blend and dialling in is more forgiving<sup class="c"><a href="#s26">26</a>,<a href="#s27">27</a></sup>.</span></dd>
+            </div>
+            <div class="var">
+              <dt><span class="tr" lang="tr">Bıçak geometrisi</span><span class="en" lang="en">Burr geometry</span></dt>
+              <dd><span class="tr" lang="tr">Bunlar eğilimdir. Aynı aile içinde bile fark büyüktür; bazı düz bıçaklar berraklık, bazıları tatlılık ve gövde için tasarlanır. Büyük çaplı bıçaklar uç parçacık boylarını azaltır<sup class="c"><a href="#s28">28</a></sup>. Elle çevrilen konik değirmenler, yüksek devirli elektrikli konik değirmenlerden daha az ince toz üretebilir<sup class="c"><a href="#s27">27</a></sup>.</span><span class="en" lang="en">These are tendencies. Even within one family the spread is wide; some flat burrs are cut for clarity, others for sweetness and body. Larger burrs reduce the extreme particle sizes<sup class="c"><a href="#s28">28</a></sup>. Hand-turned conicals can make fewer fines than high-speed electric conicals<sup class="c"><a href="#s27">27</a></sup>.</span></dd>
+            </div>
+            <div class="var">
+              <dt><span class="tr" lang="tr">Öğütme inceliği</span><span class="en" lang="en">Grind size</span></dt>
+              <dd><span class="tr" lang="tr">İnce öğütme yüzey alanını büyütür ve çözünmeyi hızlandırır. Espressoda bir eşikten sonra etki tersine döner. İnce parçacıklar boşlukları tıkar, su kanal açar ve verim düşer; 2020 çalışmasındaki tepe noktası bundan doğar<sup class="c"><a href="#s12">12</a></sup>.</span><span class="en" lang="en">A finer grind adds surface area and speeds extraction. In espresso the effect reverses past a threshold. Fines clog the gaps, water opens channels and yield falls; that is the peak in the 2020 study<sup class="c"><a href="#s12">12</a></sup>.</span></dd>
+            </div>
+            <div class="var">
+              <dt><span class="tr" lang="tr">Kavrum</span><span class="en" lang="en">Roast</span></dt>
+              <dd><span class="tr" lang="tr">Koyu kavrum daha gözenekli ve kolay çözünür. Açık kavrum daha zor çözünür; daha ince öğütme, daha sıcak su veya daha uzun oran ister.</span><span class="en" lang="en">Darker roasts are more porous and dissolve easily. Light roasts resist; they want a finer grind, hotter water or a longer ratio.</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="group">
+          <h3 class="group-h"><span class="eyebrow">bar · mL/s</span><span class="tr" lang="tr">Akış</span><span class="en" lang="en">The flow</span></h3>
+          <dl class="vars">
+            <div class="var">
+              <dt><span class="tr" lang="tr">Basınç ve akış</span><span class="en" lang="en">Pressure and flow</span></dt>
+              <dd><span class="tr" lang="tr">9 bar bir gelenektir. Yaklaşık 6 bar basınç ve biraz daha iri öğütmeyle aynı ya da daha yüksek çözünme, daha az kanallanmayla alınabiliyor; turbo shot bu fikirden doğdu<sup class="c"><a href="#s19">19</a>,<a href="#s29">29</a></sup>. Kürekle akışı elle yöneten makinelerde (ör. Lelit Bianca<sup class="c"><a href="#s30">30</a></sup>) ön ıslatma, bekletme (blooming) ve azalan basınç profilleri puck'ın bütünlüğünü korumaya yarar.</span><span class="en" lang="en">9 bar is a convention. At about 6 bar with a slightly coarser grind you can reach the same or higher extraction with less channelling; the turbo shot grew out of this<sup class="c"><a href="#s19">19</a>,<a href="#s29">29</a></sup>. On machines where a paddle steers the flow by hand (e.g. the Lelit Bianca<sup class="c"><a href="#s30">30</a></sup>), pre-infusion, blooming and declining-pressure profiles help keep the puck intact.</span></dd>
+            </div>
+            <div class="var">
+              <dt><span class="tr" lang="tr">Sepet</span><span class="en" lang="en">Basket</span></dt>
+              <dd><span class="tr" lang="tr">Puck'ın oturduğu zemin ve son filtre. Ayrıntısı <a href="#basket">bir sonraki bölümde</a>.</span><span class="en" lang="en">The floor the puck sits on and the last filter. Details in <a href="#basket">the next section</a>.</span></dd>
+            </div>
+            <div class="var">
+              <dt><span class="tr" lang="tr">Puck hazırlığı</span><span class="en" lang="en">Puck prep</span></dt>
+              <dd><span class="tr" lang="tr">Dağıtım (WDT), düz sıkıştırma ve üstte elek ya da kâğıt, suyun puck'a eşit girmesini sağlar. Alta konan kâğıt filtre ince parçacıkların sepet deliklerini tıkamasını önler; akış hızlanır ve daha ince öğütmeye izin verir<sup class="c"><a href="#s7">7</a>,<a href="#s31">31</a></sup>.</span><span class="en" lang="en">Distribution (WDT), a level tamp and a screen or paper on top let water enter the puck evenly. A paper filter underneath keeps fines from blocking the basket holes; flow speeds up and allows a finer grind<sup class="c"><a href="#s7">7</a>,<a href="#s31">31</a></sup>.</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="group">
+          <h3 class="group-h"><span class="eyebrow">s · 1:x</span><span class="tr" lang="tr">Zaman ve oran</span><span class="en" lang="en">Time and ratio</span></h3>
+          <dl class="vars">
+            <div class="var">
+              <dt><span class="tr" lang="tr">Süre</span><span class="en" lang="en">Time</span></dt>
+              <dd><span class="tr" lang="tr">Süre çoğunlukla öğütme ve akışın sonucudur. Aynı oranda temas süresini uzatmak çözünmeyi artırır; buradaki hedef ise süreyi uzatmadan çözünmeyi yükseltmek. Turbo shot yaklaşık 15 saniyede geleneksel espressoya yakın ya da daha yüksek bir çözünmeye ulaşabiliyor<sup class="c"><a href="#s29">29</a></sup>.</span><span class="en" lang="en">Time is mostly an outcome of grind and flow. At a fixed ratio, longer contact raises extraction; the aim here is to raise extraction without stretching the time. A turbo shot can reach extraction close to or above a traditional espresso in about 15 seconds<sup class="c"><a href="#s29">29</a></sup>.</span></dd>
+            </div>
+            <div class="var">
+              <dt><span class="tr" lang="tr">Oran</span><span class="en" lang="en">Ratio</span></dt>
+              <dd><span class="tr" lang="tr">Daha çok su, daha çok çözünme ve daha düşük yoğunluk demektir: TDS ≈ EY ÷ oran. 1:2 bir espressoda %20 çözünme yaklaşık %10 TDS verir; aynı çözünme 1:3'te yaklaşık %6,7 TDS'dir.</span><span class="en" lang="en">More water means more extraction and lower strength: TDS ≈ EY ÷ ratio. At 1:2, 20% extraction gives about 10% TDS; the same extraction at 1:3 gives about 6.7%.</span></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Basket -->
+  <section class="block" id="basket">
+    <div class="wrap">
+      <div class="prose">
+        <p class="eyebrow"><span class="tr" lang="tr">Ø 0,30 mm · 641–1.999 delik</span><span class="en" lang="en">Ø 0.30 mm · 641–1,999 holes</span></p>
+        <h2><span class="tr" lang="tr">Sepet</span><span class="en" lang="en">The basket</span></h2>
+        <p class="tr" lang="tr">Espressoyla uğraşan sepetle de uğraşır. Sepet, puck'ın oturduğu zemin ve kahvenin geçtiği son filtredir. Delik sayısı ve çapı, deliklerin kenara ne kadar yaklaştığı, gövdenin konik ya da silindirik olması ve deliklerin işçiliği, aynı akış için ne kadar ince öğütebileceğinizi belirler. Daha ince öğütme, aynı sürede daha fazla yüzeyin çözünmesi demektir.</p>
+        <p class="en" lang="en">Anyone serious about espresso ends up working on baskets. The basket is the floor the puck sits on and the last filter the coffee passes through. Hole count and diameter, how close the holes come to the edge, whether the body is tapered or cylindrical, and how the holes are finished decide how fine you can grind for a given flow. A finer grind means more surface extracted in the same time.</p>
+      </div>
+
+      <ul class="points">
+        <li><b><span class="tr" lang="tr">Açık alan</span><span class="en" lang="en">Open area</span></b><span class="tr" lang="tr">Daha çok delik ve daha geniş delikli alan tabandaki direnci düşürür; aynı akışta daha ince öğütmeye izin verir<sup class="c"><a href="#s32">32</a></sup>. Bir karşılaştırmada konik tabanlı sepetler, daha az delik ve açık alan yüzünden daha iri öğütme gerektirmiş ve verimi düşürmüş<sup class="c"><a href="#s33">33</a></sup>.</span><span class="en" lang="en">More holes and a wider perforated area lower the resistance at the floor, so you can grind finer at the same flow<sup class="c"><a href="#s32">32</a></sup>. In one comparison, tapered-bottom baskets needed a coarser grind and gave lower yields because of fewer holes and less open area<sup class="c"><a href="#s33">33</a></sup>.</span></li>
+        <li><b><span class="tr" lang="tr">Kenar</span><span class="en" lang="en">The edge</span></b><span class="tr" lang="tr">Delikler duvara yaklaşmazsa dış halkadaki kahve daha az çözünür. Ev ölçümleri, tabana konan kâğıt filtrenin bu kenar açığını azalttığını ve delikli çapı 49 mm'den 53 mm'ye çıkarmanın delikli alanı %15'ten fazla büyüteceğini gösteriyor<sup class="c"><a href="#s34">34</a></sup>.</span><span class="en" lang="en">When holes stop short of the wall, coffee in the outer ring extracts less. Home measurements show a paper filter on the floor reduces that edge deficit, and that widening the perforated circle from 49 to 53 mm would add more than 15% perforated area<sup class="c"><a href="#s34">34</a></sup>.</span></li>
+        <li><b><span class="tr" lang="tr">Tıkanma</span><span class="en" lang="en">Clogging</span></b><span class="tr" lang="tr">İnce parçacıklar akışla aşağı göçer ve delikleri kısmen kapatır<sup class="c"><a href="#s7">7</a></sup>. Parlatılmış, huni kesitli delikler ve geniş çıkış açıları bunu azaltır<sup class="c"><a href="#s35">35</a>,<a href="#s36">36</a></sup>.</span><span class="en" lang="en">Fines migrate down with the flow and partly block the holes<sup class="c"><a href="#s7">7</a></sup>. Polished, funnel-shaped holes and wide outlet angles reduce this<sup class="c"><a href="#s35">35</a>,<a href="#s36">36</a></sup>.</span></li>
+        <li><b><span class="tr" lang="tr">Hassasiyet</span><span class="en" lang="en">Precision</span></b><span class="tr" lang="tr">VST her deliğin çapını, alanını ve yuvarlaklığını ±30 µm hassasiyetle ölçüyor ve sepetlerin toplam açık alanını ±%5 içinde eşliyor; sıradan sepetlerde bu sapma −%50 ile +%100 arasında olabiliyor<sup class="c"><a href="#s35">35</a>,<a href="#s48">48</a></sup>. Tutarlı delikler akışı tabana eşit dağıtır ve sepetten sepete tekrarlanabilirlik sağlar.</span><span class="en" lang="en">VST measures the diameter, area and roundness of every hole to ±30 µm and matches total open area to ±5%; ordinary baskets can vary from −50% to +100%<sup class="c"><a href="#s35">35</a>,<a href="#s48">48</a></sup>. Consistent holes spread the flow evenly across the floor and make baskets repeatable.</span></li>
+      </ul>
+
+      <div class="dg">
+        <figure>
+          <h4><span class="tr" lang="tr">Preslenmiş, konik gövde</span><span class="en" lang="en">Pressed, tapered body</span><span class="sub">IMS · VST · Lelit (IMS)</span></h4>
+          <svg viewBox="0 0 300 240" role="img" aria-label="Konik gövdeli preslenmiş sepetin şematik kesiti: taban daha dar ve delikler köşeye ulaşmıyor." data-aria-tr="Konik gövdeli preslenmiş sepetin şematik kesiti: taban daha dar ve delikler köşeye ulaşmıyor." data-aria-en="Schematic section of a pressed, tapered basket: the floor is narrower and the holes stop short of the corner.">
+            <defs><marker id="ah1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="dg-ahead"/></marker></defs>
+            <path class="dg-puck" d="M45.8 104 L49 172 Q51 190 69 190 L231 190 Q249 190 251 172 L254.2 104 Z"/>
+            <line class="dg-surf" x1="45.8" y1="104" x2="254.2" y2="104"/>
+            <line class="dg-flow" x1="150" y1="50" x2="150" y2="96" marker-end="url(#ah1)"/>
+            <text class="dg-t tr" lang="tr" x="158" y="74">su</text><text class="dg-t en" lang="en" x="158" y="74">water</text>
+            <text class="dg-tin" x="150" y="152" text-anchor="middle">puck</text>
+            <path class="dg-wall" d="M40 40 L49 172 Q51 190 69 190 L231 190 Q249 190 251 172 L260 40"/>
+            <g>
+              <line class="dg-hole" x1="74" y1="193" x2="74" y2="199"/><line class="dg-hole" x1="82" y1="193" x2="82" y2="199"/><line class="dg-hole" x1="90" y1="193" x2="90" y2="199"/><line class="dg-hole" x1="98" y1="193" x2="98" y2="199"/><line class="dg-hole" x1="106" y1="193" x2="106" y2="199"/><line class="dg-hole" x1="114" y1="193" x2="114" y2="199"/><line class="dg-hole" x1="122" y1="193" x2="122" y2="199"/><line class="dg-hole" x1="130" y1="193" x2="130" y2="199"/><line class="dg-hole" x1="138" y1="193" x2="138" y2="199"/><line class="dg-hole" x1="146" y1="193" x2="146" y2="199"/><line class="dg-hole" x1="154" y1="193" x2="154" y2="199"/><line class="dg-hole" x1="162" y1="193" x2="162" y2="199"/><line class="dg-hole" x1="170" y1="193" x2="170" y2="199"/><line class="dg-hole" x1="178" y1="193" x2="178" y2="199"/><line class="dg-hole" x1="186" y1="193" x2="186" y2="199"/><line class="dg-hole" x1="194" y1="193" x2="194" y2="199"/><line class="dg-hole" x1="202" y1="193" x2="202" y2="199"/><line class="dg-hole" x1="210" y1="193" x2="210" y2="199"/><line class="dg-hole" x1="218" y1="193" x2="218" y2="199"/><line class="dg-hole" x1="226" y1="193" x2="226" y2="199"/>
+            </g>
+            <line class="dg-flow" x1="92" y1="203" x2="92" y2="217" marker-end="url(#ah1)"/><line class="dg-flow" x1="121" y1="203" x2="121" y2="217" marker-end="url(#ah1)"/><line class="dg-flow" x1="150" y1="203" x2="150" y2="217" marker-end="url(#ah1)"/><line class="dg-flow" x1="179" y1="203" x2="179" y2="217" marker-end="url(#ah1)"/><line class="dg-flow" x1="208" y1="203" x2="208" y2="217" marker-end="url(#ah1)"/>
+            <circle class="dg-mark" cx="57" cy="186" r="12"/>
+            <line class="dg-lead" x1="30" y1="27" x2="44" y2="96"/>
+            <text class="dg-t tr" lang="tr" x="8" y="22">konik duvar</text><text class="dg-t en" lang="en" x="8" y="22">tapered wall</text>
+            <line class="dg-lead" x1="22" y1="224" x2="49" y2="195"/>
+            <text class="dg-t tr" lang="tr" x="8" y="235">deliksiz kenar</text><text class="dg-t en" lang="en" x="8" y="235">no edge holes</text>
+          </svg>
+        </figure>
+        <figure>
+          <h4><span class="tr" lang="tr">Silindirik gövde, kenara kadar delik</span><span class="en" lang="en">Cylindrical body, holes to the edge</span><span class="sub">Pesado HE</span></h4>
+          <svg viewBox="0 0 300 240" role="img" aria-label="Silindirik gövdeli sepetin şematik kesiti: taban üst çapla aynı genişlikte ve delikler kenara kadar uzanıyor." data-aria-tr="Silindirik gövdeli sepetin şematik kesiti: taban üst çapla aynı genişlikte ve delikler kenara kadar uzanıyor." data-aria-en="Schematic section of a cylindrical basket: the floor is as wide as the top and the holes run to the edge.">
+            <defs><marker id="ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="dg-ahead"/></marker></defs>
+            <path class="dg-puck" d="M40 104 L40 178 Q40 190 52 190 L248 190 Q260 190 260 178 L260 104 Z"/>
+            <line class="dg-surf" x1="40" y1="104" x2="260" y2="104"/>
+            <line class="dg-flow" x1="150" y1="50" x2="150" y2="96" marker-end="url(#ah2)"/>
+            <text class="dg-t tr" lang="tr" x="158" y="74">su</text><text class="dg-t en" lang="en" x="158" y="74">water</text>
+            <text class="dg-tin" x="150" y="152" text-anchor="middle">puck</text>
+            <path class="dg-wall" d="M40 40 L40 178 Q40 190 52 190 L248 190 Q260 190 260 178 L260 40"/>
+            <g>
+              <line class="dg-hole" x1="45" y1="193" x2="45" y2="199"/><line class="dg-hole" x1="51" y1="193" x2="51" y2="199"/><line class="dg-hole" x1="57" y1="193" x2="57" y2="199"/><line class="dg-hole" x1="63" y1="193" x2="63" y2="199"/><line class="dg-hole" x1="69" y1="193" x2="69" y2="199"/><line class="dg-hole" x1="75" y1="193" x2="75" y2="199"/><line class="dg-hole" x1="81" y1="193" x2="81" y2="199"/><line class="dg-hole" x1="87" y1="193" x2="87" y2="199"/><line class="dg-hole" x1="93" y1="193" x2="93" y2="199"/><line class="dg-hole" x1="99" y1="193" x2="99" y2="199"/><line class="dg-hole" x1="105" y1="193" x2="105" y2="199"/><line class="dg-hole" x1="111" y1="193" x2="111" y2="199"/><line class="dg-hole" x1="117" y1="193" x2="117" y2="199"/><line class="dg-hole" x1="123" y1="193" x2="123" y2="199"/><line class="dg-hole" x1="129" y1="193" x2="129" y2="199"/><line class="dg-hole" x1="135" y1="193" x2="135" y2="199"/><line class="dg-hole" x1="141" y1="193" x2="141" y2="199"/><line class="dg-hole" x1="147" y1="193" x2="147" y2="199"/><line class="dg-hole" x1="153" y1="193" x2="153" y2="199"/><line class="dg-hole" x1="159" y1="193" x2="159" y2="199"/><line class="dg-hole" x1="165" y1="193" x2="165" y2="199"/><line class="dg-hole" x1="171" y1="193" x2="171" y2="199"/><line class="dg-hole" x1="177" y1="193" x2="177" y2="199"/><line class="dg-hole" x1="183" y1="193" x2="183" y2="199"/><line class="dg-hole" x1="189" y1="193" x2="189" y2="199"/><line class="dg-hole" x1="195" y1="193" x2="195" y2="199"/><line class="dg-hole" x1="201" y1="193" x2="201" y2="199"/><line class="dg-hole" x1="207" y1="193" x2="207" y2="199"/><line class="dg-hole" x1="213" y1="193" x2="213" y2="199"/><line class="dg-hole" x1="219" y1="193" x2="219" y2="199"/><line class="dg-hole" x1="225" y1="193" x2="225" y2="199"/><line class="dg-hole" x1="231" y1="193" x2="231" y2="199"/><line class="dg-hole" x1="237" y1="193" x2="237" y2="199"/><line class="dg-hole" x1="243" y1="193" x2="243" y2="199"/><line class="dg-hole" x1="249" y1="193" x2="249" y2="199"/><line class="dg-hole" x1="255" y1="193" x2="255" y2="199"/>
+            </g>
+            <line class="dg-flow" x1="56" y1="203" x2="56" y2="217" marker-end="url(#ah2)"/><line class="dg-flow" x1="103" y1="203" x2="103" y2="217" marker-end="url(#ah2)"/><line class="dg-flow" x1="150" y1="203" x2="150" y2="217" marker-end="url(#ah2)"/><line class="dg-flow" x1="197" y1="203" x2="197" y2="217" marker-end="url(#ah2)"/><line class="dg-flow" x1="244" y1="203" x2="244" y2="217" marker-end="url(#ah2)"/>
+            <circle class="dg-mark" cx="46" cy="188" r="12"/>
+            <line class="dg-lead" x1="30" y1="27" x2="39" y2="96"/>
+            <text class="dg-t tr" lang="tr" x="8" y="22">düz duvar</text><text class="dg-t en" lang="en" x="8" y="22">straight wall</text>
+            <line class="dg-lead" x1="22" y1="224" x2="38" y2="198"/>
+            <text class="dg-t tr" lang="tr" x="8" y="235">kenara kadar delik</text><text class="dg-t en" lang="en" x="8" y="235">holes to the edge</text>
+          </svg>
+        </figure>
+      </div>
+      <p class="dg-cap tr" lang="tr">Şematik kesit, ölçekli değildir. Solda üst ve taban çapı farklı, preslenmiş bir sepet; delikler köşeye ulaşmaz. Sağda CNC ile işlenmiş silindirik gövde ve lazerle kesilmiş, tabanın kenarına kadar uzanan delikler. Üretici, HE sepetin IMS ve VST'ye göre daha çok delik ve daha geniş açık alana sahip olduğunu belirtiyor<sup class="c"><a href="#s32">32</a></sup>. Sağdaki sık delik dizisi bu farkı şematik olarak gösterir.</p>
+      <p class="dg-cap en" lang="en">Schematic section, not to scale. Left: a pressed basket whose top and floor diameters differ; the holes stop short of the corner. Right: a CNC-machined cylindrical body with laser-cut holes reaching the edge of the floor. The maker says the HE basket has more holes and more open area than IMS and VST<sup class="c"><a href="#s32">32</a></sup>. The denser row of holes on the right shows that difference schematically.</p>
+
+      <div class="prose"><h3><span class="tr" lang="tr">Delik sayıları</span><span class="en" lang="en">Hole counts</span></h3></div>
+      <figure class="instrument holes" style="margin-inline:0">
+        <div class="hrows">
+          <div class="hrow hl" title="Pesado HE: ≤ 1999">
+            <span class="hname">Pesado HE<small><span class="tr" lang="tr">üretici üst sınırı</span><span class="en" lang="en">maker’s upper bound</span></small></span>
+            <span class="hline"><span class="htrack"><span class="hbar" style="width:99.95%"></span></span><span class="hval"><span class="tr" lang="tr">≤ 1.999</span><span class="en" lang="en">≤ 1,999</span><sup class="c"><a href="#s44">44</a></sup></span></span>
+          </div>
+          <div class="hrow" title="Pullman 876: 876">
+            <span class="hname">Pullman 876<small><span class="tr" lang="tr">Ø 0,30 ± 0,02 mm</span><span class="en" lang="en">Ø 0.30 ± 0.02 mm</span></small></span>
+            <span class="hline"><span class="htrack"><span class="hbar" style="width:43.8%"></span></span><span class="hval">876<sup class="c"><a href="#s39">39</a>,<a href="#s40">40</a></sup></span></span>
+          </div>
+          <div class="hrow" title="Dex: 872">
+            <span class="hname">Dex (MHW-3Bomber)<small><span class="tr" lang="tr">dikdörtgen ızgara</span><span class="en" lang="en">rectangular grid</span></small></span>
+            <span class="hline"><span class="htrack"><span class="hbar" style="width:43.6%"></span></span><span class="hval">872<sup class="c"><a href="#s47">47</a></sup></span></span>
+          </div>
+          <div class="hrow est" title="VST 18 g: ≈ 725">
+            <span class="hname">VST 18 g<small><span class="tr" lang="tr">tahmin · üretici yayımlamıyor</span><span class="en" lang="en">estimate · not published</span></small></span>
+            <span class="hline"><span class="htrack"><span class="hbar" style="width:36.25%"></span></span><span class="hval">≈ 725<sup class="c"><a href="#s49">49</a></sup></span></span>
+          </div>
+          <div class="hrow" title="IMS: 641">
+            <span class="hname">IMS<small><span class="tr" lang="tr">Lelit sepetinin üreticisi · Ø 0,30 mm</span><span class="en" lang="en">maker of the Lelit basket · Ø 0.30 mm</span></small></span>
+            <span class="hline"><span class="htrack"><span class="hbar" style="width:32.05%"></span></span><span class="hval">641<sup class="c"><a href="#s46">46</a></sup></span></span>
+          </div>
+        </div>
+        <figcaption class="fig-note"><span class="tr" lang="tr">Üretici verileri. Pesado HE için üretici yalnızca üst sınır veriyor<sup class="c"><a href="#s44">44</a></sup>. Lelit'in kendi sepetinin delik sayısı yayımlanmadığı için, bu sepetleri üreten IMS'in standart 58 mm yarışma sepeti gösterildi<sup class="c"><a href="#s37">37</a>,<a href="#s46">46</a></sup>. VST delik sayısını yayımlamıyor ve sayı sepet boyuna göre değişiyor<sup class="c"><a href="#s48">48</a></sup>. 18 g için gösterilen ≈725 bir kullanıcının forum tahminidir<sup class="c"><a href="#s49">49</a></sup>; 20 g sepet için verilen ≈730 ile uyumludur<sup class="c"><a href="#s50">50</a></sup>. Kesik çizgili çubuk bu yüzden tahmini gösterir. Delik sayısı tek başına açık alanı belirlemez; delik çapı ve delikli alanın genişliği de önemlidir.</span><span class="en" lang="en">Maker data. For the Pesado HE the maker gives only an upper bound<sup class="c"><a href="#s44">44</a></sup>. The Lelit’s own basket has no published count, so the standard 58 mm competition basket of IMS, which makes Lelit’s baskets, is shown<sup class="c"><a href="#s37">37</a>,<a href="#s46">46</a></sup>. VST does not publish its hole counts, which change with basket size<sup class="c"><a href="#s48">48</a></sup>. The ≈725 shown for the 18 g is a user’s forum estimate<sup class="c"><a href="#s49">49</a></sup>, in line with the ≈730 given for the 20 g<sup class="c"><a href="#s50">50</a></sup>. The dashed bar marks it as an estimate. Hole count alone does not set the open area; hole diameter and the width of the perforated area matter too.</span></figcaption>
+      </figure>
+
+      <div class="prose"><h3><span class="tr" lang="tr">Elimdeki sepetler: üretici verileri</span><span class="en" lang="en">My baskets: maker data</span></h3></div>
+      <table class="bk">
+        <thead>
+          <tr><th scope="col"><span class="tr" lang="tr">Sepet</span><span class="en" lang="en">Basket</span></th><th scope="col"><span class="tr" lang="tr">Yapım</span><span class="en" lang="en">Build</span></th><th scope="col"><span class="tr" lang="tr">Delikler</span><span class="en" lang="en">Holes</span></th><th scope="col"><span class="tr" lang="tr">Gövde · boylar</span><span class="en" lang="en">Body · sizes</span></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Pesado HE</th>
+            <td><span class="lbl"><span class="tr" lang="tr">Yapım</span><span class="en" lang="en">Build</span></span><span class="tr" lang="tr">CNC işleme, 1,1 mm paslanmaz çelik, lazer kesim delik<sup class="c"><a href="#s32">32</a>,<a href="#s45">45</a></sup></span><span class="en" lang="en">CNC-machined, 1.1 mm stainless steel, laser-cut holes<sup class="c"><a href="#s32">32</a>,<a href="#s45">45</a></sup></span></td>
+            <td><span class="lbl"><span class="tr" lang="tr">Delikler</span><span class="en" lang="en">Holes</span></span><span class="tr" lang="tr">1.999'a kadar hassas kesim delik; tabanın tamamında, kenara kadar<sup class="c"><a href="#s44">44</a>,<a href="#s32">32</a></sup></span><span class="en" lang="en">Up to 1,999 precision-cut holes across the whole floor, to the edge<sup class="c"><a href="#s44">44</a>,<a href="#s32">32</a></sup></span></td>
+            <td><span class="lbl"><span class="tr" lang="tr">Gövde · boylar</span><span class="en" lang="en">Body · sizes</span></span><span class="tr" lang="tr">Tam silindirik; <span class="nw">S 15–17</span> · <span class="nw">M 17–19</span> · <span class="nw">L 19–21</span> · <span class="nw">XL 21–22&nbsp;g</span><sup class="c"><a href="#s32">32</a></sup></span><span class="en" lang="en">Fully cylindrical; <span class="nw">S 15–17</span> · <span class="nw">M 17–19</span> · <span class="nw">L 19–21</span> · <span class="nw">XL 21–22&nbsp;g</span><sup class="c"><a href="#s32">32</a></sup></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Pullman 876</th>
+            <td><span class="lbl"><span class="tr" lang="tr">Yapım</span><span class="en" lang="en">Build</span></span><span class="tr" lang="tr">Avustralya üretimi, lazer kesim<sup class="c"><a href="#s39">39</a></sup></span><span class="en" lang="en">Made in Australia, laser-cut<sup class="c"><a href="#s39">39</a></sup></span></td>
+            <td><span class="lbl"><span class="tr" lang="tr">Delikler</span><span class="en" lang="en">Holes</span></span><span class="tr" lang="tr">876 delik, Ø 0,30 ± 0,02 mm<sup class="c"><a href="#s40">40</a></sup>; sektör standardından 143 fazla<sup class="c"><a href="#s41">41</a></sup></span><span class="en" lang="en">876 holes, Ø 0.30 ± 0.02 mm<sup class="c"><a href="#s40">40</a></sup>; 143 more than the industry standard<sup class="c"><a href="#s41">41</a></sup></span></td>
+            <td><span class="lbl"><span class="tr" lang="tr">Gövde · boylar</span><span class="en" lang="en">Body · sizes</span></span><span class="tr" lang="tr">İç çap 58,70 mm; 58,55 mm tamper tabanına göre tasarlanmış<sup class="c"><a href="#s40">40</a></sup></span><span class="en" lang="en">58.70 mm inner diameter; designed for a 58.55 mm tamper base<sup class="c"><a href="#s40">40</a></sup></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Dex (MHW-3Bomber)</th>
+            <td><span class="lbl"><span class="tr" lang="tr">Yapım</span><span class="en" lang="en">Build</span></span><span class="tr" lang="tr">AISI 304 paslanmaz çelik<sup class="c"><a href="#s47">47</a></sup></span><span class="en" lang="en">AISI 304 stainless steel<sup class="c"><a href="#s47">47</a></sup></span></td>
+            <td><span class="lbl"><span class="tr" lang="tr">Delikler</span><span class="en" lang="en">Holes</span></span><span class="tr" lang="tr">872 delik; dikdörtgen ızgarada dizilmiş, kademeli delikler<sup class="c"><a href="#s47">47</a></sup></span><span class="en" lang="en">872 holes; graduated holes laid out in a rectangular grid<sup class="c"><a href="#s47">47</a></sup></span></td>
+            <td><span class="lbl"><span class="tr" lang="tr">Gövde · boylar</span><span class="en" lang="en">Body · sizes</span></span><span class="tr" lang="tr">Düz duvar, düz taban; 18&nbsp;g<sup class="c"><a href="#s47">47</a></sup></span><span class="en" lang="en">Straight walls, flat floor; 18&nbsp;g<sup class="c"><a href="#s47">47</a></sup></span></td>
+          </tr>
+          <tr>
+            <th scope="row">VST</th>
+            <td><span class="lbl"><span class="tr" lang="tr">Yapım</span><span class="en" lang="en">Build</span></span><span class="tr" lang="tr">Preslenmiş; delikler mikro işlenmiş<sup class="c"><a href="#s35">35</a></sup></span><span class="en" lang="en">Pressed; micro-machined holes<sup class="c"><a href="#s35">35</a></sup></span></td>
+            <td><span class="lbl"><span class="tr" lang="tr">Delikler</span><span class="en" lang="en">Holes</span></span><span class="tr" lang="tr">Sayı yayımlanmıyor, boyla değişiyor; 18 g için forum tahmini ≈725<sup class="c"><a href="#s49">49</a></sup>. Her delik ±30 µm ölçülür, toplam açık alan ±%5 içinde eşlenir<sup class="c"><a href="#s35">35</a>,<a href="#s48">48</a></sup></span><span class="en" lang="en">Count not published and varies with size; forum estimate for the 18 g ≈725<sup class="c"><a href="#s49">49</a></sup>. Each hole measured to ±30 µm, total open area matched to ±5%<sup class="c"><a href="#s35">35</a>,<a href="#s48">48</a></sup></span></td>
+            <td><span class="lbl"><span class="tr" lang="tr">Gövde · boylar</span><span class="en" lang="en">Body · sizes</span></span><span class="tr" lang="tr">Konik; sırtlı veya sırtsız, 15–25 g</span><span class="en" lang="en">Tapered; ridged or ridgeless, 15–25 g</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="tr" lang="tr">Lelit Bianca (kendi sepeti)</span><span class="en" lang="en">Lelit Bianca (stock)</span></th>
+            <td><span class="lbl"><span class="tr" lang="tr">Yapım</span><span class="en" lang="en">Build</span></span><span class="tr" lang="tr">Lelit için IMS üretimi<sup class="c"><a href="#s37">37</a></sup></span><span class="en" lang="en">Made for Lelit by IMS<sup class="c"><a href="#s37">37</a></sup></span></td>
+            <td><span class="lbl"><span class="tr" lang="tr">Delikler</span><span class="en" lang="en">Holes</span></span><span class="tr" lang="tr">Lelit'e özel sayı yayımlanmıyor. IMS'in standart yarışma sepeti: 641 delik, Ø 0,30 mm, Ø 49 mm delikli alan<sup class="c"><a href="#s46">46</a></sup></span><span class="en" lang="en">No Lelit-specific count published. IMS’s standard competition basket: 641 holes, Ø 0.30 mm, Ø 49 mm perforated area<sup class="c"><a href="#s46">46</a></sup></span></td>
+            <td><span class="lbl"><span class="tr" lang="tr">Gövde · boylar</span><span class="en" lang="en">Body · sizes</span></span><span class="tr" lang="tr">Bianca ile gelen 14–18 g ve 18–21 g (PLUS)<sup class="c"><a href="#s38">38</a></sup></span><span class="en" lang="en">Supplied with the Bianca: 14–18 g and 18–21 g (PLUS)<sup class="c"><a href="#s38">38</a></sup></span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <p class="eyebrow"><span class="tr" lang="tr">Saha notu</span><span class="en" lang="en">Field note</span></p>
+        <p class="voice tr" lang="tr">Elimde Pesado HE, VST, Pullman, Dex ve Lelit Bianca'nın kendi sepeti var. Çoğu birbirine çok yakın davranıyor. Nüanslar var, ama farkı net biçimde gösteren Pesado HE.</p>
+        <p class="voice en" lang="en">I have a Pesado HE, a VST, a Pullman, a Dex and the Lelit Bianca's stock basket. Most of them behave very much alike. There are nuances, but the Pesado HE is the one that shows a clear difference.</p>
+        <h3><span class="tr" lang="tr">Neden Pesado HE?</span><span class="en" lang="en">Why the Pesado HE?</span></h3>
+        <p class="tr" lang="tr">Diğer sepetler için yayımlanan delik sayıları 641 ile 876 arasında; üretici Pesado HE'de bu sayının 1.999'a kadar çıktığını söylüyor<sup class="c"><a href="#s44">44</a></sup>. Delikler tabanın tamamına, kenara kadar lazerle kesilmiş. Gövde CNC ile işlenmiş ve tamamen silindirik; preslenmiş IMS ve VST sepetlerinde ise üst çap ile taban çapı farklı<sup class="c"><a href="#s32">32</a>,<a href="#s45">45</a></sup>. Daha geniş açık alan aynı akışta daha ince öğütmeye izin verir; üreticiye göre bu, özellikle açık kavrumlarda daha fazla çözünme demek<sup class="c"><a href="#s32">32</a></sup>. Tasarım, aynı sürede daha fazla ve daha eşit çözünmeyi hedefliyor; farkı en net bu sepette görmem bununla uyumlu.</p>
+        <p class="en" lang="en">Published hole counts for the other baskets sit between 641 and 876; the maker says the Pesado HE goes up to 1,999<sup class="c"><a href="#s44">44</a></sup>. The holes are laser-cut across the whole floor, right to the edge. The body is CNC-machined and fully cylindrical, whereas pressed IMS and VST baskets have different top and floor diameters<sup class="c"><a href="#s32">32</a>,<a href="#s45">45</a></sup>. More open area allows a finer grind at the same flow; the maker says this means more extraction, especially with light roasts<sup class="c"><a href="#s32">32</a></sup>. The design aims at more, and more even, extraction in the same time, which fits the clear difference I see with this basket.</p>
+        <p class="tip tr" lang="tr">Karşılaştırma ipucu: sepet değiştirince öğütmeyi yeniden ayarlayın ve aynı oranla aynı süreyi hedefleyin. Tek bir öğütme ayarıyla yapılan karşılaştırma çoğunlukla akış farkını ölçer.</p>
+        <p class="tip en" lang="en">Comparison tip: re-dial the grind for each basket and aim for the same ratio and time. Comparing at one grind setting mostly measures the flow difference.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Trade-offs -->
+  <section class="block" id="balance">
+    <div class="wrap">
+      <div class="prose">
+        <p class="eyebrow"><span class="tr" lang="tr">tatlılık · denge · netlik · gövde</span><span class="en" lang="en">sweetness · balance · clarity · body</span></p>
+        <h2><span class="tr" lang="tr">Hepsi aynı fincanda olmaz</span><span class="en" lang="en">You can't have it all in one cup</span></h2>
+        <p class="tr" lang="tr">En iyi fincana ulaşmak gerçekten zor. Kimi ayarla daha tatlı, kimiyle daha dengeli bir fincan alırsınız. Kimisinde aromalar daha net gelir, kimisinde gövde öne çıkar. Hepsinin aynı anda en üstte olması mümkün değil; her yön bir şeyden vazgeçmeyi gerektirir.</p>
+        <p class="en" lang="en">Reaching the best cup is genuinely hard. Some setups give a sweeter cup, others a more balanced one. In some the aromatics come through more clearly, in others the body leads. They cannot all peak at once; every direction costs something.</p>
+      </div>
+
+      <div class="dirs">
+        <div class="dir">
+          <h3><span class="tr" lang="tr">Tatlılık</span><span class="en" lang="en">Sweetness</span></h3>
+          <dl>
+            <dt><span class="tr" lang="tr">Nasıl</span><span class="en" lang="en">How</span></dt>
+            <dd><span class="tr" lang="tr">Eşit çözünme ve kanalsız bir puck; ön ıslatma ya da bekletme (blooming); yeterince yüksek bir EY.</span><span class="en" lang="en">Even extraction and a puck without channels; pre-infusion or blooming; a high enough EY.</span></dd>
+            <dt><span class="tr" lang="tr">Bedeli</span><span class="en" lang="en">Cost</span></dt>
+            <dd><span class="tr" lang="tr">Genellikle biraz daha uzun oran, dolayısıyla biraz daha düşük yoğunluk.</span><span class="en" lang="en">Usually a slightly longer ratio, so slightly lower strength.</span></dd>
+          </dl>
+        </div>
+        <div class="dir">
+          <h3><span class="tr" lang="tr">Denge</span><span class="en" lang="en">Balance</span></h3>
+          <dl>
+            <dt><span class="tr" lang="tr">Nasıl</span><span class="en" lang="en">How</span></dt>
+            <dd><span class="tr" lang="tr">Klasik çerçeve: 1:2, 25–30 s, %18–22.</span><span class="en" lang="en">The classic frame: 1:2, 25–30 s, 18–22%.</span></dd>
+            <dt><span class="tr" lang="tr">Bedeli</span><span class="en" lang="en">Cost</span></dt>
+            <dd><span class="tr" lang="tr">Hiçbir özellik uca gitmez.</span><span class="en" lang="en">No single quality reaches an extreme.</span></dd>
+          </dl>
+        </div>
+        <div class="dir">
+          <h3><span class="tr" lang="tr">Aroma netliği</span><span class="en" lang="en">Aroma clarity</span></h3>
+          <dl>
+            <dt><span class="tr" lang="tr">Nasıl</span><span class="en" lang="en">How</span></dt>
+            <dd><span class="tr" lang="tr">Düz, tek tip öğüten bıçak; yüksek akışlı sepet (ör. Pesado HE); alta kâğıt filtre; 1:2,5–1:3 oran, turbo ya da allongé.</span><span class="en" lang="en">Flat, uniform burrs; a high-flow basket (e.g. Pesado HE); paper underneath; a 1:2.5–1:3 ratio, turbo or allongé.</span></dd>
+            <dt><span class="tr" lang="tr">Bedeli</span><span class="en" lang="en">Cost</span></dt>
+            <dd><span class="tr" lang="tr">Gövde ve doku incelir.</span><span class="en" lang="en">Body and texture thin out.</span></dd>
+          </dl>
+        </div>
+        <div class="dir">
+          <h3><span class="tr" lang="tr">Gövde</span><span class="en" lang="en">Body</span></h3>
+          <dl>
+            <dt><span class="tr" lang="tr">Nasıl</span><span class="en" lang="en">How</span></dt>
+            <dd><span class="tr" lang="tr">Konik bıçak ve daha çok ince parçacık; 1:1,5–1:2 kısa oran; klasik sepet ve 9 bar.</span><span class="en" lang="en">Conical burrs and more fines; a short 1:1.5–1:2 ratio; a classic basket and 9 bar.</span></dd>
+            <dt><span class="tr" lang="tr">Bedeli</span><span class="en" lang="en">Cost</span></dt>
+            <dd><span class="tr" lang="tr">Netlik azalır, tatlar iç içe geçer.</span><span class="en" lang="en">Clarity drops and flavours blend together.</span></dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p class="pull tr" lang="tr">Yoğun kahve seviyorsanız espressoyu denemeli ve modern yöntemlere bakmalısınız. Yoğun kahve sevmiyorsanız espressoyu sevmeniz de zor; filtrenin berrak demleme tatları size daha yakın gelebilir.</p>
+        <p class="pull en" lang="en">If you love intense coffee, try espresso and look into the modern methods. If you don't like intense coffee, you will find it hard to love espresso; filter's clear brew flavours may suit you better.</p>
+
+        <h3><span class="tr" lang="tr">Espressoda modern yöntemler</span><span class="en" lang="en">Modern espresso methods</span></h3>
+      </div>
+      <dl class="methods">
+        <dt>Turbo shot</dt>
+        <dd><span class="tr" lang="tr">≈15 g → 40 g, ~6 bar, ~15 s, daha iri öğütme. 2020 Matter çalışmasının ardından yayıldı<sup class="c"><a href="#s19">19</a></sup>.</span><span class="en" lang="en">≈15 g → 40 g, ~6 bar, ~15 s, coarser grind. Spread after the 2020 Matter study<sup class="c"><a href="#s19">19</a></sup>.</span></dd>
+        <dt>Allongé</dt>
+        <dd><span class="tr" lang="tr">Scott Rao'nun ~1:5 oranlı, berrak ve meyvemsi espressosu; ör. ≈18 g → 90 g<sup class="c"><a href="#s42">42</a>,<a href="#s43">43</a></sup>.</span><span class="en" lang="en">Scott Rao's ~1:5, clear and fruity espresso; e.g. ≈18 g → 90 g<sup class="c"><a href="#s42">42</a>,<a href="#s43">43</a></sup>.</span></dd>
+        <dt>Blooming</dt>
+        <dd><span class="tr" lang="tr">Ön ıslatmadan sonra akışı durdurup puck'ı bekletmek, ardından tam akışa geçmek<sup class="c"><a href="#s43">43</a></sup>.</span><span class="en" lang="en">Stopping the flow after pre-infusion to let the puck rest, then running at full flow<sup class="c"><a href="#s43">43</a></sup>.</span></dd>
+        <dt><span class="tr" lang="tr">Kâğıt filtre</span><span class="en" lang="en">Paper filters</span></dt>
+        <dd><span class="tr" lang="tr">Puck'ın altına, istenirse üstüne de, sepete göre kesilmiş kâğıt. Delik tıkanmasını önler, daha ince öğütmeye izin verir<sup class="c"><a href="#s7">7</a>,<a href="#s31">31</a></sup>.</span><span class="en" lang="en">Paper cut to the basket under the puck, and optionally on top. It prevents hole clogging and allows a finer grind<sup class="c"><a href="#s7">7</a>,<a href="#s31">31</a></sup>.</span></dd>
+        <dt><span class="tr" lang="tr">Akış profili</span><span class="en" lang="en">Flow profiling</span></dt>
+        <dd><span class="tr" lang="tr">Kürekli makinelerde (ör. Lelit Bianca) akışı shot boyunca elle yönetmek; düşük akışla ön ıslatma, ardından artan ya da azalan basınç<sup class="c"><a href="#s30">30</a></sup>.</span><span class="en" lang="en">On paddle machines (e.g. the Lelit Bianca), steering the flow by hand through the shot; low-flow pre-infusion, then rising or falling pressure<sup class="c"><a href="#s30">30</a></sup>.</span></dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Sources -->
+  <section class="block" id="sources">
+    <div class="wrap">
+      <div class="prose">
+        <h2><span class="tr" lang="tr">Kaynaklar</span><span class="en" lang="en">Sources</span></h2>
+      </div>
+      <ol class="sources">
+        <li id="s1"><a href="https://www.baristahustle.com/?p=770" target="_blank" rel="noopener">Barista Hustle: Extraction yield and maximum solubility</a></li>
+        <li id="s2"><a href="https://support.moccamaster.com/hc/en-us/articles/1500009409121" target="_blank" rel="noopener">SCA Golden Cup Standard, as quoted by Moccamaster</a></li>
+        <li id="s3"><a href="https://kaffeemacher.de/en/blogs/kaffeewissen/refractometer-and-tds" target="_blank" rel="noopener">Kaffeemacher: Refractometer and TDS</a></li>
+        <li id="s4"><a href="https://www.baristahustle.com/?p=946" target="_blank" rel="noopener">Barista Hustle: Liquid Retained Ratios (LRR)</a></li>
+        <li id="s5"><a href="https://specialtykava.si/en/report-state-of-specialty-espresso-quality-in-ljubljana-and-maribor-november-december-2025/" target="_blank" rel="noopener">Specialty Kava: Espresso quality report, measurement method</a></li>
+        <li id="s6"><a href="https://kaffeemacher.ch/en/blog/extraktion-staerke-kaffee" target="_blank" rel="noopener">Kaffeemacher: Coffee extraction and strength</a></li>
+        <li id="s7"><a href="https://www.baristahustle.com/?p=85201" target="_blank" rel="noopener">Barista Hustle: Above and below the coffee bed (Scott Rao, paper filters)</a></li>
+        <li id="s8"><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10349665" target="_blank" rel="noopener">US Patent 10,349,665: Production of an instant coffee product in high yield</a></li>
+        <li id="s9"><a href="https://patents.google.com/patent/US4798730" target="_blank" rel="noopener">US Patent 4,798,730: Hydrolysis of a partially extracted roasted and ground coffee</a></li>
+        <li id="s10"><a href="https://www.andersonintl.com/wp-content/uploads/2019/04/Coffee-Bean-Expelling%C2%AE.pdf" target="_blank" rel="noopener">Anderson International: Coffee bean expelling (hydrolysis yields)</a></li>
+        <li id="s11"><a href="https://www.coffeeforums.co.uk/threads/paper-filters-for-espresso-brewing.46234/page-3" target="_blank" rel="noopener">Coffee Forums UK: Paper filters for espresso brewing</a></li>
+        <li id="s12"><a href="https://researchportal.port.ac.uk/en/publications/systematically-improving-espresso-insights-from-mathematical-mode/" target="_blank" rel="noopener">Cameron et al., Systematically Improving Espresso, Matter 2 (2020)</a></li>
+        <li id="s13"><a href="https://www.futurity.org/espresso-coffee-grind-taste-2262172/" target="_blank" rel="noopener">Futurity: To make better espresso, use less coffee</a></li>
+        <li id="s14"><a href="https://sca.coffee/sca-news/25-magazine/issue-3/defining-ever-changing-espresso-25-magazine-issue-3" target="_blank" rel="noopener">SCA 25 Magazine, Issue 3: Defining the ever-changing espresso</a></li>
+        <li id="s15"><a href="https://sca.coffee/s/SCA-Uniformity-of-Extraction-Procedure-2.pdf" target="_blank" rel="noopener">SCA and ECBC: Uniformity of Extraction Evaluation Procedure</a></li>
+        <li id="s16"><a href="https://coffeechronicler.com/best-coffee-to-water-ratio/" target="_blank" rel="noopener">Coffee Chronicler: Coffee-to-water ratio and the Golden Cup</a></li>
+        <li id="s17"><a href="https://us.moccamaster.com/blogs/blog/certified-by-the-sca-moccamaster-and-the-golden-cup-standard" target="_blank" rel="noopener">Moccamaster: SCA certification and the Golden Cup Standard</a></li>
+        <li id="s18"><a href="https://coffeecrew.com/index.php/gear-equipment-coffee/lifestyle/277-what-is-espresso" target="_blank" rel="noopener">CoffeeCrew: What is espresso? (INEI definition)</a></li>
+        <li id="s19"><a href="https://coffeegeek.com/opinions/history-technology/turbo-shot-espresso-a-detailed-exploration/" target="_blank" rel="noopener">CoffeeGeek: Turbo shot espresso, a detailed exploration</a></li>
+        <li id="s20"><a href="https://engineering.ucdavis.edu/news/uc-davis-coffee-center-contributes-research-new-brewing-control-chart" target="_blank" rel="noopener">UC Davis: Coffee Center research for a new Brewing Control Chart</a></li>
+        <li id="s21"><a href="https://www.baristahustle.com/?p=369634" target="_blank" rel="noopener">Barista Hustle: Towards a new brewing control chart</a></li>
+        <li id="s22"><a href="https://researchportal.bath.ac.uk/en/publications/the-role-of-dissolved-cations-in-coffee-extraction/" target="_blank" rel="noopener">Hendon et al., The Role of Dissolved Cations in Coffee Extraction, J. Agric. Food Chem. (2014)</a></li>
+        <li id="s23"><a href="https://m.phys.org/news/2014-06-science-coffee.html" target="_blank" rel="noopener">Phys.org: The science behind the perfect coffee</a></li>
+        <li id="s24"><a href="https://www.vixxo.com/facilities-management-news/why-one-beverage-water-filter-spec-fails-coffee-and-specialty-equipment-nationwide" target="_blank" rel="noopener">Vixxo: Water quality for coffee equipment (SCA Water Quality Handbook)</a></li>
+        <li id="s25"><a href="https://www.freshwatersystems.com/blogs/blog/commercial-water-filtration-for-coffee" target="_blank" rel="noopener">Fresh Water Systems: SCA brewing water standards</a></li>
+        <li id="s26"><a href="https://www.mahlkoenig.com/blogs/news/flat-vs-conical-burr" target="_blank" rel="noopener">Mahlkönig: Flat vs conical burrs</a></li>
+        <li id="s27"><a href="https://coffeechronicler.com/conical-vs-flat-burr-grinders/" target="_blank" rel="noopener">Coffee Chronicler: Conical vs flat burr grinders</a></li>
+        <li id="s28"><a href="https://clivecoffee.com/blogs/learn/what-is-particle-size" target="_blank" rel="noopener">Clive Coffee: What is particle size?</a></li>
+        <li id="s29"><a href="https://www.brewcoffeehome.com/turbo-shot-espresso/" target="_blank" rel="noopener">Brew Coffee Home: Turbo shot espresso</a></li>
+        <li id="s30"><a href="https://www.espressocoffeeshop.com/ja/44k744od44oi/1813-94913-lelit-bianca-eureka-mignon-zero-65-bundle.html" target="_blank" rel="noopener">Espresso Coffee Shop: Lelit Bianca V3 (paddle flow control, IMS baskets)</a></li>
+        <li id="s31"><a href="https://clivecoffee.com/blogs/learn/weber-workshops-espresso-paper-filters-will-they-improve-your-espresso" target="_blank" rel="noopener">Clive Coffee: Weber Workshops espresso paper filters</a></li>
+        <li id="s32"><a href="https://beanbros.co/products/pesado-high-extraction-filter-basket" target="_blank" rel="noopener">Bean Bros: Pesado High Extraction filter basket</a></li>
+        <li id="s33"><a href="https://www.coffeeforums.co.uk/threads/tapered-or-straight-edged-baskets.12106" target="_blank" rel="noopener">Coffee Forums UK: Tapered or straight-edged baskets?</a></li>
+        <li id="s34"><a href="https://public.3.basecamp.com/p/9vnWSmKqDokidAMuEcUvKYf8" target="_blank" rel="noopener">Radial uniformity of espresso extraction (home research notes)</a></li>
+        <li id="s35"><a href="https://idrinkcoffee.com/en-us/products/vst-precision-basket-20-gram-ridgeless" target="_blank" rel="noopener">iDrinkCoffee: VST precision basket</a></li>
+        <li id="s36"><a href="https://idrinkcoffee.com/products/pesado-precision-filter-basket-17g" target="_blank" rel="noopener">iDrinkCoffee: Pesado precision filter basket</a></li>
+        <li id="s37"><a href="https://wholelattelove.com/products/lelit-58mm-filter-basket-set" target="_blank" rel="noopener">Whole Latte Love: Lelit 58 mm filter basket set (made by IMS)</a></li>
+        <li id="s38"><a href="https://coffeebros.com/products/lelit-bianca-v3-flow-control-dual-boiler-58mm-group" target="_blank" rel="noopener">Coffee Bros: Lelit Bianca V3, what's included</a></li>
+        <li id="s39"><a href="https://clivecoffee.com/products/pullman-876-filtration-basket-17-19-grams" target="_blank" rel="noopener">Clive Coffee: Pullman 876 filtration basket</a></li>
+        <li id="s40"><a href="https://prima-coffee.com/equipment/pullman/basket17-us-e-pullm-pp" target="_blank" rel="noopener">Prima Coffee: Pullman filtration basket specifications</a></li>
+        <li id="s41"><a href="https://idrinkcoffee.com/products/pullman-876-filtration-basket-17-19g" target="_blank" rel="noopener">iDrinkCoffee: Pullman 876 filtration basket</a></li>
+        <li id="s42"><a href="https://www.home-barista.com/levers/cafelat-robot-and-scott-rao-allonge-t95282.html" target="_blank" rel="noopener">Home-Barista: Scott Rao's allongé ratio</a></li>
+        <li id="s43"><a href="https://coffeebros.com/blogs/coffee/most-popular-espresso-shot-ratios-or-recipes" target="_blank" rel="noopener">Coffee Bros: Popular espresso ratios and recipes (blooming, allongé)</a></li>
+        <li id="s44"><a href="https://pesado585.com/blogs/news/portafilter-basket-sizes-complete-guide" target="_blank" rel="noopener">Pesado 58.5: Portafilter basket sizes guide (High Extraction baskets)</a></li>
+        <li id="s45"><a href="https://coffeeaddicts.ca/products/pesado-he-high-extraction-portafilter-basket" target="_blank" rel="noopener">Coffee Addicts: Pesado He[%] High Extraction basket</a></li>
+        <li id="s46"><a href="https://www.imsfiltri.com/filters/B702TH24.5M.html" target="_blank" rel="noopener">IMS: B70 2T H24.5 M competition filter basket</a></li>
+        <li id="s47"><a href="https://www.buchmann.ch/en/mhw-3bomber-dex-sieve-18-p-842914.html" target="_blank" rel="noopener">Buchmann: MHW-3BOMBER Dex filter basket, 18 g</a></li>
+        <li id="s48"><a href="https://recipeseries.coffee/blog/how-to-choose-an-espresso-basket/" target="_blank" rel="noopener">Recipe Series: How to choose an espresso basket</a></li>
+        <li id="s49"><a href="https://www.home-barista.com/espresso-machines/pullman-espresso-baskets-t54621-10.html" target="_blank" rel="noopener">Home-Barista: Pullman espresso baskets (VST 18 g hole estimate)</a></li>
+        <li id="s50"><a href="https://caffeineandphotos.de/specialty-coffee-blog/espresso-basket-guide/" target="_blank" rel="noopener">Caffeine &amp; Photos: Espresso basket guide</a></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="tr" lang="tr">Bu sayfadaki aralıklar kaynaklardaki değerlerdir. Kendi kahveniz, suyunuz ve ekipmanınızla tadarak doğrulayın.</p>
+    <p class="en" lang="en">The ranges on this page come from the cited sources. Confirm them by taste with your own coffee, water and gear.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var CEIL = 30, X0 = 14, X1 = 32, DOSE_BAR = 18;
+  var MODES = {
+    filter:   { y0: 0.9, y1: 1.7, yt: [0.9,1.0,1.1,1.2,1.3,1.4,1.5,1.6,1.7], ytN: [0.9,1.1,1.3,1.5,1.7], yd: 1, ratios: [12,14,16,18], tdsDec: 2 },
+    espresso: { y0: 4,   y1: 18,  yt: [4,6,8,10,12,14,16,18], ytN: [4,8,12,16], yd: 0, ratios: [1.5,2,2.5,3,4,5], tdsDec: 1 }
+  };
+  var vals = { filter: { dose: 15, bev: 220, tds: 1.35 }, espresso: { dose: 18, bev: 40, tds: 9.5 } };
+  var edited = { filter: false, espresso: false };
+  var lang = "tr", mode = "espresso", point = null, pin = null, lastW = 0, raf = 0;
+
+  function $(id) { return document.getElementById(id); }
+  function nf(n, d, grp) { return new Intl.NumberFormat(lang === "tr" ? "tr-TR" : "en-US", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: grp !== false }).format(n); }
+  function pct(n, d) { var s = nf(n, d); return lang === "tr" ? "%" + s : s + "%"; }
+  function dp(n) { return Math.abs(n - Math.round(n)) < 1e-9 ? 0 : 1; }
+  function ratioLabel(r) { return "1:" + nf(r, dp(r)); }
+  function round1(n) { return Math.round(n * 10) / 10; }
+  function parseNum(s) { return parseFloat(String(s).trim().replace(/\s+/g, "").replace(",", ".")); }
+
+  var S = {
+    tr: {
+      ceil: "tavan", sca: "SCA", ecbc: "ECBC", ref: "Referans", rao: "Rao",
+      cup: "Senin fincanın", out: "grafik dışında",
+      axY: "↑ yoğunluk, TDS %", axX: "çözünme, EY % →",
+      legend: {
+        filter: [["blue", "SCA Golden Cup"], ["aqua", "ECBC (Avrupa)"], ["dot", "Senin fincanın"], ["pin", "Dokunduğun nokta"], ["band", "Çözünür tavan, %28–32"], ["line", "Oran, kahve : içecek"]],
+        espresso: [["blue", "Yaygın espresso referansı"], ["seg", "Rao: kâğıt filtre, 1:3"], ["dot", "Senin fincanın"], ["pin", "Dokunduğun nokta"], ["band", "Çözünür tavan, %28–32"], ["line", "Oran, kahve : içecek"]]
+      },
+      idle: "Bir noktaya dokunun; işaret orada kalır ve değerleri burada görünür.",
+      pinWord: "İşaret",
+      ratioWord: "oran",
+      aria: {
+        filter: "Filtre için demleme kontrol grafiği. Yatayda çözünme oranı, dikeyde yoğunluk. SCA Golden Cup ve ECBC kutuları, oran çizgileri, çözünür tavan bandı ve senin fincanın.",
+        espresso: "Espresso için demleme kontrol grafiği. Yatayda çözünme oranı, dikeyde yoğunluk. Yaygın referans kutusu, Rao ölçümü, oran çizgileri, çözünür tavan bandı ve senin fincanın."
+      },
+      err: "Doz, içecek ve TDS için sıfırdan büyük sayılar girin.",
+      over: "EY %32'nin üstünde; bu, kahvenin çözünebilir payını aşıyor. Tartıyı, içecek ağırlığını ve refraktometre sıfırını kontrol edin.",
+      zBoth: "SCA ve ECBC kutularının kesişiminde.",
+      zSCA: "SCA Golden Cup kutusunun içinde.",
+      zECBC: "ECBC (Avrupa) kutusunun içinde.",
+      zRef: "Yaygın espresso referans kutusunun içinde.",
+      eyLow: "EY %18'in altında: az çözünmüş taraf. Daha ince öğütme, daha uzun oran ya da daha sıcak su deneyin.",
+      eyMid: "EY %18–22 aralığında.",
+      eyHighF: "EY %22'nin üstünde: yüksek çözünme. Kuruluk ve acılık başlıyorsa geri çekin.",
+      eyHighE: "EY %22'nin üstünde: modern yüksek çözünme bölgesi. Çözünme eşitse çok iyi olabilir; tadına bakarak karar verin.",
+      tdsLowF: "Yoğunluk SCA aralığının altında: hafif bir fincan.",
+      tdsHighF: "Yoğunluk Avrupa aralığının da üstünde: güçlü bir fincan.",
+      tdsLowE: "TDS %8'in altında: uzun ve hafif bir shot (lungo, turbo, allongé tarafı).",
+      tdsHighE: "TDS %12'nin üstünde: çok yoğun, ristretto tarafı.",
+      rangeText: function (ey) { return "Çözünme " + pct(ey, dp(ey)) + ", fincanda " + nf(DOSE_BAR * ey / 100, 1) + " g"; }
+    },
+    en: {
+      ceil: "ceiling", sca: "SCA", ecbc: "ECBC", ref: "Reference", rao: "Rao",
+      cup: "Your cup", out: "off the chart",
+      axY: "↑ strength, TDS %", axX: "extraction, EY % →",
+      legend: {
+        filter: [["blue", "SCA Golden Cup"], ["aqua", "ECBC (Europe)"], ["dot", "Your cup"], ["pin", "Your marker"], ["band", "Soluble ceiling, 28–32%"], ["line", "Ratio, coffee : beverage"]],
+        espresso: [["blue", "Common espresso reference"], ["seg", "Rao: paper filters, 1:3"], ["dot", "Your cup"], ["pin", "Your marker"], ["band", "Soluble ceiling, 28–32%"], ["line", "Ratio, coffee : beverage"]]
+      },
+      idle: "Tap a point; the marker stays and its values show here.",
+      pinWord: "Marker",
+      ratioWord: "ratio",
+      aria: {
+        filter: "Brewing control chart for filter coffee. Extraction yield across, strength up. SCA Golden Cup and ECBC boxes, ratio lines, the soluble-ceiling band and your cup.",
+        espresso: "Brewing control chart for espresso. Extraction yield across, strength up. Common reference box, Rao's measurement, ratio lines, the soluble-ceiling band and your cup."
+      },
+      err: "Enter numbers above zero for dose, beverage and TDS.",
+      over: "EY is above 32%, more than this coffee can dissolve. Check the scale, the beverage weight and the refractometer zero.",
+      zBoth: "Where the SCA and ECBC boxes overlap.",
+      zSCA: "Inside the SCA Golden Cup box.",
+      zECBC: "Inside the ECBC (Europe) box.",
+      zRef: "Inside the common espresso reference box.",
+      eyLow: "EY below 18%: the under-extracted side. Try a finer grind, a longer ratio or hotter water.",
+      eyMid: "EY within 18–22%.",
+      eyHighF: "EY above 22%: high extraction. Pull back if dryness and bitterness appear.",
+      eyHighE: "EY above 22%: modern high-extraction territory. It can be excellent if the extraction is even; let taste decide.",
+      tdsLowF: "Strength below the SCA range: a light cup.",
+      tdsHighF: "Strength above even the European range: a strong cup.",
+      tdsLowE: "TDS below 8%: a long, light shot (lungo, turbo, allongé side).",
+      tdsHighE: "TDS above 12%: very concentrated, the ristretto side.",
+      rangeText: function (ey) { return "Extraction " + pct(ey, dp(ey)) + ", " + nf(DOSE_BAR * ey / 100, 1) + " g in the cup"; }
+    }
+  };
+
+  /* yield bar */
+  function mass() {
+    var r = $("ey-range"), ey = parseFloat(r.value), t = S[lang];
+    var cup = ey, left = Math.max(0, CEIL - ey), rest = 100 - Math.max(ey, CEIL);
+    var bar = $("mass-bar"), segs = bar.children;
+    segs[1].hidden = left <= 0;
+    bar.style.gridTemplateColumns = left > 0 ? (cup + "fr " + left + "fr " + rest + "fr") : (cup + "fr " + rest + "fr");
+    $("ey-out").textContent = pct(ey, dp(ey));
+    $("mv-cup").textContent = nf(DOSE_BAR * cup / 100, 1) + " g · " + pct(cup, dp(cup));
+    $("mv-left").textContent = nf(DOSE_BAR * left / 100, 1) + " g · " + pct(left, dp(left));
+    $("mv-rest").textContent = nf(DOSE_BAR * rest / 100, 1) + " g · " + pct(rest, dp(rest));
+    $("mass-warn").hidden = ey <= CEIL;
+    r.setAttribute("aria-valuetext", t.rangeText(ey));
+  }
+
+  /* calculator */
+  function setVal(id, n, d) {
+    var el = $(id);
+    if (document.activeElement === el || !Number.isFinite(n)) return;
+    el.value = nf(n, d, false);
+  }
+  function setInputs() {
+    var v = vals[mode];
+    setVal("in-dose", v.dose, dp(v.dose));
+    setVal("in-bev", v.bev, dp(v.bev));
+    setVal("in-tds", v.tds, MODES[mode].tdsDec);
+  }
+  function verdict(ey, tds) {
+    var t = S[lang], parts = [];
+    if (ey > 32) return t.over;
+    var eyIn = ey >= 18 && ey <= 22;
+    if (mode === "filter") {
+      var inS = eyIn && tds >= 1.15 && tds <= 1.35, inE = eyIn && tds >= 1.30 && tds <= 1.55;
+      if (inS && inE) parts.push(t.zBoth);
+      else if (inS) parts.push(t.zSCA);
+      else if (inE) parts.push(t.zECBC);
+      else {
+        parts.push(ey < 18 ? t.eyLow : (ey > 22 ? t.eyHighF : t.eyMid));
+        if (tds < 1.15) parts.push(t.tdsLowF); else if (tds > 1.55) parts.push(t.tdsHighF);
+      }
+    } else {
+      if (eyIn && tds >= 8 && tds <= 12) parts.push(t.zRef);
+      else {
+        parts.push(ey < 18 ? t.eyLow : (ey > 22 ? t.eyHighE : t.eyMid));
+        if (tds < 8) parts.push(t.tdsLowE); else if (tds > 12) parts.push(t.tdsHighE);
+      }
+    }
+    return parts.join(" ");
+  }
+  function calc() {
+    var t = S[lang], v = vals[mode];
+    var ok = [v.dose, v.bev, v.tds].every(function (n) { return Number.isFinite(n) && n > 0; });
+    if (!ok) {
+      ["out-ey", "out-ratio", "out-cup", "out-left", "out-ceil"].forEach(function (id) { $(id).textContent = "—"; });
+      $("out-verdict").textContent = t.err;
+      point = null;
+      drawChart();
+      return;
+    }
+    var ey = v.tds * v.bev / v.dose, ratio = v.bev / v.dose;
+    $("out-ey").textContent = pct(ey, 1);
+    $("out-ratio").textContent = ratioLabel(round1(ratio));
+    $("out-cup").textContent = nf(v.tds * v.bev / 100, 2) + " g";
+    $("out-left").textContent = nf(Math.max(0, CEIL - ey) * v.dose / 100, 2) + " g";
+    $("out-ceil").textContent = pct(CEIL * v.dose / v.bev, MODES[mode].tdsDec);
+    $("out-verdict").textContent = verdict(ey, v.tds);
+    point = { ey: ey, tds: v.tds };
+    drawChart();
+  }
+
+  /* chart */
+  var NS = "http://www.w3.org/2000/svg";
+  function mk(tag, a, p) {
+    var e = document.createElementNS(NS, tag);
+    if (a) for (var k in a) if (a[k] !== null && a[k] !== undefined) e.setAttribute(k, a[k]);
+    if (p) p.appendChild(e);
+    return e;
+  }
+  function tx(s, a, p) { var e = mk("text", a, p); e.textContent = s; return e; }
+  function readText(ey, tds) {
+    var t = S[lang];
+    return "EY " + pct(ey, 1) + " · TDS " + pct(tds, MODES[mode].tdsDec) + " · " + t.ratioWord + " ≈ " + ratioLabel(round1(ey / tds));
+  }
+  function idleText() {
+    var t = S[lang];
+    if (!point) return t.idle;
+    return t.cup + " · EY " + pct(point.ey, 1) + " · TDS " + pct(point.tds, MODES[mode].tdsDec) + " · " + ratioLabel(round1(point.ey / point.tds));
+  }
+  function pinText() {
+    var t = S[lang];
+    return t.pinWord + " · EY " + pct(pin.ey, 1) + " · TDS " + pct(pin.tds, MODES[mode].tdsDec) + " · " + t.ratioWord + " ≈ " + ratioLabel(round1(pin.ey / pin.tds));
+  }
+  function restText() { return pin ? pinText() : idleText(); }
+  function renderLegend() {
+    var box = $("bcc-legend");
+    box.replaceChildren();
+    S[lang].legend[mode].forEach(function (it) {
+      var k = document.createElement("span"); k.className = "key";
+      var sw = document.createElement("span"); sw.className = "k-" + it[0]; sw.setAttribute("aria-hidden", "true");
+      var lb = document.createElement("span"); lb.textContent = it[1];
+      k.appendChild(sw); k.appendChild(lb); box.appendChild(k);
+    });
+  }
+  function drawChart() {
+    var host = $("bcc");
+    if (!host) return;
+    var W = Math.floor(host.clientWidth);
+    if (W < 240) W = 240;
+    lastW = W;
+    var t = S[lang], cfg = MODES[mode], narrow = W < 520;
+    var m = { l: 40, r: mode === "espresso" ? 42 : 14, t: 26, b: 44 };
+    var H = Math.round(Math.max(300, Math.min(450, W * (narrow ? 0.95 : 0.64))));
+    var pw = W - m.l - m.r, ph = H - m.t - m.b;
+    function sx(v) { return m.l + (v - X0) / (X1 - X0) * pw; }
+    function sy(v) { return m.t + ph - (v - cfg.y0) / (cfg.y1 - cfg.y0) * ph; }
+
+    var svg = mk("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, role: "img", "aria-label": t.aria[mode] });
+    var defs = mk("defs", null, svg);
+    var cp = mk("clipPath", { id: "bcc-clip" }, defs);
+    mk("rect", { x: m.l, y: m.t, width: pw, height: ph }, cp);
+
+    var xt = narrow ? [14, 18, 22, 26, 30] : [14, 16, 18, 20, 22, 24, 26, 28, 30, 32];
+    var yt = narrow ? cfg.ytN : cfg.yt;
+    var g = mk("g", null, svg);
+    xt.forEach(function (v) { mk("line", { x1: sx(v), x2: sx(v), y1: m.t, y2: m.t + ph, "class": "g-l" }, g); });
+    yt.forEach(function (v) { mk("line", { x1: m.l, x2: m.l + pw, y1: sy(v), y2: sy(v), "class": "g-l" }, g); });
+
+    var bx = (sx(28) + sx(32)) / 2;
+    mk("rect", { x: sx(28), y: m.t, width: sx(32) - sx(28), height: ph, "class": "band-r" }, svg);
+    tx(t.ceil, { x: bx, y: m.t + ph - 22, "text-anchor": "middle", "class": "t-band" }, svg);
+    tx(lang === "tr" ? "%28–32" : "28–32%", { x: bx, y: m.t + ph - 9, "text-anchor": "middle", "class": "t-band" }, svg);
+
+    if (mode === "filter") {
+      mk("rect", { x: sx(18), y: sy(1.55), width: sx(22) - sx(18), height: sy(1.30) - sy(1.55), "class": "z-aqua" }, svg);
+      mk("rect", { x: sx(18), y: sy(1.35), width: sx(22) - sx(18), height: sy(1.15) - sy(1.35), "class": "z-blue" }, svg);
+      tx(t.ecbc, { x: sx(18) + 5, y: sy(1.55) + 14, "class": "t-zone" }, svg);
+      tx(t.sca, { x: sx(18) + 5, y: sy(1.15) - 6, "class": "t-zone" }, svg);
+    } else {
+      mk("rect", { x: sx(18), y: sy(12), width: sx(22) - sx(18), height: sy(8) - sy(12), "class": "z-blue" }, svg);
+      tx(t.ref, { x: sx(18) + 5, y: sy(12) + 14, "class": "t-zone" }, svg);
+    }
+
+    var gl = mk("g", { "clip-path": "url(#bcc-clip)" }, svg);
+    var labs = mk("g", null, svg);
+    cfg.ratios.forEach(function (r) {
+      var xa = Math.max(X0, cfg.y0 * r), xb = Math.min(X1, cfg.y1 * r);
+      if (xa >= xb) return;
+      mk("line", { x1: sx(xa), y1: sy(xa / r), x2: sx(xb), y2: sy(xb / r), "class": "r-l" }, gl);
+      var lab = ratioLabel(r);
+      if (xb < X1 - 1e-6) tx(lab, { x: sx(xb) - 5, y: m.t + 12, "text-anchor": "end", "class": "t-ratio" }, labs);
+      else tx(lab, { x: m.l + pw + 5, y: sy(xb / r) + 4, "text-anchor": "start", "class": "t-ratio" }, labs);
+    });
+
+    if (mode === "espresso") {
+      mk("line", { x1: sx(24), y1: sy(8), x2: sx(25), y2: sy(25 / 3), "class": "rao" }, svg);
+      tx(t.rao, { x: sx(24.5), y: sy(8.17) + 18, "text-anchor": "middle", "class": "t-zone" }, svg);
+    }
+
+    mk("line", { x1: m.l, x2: m.l + pw, y1: m.t + ph, y2: m.t + ph, "class": "a-l" }, svg);
+    mk("line", { x1: m.l, x2: m.l, y1: m.t, y2: m.t + ph, "class": "a-l" }, svg);
+    xt.forEach(function (v) { tx(nf(v, 0), { x: sx(v), y: m.t + ph + 16, "text-anchor": "middle", "class": "t-tick" }, svg); });
+    yt.forEach(function (v) { tx(nf(v, cfg.yd), { x: m.l - 6, y: sy(v) + 4, "text-anchor": "end", "class": "t-tick" }, svg); });
+    tx(t.axY, { x: 2, y: 13, "class": "t-axis" }, svg);
+    tx(t.axX, { x: m.l + pw, y: H - 6, "text-anchor": "end", "class": "t-axis" }, svg);
+
+    if (point) {
+      var px = Math.min(X1, Math.max(X0, point.ey)), py = Math.min(cfg.y1, Math.max(cfg.y0, point.tds));
+      var off = px !== point.ey || py !== point.tds;
+      var cx = sx(px), cy = sy(py);
+      mk("circle", { cx: cx, cy: cy, r: 6, "class": off ? "cup-out" : "cup" }, svg);
+      var right = cx < m.l + pw * 0.6;
+      var ly = (cy - 12 < m.t + 26) ? cy + 22 : cy - 12;
+      tx(t.cup + (off ? " (" + t.out + ")" : ""), { x: right ? cx + 10 : cx - 10, y: ly, "text-anchor": right ? "start" : "end", "class": "t-cup" }, svg);
+    }
+
+    var pg = mk("g", { visibility: "hidden" }, svg);
+    var pvl = mk("line", { y1: m.t, y2: m.t + ph, "class": "pin-l" }, pg);
+    var phl = mk("line", { x1: m.l, x2: m.l + pw, "class": "pin-l" }, pg);
+    var pdot = mk("circle", { r: 5, "class": "pin-dot" }, pg);
+    var pl1 = mk("text", { "class": "t-pin" }, pg);
+    var pl2 = mk("text", { "class": "t-pin t-pin2" }, pg);
+    var xg = mk("g", { visibility: "hidden" }, svg);
+    var vl = mk("line", { y1: m.t, y2: m.t + ph, "class": "xh" }, xg);
+    var hl = mk("line", { x1: m.l, x2: m.l + pw, "class": "xh" }, xg);
+    var hit = mk("rect", { x: m.l, y: m.t, width: pw, height: ph, "class": "hit" }, svg);
+    var read = $("bcc-read"), clearBtn = $("bcc-clear"), down = null;
+    function placePin() {
+      clearBtn.hidden = !pin;
+      if (!pin) { pg.setAttribute("visibility", "hidden"); return; }
+      var x = sx(pin.ey), y = sy(pin.tds);
+      pvl.setAttribute("x1", x); pvl.setAttribute("x2", x);
+      phl.setAttribute("y1", y); phl.setAttribute("y2", y);
+      pdot.setAttribute("cx", x); pdot.setAttribute("cy", y);
+      var right = x < m.l + pw * 0.58, above = y > m.t + 46;
+      var lx = right ? x + 10 : x - 10, y1 = above ? y - 24 : y + 20;
+      [pl1, pl2].forEach(function (el, i) {
+        el.setAttribute("x", lx);
+        el.setAttribute("y", y1 + i * 14);
+        el.setAttribute("text-anchor", right ? "start" : "end");
+      });
+      pl1.textContent = "EY " + pct(pin.ey, 1) + " · TDS " + pct(pin.tds, MODES[mode].tdsDec);
+      pl2.textContent = t.ratioWord + " ≈ " + ratioLabel(round1(pin.ey / pin.tds));
+      pg.setAttribute("visibility", "visible");
+    }
+    function at(ev) {
+      var r = svg.getBoundingClientRect();
+      if (!r.width) return null;
+      var x = (ev.clientX - r.left) * (W / r.width), y = (ev.clientY - r.top) * (H / r.height);
+      if (x < m.l || x > m.l + pw || y < m.t || y > m.t + ph) return null;
+      return { x: x, y: y, ey: X0 + (x - m.l) / pw * (X1 - X0), tds: cfg.y0 + (m.t + ph - y) / ph * (cfg.y1 - cfg.y0) };
+    }
+    function leave() { xg.setAttribute("visibility", "hidden"); read.textContent = restText(); }
+    function move(ev) {
+      if (ev.pointerType && ev.pointerType !== "mouse") return;
+      var c = at(ev);
+      if (!c) { leave(); return; }
+      vl.setAttribute("x1", c.x); vl.setAttribute("x2", c.x);
+      hl.setAttribute("y1", c.y); hl.setAttribute("y2", c.y);
+      xg.setAttribute("visibility", "visible");
+      read.textContent = readText(c.ey, c.tds);
+    }
+    function tap(ev) {
+      var c = at(ev);
+      if (!c) return;
+      pin = { ey: c.ey, tds: c.tds };
+      xg.setAttribute("visibility", "hidden");
+      placePin();
+      read.textContent = pinText();
+    }
+    hit.addEventListener("pointermove", move);
+    hit.addEventListener("pointerleave", leave);
+    hit.addEventListener("pointerdown", function (ev) { down = { x: ev.clientX, y: ev.clientY }; });
+    hit.addEventListener("pointerup", function (ev) {
+      if (!down) return;
+      var dx = ev.clientX - down.x, dy = ev.clientY - down.y;
+      down = null;
+      if (dx * dx + dy * dy <= 144) tap(ev);
+    });
+    hit.addEventListener("pointercancel", function () { down = null; leave(); });
+    host.replaceChildren(svg);
+    placePin();
+    read.textContent = restText();
+  }
+
+  /* modes and language */
+  function setMode(md) {
+    mode = md;
+    pin = null;
+    $("mode-filter").setAttribute("aria-pressed", String(md === "filter"));
+    $("mode-espresso").setAttribute("aria-pressed", String(md === "espresso"));
+    $("ex-tag").hidden = edited[md];
+    setInputs();
+    renderLegend();
+    calc();
+  }
+  function applyLang(l, write) {
+    lang = l === "en" ? "en" : "tr";
+    root.setAttribute("data-lang", lang);
+    root.setAttribute("lang", lang);
+    ["tr", "en"].forEach(function (k) { $("lang-" + k).setAttribute("aria-pressed", String(k === lang)); });
+    try { localStorage.setItem("kc-lang", lang); } catch (e) {}
+    if (write) { try { history.replaceState(null, "", "#" + lang); } catch (e) {} }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-aria-tr]"), function (el) {
+      el.setAttribute("aria-label", el.getAttribute("data-aria-" + lang));
+    });
+    setInputs();
+    renderLegend();
+    mass();
+    calc();
+  }
+
+  [["in-dose", "dose"], ["in-bev", "bev"], ["in-tds", "tds"]].forEach(function (p) {
+    var el = $(p[0]);
+    el.addEventListener("input", function () {
+      vals[mode][p[1]] = parseNum(el.value);
+      edited[mode] = true;
+      $("ex-tag").hidden = true;
+      calc();
+    });
+    el.addEventListener("blur", function () { setInputs(); });
+  });
+  $("ey-range").addEventListener("input", mass);
+  $("bcc-clear").addEventListener("click", function () { pin = null; drawChart(); });
+  $("mode-filter").addEventListener("click", function () { setMode("filter"); });
+  $("mode-espresso").addEventListener("click", function () { setMode("espresso"); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-set-lang]"), function (b) {
+    b.addEventListener("click", function () { applyLang(b.getAttribute("data-set-lang"), true); });
+  });
+  window.addEventListener("hashchange", function () {
+    var h = location.hash.slice(1);
+    if (h === "en" || h === "tr") applyLang(h, false);
+  });
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute("href").slice(1);
+    var target = id && document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    var smooth = true;
+    try { smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (x) {}
+    var isSrc = target.tagName === "LI";
+    target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: isSrc ? "center" : "start" });
+    if (isSrc) {
+      target.classList.add("flash");
+      setTimeout(function () { target.classList.remove("flash"); }, 1600);
+    }
+  });
+
+  var host = $("bcc");
+  function sched() {
+    if (raf) return;
+    raf = requestAnimationFrame(function () { raf = 0; if (Math.floor(host.clientWidth) !== lastW) drawChart(); });
+  }
+  if ("ResizeObserver" in window) new ResizeObserver(sched).observe(host);
+  else window.addEventListener("resize", sched);
+
+  var initial = "tr";
+  var h0 = (location.hash || "").slice(1);
+  if (h0 === "en" || h0 === "tr") initial = h0;
+  else { try { var saved = localStorage.getItem("kc-lang"); if (saved === "en" || saved === "tr") initial = saved; } catch (e) {} }
+  applyLang(initial, false);
+})();
+</script>
+
+</body>
+</html>

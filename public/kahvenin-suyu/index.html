@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kahve İçin Su</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Figtree:wght@400;500;650&display=swap" rel="stylesheet">
+<style>
+/* VOICE sakin, kesin, pratik; bir su analizi raporu ile bir kavurucunun defteri arası
+   IDEA bir damla suyun içine bakmak, sonra şişe etiketi gibi okunan iki tarif
+   PICTURE iyonların yüzdüğü damla; ardından aynı alkalinitenin V60 ve espressoda asiditeye etkisini gösteren iki eğri
+   COLOUR saf beyaz zemin, kahve mürekkebi; kiraz kırmızısı vurgu, mineral mavisi ve V60 mavisi, espresso kızılı
+   TYPE Fraunces başlık + Figtree metin
+   LAYOUT açılışta damla ve iyon kartı yan yana; bantlar dönüşümlü beyaz ve sıcak açık; telefonda tek sütun */
+:root{color-scheme:light;--bg:#ffffff;--ink:#1f1612;--mute:#6d5d54;--line:#ebe3dd;--soft:#f8f5f2;--cherry:#b81d2e;--cherryBg:#fbe9eb;--min:#3f6584;--minBg:#e6eef5;--bean:#5f7a3a;--v60:#1d70b8;--v60Bg:#e8f1fa;--espc:#a8501e;--espBg:#f8ece4;--ok:#4f7a2c}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(36px,6vw,56px)}h2{font-size:clamp(27px,3.8vw,40px)}h3{font-size:21px;line-height:1.2}h4{font-size:17.5px}
+p{margin:0 0 .8em;max-width:70ch}
+a{color:var(--cherry);text-underline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(34px,4.8vw,66px) max(5vw,16px)}
+.soft{background:var(--soft)}
+.mute{color:var(--mute)}.small{font-size:14.5px}
+.lead{font-size:clamp(17px,1.8vw,19.5px);max-width:64ch}
+.step{font:500 15px Figtree,system-ui,sans-serif;color:var(--cherry);margin:0 0 6px}
+nav.scroll{display:flex;gap:4px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);position:relative;z-index:5}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14.5px;padding:8px 12px;border-radius:99px;min-height:40px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft)}
+nav.scroll a.home{background:var(--cherryBg);color:var(--cherry)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cherry);outline-offset:2px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--bg)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;margin:14px 0 18px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg)}
+.card h4{margin-bottom:4px}.card p{font-size:15px;margin:0 0 6px}
+.ion{font:600 15px ui-monospace,Menlo,monospace;color:var(--cherry)}
+.callout{border-left:3px solid var(--cherry);padding:4px 0 4px 14px;margin:14px 0}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 14px}
+.chain span{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:14.5px}
+.chain i{font-style:normal;color:var(--cherry);font-weight:700}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 14px;min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.tag{display:inline-block;font-size:12.5px;font-weight:650;padding:2px 9px;border-radius:99px;margin:0 6px 6px 0;white-space:nowrap}
+.t-h{background:var(--minBg);color:var(--min)}.t-a{background:var(--cherryBg);color:var(--cherry)}.t-n{background:var(--bg);color:var(--mute);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:650;color:var(--mute);font-size:14px}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+div.scroll{overflow-x:auto;max-width:100%}
+.tight{font-size:14px}.tight th,.tight td{padding:6px 4px}
+.hl td{background:var(--v60Bg)}
+/* hero */
+.heroGrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center;margin-top:18px}
+@media(max-width:820px){.heroGrid{grid-template-columns:1fr}}
+.drop svg{width:100%;max-width:400px;display:block;margin:0 auto}
+.drop text{font-family:Figtree,sans-serif;font-weight:650;pointer-events:none}
+.drop [data-ion]{cursor:pointer;transition:opacity .25s}
+.drop .off{opacity:.62}
+.ionInfo{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px 20px;min-height:200px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin-top:26px}
+.keys div{border-top:2px solid var(--line);padding-top:10px;font-size:15px;color:var(--mute)}
+.keys b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.yol{margin-top:26px;padding:20px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
+.yol h2{margin:0 0 4px;font-size:clamp(22px,3vw,28px)}
+.yol .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.yol .row>span{font-size:13px;color:var(--mute);min-width:5.5em}
+.yolOut{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:18px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+@media(max-width:720px){.yolOut{grid-template-columns:1fr}}
+.yolT{font-family:Fraunces,Georgia,serif;font-size:30px;line-height:1.1}
+.yolT small{display:block;font-family:Figtree,system-ui,sans-serif;font-size:13px;color:var(--mute);margin-top:6px;line-height:1.4}
+.yolOut ol{margin:0;padding-inline-start:20px}
+.yolOut li{margin:4px 0;font-size:15.5px}
+.yolWarn{margin-top:10px;font-size:14px;padding:8px 12px;border-radius:10px;background:var(--cherryBg)}
+.yolMore{margin-top:10px;font-size:14px;color:var(--mute)}
+.short{margin-top:22px;padding:14px 18px;border-radius:14px;background:var(--soft);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+.short b{font-family:Fraunces,Georgia,serif;font-size:19px}
+/* chart */
+.chartBox{border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;display:flex;flex-direction:column;background:var(--bg)}
+.chartBox h3{font-size:19px;margin-bottom:2px}
+.fig{position:relative;min-height:320px;flex:1;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:Figtree,sans-serif;font-size:13px;fill:#6d5d54;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.fig .lab{font-weight:650;font-size:14px}
+input[type=range]{width:100%;accent-color:var(--cherry);height:40px}
+.read{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;align-items:baseline}
+.read b{font-variant-numeric:tabular-nums}
+.key{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+ol.prio{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;counter-reset:p}
+ol.prio li{counter-increment:p;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;background:var(--bg)}
+ol.prio li::before{content:counter(p);display:block;font:650 28px/1 Fraunces,Georgia,serif;color:var(--cherry);margin-bottom:6px}
+ol.prio b{display:block;font-size:16px;margin-bottom:2px}
+/* forms */
+.ok{color:var(--ok);font-weight:650}.no{color:var(--cherry);font-weight:650}.mid{color:#9a6a12;font-weight:650}
+/* evidence */
+.mx td,.mx th{text-align:center;padding:8px 6px}
+.mx td:first-child,.mx th:first-child{text-align:left}
+.mx td{white-space:nowrap}.mx td:first-child{white-space:normal}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--mute);vertical-align:-1px;margin-right:5px}
+.dot.on{background:var(--cherry);border-color:var(--cherry)}
+.mx .p{display:block;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.attrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px 22px;margin:14px 0}
+.attr h4{margin:6px 0 6px;font-size:16px}
+.br{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.6em;gap:4px 10px;align-items:center;font-size:14px;margin:3px 0}
+.tr{height:14px;border-radius:4px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.tr i{display:block;height:100%;border-radius:0 4px 4px 0;transition:width .4s}
+.br .v{text-align:right;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+/* recipes */
+.bottles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;margin:16px 0 22px}
+.bottle{border:1px solid var(--line);border-radius:22px 22px 12px 12px;padding:0 18px 14px;background:var(--bg);overflow:hidden}
+.bottle h3{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 -18px 14px;padding:14px 18px 12px;font-size:20px;background:var(--c2);border-bottom:1px solid var(--line)}
+.bottle h3 span{font:500 14px Figtree,sans-serif;color:var(--mute)}
+.figs{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.figs div{font:650 clamp(26px,3.2vw,34px)/1 Fraunces,Georgia,serif;color:var(--c)}
+.figs small{display:block;font:500 13.5px Figtree,sans-serif;color:var(--mute);margin-top:4px}
+.bottle table{font-size:14.5px}.bottle td{padding:5px 0}
+.bottle .tip{font-size:14px;color:var(--mute);margin:8px 0 0}
+.chk{list-style:none;padding:0;margin:10px 0}
+.chk li{padding:7px 0 7px 28px;position:relative;border-bottom:1px solid var(--line);font-size:15.5px}
+.chk li::before{content:'';position:absolute;left:2px;top:13px;width:14px;height:14px;border-radius:50%;background:var(--c,var(--ok))}
+/* tools */
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14.5px;color:var(--mute)}
+input[type=number],select{font:inherit;font-size:16px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin:10px 0;align-items:end}
+label.sl{display:block;margin:10px 0 0;font-size:15px}label.sl b{float:right;font-variant-numeric:tabular-nums}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start;margin-top:12px}
+@media(max-width:860px){.tool{grid-template-columns:1fr}}
+.verdict{font:650 clamp(19px,2.3vw,24px)/1.25 Fraunces,Georgia,serif;margin:0 0 10px}
+.out{font:650 clamp(22px,2.8vw,28px)/1.2 Fraunces,Georgia,serif;margin:0 0 4px}
+.out span{color:var(--cherry)}
+.wm{margin:8px 0}.wm .pl{font-size:14px;color:var(--mute)}
+.copy{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:10px;padding:9px 14px;min-height:44px;font-size:15px}
+.refs li{margin-bottom:8px;font-size:15px;max-width:84ch}
+footer{padding:28px max(5vw,16px);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.br{grid-template-columns:minmax(0,7.4em) minmax(0,1fr) 2.4em}.fig{min-height:280px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav class="scroll" aria-label="Bölümler">
+<a href="#ozet">Özet</a><a href="#mesele">Asıl mesele</a><a href="#birimler">Birimler</a><a href="#kavramlar">Sertlik ve alkalinite</a><a href="#iyonlar">İyonlar</a><a href="#formlar">Mineral formları</a><a href="#kanit">Kanıt</a><a href="#standart">SCA ve yarışmalar</a><a href="#tarifler">V60 ve espresso</a><a href="#hazir">Hazır kitler</a><a href="#saha">Forumdan notlar</a><a href="#araclar">Araçlar</a><a href="#kaynaklar">Kaynaklar</a>
+</nav>
+
+<header id="ozet" class="band">
+<div class="wrap">
+<p class="step">Rengimiz Kahve · Su rehberi</p>
+<h1>Kahve için su</h1>
+<p class="lead">Filtre kahvenin %98'den fazlası sudur. Suyun içinde yüzen birkaç iyon, kahvenin asitleriyle fincanda karşılaşır ve ekşiliğin, canlılığın, hatta kokunun ne kadarının sana ulaşacağını belirler. Damladaki bir iyona dokun.</p>
+<div class="heroGrid">
+<div class="drop" id="drop"></div>
+<div class="ionInfo" id="ionInfo" aria-live="polite"></div>
+</div>
+<p class="small" style="margin-top:12px"><b>Artı ve eksi ne demek?</b> Suda çözünen tuz iki parçaya ayrılır. <b>+ yüklüler katyon</b>: kalsiyum (Ca²⁺), magnezyum (Mg²⁺), sodyum (Na⁺), potasyum (K⁺). <b>− yüklüler anyon</b>: bikarbonat (HCO₃⁻), klorür (Cl⁻), sülfat (SO₄²⁻). Su elektrik bakımından nötrdür; her artı bir eksiyle birlikte gelir. Bu yüzden suya bir tuz eklemek bir çift seçmektir: sertliği artılardan Ca ve Mg, tamponu eksilerden bikarbonat yapar. Na ve K'nın işi çoğunlukla bikarbonatı taşımaktır; klorür ve sülfat ise yalnız eşlikçidir ama klorür kazanı aşındırır.</p>
+<div class="keys">
+<div><b>Önce temiz su</b>Klor ve koku olmamalı. Brewers Cup'ta baş hakem suyu sıcakken ve oda sıcaklığında tadarak bunu kontrol eder.</div>
+<div><b>Ekşiliği ayarlayan bikarbonattır</b>Bikarbonat kahvenin asitlerinden gelen protonu yakalar. Deneylerde fincanı en çok değiştiren düğme budur.</div>
+<div><b>Sertlik tadı az, makineyi çok etkiler</b>Kalsiyum ve magnezyumun tada etkisi yeni ölçümlerde küçük çıktı; kireçteki payları ise büyük.</div>
+<div><b>Amaç asiditeyi öldürmek değil</b>Fazla tampon meyveyi ve kompleksiteyi siler, sıfır tampon fincanı keskinleştirir. Aranan şey denge.</div>
+</div>
+<div class="two" style="margin-top:22px">
+<div class="panel">
+<h3 style="margin-top:0">KH · tampon: asidin ne kadarı fincana ulaşır</h3>
+<p>Bikarbonat, kahveden çözünen asitlerin protonunu yakalar ve onları tatsız tuzlara çevirir; ekşilik ve meyve azalır. Çözünmeyi pek değiştirmez, çözünen asidi fincanda nötrler. <b>Az KH</b>: canlı, keskin. <b>Orta</b>: dengeli. <b>Çok KH</b>: düz, yavan. Bu düğme fincanı en çok değiştiren düğmedir (<a href="#kanit">Kanıt</a>).</p>
+</div>
+<div class="panel">
+<h3 style="margin-top:0">GH · çözünme ve doku</h3>
+<p>Kalsiyum ve magnezyum, kahvedeki bazı aroma ve asit moleküllerine bağlanarak onların suya geçmesine yardım edebilir. Bu düşünce <a href="https://doi.org/10.1021/jf501687c">Hendon ve arkadaşlarının (2014) hesaplamalarından</a> geliyor; magnezyumu en güçlü buldular. Ölçümlerde ise etki küçük kaldı: <a href="https://doi.org/10.1016/j.heliyon.2024.e26625">100 mg/L'ye kadar Ca ve Mg</a> organik asitlerin çözünmesini belirgin değiştirmedi, <a href="https://doi.org/10.1111/1750-3841.71434">kör tadımda</a> sertlik fark edilmedi. Pratikte: <b>hiç GH yoksa</b> fincan boş ve ince kalabilir; <b>40–80</b> gövde ve doku verir; <b>120 üstü</b> çözünmeyi biraz artırsa da kuruluk ve tebeşir getirir. Çözünmeyi asıl belirleyen öğütüm, sıcaklık ve süredir (<a href="#kavramlar">Sertlik ve alkalinite</a>).</p>
+</div>
+</div>
+<div class="yol" id="yol">
+<p class="step" style="margin:0">Kısa yol · okumak istemeyene</p>
+<h2>Suyun böyle olmalı, oraya şöyle varırsın</h2>
+<p class="small" style="margin:4px 0 0">Ne demlediğini ve ne kadar uğraşmak istediğini seç; hedef değer ve tarif değişir. Ayrıntılar bağlantılı bölümlerde.</p>
+<div class="row"><span>Demleme</span><div id="yM"></div></div>
+<div class="row"><span>Uğraş</span><div id="yE"></div></div>
+<div class="row" id="yTrow"><span>Fincan</span><div id="yT"></div></div>
+<div class="yolOut" aria-live="polite"><div id="yHead"></div><div id="yBody"></div></div>
+<p class="small mute" style="margin-top:10px">Yarışmalarda: World Brewers Cup'ın ortak suyu kalsiyum sertliği ~51, alkalinite ~40 olan düşük mineralli bir sudur; açık serviste yarışmacı kendi suyunu getirebilir. WBC'de su makineyle birlikte sabitlenir ve yerinde hazırlanır (<a href="#standart">SCA ve yarışmalar</a>). Evdeki tarifler bunun açık kavrum için biraz daha az tamponlu hâli.</p>
+</div>
+</div>
+</header>
+
+<section id="mesele" class="band soft">
+<div class="wrap">
+<p class="step">1 · Asıl mesele</p>
+<h2>Asiditeyi söndürmek iyi bir şey mi?</h2>
+<p class="lead">Kısa cevap: hayır. Amaç söndürmek değil, ayarlamak. Su kahvenin asidini yok etmez; ne kadarının dile serbest proton olarak ulaşacağını belirler. Tamponu bir ayar düğmesi gibi düşün: kısıkken asit keskin ve çiğ kalır, sonuna kadar açıkken fincan düz ve tebeşirimsi olur; doğru yer kahveye göre değişir.</p>
+<div class="two">
+<div>
+<p><b>Asit kahvenin kendisidir.</b> Nitelikli kahvede meyve, parlaklık ve katman büyük ölçüde asitlerle gelir. <a href="https://doi.org/10.1111/1750-3841.71434">Kopenhag Üniversitesi'nin 2026 çalışmasında</a> bikarbonat arttıkça asidite ve meyvemsilikle birlikte kompleksite de düştü, acılık ve kavrulmuş notalar yükseldi. 300 mg/L bikarbonatla kompleksite 8,7'den 4,6'ya indi. Fazla tampon yalnız ekşiliği değil, fincanın katmanlarını da siliyor.</p>
+<p><b>Ama sıfır tampon da hedef değil.</b> Aynı makalenin aktardığı 1950'ler ve 70'lerden kalma çalışmalarda damıtık su aşırı ekşi fincan vermişti. Lotus damlaları için hazırlanmış, Scott Rao'dan esinlenen <a href="https://www.wb.coffee/shop/lotus-water-drops-52404">bir tarif kartı</a> çok düşük KH'yi ekşi ve kaba, çok yükseğini tebeşirimsi ve düz diye tarif ediyor. <a href="https://www.scottrao.com/blog/2023/6/4/demystifying-water-for-coffee">Scott Rao</a> alkaliniteyi suyun açık ara en önemli değişkeni sayıyor; açık ve iyi gelişmiş kavrumlarda KH 30–40'ı seviyor, düz bir kahvede düşük KH'nin işe yarayabileceğini de ekliyor.</p>
+<p><b>Tercih kişiye ve kahveye göre değişiyor.</b> <a href="https://royalcoffee.com/treading-water-a-practical-h2o-guide-for-coffee-professionals-part-ii-the-sensory-data/">Royal Coffee'nin panelinde</a> damıtık su ikinci turda en yüksek toplam puanı aldı; bikarbonat ağırlıklı sular asiditeyi ve tatlılığı düşürüp tebeşirimsi bir his bıraktı, koyu kavrumlarda biraz daha iyi durdu. <a href="https://dergipark.org.tr/tr/download/article-file/4984487">İstanbul'daki şişe su çalışmasında</a> genel beğenide KH'si 40 ve 70 olan iki su öne çıktı; KH'si 126, sodyumu ve klorürü en yüksek su sonuncu oldu.</p>
+<p><b>Asit kaybolmaz, protonu söner.</b> Sitrat ve malat gibi asit iyonları fincanda kalır; değişen, ekşiliği veren serbest protondur. <a href="https://doi.org/10.1016/j.crfs.2023.100485">Rune ve arkadaşlarının 2023 çalışması</a> algılanan asiditenin asit miktarından çok pH ile ilişkili olduğunu gösteriyor. Bu yüzden asıl soru şu: kahvenin asit yüküne ve demleme oranına göre ne kadar tampon istiyorsun?</p>
+</div>
+<div class="chartBox">
+<h3>Aynı alkalinite, iki farklı fincan</h3>
+<p class="small mute" style="margin:0 0 6px">Dikey eksen asiditenin korunan payı (%, model). Espressoda kahve başına çok az su geçtiği için bikarbonat asitleri neredeyse hiç söndüremez. Kesikli çizgiler Kopenhag ayırt etme testindeki eşikler (Fransız pres). Eğriye dokun ya da kaydırıcıyı oynat.</p>
+<div class="fig" id="fig"><svg id="sv" role="img" aria-label="Alkaliniteye göre V60 ve espressoda korunan asidite"></svg></div>
+<label class="small" for="khS" style="display:block;margin-top:6px">Alkalinite (KH): <b id="khV"></b></label>
+<input id="khS" type="range" min="0" max="150" step="1" value="40">
+<div class="read" id="read" aria-live="polite"></div>
+</div>
+</div>
+<h3 style="margin-top:26px">Suda mesele ne? Önem sırasıyla</h3>
+<ol class="prio">
+<li><b>Temiz ve kokusuz</b>Klor ve kloramin sıfır olmalı (<a href="https://cdn.shopify.com/s/files/1/0561/9102/5336/files/water-standards.pdf">SCAA 2009</a>). <a href="https://www.anacafe.org/uploads/file/3dffa25ac50f4cd7a435279def422f17/2024-WorldBrewersCup-RulesAndRegulations.pdf">Brewers Cup</a>'ta baş hakem suyu tadarak bunu doğrular. Musluk suyunda karbon filtre bu işi görür.</li>
+<li><b>Alkalinite</b>Kahvenin asit yüküne ve demleme oranına göre ayarlanır. Açık kavrum filtrede düşük tutulur; espressoda oran yüzünden etkisi küçüktür.</li>
+<li><b>Sertlik</b>Tada etkisi <a href="https://doi.org/10.1111/1750-3841.71434">duyusal testlerde</a> ve <a href="https://doi.org/10.1016/j.heliyon.2024.e26625">asit ölçümlerinde</a> küçük çıktı. Biraz mineral suyun boş tadını alır; asıl etkisi kireçtedir. Ev denemeleri açık kavrumda daha fazlasını söylüyor (<a href="#saha">forumdan notlar</a>).</li>
+<li><b>Sodyum ve klorür</b>Düşük tut. SCA sodyum için 10 mg/L civarını hedefler; şişe su çalışmasında en çok sodyum ve klorür içeren su en düşük aromayı aldı.</li>
+<li><b>Makine</b>Karbonat sertliği kireç, klorür ve çok düşük alkalinite korozyon demektir (<a href="https://sca.coffee/sca-news/25/issue-9/english/water-and-coffee-acidity-how-to-adapt-your-water-for-different-extraction-methods-25-magazine-issue-9">SCA</a>). Espresso suyu bu yüzden ayrı düşünülür.</li>
+<li><b>Önce kahve</b>Su ayarına rağmen bir kahve açılmıyorsa sorun çoğu zaman kavrumdadır. Aynı suyla cupping yapıp kahveleri karşılaştır, kavurucuya hangi suyla denediğini sor.</li>
+</ol>
+</div>
+</section>
+
+<section id="birimler" class="band">
+<div class="wrap">
+<p class="step">2 · Birimler ve ölçüm</p>
+<h2>"40 mg/L CaCO₃" ne demek?</h2>
+<p class="lead">Bu bir ağırlık değil, ortak bir ölçektir. Suda kalsiyum, magnezyum ve bikarbonat gibi farklı ağırlıkta iyonlar vardır. Onları toplayabilmek için hepsi "bu kadar kalsiyum karbonata denk" diye ifade edilir. Yani 40 mg/L CaCO₃ alkalinite, suda 40 mg kalsiyum karbonat olduğu anlamına gelmez; suyun asit yutma gücünün 40 mg kalsiyum karbonatınkine eşit olduğu anlamına gelir.</p>
+<div class="two">
+<div>
+<h3>Neden kalsiyum karbonat?</h3>
+<p>Kalsiyum karbonatın molekül kütlesi yaklaşık 100'dür ve iki yük taşır; yük başına 50 eder. Bu yüzden hesap kolaylaşır: <b>50 mg/L CaCO₃ = litrede 1 mmol yük</b> (<a href="https://ask.ifas.ufl.edu/publication/SS540">UF/IFAS</a>). Alkalinite için bu, litrede 1 mmol proton yakalama kapasitesi demektir.</p>
+<div class="chain"><span>40 mg/L CaCO₃ alkalinite</span><i>=</i><span>0,8 mmol/L HCO₃⁻</span><i>=</i><span>yaklaşık 49 mg/L bikarbonat iyonu</span></div>
+<div class="chain"><span>68 mg/L CaCO₃ kalsiyum sertliği</span><i>=</i><span>0,68 mmol/L Ca²⁺</span><i>=</i><span>yaklaşık 27 mg/L kalsiyum iyonu</span></div>
+<p class="small">Laboratuvarlar sertliği iyonlardan şöyle hesaplar (<a href="https://fenix.ciencias.ulisboa.pt/downloadFile/1688987299217889/2340_SMEWW_21stEd_Hardness.pdf">Standard Methods 2340</a>): sertlik (mg/L CaCO₃) = 2,497 × kalsiyum (mg/L) + 4,118 × magnezyum (mg/L). Magnezyumun katsayısı büyüktür çünkü daha hafiftir: aynı ağırlıkta daha çok iyon demektir.</p>
+<p class="callout small"><b>Not:</b> 40 rakamı sertliğin değil <b>alkalinitenin</b> hedefidir. <a href="https://cdn.shopify.com/s/files/1/0561/9102/5336/files/water-standards.pdf">SCA'nın 2009 standardında</a> kalsiyum sertliği hedefi 68, alkalinite hedefi 40 mg/L CaCO₃'tür; ikisi aynı birimle yazıldığı için kolayca karışır.</p>
+</div>
+<div class="panel">
+<h3>Birim çevirici</h3>
+<div class="form">
+<label class="f">Neyi ölçtün?<select id="cvK"><option value="alk">Alkalinite (KH)</option><option value="ca">Kalsiyum sertliği</option><option value="mg">Magnezyum sertliği</option><option value="gh">Toplam sertlik (GH)</option></select></label>
+<label class="f">Değer<input id="cvV" type="number" inputmode="decimal" value="40" min="0" step="any"></label>
+<label class="f">Birim<select id="cvU"><option value="caco3">mg/L (ppm) CaCO₃</option><option value="dh">°dH (Alman)</option><option value="fh">°fH (Fransız)</option><option value="gpg">gpg (grain)</option><option value="mmol">mmol/L</option></select></label>
+</div>
+<div class="scroll"><table><tbody id="cvOut"></tbody></table></div>
+<p class="small mute" style="margin-top:8px">1 °dH = 17,85 · 1 °fH = 10 · 1 gpg = 17,1 mg/L CaCO₃. Türkiye'de şebeke suyu raporları sertliği çoğunlukla Fransız sertliği (°fH) ile verir.</p>
+</div>
+</div>
+<h3 style="margin-top:22px">Nasıl ölçülür?</h3>
+<div class="grid">
+<div class="card"><h4>Alkalinite: asitle titrasyon</h4><p>Suya azar azar standart asit eklenir ve pH 4,5 civarına inene kadar ne kadar asit harcandığı ölçülür (<a href="https://ask.ifas.ufl.edu/publication/SS540">UF/IFAS</a>). Harcanan asit, suyun asit yutma kapasitesidir. Sonuç CaCO₃ eşdeğeri olarak raporlanır.</p></div>
+<div class="card"><h4>Sertlik: EDTA titrasyonu</h4><p>Bir renk göstergesi eklenir, ardından kalsiyum ve magnezyumu yakalayan EDTA çözeltisi damla damla verilir (<a href="https://fenix.ciencias.ulisboa.pt/downloadFile/1688987299217889/2340_SMEWW_21stEd_Hardness.pdf">Standard Methods</a>). Renk değiştiğinde iyonların hepsi bağlanmıştır. pH ve gösterge değiştirilerek kalsiyum ayrıca ölçülebilir.</p></div>
+<div class="card"><h4>Evde: damla test kitleri</h4><p>GH ve KH kitleri aynı titrasyonun basit hâlidir: renk değişene kadar damla sayılır (<a href="https://uk.hach.com/parameters/hardness">Hach</a>). Kitlerin çoğunda bir damla bir °dH'dir, ama kitine göre değişir; etiketine bak. Ölçümü iki kez tekrarla.</p></div>
+<div class="card"><h4>Test şeritleri ve TDS metre</h4><p>Şeritler kaba bir aralık verir, kesin değer için uygun değildir. TDS metre elektriksel iletkenliği ölçer; sertliği alkaliniteden ayıramaz. 150 ppm TDS, hem çok bikarbonatlı hem hiç bikarbonatsız bir su olabilir.</p></div>
+</div>
+</div>
+</section>
+
+<section id="kavramlar" class="band soft">
+<div class="wrap">
+<p class="step">3 · Temel kavramlar</p>
+<h2>Sertlik ve alkalinite: iki ayrı şey</h2>
+<div class="grid">
+<div class="card"><h4>Sertlik (GH)</h4><div class="ion">Ca²⁺ · Mg²⁺</div><p>Suda çözünmüş kalsiyum ve magnezyum. Çaydanlıktaki kireçte, sabunun zor köpürmesinde, baklagilin geç pişmesinde görülür.</p></div>
+<div class="card"><h4>Alkalinite (KH)</h4><div class="ion">HCO₃⁻ (bikarbonat)</div><p>Suyun asidi yutma kapasitesi, yani tamponu. Asitlerin bıraktığı protonları yakalar.</p></div>
+<div class="card"><h4>pH</h4><div class="ion">H⁺ derişimi</div><p>Suyun o anki asitlik derecesi. <a href="https://sca.coffee/sca-news/25/issue-9/english/water-and-coffee-acidity-how-to-adapt-your-water-for-different-extraction-methods-25-magazine-issue-9">SCA dergisindeki bir yazı</a> pH'ı sıcaklığa, alkaliniteyi depolanmış ısıya benzetir: aynı pH'taki iki su çok farklı miktarda asit yutabilir.</p></div>
+</div>
+<p class="small" style="margin-top:14px"><b>Kısaltmalar nereden geliyor?</b> İkisi de akvaryumculuktan gelen Almanca kısaltmalar: <b>GH = Gesamthärte</b> ("toplam sertlik", kalsiyum + magnezyum), <b>KH = Karbonathärte</b> ("karbonat sertliği", bikarbonat + karbonat). Adında "sertlik" geçse de KH aslında alkalinitedir: kalsiyum ya da magnezyum olmadan da KH olabilir (Pavlis suyu GH 0, KH 50). Bu sayfada ikisi de mg/L CaCO₃ (ppm) ile yazılıyor; Alman derecesiyle 1 °dH ≈ 17,9 ppm.</p>
+<div class="chain"><span>HCO₃⁻ (sudan)</span><i>+</i><span>H⁺ (kahvenin asidinden)</span><i>→</i><span>H₂CO₃ (karbonik asit)</span><i>→</i><span>CO₂ + H₂O</span></div>
+<div class="two">
+<div>
+<h3>Karbonat sertliği ve kireç</h3>
+<p>Sertlik ile alkalinite birlikte bulununca, ikisinden küçük olanı kadar sertlik "karbonat sertliği" sayılır. Alkalinite sertliğe eşit ya da büyükse sertliğin tamamı karbonat sertliğidir; sertliğin fazlası karbonat dışı sertliktir. Isınan suda bikarbonat karbonata döner ve kalsiyumla birleşip kireç olarak çöker (<a href="https://eightouncecoffee.ca/blogs/news/practical-water-guide-for-coffee-professionals-part-1">Eight Ounce</a>): makinelerin, çaydanlıkların bildik derdi.</p>
+</div>
+<div>
+<h3>Kalıcı sertlik</h3>
+<p>Kalsiyum ve magnezyum klorür ya da sülfat olarak geldiğinde (örneğin kalsiyum klorür, Epsom tuzu) sertlik artar ama alkalinite artmaz. Kahve suyu reçetelerinin mantığı budur: sertliği ve alkaliniteyi ayrı şişelerden, ayrı ayrı ayarlamak (<a href="https://baristahustle.com/diy-water-recipes-redux/">Barista Hustle</a>).</p>
+</div>
+</div>
+<h3 style="margin-top:28px">Artınca, azalınca: fincanda ne olur?</h3>
+<p>Kör testlerde fincanı asıl değiştiren alkalinite; sertliğin tada etkisi çok daha küçük, daha çok makineyi ilgilendiriyor (bkz. <a href="#kanit">Kanıt</a>). Aralıklar yön göstermek için; sınırlar kahveye göre kayar.</p>
+<div class="two">
+<div>
+<h4 style="margin:10px 0 4px">Alkalinite (KH): asidin söndürücüsü</h4>
+<div class="scroll"><table class="stack tight"><thead><tr><th></th><th>Azalırsa (0–15)</th><th>Orta (20–40)</th><th>Artarsa (50+)</th></tr></thead><tbody>
+<tr><td><b>Asidite</b></td><td>Canlı, keskin; çok düşükte ekşi</td><td>Dengeli, meyve belirgin</td><td>Söner, fincan düzleşir</td></tr>
+<tr><td><b>Meyve, karmaşıklık</b></td><td>En yüksek</td><td>İyi</td><td>Kaybolur, "bayat kahve" tadı</td></tr>
+<tr><td><b>Tatlılık</b></td><td>Asidin gölgesinde</td><td>Dengeli</td><td>Önce yuvarlanır, sonra yavanlaşır</td></tr>
+<tr><td><b>Gövde</b></td><td>İnce</td><td>Normal</td><td>Biraz dolgun, bazen tebeşirli</td></tr>
+<tr><td><b>Ne zaman iyi</b></td><td>Asidi düşük, kolay çözünen kahve</td><td>Açık kavrum filtre (V60 ≈ 20)</td><td>Koyu kavrum, klasik espresso</td></tr>
+<tr><td><b>Makinede</b></td><td>Çok düşükse paslanma riski</td><td>Güvenli</td><td>Kalsiyumla birlikte kireç</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h4 style="margin:10px 0 4px">Sertlik (GH): çözünme ve doku</h4>
+<div class="scroll"><table class="stack tight"><thead><tr><th></th><th>Azalırsa (0–30)</th><th>Orta (40–80)</th><th>Artarsa (100+)</th></tr></thead><tbody>
+<tr><td><b>Çözünme</b></td><td>Zayıf; boş, tek boyutlu fincan olabilir</td><td>Yeterli</td><td>Biraz artar, getirisi azalır</td></tr>
+<tr><td><b>Gövde</b></td><td>İnce, sulu</td><td>Dolgun</td><td>Ağır, ağızda kuruluk</td></tr>
+<tr><td><b>Tat</b></td><td>Temiz ama sığ</td><td>Dengeli, karmaşık</td><td>Tebeşir, kireç; aromalar körelir</td></tr>
+<tr><td><b>Asidite</b></td><td>Neredeyse etkisiz</td><td>Neredeyse etkisiz</td><td>Neredeyse etkisiz</td></tr>
+<tr><td><b>Makinede</b></td><td>Kireç yok; seviye sensörü minerale muhtaç</td><td>SCA espresso aralığı</td><td>Kireç, özellikle Ca + bikarbonat</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="two" style="margin-top:14px">
+<div>
+<h4 style="margin:10px 0 4px">Magnezyum mu, kalsiyum mu?</h4>
+<div class="scroll"><table class="stack tight"><thead><tr><th></th><th>Magnezyum artarsa</th><th>Kalsiyum artarsa</th></tr></thead><tbody>
+<tr><td><b>Tat</b></td><td>Daha tatlı, karmaşık; asidi biraz dengeler</td><td>Daha meyvemsi, sulu ("juicy")</td></tr>
+<tr><td><b>Fazlası</b></td><td>Tebeşir, dağınık ve yapay fincan</td><td>Acılık, burukluk, kireçli bitiş</td></tr>
+<tr><td><b>Makinede</b></td><td>Daha az kireç</td><td>Bikarbonatla asıl kireci yapan</td></tr>
+</tbody></table></div>
+<p class="small mute" style="margin-top:6px">Bu ayrım ev demlemecilerinin forumdaki gözlemi; kör testlerde Ca ile Mg arasındaki fark küçük çıktı.</p>
+</div>
+<div>
+<h4 style="margin:10px 0 4px">Fincanda sorun → suda ne değişir?</h4>
+<div class="scroll"><table class="tight"><thead><tr><th>Fincanda</th><th>Dene</th></tr></thead><tbody>
+<tr><td>Çok ekşi, keskin</td><td>KH'yi biraz artır (+5–10)</td></tr>
+<tr><td>Yavan, düz, meyve yok</td><td><b>KH'yi azalt</b>; suçlu çoğu zaman bu</td></tr>
+<tr><td>İnce, sulu, boş</td><td>GH'yi artır (Mg)</td></tr>
+<tr><td>Kuru, tebeşirli, kireçli</td><td>GH'yi azalt</td></tr>
+<tr><td>Acı, buruk</td><td>Önce öğütüm ve demleme; sonra biraz sodyum ya da KH</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="iyonlar" class="band">
+<div class="wrap">
+<p class="step">4 · İyonlar tek tek</p>
+<h2>Damlada kim var, ne yapar?</h2>
+<p class="lead">Her iyonun üç sorusu var: sertlik yapar mı, alkalinite taşır mı, kahvede ne yapar?</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>İyon</th><th>Sertlik</th><th>Alkalinite</th><th>Suda nereden gelir</th><th>Kahvede</th></tr></thead>
+<tbody id="ionTable"></tbody>
+</table>
+</div>
+<div class="panel" style="margin-top:18px">
+<h3>Potasyum özel bir durum</h3>
+<p>Potasyum sertlik yapmaz ve SCA'nın su standardında ayrı bir parametresi yoktur. Ama kahve suyu reçetelerinde sık görülür: <b>potasyum bikarbonat</b>, sodyum bikarbonatın (karbonat) yerine alkalinite kaynağı olarak kullanılır (<a href="https://eightouncecoffee.ca/products/lotus-water-potassium">Lotus</a>, <a href="https://www.home-barista.com/water/easiest-way-to-make-rpavlis-water-t64609-20.html">rpavlis suyu</a>). Gerekçe basit: kahvenin kendisi potasyumca zengindir, sodyumca fakirdir. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8227654/">Olechno ve arkadaşlarının ölçümünde</a> demlenmiş filtre kahvede 100 g'da yaklaşık 49 mg potasyum var; sudan gelen birkaç miligram buna kıyasla küçüktür. Sodyum bikarbonattan potasyum bikarbonata geçerken aynı alkalinite için yaklaşık 1,19 kat fazla tartmak gerekir, çünkü potasyum daha ağırdır.</p>
+<p><b>Potasyum bir taşıyıcıdır.</b> K⁺ tek yüklüdür, GH'ye girmez, tuzları çok iyi çözündüğü için kireç yapmaz ve bu düzeylerde tadı çok azdır. İşi yanındaki parça yapar: <b>potasyum bikarbonat</b> KH'yi artırır, <b>potasyum sitrat</b> gaz çıkarmayan ve kireç yapmayan bir tampondur, <b>potasyum klorür</b> ise tampon değildir, kahvede işe yaramaz. Sweet Water kitinin yapımcısının forumdaki tadımında 2 damla potasyumun asiditeyi tamamen söndürmesi de aslında bikarbonatın etkisi. Sodyuma göre farkı: tuzluluk yapmaz, SCA'nın 10 mg/L sodyum sınırına takılmaz ve suya seviye sensörünün okuyacağı iletkenliği kazandırır. Makine suyunda en temiz tampon kaynağı bu yüzden potasyum bikarbonat.</p>
+<p class="small mute">Uygulayıcıların bir kısmı potasyumun hafif metalik bir tat bırakabileceğini, bir kısmı sodyumun "garip" tatlar yarattığını söyler; ikisini kahvede karşılaştıran kontrollü bir duyusal çalışma bilmiyoruz.</p>
+</div>
+</div>
+</section>
+
+<section id="formlar" class="band soft">
+<div class="wrap">
+<p class="step">5 · Mineral formları</p>
+<h2>Her magnezyum aynı değil</h2>
+<p class="lead">Bir mineral suya ancak iyon olarak çözünürse bir şey katar. Paketin üstünde "magnezyum" yazması yetmez: formu, çözünüp çözünmeyeceğini, yanında hangi anyonu getireceğini ve tartıdaki miligramın ne kadarının gerçekten magnezyum olduğunu belirler.</p>
+<div class="grid">
+<div class="card"><h4>Tamamen çözünmeli</h4><p>Kalsiyum karbonat ve magnezyum karbonat suda pratikte çözünmez; <a href="https://www.baristahustle.com/?p=185086">Barista Hustle</a> bu yüzden önermiyor. Ancak CO₂ ile, yani soda makinesiyle çözülebiliyorlar. Chris Hendon'un deyişiyle kalsiyum karbonat zaten kireçtir (<a href="https://www.home-barista.com/knockbox/chemistry-and-coffee-t28768-10.html">Home-Barista</a>). Antiasit ve takviyelerdeki magnezyum oksit de suda çözünmez (<a href="https://pubchem.ncbi.nlm.nih.gov/compound/magnesium%20oxide">PubChem</a>).</p></div>
+<div class="card"><h4>Hidrat formu hesabı değiştirir</h4><p>Epsom tuzu yedi molekül kristal suyu taşır; <a href="https://www.baristahustle.com/?p=185086">Barista Hustle</a> hesapta bu suyun molekül ağırlığına eklenmesini gösteriyor (246,4 g/mol). Susuz magnezyum sülfat aynı magnezyum için yaklaşık yarı ağırlıktır (<a href="https://www.home-barista.com/water/howell-and-brew-water-t50372.html">George Howell tarifi tartışması</a>). Kalsiyum klorürün iki formu arasında yaklaşık %25 fark var (<a href="https://www.home-barista.com/water/best-source-calcium-for-brew-water-t47914.html">Home-Barista</a>); susuz olanı havadan hızla nem çektiği için tartısı kayar (<a href="https://forum.homebrewersassociation.org/t/calcium-chloride/12886">ev bira forumu</a>).</p></div>
+<div class="card"><h4>Anyon da önemli</h4><p>Klorür demlik için sorun değil ama paslanmaz kazan için istenmez (<a href="https://www.home-barista.com/water/boiler-safe-level-chlorides-and-other-compounds-in-water-t37975.html">Home-Barista</a>). Sitrat gibi organik anyonlar hem tadı hem alkalinite hesabını değiştirir; kalsiyum sitratın tampon etkisi hâlâ tartışılıyor (<a href="https://www.home-barista.com/water/calcium-citrate-in-brew-water-dosing-and-alkalinity-math-vs-bicarbonate-t102399.html">Home-Barista</a>).</p></div>
+<div class="card"><h4>Alkalinite yalnız bikarbonattan</h4><p>Sertlik tuzları KH'yi artırmaz; KH için sodyum ya da potasyum bikarbonat gerekir. Kabartma tozunu kullanma: içinde asit tuzu ve nişasta var (<a href="https://en.wikipedia.org/wiki/Baking_powder">Wikipedia</a>), yani tamponunu daha paketin içinde harcamış olur.</p></div>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Form</th><th>Suda</th><th>Getirdiği</th><th>Kullanım</th></tr></thead>
+<tbody>
+<tr><td><b>Magnezyum sülfat heptahidrat</b> (Epsom, İngiliz tuzu, E518)</td><td>Çok iyi çözünür</td><td>Mg²⁺ + sülfat</td><td><span class="ok">Evet</span>, filtre ve makine. Parfümlü banyo tuzu değil, eczane ya da gıda sınıfı al.</td></tr>
+<tr><td><b>Susuz magnezyum sülfat</b></td><td>Çözünür, nem çeker</td><td>Mg²⁺ + sülfat</td><td><span class="ok">Evet</span>, ama tarif heptahidrata göreyse yaklaşık yarı miktar.</td></tr>
+<tr><td><b>Magnezyum klorür hekzahidrat</b> (E511)</td><td>Çözünür, nem çeker</td><td>Mg²⁺ + klorür</td><td><span class="ok">Filtrede evet</span>, <span class="no">makinede hayır</span>.</td></tr>
+<tr><td><b>Kalsiyum klorür dihidrat</b> (E509, peynir yapımında satılır)</td><td>Çözünür, nem çeker</td><td>Ca²⁺ + klorür</td><td><span class="ok">Filtrede evet</span>, <span class="no">makinede hayır</span>. Stok çözelti hazırla.</td></tr>
+<tr><td><b>Kalsiyum sülfat dihidrat</b> (alçı, E516)</td><td>Az çözünür, yaklaşık 2 g/L (<a href="https://en.wikipedia.org/wiki/Gypsum">Wikipedia</a>)</td><td>Ca²⁺ + sülfat</td><td><span class="mid">Olur</span>; ince toz, sabır ve doğrudan suya ekleme ister.</td></tr>
+<tr><td><b>Kalsiyum sitrat</b> (E333)</td><td>Az çözünür, 25 °C'de 0,95 g/L (<a href="https://en.wikipedia.org/wiki/Calcium_citrate">Wikipedia</a>)</td><td>Ca²⁺ + sitrat</td><td><span class="mid">Küçük miktarda</span>; Third Wave Water kullanıyor (<a href="https://www.home-barista.com/water/calcium-source-water-recipes-t79620.html">Home-Barista</a>). Hesabı zor.</td></tr>
+<tr><td><b>Kalsiyum karbonat, magnezyum karbonat</b> (tebeşir, kireç)</td><td>Pratikte çözünmez</td><td>Çökelti</td><td><span class="no">Hayır</span>; CO₂ olmadan işe yaramaz.</td></tr>
+<tr><td><b>Magnezyum oksit, hidroksit</b> (antiasit, takviye tableti)</td><td>Çözünmez</td><td>Bulanıklık, dolgu</td><td><span class="no">Hayır</span>.</td></tr>
+<tr><td><b>Saf magnezyum sitrat, potasyum sitrat, kalsiyum laktat</b> (gıda sınıfı)</td><td>Çözünür; magnezyum sitrat yavaş, ılık su yardımcı olur</td><td>Katyon + organik anyon</td><td><span class="mid">Olur</span>; sitrat ve laktat da tampon (KH) sayılır. Bazı kavurucu tablolarında var; hidrat formuna dikkat.</td></tr>
+<tr><td><b>Takviye tozları ve tabletler</b> (sitrat, glisinat, oksit karışımları)</td><td>Değişken</td><td>Mg + dolgu, aroma, tatlandırıcı</td><td><span class="no">Hayır</span>; katkılar yüzünden hesap tutmaz.</td></tr>
+<tr><td><b>Sodyum bikarbonat</b> (karbonat, E500ii)</td><td>Çözünür</td><td>Na⁺ + HCO₃⁻</td><td><span class="ok">Evet</span>.</td></tr>
+<tr><td><b>Potasyum bikarbonat</b> (E501ii)</td><td>Çözünür</td><td>K⁺ + HCO₃⁻</td><td><span class="ok">Evet</span>; sodyumsuz olduğu için tercihimiz.</td></tr>
+<tr><td><b>Kabartma tozu</b></td><td>Çözünür, köpürür</td><td>Bikarbonat + asit + nişasta</td><td><span class="no">Asla</span>.</td></tr>
+<tr><td><b>Çamaşır sodası</b> (sodyum karbonat)</td><td>Çözünür</td><td>Na⁺ + karbonat</td><td><span class="no">Hayır</span>; pH'ı çok yükseltir, temizlik ürünü olarak satılır.</td></tr>
+<tr><td><b>Sofra tuzu, kaya ya da deniz tuzu</b></td><td>Çözünür</td><td>Na⁺ + klorür</td><td><span class="no">Hayır</span>; sertlik yapmaz, yalnız sodyum ve klorür ekler.</td></tr>
+</tbody></table></div>
+<p class="small mute" style="margin-top:10px">Türkiye'de: İngiliz tuzu eczanede, kalsiyum klorür peynir yapımı malzemesi olarak, potasyum bikarbonat gıda katkısı ya da ev birası satıcılarında bulunur. Etikette tek bir madde ve formül (ör. MgSO₄·7H₂O) yazmalı.</p>
+<div class="two" style="margin-top:18px">
+<div class="panel">
+<h3>Bir su tablosunu okumak</h3>
+<p>Örnek bir "Cupping Water" tablosu iyi bir alıştırma. 4 litre RO suya beş tuz tartılıyor; her satır tuzun litredeki miligramını, iyon olarak TDS'ye katkısını (kristal suyu hariç), KH ve GH katkısını, katyon ve anyon miktarını gösteriyor.</p>
+<div class="scroll"><table class="tight"><thead><tr><th>Tuz</th><th class="r">mg/L</th><th>Katkısı</th></tr></thead><tbody>
+<tr><td>Magnezyum klorür hekzahidrat</td><td class="r">35</td><td>GH ~17, klorür</td></tr>
+<tr><td>Magnezyum sitrat nonahidrat</td><td class="r">37,5</td><td>GH ve KH (sitrat)</td></tr>
+<tr><td>Magnezyum sülfat heptahidrat</td><td class="r">15</td><td>GH ~6</td></tr>
+<tr><td>Sodyum bikarbonat</td><td class="r">25</td><td>KH 15</td></tr>
+<tr><td>Kalsiyum klorür dihidrat</td><td class="r">30</td><td>GH ~20, klorür</td></tr>
+<tr><td><b>Toplam</b></td><td class="r"><b>142,5</b></td><td><b>GH 68 · KH 33 · TDS ~104</b></td></tr>
+</tbody></table></div>
+<p class="small mute" style="margin-top:8px">Oranlar: kalsiyum ve magnezyum yaklaşık 30'a 70, sülfat ve klorür 1'e 4,6, sodyum ~7 mg/L, tahmini pH 6,85.</p>
+<p class="small" style="margin-top:8px"><b>Sütunları okurken:</b> "Grams per lt" sütununda RO satırındaki 4.000 gram değil, partinin hacmi (4 L); mg/L = gram ÷ 4 × 1000. TDS sütunu tuzun kristal suyu çıkarılmış ağırlığıdır: 35 mg magnezyum klorür hekzahidratın yalnız ~16 mg'ı suda çözünen madde. "Approx pH" sütunundaki paylar toplanarak bulunmuş; pH böyle toplanmaz, kaba tahmin say. Potasyum sitrat ve kalsiyum laktat satırları boş ama klorürsüz alternatif olarak duruyor.</p>
+</div>
+<div>
+<h3>Tablodan çıkan dersler</h3>
+<ul class="chk">
+<li style="--c:var(--v60)"><b>RO suyu da hesaba girer.</b> Tablo başlangıç RO suyunu 6 ppm ve KH ~3 olarak sayıyor. Önce kendi arıtma suyunu ölç.</li>
+<li style="--c:var(--v60)"><b>KH'nin yarısı sitrattan.</b> Sitrat da proton yakalar ama bikarbonat gibi CO₂ olup uçmaz, fincanda sitrat olarak kalır. Tada etkisi tartışmalı (<a href="https://www.home-barista.com/water/calcium-citrate-in-brew-water-dosing-and-alkalinity-math-vs-bicarbonate-t102399.html">Home-Barista</a>).</li>
+<li style="--c:var(--cherry)"><b>Klorür ağırlıklı.</b> Cupping ve demlik için kurulmuş bir su; paslanmaz espresso kazanına uygun değil.</li>
+<li style="--c:var(--cherry)"><b>Hidrat kontrolü.</b> Tablo magnezyum sitratı "nonahidrat" diye adlandırıyor ama magnezyumu tuzun yaklaşık %16'sı sayıyor; bu susuz forma denk. Nonahidratta oran yaklaşık %12: o satırın GH katkısı 24,6 değil ~18, KH katkısı 15,3 değil ~11; toplam GH 68 değil ~62, KH 33 değil ~29 olur. Elindeki ürünün etiketindeki magnezyum yüzdesiyle hesapla.</li>
+<li style="--c:var(--v60)"><b>Açık kavrum V60 için.</b> Düzeltilmiş KH ~29, bu sayfanın önerdiği 20'nin biraz üstünde. Daha canlı fincan için sodyum bikarbonatı 25'ten 12–15 mg/L'ye indir.</li>
+<li style="--c:var(--cherry)"><b>Makine için klorürsüz hâli.</b> Magnezyum ve kalsiyum klorür yerine Epsom tuzu, tampon için potasyum bikarbonat: bu sayfanın <a href="#tarifler">espresso tarifi</a>.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="gidada" class="band">
+<div class="wrap">
+<p class="step">6 · Kahveden önce</p>
+<h2>Gıdada su</h2>
+<p class="lead">Alkalinite ve sertlik yalnız kahvenin değil, suyla pişen ya da demlenen hemen her şeyin meselesidir.</p>
+<div class="grid">
+<div class="card"><h4>Çay</h4><p>Sert ve alkali suda demlenen çayın yüzeyinde parlak, çatlayan bir zar oluşur. <a href="https://doi.org/10.1039/d3sm00169e">Giacomin ve arkadaşlarına</a> göre bu zar çay polifenollerinin sudaki iyonlarla kurduğu komplekslerden ve kalsiyum karbonat adacıklarından oluşur. Polifenoller çayın rengini, tadını ve parlaklığını taşıdığı için su fincanı doğrudan değiştirir.</p></div>
+<div class="card"><h4>Bira</h4><p>Maltın nişastası şekere en iyi pH 5,2–5,6 aralığında döner. Sudaki bikarbonat bu pH'ı yükseltir; kalsiyum ve daha az ölçüde magnezyum düşürür. Bira yapımcıları bu dengeyi 1951'den beri "kalıntı alkalinite" adıyla hesaplar (<a href="https://byo.com/articles/understanding-residual-alkalinity-ph/">Brew Your Own</a>). Klorür daha yuvarlak, sülfat daha kuru bir bira verir.</p></div>
+<div class="card"><h4>Baklagil</h4><p>Sert sudaki kalsiyum ve magnezyum fasulyenin hücre duvarındaki pektini çapraz bağlarla sağlamlaştırır; pişme uzar. Biraz karbonat (alkali) pişmeyi hızlandırır; fazlası sabunumsu bir tat bırakır (<a href="https://www.sciencebuddies.org/science-fair-projects/project-ideas/FoodSci_p026/cooking-food-science/bean-softening-cooking-liquids">Science Buddies</a>).</p></div>
+</div>
+</div>
+</section>
+
+<section id="kanit" class="band soft">
+<div class="wrap">
+<p class="step">7 · Kanıt</p>
+<h2>Kopenhag 2026: sertlik sustu, bikarbonat konuştu</h2>
+<p class="lead"><a href="https://doi.org/10.1111/1750-3841.71434">Rune ve arkadaşları</a> orta kavrum bir Kolombiya kahvesini (Kachalu) Fransız presle, 50 g kahveye 900 g su oranında demledi. Referans ultra saf su idi; ona kalsiyum, magnezyum ve bikarbonat eklendi. Önce 25–31 eğitimsiz kişi ayırt etme testi yaptı, sonra 10 kişilik eğitimli panel 15 cm'lik ölçekte tat profili çıkardı. <a href="https://www.baristamagazine.com/salt-of-the-earth-soul-of-the-cup-why-bicarbonate-not-hardness-runs-your-brew-water/">Barista Magazine'in özeti</a> de aynı sonuca vurgu yapıyor.</p>
+<div class="two">
+<div>
+<h3>Ayırt etme testi: hangi düzeyde fark edildi?</h3>
+<div class="scroll"><table class="mx"><thead><tr><th>Eklenen</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody id="duo"></tbody></table></div>
+<p class="small mute" style="margin-top:8px"><span class="dot on"></span>saf sudan ayırt edildi (p&lt;0,05) · <span class="dot"></span>ayırt edilmedi. Üstteki sayı eklenen mg/L iyon, alttaki p değeri; karışımlarda bikarbonat 60 mg/L sabit. Kalsiyumdaki tek anlamlı sonuç (15 mg/L) düzeyle artan bir eğilim göstermediği için yazarlarca rastlantısal sayılıyor.</p>
+<p class="callout small"><b>Çeviri:</b> 60 mg/L bikarbonat yaklaşık 49 mg/L CaCO₃ alkalinitedir ve fark edilmedi; 120 mg/L (yaklaşık 98) fark edildi. SCA'nın 40 hedefi bu iki değerin altında kalıyor.</p>
+</div>
+<div>
+<h3>Uç değerlerde tat profili</h3>
+<p>İkinci aşamada on kişilik eğitimli panel aynı kahveyi beş farklı suyla demleyip altı özelliği puanladı: saf su, kalsiyum eklenmiş su (264 mg/L, A), bikarbonat eklenmiş su (300 mg/L, B), ikisi birden (C) ve ikisinin yarım dozu (D). Kalsiyumlu su hiçbir özellikte saf sudan ayrılmadı. 300 mg/L bikarbonat asiditeyi 12,0'dan 2,9'a, meyvemsiliği 10,2'den 2,4'e indirdi; acılık ve kavrulmuş notalar yükseldi, kompleksite düştü. Fincan pH'ı ortalama 4,88'den 5,53'e çıktı.</p>
+<p class="small"><b>Nasıl okunur:</b> her çubuk, panelin o özelliği ne kadar güçlü bulduğunun ortalaması; 0 hiç, 15 çok. Çubuk saf suyunkiyle aynı boydaysa o su bu özelliği değiştirmemiş demektir. Örneğin asiditede saf su 12, bikarbonatlı su 2,9: bikarbonat ekşiliği neredeyse silmiş.</p>
+<p class="small mute">Yarım doz (D: 132 Ca + 150 bikarbonat) asidite dışında hiçbir özellikte saf sudan anlamlı biçimde ayrılmadı; çikolata ve ağızda kalan tatta en yüksek puanı o aldı.</p>
+<div class="legend"><span><i style="background:var(--v60)"></i>bikarbonatsız</span><span><i style="background:var(--cherry)"></i>bikarbonatlı</span><span>0–15 ölçek, eğitimli panel</span></div>
+</div>
+</div>
+<div class="attrs" id="attrs"></div>
+<div class="grid">
+<div class="card"><h4>Kalsiyum bikarbonatı yer</h4><p>Kalsiyumla bikarbonatın birlikte olduğu sularda bikarbonatın bir kısmı kalsiyum karbonat olarak çöktü. 300 mg/L hedeflenen karışımda 183, 150 hedeflenende 122 mg/L ölçüldü; yalnız bikarbonatlı suda 286. Bu yüzden C, B'den daha asidik kaldı.</p><p class="small mute">Evde ders: kalsiyum ve bikarbonat stoklarını aynı şişede karıştırma, suya ayrı ayrı ekle.</p></div>
+<div class="card"><h4>Açık kavrum Etiyopya da aynı yöne gitti</h4><p>Üç kahvenin fincan pH'ı ölçüldü (Kolombiya orta, Brezilya ve Etiyopya açık kavrum). A kalsiyumlu, B bikarbonatlı, C ikisi birden, D yarım doz. Saf suyla 4,91 olan Etiyopya, 300 mg/L bikarbonatla 5,70'e çıktı.</p><div class="scroll"><table class="tight"><thead><tr><th>Kahve</th><th class="r">Saf</th><th class="r">A</th><th class="r">B</th><th class="r">C</th><th class="r">D</th></tr></thead><tbody id="ph"></tbody></table></div></div>
+<div class="card"><h4>Magnezyum meselesi</h4><p><a href="https://doi.org/10.1021/jf501687c">Hendon ve arkadaşlarının 2014 hesaplamalı çalışması</a> magnezyumun asitlere kalsiyumdan güçlü bağlanıp ekstraksiyonu artıracağını öngördü. <a href="https://doi.org/10.1016/j.heliyon.2024.e26625">Bratthäll ve arkadaşları (2024)</a> ölçüm yaptı: 100 mg/L'ye kadar kalsiyum ve magnezyum organik asitlerin ekstraksiyonunu belirgin değiştirmedi. Kopenhag'da magnezyum 5–80 mg/L arasında hiç fark edilmedi.</p></div>
+<div class="card"><h4>Sınırları</h4><p>Duyusal testte tek kahve, orta kavrum ve Fransız pres kullanıldı. Yazarlar açık kavrumların farklı tepki verebileceğini, TDS ve ekstraksiyon veriminin ölçülmediğini belirtiyor. Sonuç: sertliğin dar aralıkları duyudan çok makine bakımından geliyor olabilir.</p></div>
+</div>
+<h3 style="margin-top:8px">Türkiye'den bir veri: beş şişe su</h3>
+<p>Maltepe Üniversitesi'nden <a href="https://dergipark.org.tr/tr/download/article-file/4984487">Boğa Demirel ve arkadaşları (2026)</a> İstanbul marketlerinden aldıkları beş şişe suyla aynı El Salvador kahvesini Clever Dripper'da demledi (20 g / 320 mL, 96 °C). Markalar açıklanmadı; etiket değerlerinden GH ve KH'yi biz hesapladık.</p>
+<div class="scroll"><table><thead><tr><th>Su</th><th class="r">GH</th><th class="r">KH</th><th class="r">Na⁺</th><th class="r">Cl⁻</th><th class="r">Aroma</th><th class="r">Verim</th></tr></thead><tbody id="trk"></tbody></table></div>
+<p class="small mute" style="margin-top:8px">GH ve KH mg/L CaCO₃, Na⁺ ve Cl⁻ mg/L; aroma 9'luk hedonik ölçek, 30 yarı eğitimli panelist; verim ekstraksiyon verimi. Genel beğenide en yüksek D (7,11) ve A (7,00), en düşük B (5,22). En yüksek ekstraksiyon (E) en iyi puanı almadı.</p>
+<h3 style="margin-top:20px">Sudaki değişiklik fincana nasıl yansır?</h3>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Sudaki değişiklik</th><th>Asitlere ne olur</th><th>Fincanda</th></tr></thead>
+<tbody>
+<tr><td><b>Alkalinite yükselir</b></td><td>Protonlar CO₂ ve suya döner; pH yükselir; asetik asit iyonlaşır ve buhara daha az geçer.</td><td>Asidite, meyve ve kompleksite söner; acı ve kavrulmuş öne çıkar; sirke kokusu azalır; yüksekse düz, tebeşirimsi.</td></tr>
+<tr><td><b>Alkalinite sıfıra yakın</b></td><td>Asitler tamponsuz dile ulaşır.</td><td>Asidite en yüksek; açık kavrumda keskin, ince algılanabilir.</td></tr>
+<tr><td><b>Kalsiyum artar</b></td><td>Asit miktarı az değişir; bikarbonatla birlikteyse bir kısmı çöker.</td><td>Duyusal fark çalışmalarda küçük; bikarbonatla birlikte kireç.</td></tr>
+<tr><td><b>Magnezyum artar</b></td><td>Modelde ekstraksiyon artar; ölçümde etki sınırlı.</td><td>Uygulamada "parlak" diye anılır; kanıt karışık.</td></tr>
+<tr><td><b>Potasyum veya sodyum bikarbonat eklenir</b></td><td>Alkalinite artar; katyonun kendisi asitle tepkimeye girmez.</td><td>Etkisi alkalinite kadar; katyonun tadı bu düzeylerde küçük.</td></tr>
+<tr><td><b>Yumuşatıcı (iyon değiştirici)</b></td><td>Ca ve Mg sodyumla değişir; bikarbonat yerinde kalır.</td><td>Sertlik düşer ama asit tamponu değişmez.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="standart" class="band">
+<div class="wrap">
+<p class="step">8 · Standartlar ve sahne</p>
+<h2>SCA çerçevesi ve yarışma suyu</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Parametre</th><th class="r">SCAA 2009 hedef</th><th class="r">2009 kabul aralığı</th><th class="r">SCA arşiv tablosu</th></tr></thead>
+<tbody>
+<tr><td>Toplam çözünmüş madde (TDS)</td><td class="r">150 mg/L</td><td class="r">75–250 mg/L</td><td class="r">—</td></tr>
+<tr><td>Kalsiyum sertliği (CaCO₃)</td><td class="r">68 mg/L</td><td class="r">17–85 mg/L</td><td class="r">50–175 ppm</td></tr>
+<tr><td>Toplam alkalinite (CaCO₃)</td><td class="r">40 mg/L</td><td class="r">40 civarı</td><td class="r">40–70 civarı</td></tr>
+<tr><td>pH</td><td class="r">7,0</td><td class="r">6,5–7,5</td><td class="r">6–8</td></tr>
+<tr><td>Sodyum</td><td class="r">10 mg/L</td><td class="r">10 civarı</td><td class="r">—</td></tr>
+<tr><td>Klor</td><td class="r">0</td><td class="r">0</td><td class="r">yok</td></tr>
+<tr><td>Potasyum, magnezyum</td><td class="r">tanımsız</td><td class="r">—</td><td class="r">—</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small mute" style="margin-top:8px">Kaynaklar: <a href="https://cdn.shopify.com/s/files/1/0561/9102/5336/files/water-standards.pdf">SCAA 2009 su standardı</a> · <a href="https://www.sca.coffee/heritage-coffee-standards">SCA arşivlenmiş standartlar</a></p>
+<div class="grid">
+<div class="card"><h4>Standart değişiyor</h4><p><a href="https://www.sca.coffee/heritage-coffee-standards">SCA eski standartları arşivliyor</a> ve bazılarının artık geçerli olmayacağını belirtiyor. SCAA ve SCAE yaklaşımlarını birleştiren, espresso için ölçeklenmiş bir versiyon da içeren yeni bir su standardı üzerinde çalışılıyor.</p></div>
+<div class="card"><h4>Espresso farklıdır</h4><p><a href="https://sca.coffee/sca-news/25/issue-9/english/water-and-coffee-acidity-how-to-adapt-your-water-for-different-extraction-methods-25-magazine-issue-9">Wellinger'in yazısı</a> filtre (yaklaşık 14,6) ve espresso (yaklaşık 2) içecek oranlarından filtre standardını 7,3 kat büyütür. Espressoda asitleri tamponlayacak su az olduğu için espresso daha yüksek alkaliniteyi kaldırır.</p></div>
+<div class="card"><h4>Makine ve kireç</h4><p>Filtre standardını basitçe büyütmek ağır kireç yaratır. Aynı yazıya göre espresso güvenli bölgesinde toplam sertlik 20 ppm'e kadar inebilir, alkalinite 150 ppm'e kadar çıkabilir; kazanda ince koruyucu tabaka için ikisinin de en az 40 ppm olması önerilir.</p></div>
+</div>
+<div class="two" style="margin-top:8px">
+<div class="panel">
+<h3>World Brewers Cup</h3>
+<p><b>Zorunlu servis:</b> herkes aynı kahveyi ve sponsor suyunu kullanır, suya hiçbir şey eklenemez. <a href="https://www.anacafe.org/uploads/file/3dffa25ac50f4cd7a435279def422f17/2024-WorldBrewersCup-RulesAndRegulations.pdf">2024 kurallarındaki</a> hedef su:</p>
+<div class="scroll"><table><tbody>
+<tr><td>TDS</td><td class="r">85 mg/L (50–125)</td></tr>
+<tr><td>Kalsiyum sertliği</td><td class="r">51 mg/L CaCO₃ (17–85)</td></tr>
+<tr><td>Toplam alkalinite</td><td class="r">40 mg/L CaCO₃ civarı</td></tr>
+<tr><td>pH</td><td class="r">7,0 (6,5–7,5)</td></tr>
+<tr><td>Sodyum · klor</td><td class="r">10 mg/L civarı · 0</td></tr>
+</tbody></table></div>
+<p style="margin-top:10px"><b>Açık servis:</b> yarışmacı kendi suyunu getirebilir. Önceden bildirir, kendi ısıtıcısını getirir ve biri oda sıcaklığında biri sıcak iki 100 mL'lik örnek verir; baş hakem suyu tadarak temiz ve tatsız olduğunu doğrular.</p>
+</div>
+<div class="panel">
+<h3>World Barista Championship</h3>
+<p>Espressoda herkes sponsor makinesini ve onun suyunu kullanır. <a href="https://sca.coffee/sca-news/specialty-coffees-deserve-the-right-water">2026–2027 döneminde suyu BWT water+more sağlıyor</a>: ekip suyu yerinde ölçüp ayrı bir alanda arıtıyor ve yarışma boyunca izliyor. Yarışmacılar resmî suyla önceden antrenman kampında çalışabiliyor.</p>
+<h3 style="margin-top:14px">Evde ne alırız?</h3>
+<ul class="chk">
+<li style="--c:var(--v60)">Zorunlu servis suyu kalsiyum sertliği 51, alkalinitesi 40 olan düşük mineralli bir sudur; SCA 2009'un 150 TDS hedefinin oldukça altında.</li>
+<li style="--c:var(--v60)">Açık serviste su bir demleme değişkeni sayılıyor; aşağıdaki KH merdiveni aynı fikrin evdeki hâli.</li>
+<li style="--c:var(--v60)">Espressoda su makineyle birlikte sabitleniyor: önce makine güvenliği, sonra tat.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="tarifler" class="band soft">
+<div class="wrap">
+<p class="step">9 · Tarifler</p>
+<h2>V60 ve espresso için iki su</h2>
+<p class="lead">İkisi de aynı iki tuzla, RO ya da damıtık suya yapılır: Epsom tuzu (magnezyum sülfat heptahidrat) ve potasyum bikarbonat. Klorür yok, sodyum yok.</p>
+<div class="bottles" id="labels"></div>
+<div class="two">
+<div>
+<h3>V60: neden GH 60, KH 20?</h3>
+<p><b>Düşük alkalinite:</b> Açık kavrum Etiyopya ve Kenya kahvelerinde istediğin şey asit ve meyve. KH 20, V60 oranında asidin yaklaşık onda birini tamponlar; tamamen sıfır değil, çünkü tamponsuz su fincanı keskinleştirir. Pratikteki aralık: <a href="https://scottrao.com/blog/lotus-water-drops">Lance Hedrick'in Light &amp; Bright suyu</a> GH 60 / KH 25, aynı sayfadaki Rao/Perger GH 90 / KH 42, <a href="https://baristahustle.com/diy-water-recipes-redux/">Barista Hustle'ın Melbourne tarifi</a> GH 24 / KH 12.</p>
+<p><b>Magnezyumlu GH 60:</b> Sertliğin tada etkisi küçük çıktı, ama biraz mineral suyun boş tadını alır ve SCA'nın 17–85 kalsiyum sertliği aralığına denk düşer. Magnezyum bikarbonatla kalsiyum kadar kolay çökmez ve aynı tuz espresso tarifinde de kullanılır.</p>
+<div class="panel">
+<h3>KH merdiveni: kendi kahvende dene</h3>
+<p class="small">GH'yi 60'ta sabit tut, yalnız potasyum bikarbonatı değiştir. Aynı kahveyi dört suyla demleyip kör tat.</p>
+<div class="scroll"><table><thead><tr><th>KH</th><th class="r">KHCO₃ mg/L</th><th class="r">Lotus K damla/L</th><th class="r">Asidite (model)</th></tr></thead><tbody id="lad"></tbody></table></div>
+<p class="small mute" style="margin-top:8px">Fincan keskin, ince geliyorsa bir basamak yukarı; düz, tebeşirimsi geliyorsa aşağı in.</p>
+</div>
+</div>
+<div>
+<h3>Espresso: neden GH 40, KH 50, klorür yok?</h3>
+<p>Espressoda 18 g kahveden yaklaşık 50 mL su geçer; filtrenin altıda biri kadar. Modelimizde KH 50 espresso asidinin yalnızca yaklaşık %5'ini söndürür; yani espresso suyunu tat değil, makine belirler.</p>
+<p><a href="https://clivecoffee.com/products/lelit-bianca-dual-boiler-espresso-machine">Lelit Bianca'da</a> iki kazan da paslanmaz çeliktir, E61 grubu krom kaplı pirinçtir; kendi makinenin kazan malzemesine bak. Paslanmaz çelik klorüre hassastır (<a href="https://www.home-barista.com/water/boiler-safe-level-chlorides-and-other-compounds-in-water-t37975.html">Home-Barista</a>); kalsiyum ve magnezyum klorür bu yüzden kazana girmez.</p>
+<p class="callout small"><b>En sade seçenek:</b> <a href="https://www.home-barista.com/water/easiest-way-to-make-rpavlis-water-t64609-20.html">"rpavlis" suyu</a> litreye yalnız 100 mg potasyum bikarbonattır (KH 50, GH 0): kireç yapacak sertlik, korozyon yapacak anyon yok. <a href="https://support.clivecoffee.com/lelit-bianca-user-manual">Bianca kılavuzu</a> 35–85 ppm sertlik istediği için biz 40 GH ekliyoruz.</p>
+<div class="panel">
+<h3>Bianca ve benzerleri için kontrol listesi</h3>
+<ul class="chk">
+<li><b>Saf RO ya da damıtık su tek başına olmaz.</b> Kazan seviye sondası iletkenlikle çalışır; mineralsiz su kazanı fazla doldurabilir (<a href="https://support.clivecoffee.com/lelit-bianca-user-manual">kılavuz</a>).</li>
+<li><b>Sertlik 35–85 ppm.</b> Tarifimiz 40.</li>
+<li><b>Sertlik ve alkalinite 40'ın altına inmesin.</b> <a href="https://sca.coffee/sca-news/25/issue-9/english/water-and-coffee-acidity-how-to-adapt-your-water-for-different-extraction-methods-25-magazine-issue-9">SCA yazısına göre</a> kazanda ince koruyucu tabaka için.</li>
+<li style="--c:var(--cherry)"><b>Klorürlü damlaları makineye koyma.</b> Lotus'un ve Sweet Water'ın Ca ve Mg şişeleri, APAX profilleri ve Third Wave Water Classic klorür içerir. Sweet Water'da makineye yalnız P (KHCO₃) girer.</li>
+<li><b>Tank içi yumuşatıcıyı çıkar.</b> Lelit'in kartuşu reçineli bir yumuşatıcıdır (<a href="https://www.home-barista.com/water/lelit-bianca-water-filter-advice-t62165.html">Home-Barista</a>); tarif suyunda magnezyumu sodyumla değiştirip tarifi bozar.</li>
+<li><b>Buhar kazanını ara ara boşalt.</b> Buhar mineral taşımaz, minerali kazanda bırakır (<a href="https://www.home-barista.com/espresso-machines/lelit-bianca-how-best-to-descale-t62536-10.html">Home-Barista</a>). Haftada bir sıcak su musluğundan yarım litre kadar akıt.</li>
+<li><b>Ayda bir GH/KH kitiyle ölç.</b> Stok ya da tartı hatası en kolay böyle yakalanır.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="hazir" class="band">
+<div class="wrap">
+<p class="step">10 · Kolay yollar</p>
+<h2>Hazır kitler ve markalar</h2>
+<p class="lead">Tuz tartmak istemiyorsan hazır ürünler işi kolaylaştırır. Bakılacak iki şey var: içinde klorür var mı (makine için) ve alkalinitesi ne kadar (V60'ta asit için). Üreticilerin çoğu GH/KH değerini açık yazmıyor; bir damla test kitiyle kendin ölç.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Ürün</th><th>Nasıl kullanılır</th><th>İçerik</th><th>Espresso makinesi</th><th>V60</th></tr></thead><tbody id="kits"></tbody></table></div>
+<div class="grid">
+<div class="card"><h4>Third Wave Water</h4><p>Bir çubuk bir galona (3,79 L) gider; 5 litrelik bidonla değil, 3,8 litreyle kullan. Makine için yalnız Espresso Machine profili klorürsüzdür (<a href="https://help.ratiocoffee.com/third-wave-water-qa">Ratio</a>). <a href="https://www.home-barista.com/repairs/lelit-bianca-steam-boiler-over-pressurized-t66878-100.html">Bianca kullanıcılarının forumunda</a> Third Wave Water ile kazan sıcaklık sensörü sorunları konuşuldu; satıcılar nedeni sensör bağlantısına ve korozyona bağladı, kesin bir sonuç yok.</p></div>
+<div class="card"><h4>Lotus damlaları</h4><p><a href="https://www.wb.coffee/shop/lotus-water-drops-52404">Ca ve Mg damlası 450 mL'ye 10 ppm GH, K ve Na damlası 5 ppm KH ekler.</a> V60: 450 mL'ye 6 Mg + 4 K damla (GH 60 / KH 20). Espresso: klorürlü şişeleri kullanmadan litreye 22 K damla (KH 50, rpavlis eşdeğeri).</p></div>
+<div class="card"><h4>APAX Lab hesaplayıcısı</h4><p><a href="https://apaxlab.com/pages/water-recipe-calculator">APAX'ın tarif hesaplayıcısı</a> 1 litrelik tarifleri fincan boyuna ölçekler ve konsantreyi %25–100 güçte ayarlamana izin verir; Tonik, Jamm, Lylac ve Konflux için gram ve damla verir. GH/KH hedefi girilmez ve dördünde de klorür var: filtre ve fincanda deneme için, kazan için değil.</p></div>
+<div class="card"><h4>Şişe su: etiketi oku</h4><p>KH ≈ bikarbonat × 0,82; GH ≈ kalsiyum × 2,5 + magnezyum × 4,1. V60 için bikarbonatı 50 mg/L'nin altında, sodyum ve klorürü düşük kaynak suları ara. Etiket değerleri kaynağa ve partiye göre değişir; makineye koymadan önce ölç.</p></div>
+</div>
+</div>
+</section>
+
+<section id="saha" class="band">
+<div class="wrap">
+<p class="step">11 · Forumdan notlar</p>
+<h2>Sweet Water kiti ve forumdaki denemeler</h2>
+<p class="lead">Bu bölüm, yerli Sweet Water damla kitinin yapımcısının ve kullanıcılarının <a href="https://www.kahveler.net/kahve/11575-sweet-water-mineral-kit-genel-degerlendirme-ve-tadim-sonuclari.html/">kahveler.net'teki açık forum başlığından</a> derlendi. Bunlar kör olmayan ev denemeleri; yukarıdaki kanıtla birlikte okunmalı.</p>
+<div class="two">
+<div>
+<h3>Dört haneli damla kodları</h3>
+<p>Yerli <a href="https://www.kahveler.net/kahve/11575-sweet-water-mineral-kit-genel-degerlendirme-ve-tadim-sonuclari.html/">Sweet Water</a> kitinde dört şişe var ve harfleri Türkçe: <b>M</b> magnezyum klorür hekzahidrat (MgCl₂·6H₂O), <b>K</b> kalsiyum klorür dihidrat (CaCl₂·2H₂O), <b>P</b> potasyum bikarbonat (KHCO₃), <b>S</b> sodyum bikarbonat (NaHCO₃). Koddaki K potasyum değil, kalsiyumdur. Reçeteler 450 mL RO suya düşülen damla sayısıyla M-K-P-S sırasıyla yazılıyor: <b>2012</b> = 2 M, 0 K, 1 P, 2 S. Kitin yapımcısının forumda verdiği damla başına element miktarlarından (Mg 0,87 mg, Ca 1,32 mg, K 1,68 mg, Na 1,36 mg) hesapla, 450 mL'de bir damla şunu ekler: M ≈ 8 GH, K ≈ 7 GH, P ≈ 5 KH, S ≈ 6,5 KH (hepsi mg/L CaCO₃). Şişelerdeki "10 ppm / 5 ppm" yazıları Xiaomi TDS kalemine göre ayarlı; gerçek sertlik bunun biraz altında kalır.</p>
+<div class="scroll"><table class="tight"><thead><tr><th>Kod</th><th class="r">TDS</th><th class="r">GH</th><th class="r">KH</th><th>Forumda nerede geçiyor</th></tr></thead><tbody>
+<tr><td style="white-space:nowrap"><b>3333</b></td><td class="r">~90</td><td class="r">46</td><td class="r">34</td><td>Yapımcının Aeropress tadımlarında en yüksek puanı alan formül</td></tr>
+<tr><td style="white-space:nowrap"><b>4234</b></td><td class="r">~95</td><td class="r">47</td><td class="r">41</td><td>Yapımcının espressoda asiditeyi biraz baskılamak için önerisi</td></tr>
+<tr><td style="white-space:nowrap"><b>0-5-2-1</b></td><td class="r">~65</td><td class="r">37</td><td class="r">16</td><td>Bir kullanıcının varsayılanı: sertliğin tamamı kalsiyumdan, az tampon</td></tr>
+<tr><td style="white-space:nowrap"><b>1012</b></td><td class="r">~25</td><td class="r">8</td><td class="r">18</td><td>Yapımcı: kolay çözünen, düşük TDS isteyen bir kahve için</td></tr>
+<tr><td style="white-space:nowrap"><b>1023</b></td><td class="r">~35</td><td class="r">8</td><td class="r">29</td><td>Yapımcı: zor çözülen bir kahve için</td></tr>
+<tr><td style="white-space:nowrap"><b>0-0-10-0</b></td><td class="r">~50</td><td class="r">0</td><td class="r">48</td><td>Espresso makinesi: yapımcının önerdiği Pavlis tarifi</td></tr>
+<tr><td style="white-space:nowrap"><b>7-0-4-0</b></td><td class="r">~90</td><td class="r">56</td><td class="r">19</td><td>Bu sayfanın V60 tarifinin damla karşılığı</td></tr>
+</tbody></table></div>
+<p class="small" style="margin-top:6px">TDS, şişe etiketlerine göre (M ve K damlası 10, P ve S damlası 5 ppm; Xiaomi kalemi ayarı). GH ve KH yapımcının damla başına miktarlarından hesaplandı (450 mL RO, mg/L CaCO₃).</p>
+<p class="small" style="margin-top:8px">Son iki hane (P, S) tamponu taşıyor. Asidi düşük kahvelerde az tampon önerilmesi bu sayfanın ana fikriyle aynı: tamponu kahvenin asit yüküne göre ayarla. <b>M ve K şişeleri klorür olduğu için Bianca gibi paslanmaz kazanlı makinelerde kazana girmemeli.</b> Kitin yapımcısı da espresso makinesi için yalnız P damlasıyla Pavlis tarifini öneriyor: <b>0-0-10-0</b>, yani yaklaşık 95 mg/L KHCO₃ (KH ≈ 48, GH 0). Bianca'nın 2,5 L tankı için bu 56 damla P eder. Pavlis kazanda hiç sertlik istemez; yukarıdaki SCA önerisi ise 40 civarı sertlik ister. Sertlik istersen Mg'yi damladan değil Epsom tuzundan (sülfat) al. V60'ta klorürlü Mg sorun değil: aynı forumdaki özete göre saf olduklarında klorür ile sülfat arasında belirgin tat farkı yok. Bu sayfanın V60 tarifi Sweet Water ile yaklaşık <b>7-0-4-0</b>.</p>
+<p class="small" style="margin-top:8px"><b>Eski P şişesi:</b> kitin ilk partisinde (2023 sonu) P şişesinde potasyum <i>karbonat</i> (K₂CO₃) vardı; yapımcı forumda bikarbonata geçtiğini ve eski kit alanlara yeni P şişesi göndereceğini yazdı. Etiketine bak; yoksa 450 mL RO'ya 10 damla koyup pH şeridiyle ölç: bikarbonat ~8, karbonat ~10 verir. Aynı potasyum için ikisinin alkalinitesi aynıdır, ama karbonatlı su taze hâlde çok baziktir ve damla gücü değişmiş olabilir; makine için yeni P şişesi ya da kendi KHCO₃ stoğun daha güvenli.</p>
+<p class="small" style="margin-top:8px"><b>M şişesi her partide klorür.</b> Makine suyunda magnezyum istersen Epsom tuzu (MgSO₄·7H₂O) kullan: 10 g/L stoktan 450 mL'ye ~0,9 g, bir M damlasıyla aynı magnezyumu verir (GH ≈ 8).</p>
+</div>
+<div>
+<h3>Forumdan pratik notlar</h3>
+<p class="small mute" style="margin:0 0 4px">Kitin yapımcısının <a href="https://www.kahveler.net/kahve/11575-sweet-water-mineral-kit-genel-degerlendirme-ve-tadim-sonuclari.html/">kahveler.net başlığındaki</a> açıklamaları ve denemeleri; kör test değil, kişisel tadım.</p>
+<ul class="chk">
+<li style="--c:var(--v60)"><b>Üst sınır.</b> Yapımcının testlerinde toplam mineral ~120 ppm'i geçince çözünme artsa da tat bozuluyor: ağızda kuruluk, tebeşir, sabunsu bazik tatlar.</li>
+<li style="--c:var(--v60)"><b>Zor çözülen kahvede suyu sertleştirme.</b> Önerisi daha ince öğütüm, daha sıcak su, daha uzun temas ya da immersiyon.</li>
+<li style="--c:var(--v60)"><b>Hazır suya damla eklerken.</b> P ve S bikarbonatla geldiği için suyun kendi bikarbonatı 60 mg/L'nin altında olmalı; yoksa tampon fazla kaçar. Şişe suların içeriği partiden partiye değişiyor.</li>
+<li style="--c:var(--v60)"><b>Fincanda tat, sonra suya geç.</b> Düz RO ile demle, kahveyi birkaç fincana böl, her birine farklı damla ekleyip yan yana tat. Yapımcı 2025'teki denemelerini böyle yaptı.</li>
+<li style="--c:var(--cherry)"><b>Tank için ölçekle ve akıt.</b> Damla sayısı × (hacim mL ÷ 450). Önce 1–2 L ile dene, makinede kalan eski suyu akıtarak at.</li>
+<li style="--c:var(--cherry)"><b>Sürahi filtre mineral değiştirmez.</b> Yapımcıya göre yalnız aktif karbonlu sürahiler tat ve kokuyu düzeltir; suyu sıfırlamak için RO ya da tam iyon değiştiricili filtre gerekir.</li>
+<li style="--c:var(--cherry)"><b>Sodyumu sofra tuzundan alma.</b> Bikarbonat yerine sodyum klorür soran birine yanıtı kısa: "Tuzlu kahve seviyorsan olur."</li>
+</ul>
+</div>
+</div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h4>Daha derin okuma: Water for Coffee, 2. baskı</h4><p>Colonna-Dashwood ve Hendon'un <a href="https://colonnacoffee.com/products/water-for-coffee">2025'te çıkan ikinci baskısı</a> (156 sayfa) ölçüm, filtrasyon, mineralizasyon ve yeşil kahveyle geri bildirim döngüleri bölümleri içeriyor; bu sayfanın birimler, formlar ve arıtma bölümleriyle doğrudan örtüşüyor. İlk baskı GH'ye karşı KH grafiğiyle biliniyordu (<a href="https://www.home-barista.com/water/water-for-coffee-book-discussion-t36639-10.html">Home-Barista tartışması</a>).</p></div>
+</div>
+</div>
+</section>
+
+<section id="araclar" class="band soft">
+<div class="wrap">
+<p class="step">12 · Araçlar</p>
+<h2>Hedeften tarife, tariften fincana</h2>
+<p class="lead">İlk araç istediğin GH ve KH için kaç miligram tuz ve kaç gram stok gerektiğini söyler. İkincisi elindeki suyu ya da kendi tuz karışımını değerlendirir: iyonlar, SCA karşılaştırması, fincana etkinin yönü ve makine notu.</p>
+<h3>1 · Stok şişeleri ve hedef hesaplayıcı</h3>
+<p>İki stok hazırla: 10 g Epsom tuzunu ve 10 g potasyum bikarbonatı ayrı ayrı 1 litre RO ya da damıtık suda çöz. Her 1 g stok 10 mg tuz taşır.</p>
+<div class="tool">
+<div class="panel">
+<div class="ctrl" id="pre" role="group" aria-label="Hazır hedefler"></div>
+<div class="form">
+<label class="f" for="cGH">GH, mg/L CaCO₃<input id="cGH" type="number" inputmode="decimal" min="0" max="200" step="1"></label>
+<label class="f" for="cKH">KH, mg/L CaCO₃<input id="cKH" type="number" inputmode="decimal" min="0" max="200" step="1"></label>
+<label class="f" for="cV">Bidon, L<input id="cV" type="number" inputmode="decimal" min="0.1" step="0.1"></label>
+<label class="f" for="cS">Stok, g/L<input id="cS" type="number" inputmode="decimal" min="1" step="1"></label>
+</div>
+<p class="small mute">Stokları tartıyla ekle (1 mL ≈ 1 g), sonra bidonu RO suyla hacmine tamamla. Stokları kapalı ve serin tut; kalsiyumla bikarbonatı aynı şişede karıştırma.</p>
+</div>
+<div class="panel" aria-live="polite">
+<p class="out" id="o1"></p>
+<p class="small" id="o2"></p>
+<div class="scroll"><table><tbody id="oT"></tbody></table></div>
+<ul class="chk" id="oC"></ul>
+<button class="copy" id="cp" type="button">Tarifi kopyala</button> <span class="small mute" id="cpM"></span>
+</div>
+</div>
+
+<h3 style="margin-top:30px">2 · Suyunu ölç ya da reçeteni kur</h3>
+<div class="ctrl" id="mode" role="group" aria-label="Giriş yolu"></div>
+<div class="tool">
+<div class="panel">
+<div class="ctrl" id="meth" role="group" aria-label="Demleme yöntemi"></div>
+<div id="inMeasured">
+<label class="sl" for="iKH">Alkalinite (KH) <b id="iKHv"></b></label><input id="iKH" type="range" min="0" max="300" step="1">
+<label class="sl" for="iCa">Kalsiyum sertliği <b id="iCav"></b></label><input id="iCa" type="range" min="0" max="250" step="1">
+<label class="sl" for="iMg">Magnezyum sertliği <b id="iMgv"></b></label><input id="iMg" type="range" min="0" max="150" step="1">
+<p class="small mute">Değerler mg/L CaCO₃. Kitin °dH veriyorsa 17,85 ile, °fH veriyorsa 10 ile çarp. Ölçümde K ve Na genellikle bilinmez; alkaliniteyi hangi katyonun taşıdığı fincan modelini değiştirmez.</p>
+</div>
+<div id="inRecipe" hidden>
+<p class="small" style="margin:6px 0">Litre başına miligram (RO veya damıtık suya):</p>
+<div class="ctrl" id="rPre" role="group" aria-label="Reçete örnekleri"></div>
+<div class="form" id="salts"></div>
+<p class="small mute">Klorürlü tuzlar (kalsiyum ve magnezyum klorür) filtre içindir; makine suyunda kullanma.</p>
+</div>
+<details style="margin-top:12px"><summary class="small"><b>Damla hesabı (mineral kitleri için)</b></summary>
+<p class="small">Etikette "X damla, Y mL suya Z ppm ekler" gibi bir değer varsa:</p>
+<div class="form">
+<label class="f">Damla başına ppm (etiketteki)<input id="dP" type="number" value="5" step="any" min="0"></label>
+<label class="f">Etiketin su hacmi (mL)<input id="dV" type="number" value="450" step="any" min="1"></label>
+<label class="f">Senin su hacmin (mL)<input id="dY" type="number" value="1000" step="any" min="1"></label>
+<label class="f">Damla sayısı<input id="dN" type="number" value="8" step="1" min="0"></label>
+</div>
+<p class="small" id="dOut"></p>
+</details>
+</div>
+<div class="panel" aria-live="polite">
+<p class="verdict" id="verdict"></p>
+<div id="meters"></div>
+<p class="small" id="buf"></p>
+<div class="scroll"><table><tbody id="ionsOut"></tbody></table></div>
+<ul class="chk" id="chk"></ul>
+<p class="small" id="mach"></p>
+</div>
+</div>
+<p class="mute small">Fincan modeli kabadır: suyun yakalayabileceği proton, fincandaki sitrik asidin proton kapasitesiyle kıyaslanır (<a href="https://doi.org/10.1016/j.crfs.2023.100485">Rune vd. 2023</a> orta kavrum verisinden kahvenin gramı başına yaklaşık 6 mg sitrik asit) ve eğim <a href="https://doi.org/10.1111/1750-3841.71434">Kopenhag deneyindeki</a> düşüşe göre ayarlanır; makale bikarbonatı iyon olarak (mg/L HCO₃⁻) veriyor. Gerçek fincanda bütün asitler ve kahvenin kendi tamponları birlikte çalışır; sonucu ölçüm değil, yön olarak oku. TDS satırı iyonların toplamıdır; TDS metreler iletkenlikten tahmin ettiği için farklı gösterebilir.</p>
+</div>
+</section>
+
+<section id="kaynaklar" class="band">
+<div class="wrap">
+<h2>Kaynaklar</h2>
+<ul class="refs">
+<li><a href="https://www.kahveler.net/kahve/11575-sweet-water-mineral-kit-genel-degerlendirme-ve-tadim-sonuclari.html/">Kahveler.Net forumu · Sweet Water Mineral Kit Genel Değerlendirme ve Tadım Sonuçları (2023–2026)</a></li>
+<li><a href="https://doi.org/10.1111/1750-3841.71434">Rune, Steen, Kjærgaard, Maroun, Bredie ve Kjaergaard (2026) · Impact of Water Composition on Coffee Sensory Properties: A Comprehensive Analysis, Journal of Food Science 91:e71434</a></li>
+<li><a href="https://dergipark.org.tr/tr/download/article-file/4984487">Boğa Demirel, Topaloğlu Günan, Çakmak Kavsara ve Yabancı (2026) · Kahve demlemede suyun kimyasal bileşiminin ekstraksiyon ve duyusal profil üzerindeki etkisi, Bursa Uludağ Üniversitesi Ziraat Fakültesi Dergisi 40(1)</a></li>
+<li><a href="https://doi.org/10.1021/jf501687c">Hendon, Colonna-Dashwood ve Colonna-Dashwood (2014) · The role of dissolved cations in coffee extraction</a></li>
+<li><a href="https://doi.org/10.1016/j.heliyon.2024.e26625">Bratthäll, Figueira ve Nording (2024) · Influence of divalent cations on the extraction of organic acids in coffee</a></li>
+<li><a href="https://doi.org/10.1016/j.crfs.2023.100485">Rune vd. (2023) · Acids in brewed coffees: chemical composition and sensory threshold</a></li>
+<li><a href="https://sca.coffee/sca-news/25/issue-9/english/water-and-coffee-acidity-how-to-adapt-your-water-for-different-extraction-methods-25-magazine-issue-9">Wellinger · Water and Coffee Acidity, SCA 25 Magazine, sayı 9</a></li>
+<li><a href="https://cdn.shopify.com/s/files/1/0561/9102/5336/files/water-standards.pdf">SCAA (2009) · Water for Brewing Specialty Coffee standardı</a></li>
+<li><a href="https://www.sca.coffee/heritage-coffee-standards">SCA · Heritage Coffee Standards (arşiv)</a></li>
+<li><a href="https://www.anacafe.org/uploads/file/3dffa25ac50f4cd7a435279def422f17/2024-WorldBrewersCup-RulesAndRegulations.pdf">World Brewers Cup 2024 kuralları</a></li>
+<li><a href="https://sca.coffee/sca-news/specialty-coffees-deserve-the-right-water">SCA · Specialty Coffees Deserve the Right Water (WBC ve BWT water+more)</a></li>
+<li><a href="https://royalcoffee.com/treading-water-a-practical-h2o-guide-for-coffee-professionals-part-ii-the-sensory-data/">Royal Coffee · Treading Water, bölüm II: duyusal veriler</a></li>
+<li><a href="https://www.scottrao.com/blog/2023/6/4/demystifying-water-for-coffee">Scott Rao · Demystifying Water for Coffee</a></li>
+<li><a href="https://scottrao.com/blog/lotus-water-drops">Scott Rao · Lotus Water Drops (Light &amp; Bright ve Rao/Perger)</a></li>
+<li><a href="https://www.baristamagazine.com/salt-of-the-earth-soul-of-the-cup-why-bicarbonate-not-hardness-runs-your-brew-water/">Barista Magazine · Kopenhag çalışmasının özeti</a></li>
+<li><a href="https://baristahustle.com/diy-water-recipes-redux/">Barista Hustle · DIY Water Recipes Redux</a></li>
+<li><a href="https://www.baristahustle.com/?p=185086">Barista Hustle · What can we use to remineralise water (tuzlar ve hidrat hesabı)</a></li>
+<li><a href="https://eightouncecoffee.ca/blogs/news/practical-water-guide-for-coffee-professionals-part-1">Eight Ounce · Practical Water Guide, bölüm I (kalsiyum karbonat ve kireç)</a></li>
+<li><a href="https://www.home-barista.com/knockbox/chemistry-and-coffee-t28768-10.html">Home-Barista · Chemistry and coffee (Hendon: kalsiyum karbonat)</a></li>
+<li><a href="https://www.home-barista.com/water/howell-and-brew-water-t50372.html">Home-Barista · Howell and brew water (susuz ve heptahidrat MgSO₄)</a></li>
+<li><a href="https://www.home-barista.com/water/best-source-calcium-for-brew-water-t47914.html">Home-Barista · Best source of calcium (kalsiyum klorür formları)</a></li>
+<li><a href="https://www.home-barista.com/water/calcium-source-water-recipes-t79620.html">Home-Barista · Calcium source water recipes (kalsiyum sitrat)</a></li>
+<li><a href="https://www.home-barista.com/water/calcium-citrate-in-brew-water-dosing-and-alkalinity-math-vs-bicarbonate-t102399.html">Home-Barista · Calcium citrate in brew water</a></li>
+<li><a href="https://forum.homebrewersassociation.org/t/calcium-chloride/12886">Homebrewers Association · Calcium chloride (nem çekme)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Calcium_citrate">Wikipedia · Calcium citrate</a> · <a href="https://en.wikipedia.org/wiki/Gypsum">Gypsum</a> · <a href="https://en.wikipedia.org/wiki/Baking_powder">Baking powder</a> · <a href="https://pubchem.ncbi.nlm.nih.gov/compound/magnesium%20oxide">PubChem · Magnesium oxide</a></li>
+<li><a href="https://support.clivecoffee.com/lelit-bianca-user-manual">Clive Coffee · Lelit Bianca kullanım kılavuzu</a> · <a href="https://clivecoffee.com/products/lelit-bianca-dual-boiler-espresso-machine">teknik özellikler</a></li>
+<li><a href="https://www.home-barista.com/water/lelit-bianca-water-filter-advice-t62165.html">Home-Barista · Lelit Bianca water filter advice</a></li>
+<li><a href="https://www.home-barista.com/water/easiest-way-to-make-rpavlis-water-t64609-20.html">Home-Barista · rpavlis suyu</a></li>
+<li><a href="https://www.home-barista.com/water/boiler-safe-level-chlorides-and-other-compounds-in-water-t37975.html">Home-Barista · Boiler-safe level of chlorides</a></li>
+<li><a href="https://www.home-barista.com/espresso-machines/lelit-bianca-how-best-to-descale-t62536-10.html">Home-Barista · Lelit Bianca: how best to descale</a></li>
+<li><a href="https://www.home-barista.com/repairs/lelit-bianca-steam-boiler-over-pressurized-t66878-100.html">Home-Barista · Lelit Bianca steam boiler over pressurized</a></li>
+<li><a href="https://thirdwavewater.com/">Third Wave Water</a> · <a href="https://help.ratiocoffee.com/third-wave-water-qa">Ratio · profil içerikleri</a></li>
+<li><a href="https://www.wb.coffee/shop/lotus-water-drops-52404">Lotus Water Drops · damla başına ppm</a> · <a href="https://eightouncecoffee.ca/products/lotus-water-potassium">Lotus potasyum</a></li>
+<li><a href="https://apaxlab.com/pages/water-recipe-calculator">APAX Lab · Water Recipe Calculator</a></li>
+<li><a href="https://lacabra.com/products/mineral-drops">La Cabra · Mineral Drops</a></li>
+<li><a href="https://prima-coffee.com/learn/video/overviews/video-overview-peak-water-pitcher">Prima Coffee · Peak Water sürahisi</a></li>
+<li><a href="https://fenix.ciencias.ulisboa.pt/downloadFile/1688987299217889/2340_SMEWW_21stEd_Hardness.pdf">Standard Methods 2340 · Hardness</a> · <a href="https://ask.ifas.ufl.edu/publication/SS540">UF/IFAS · Alkalinity and hardness</a> · <a href="https://uk.hach.com/parameters/hardness">Hach · Hardness</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8227654/">Olechno vd. (2021) · Coffee brews as a source of macroelements</a></li>
+<li><a href="https://doi.org/10.1039/d3sm00169e">Giacomin vd. (2023) · Tea film formation</a> · <a href="https://byo.com/articles/understanding-residual-alkalinity-ph/">Brew Your Own · Residual alkalinity</a> · <a href="https://www.sciencebuddies.org/science-fair-projects/project-ideas/FoodSci_p026/cooking-food-science/bean-softening-cooking-liquids">Science Buddies · Bean softening</a></li>
+</ul>
+</div>
+</section>
+<footer class="mute">Rengimiz Kahve · Kahve için su</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=(n,d=1)=>Number(n).toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
+
+/* ---------- ions ---------- */
+const ions=[
+{id:'ca',s:'Ca²⁺',n:'Kalsiyum',q:'+',x:110,y:205,r:30,h:'Evet',a:'Hayır',src:'Kireçtaşından; kitlerde kalsiyum klorür',cof:'Asitlerle demleme sonrası etkileşebilir; duyusal etkisi çalışmalarda küçük. Bikarbonatla birlikte kirecin ana kaynağı.',sca:'Kalsiyum sertliği hedefi 68 mg/L CaCO₃ (17–85).'},
+{id:'mg',s:'Mg²⁺',n:'Magnezyum',q:'+',x:212,y:192,r:30,h:'Evet',a:'Hayır',src:'Dolomitten; kitlerde magnezyum klorür ya da sülfat (Epsom)',cof:'Hesaplamalı modelde ekstraksiyonu artırır; ölçümlerde etkisi sınırlı. Uygulamada "parlak, meyvemsi" diye anılır.',sca:'Ayrı hedefi yok; toplam sertliğe girer.'},
+{id:'hco3',s:'HCO₃⁻',n:'Bikarbonat',q:'-',x:160,y:268,r:36,h:'Hayır',a:'Evet',src:'Kireçtaşının karbonik asitle çözünmesinden; kitlerde sodyum ya da potasyum bikarbonat',cof:'Asitlerden gelen protonu yakalar: asiditeyi en güçlü değiştiren iyon. Isınınca karbonata dönüp kireç yapar.',sca:'Alkalinite hedefi 40 mg/L CaCO₃.'},
+{id:'k',s:'K⁺',n:'Potasyum',q:'+',x:92,y:300,r:24,h:'Hayır',a:'Bikarbonatla',src:'Doğal sularda az; kitlerde potasyum bikarbonat',cof:'Kendisi asitle tepkimeye girmez. Kahvenin en bol minerali; sudan gelen miktar fincandakine göre küçük.',sca:'Parametresi yok.'},
+{id:'na',s:'Na⁺',n:'Sodyum',q:'+',x:232,y:300,r:24,h:'Hayır',a:'Bikarbonatla',src:'Tuzlu kayaçlardan, yumuşatıcılardan; kitlerde sodyum bikarbonat (karbonat)',cof:'Kendisi asitle tepkimeye girmez. Yüksek düzeyde tuzlu-düz bir his. Yumuşatıcılar sertliği sodyumla değiştirir.',sca:'Hedef 10 mg/L civarı.'},
+{id:'cl',s:'Cl⁻',n:'Klorür',q:'-',x:160,y:150,r:24,h:'Hayır',a:'Hayır',src:'Kalsiyum ve magnezyum klorürün eşlikçisi; sofra tuzu',cof:'Tampon değildir. Birada "yuvarlaklık" ile ilişkilendirilir; kahvede etkisi az çalışılmış.',sca:'Ayrı hedefi yok (serbest klor 0 olmalı; o ayrı bir şeydir).'},
+{id:'so4',s:'SO₄²⁻',n:'Sülfat',q:'-',x:258,y:244,r:24,h:'Hayır',a:'Hayır',src:'Alçıtaşından; Epsom tuzunun eşlikçisi',cof:'Tampon değildir. Birada "kuruluk" ile ilişkilendirilir; kahvede etkisi az çalışılmış.',sca:'Ayrı hedefi yok.'}];
+let ionSel='hco3';
+function drawDrop(){
+const c=i=>i.q==='+'?'#e98a93':'#8fb5d6';
+$('drop').innerHTML=`<svg viewBox="0 0 320 404" role="img" aria-label="İyonlarla dolu bir su damlası"><defs><radialGradient id="dg" cx="38%" cy="40%" r="70%"><stop offset="0" stop-color="#5b7f9a"/><stop offset="1" stop-color="#2c4558"/></radialGradient></defs><path d="M160 14 C210 92 296 170 296 250 A136 118 0 0 1 24 250 C24 170 110 92 160 14Z" fill="url(#dg)" stroke="#8fb5d6" stroke-width="2"/><path d="M92 196 Q84 150 120 108" stroke="#cfe2f1" stroke-width="6" fill="none" stroke-linecap="round" opacity=".35"/>${ions.map(i=>`<g data-ion="${i.id}" class="${i.id===ionSel?'':'off'}"><circle cx="${i.x}" cy="${i.y}" r="${i.r}" fill="${c(i)}" stroke="${i.id===ionSel?'#fff':'none'}" stroke-width="3"/><text x="${i.x}" y="${i.y+5}" text-anchor="middle" font-size="${i.r>28?15:13}" fill="#1f1612">${i.s}</text></g>`).join('')}<text x="160" y="396" text-anchor="middle" font-size="12" fill="#6d5d54">kırmızı: artı yüklü · mavi: eksi yüklü</text></svg>`;
+const i=ions.find(x=>x.id===ionSel);
+$('ionInfo').innerHTML=`<p class="step" style="margin:0">${i.q==='+'?'Katyon (artı yüklü)':'Anyon (eksi yüklü)'}</p><h3>${i.n} · ${i.s}</h3><p><span class="tag ${i.h==='Evet'?'t-h':'t-n'}">Sertlik: ${i.h}</span><span class="tag ${i.a!=='Hayır'?'t-a':'t-n'}">Alkalinite: ${i.a}</span></p><p>${i.cof}</p><p class="small mute">Nereden: ${i.src}. SCA: ${i.sca}</p>`;
+}
+$('drop').addEventListener('click',e=>{const g=e.target.closest('[data-ion]');if(!g)return;ionSel=g.dataset.ion;drawDrop()});
+drawDrop();
+$('ionTable').innerHTML=ions.map(i=>`<tr><td><b>${i.n}</b> <span class="ion">${i.s}</span></td><td>${i.h}</td><td>${i.a}</td><td>${i.src}</td><td>${i.cof}</td></tr>`).join('');
+
+/* ---------- unit converter ---------- */
+const uF={caco3:1,dh:17.85,fh:10,gpg:17.1,mmol:null};
+function drawCv(){
+const k=$('cvK').value,u=$('cvU').value,v=+$('cvV').value||0;
+const div=k==='alk'?50:100;
+const c=u==='mmol'?v*div:v*uF[u];
+const ionLine=k==='alk'?['Bikarbonat iyonu (HCO₃⁻)',c*1.2203]:k==='ca'?['Kalsiyum iyonu (Ca²⁺)',c/2.497]:k==='mg'?['Magnezyum iyonu (Mg²⁺)',c/4.118]:null;
+const rows=[['mg/L (ppm) CaCO₃',fmt(c,1)],['°dH (Alman)',fmt(c/17.85,2)],['°fH (Fransız)',fmt(c/10,2)],['gpg (grain)',fmt(c/17.1,2)],[k==='alk'?'mmol/L HCO₃⁻ (= mmol proton kapasitesi)':'mmol/L (Ca²⁺ + Mg²⁺)',fmt(c/div,3)]];
+if(ionLine)rows.push([ionLine[0]+', mg/L',fmt(ionLine[1],1)]);
+$('cvOut').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="r"><b>${r[1]}</b></td></tr>`).join('');
+}
+['cvK','cvU','cvV'].forEach(id=>$(id).addEventListener('input',drawCv));drawCv();
+
+/* ---------- tool ---------- */
+const salts=[
+{id:'cacl2',n:'Kalsiyum klorür (CaCl₂·2H₂O)',mw:147.01,ion:{Ca:[40.078,1],Cl:[35.453,2]}},
+{id:'epsom',n:'Epsom tuzu (MgSO₄·7H₂O)',mw:246.47,ion:{Mg:[24.305,1],SO4:[96.06,1]}},
+{id:'mgcl2',n:'Magnezyum klorür (MgCl₂·6H₂O)',mw:203.30,ion:{Mg:[24.305,1],Cl:[35.453,2]}},
+{id:'nahco3',n:'Sodyum bikarbonat (NaHCO₃)',mw:84.007,ion:{Na:[22.99,1],HCO3:[61.017,1]}},
+{id:'khco3',n:'Potasyum bikarbonat (KHCO₃)',mw:100.115,ion:{K:[39.098,1],HCO3:[61.017,1]}}];
+const rPre=[
+{n:'SCA 68/40 (CaCl₂ + karbonat)',v:{cacl2:100,nahco3:67}},
+{n:'SCA 68/40, sodyumsuz (CaCl₂ + KHCO₃)',v:{cacl2:100,khco3:80}},
+{n:'Magnezyum ağırlıklı (Epsom + KHCO₃)',v:{epsom:170,khco3:80}},
+{n:'Yalnız potasyum bikarbonat (~0,75 mmol)',v:{khco3:75}}];
+const mPre=[{n:'RO / damıtık',kh:0,ca:0,mg:0},{n:'SCAA 2009 hedefi',kh:40,ca:68,mg:0},{n:'Sert şebeke suyu (örnek)',kh:220,ca:180,mg:60},{n:'Yüksek bikarbonat (Kopenhag)',kh:246,ca:0,mg:0}];
+const meth={f:{n:'Filtre',g:15,v:250},e:{n:'Espresso',g:18,v:50}};
+let S={mode:'m',m:'f',kh:40,ca:68,mg:0,rec:{cacl2:100,nahco3:67},rp:0,mp:1};
+$('salts').innerHTML=salts.map(x=>`<label class="f">${x.n}<input type="number" inputmode="decimal" min="0" step="any" data-s="${x.id}"></label>`).join('');
+function ionsFrom(){
+if(S.mode==='m')return{Ca:S.ca/2.497,Mg:S.mg/4.118,HCO3:S.kh*1.2203,Na:null,K:null,Cl:null,SO4:null};
+const o={Ca:0,Mg:0,Na:0,K:0,HCO3:0,Cl:0,SO4:0};
+salts.forEach(x=>{const mg=+(S.rec[x.id]||0),mol=mg/x.mw;for(const[k,[m,c]] of Object.entries(x.ion))o[k]+=mol*m*c});
+return o;
+}
+function draw(){
+$('mode').innerHTML=[['m','Ölçtüğüm su'],['r','Tuzlardan reçete']].map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join('');
+$('meth').innerHTML=Object.entries(meth).map(([k,x])=>`<button class="chip" data-m="${k}" aria-pressed="${S.m===k}">${x.n}</button>`).join('')+(S.mode==='m'?mPre.map((p,i)=>`<button class="chip" data-mp="${i}" aria-pressed="${S.mp===i}">${p.n}</button>`).join(''):'');
+$('inMeasured').hidden=S.mode!=='m';$('inRecipe').hidden=S.mode!=='r';
+$('rPre').innerHTML=rPre.map((p,i)=>`<button class="chip" data-rp="${i}" aria-pressed="${S.rp===i}">${p.n}</button>`).join('');
+document.querySelectorAll('[data-s]').forEach(el=>{if(document.activeElement!==el)el.value=S.rec[el.dataset.s]||0});
+$('iKH').value=S.kh;$('iCa').value=S.ca;$('iMg').value=S.mg;
+$('iKHv').textContent=`${S.kh} · ${fmt(S.kh/17.85)} °dH`;$('iCav').textContent=`${S.ca} · ${fmt(S.ca/17.85)} °dH`;$('iMgv').textContent=`${S.mg} · ${fmt(S.mg/17.85)} °dH`;
+const o=ionsFrom(),caH=o.Ca*2.497,mgH=o.Mg*4.118,gh=caH+mgH,kh=o.HCO3*0.8195;
+const rows=[['Kalsiyum sertliği',caH,'mg/L CaCO₃'],['Magnezyum sertliği',mgH,'mg/L CaCO₃'],['Toplam sertlik (GH)',gh,'mg/L CaCO₃'],['Alkalinite (KH)',kh,'mg/L CaCO₃']];
+const ionRows=[['Ca²⁺',o.Ca],['Mg²⁺',o.Mg],['Na⁺',o.Na],['K⁺',o.K],['HCO₃⁻',o.HCO3],['Cl⁻',o.Cl],['SO₄²⁻',o.SO4]].filter(r=>r[1]!==null);
+const tds=ionRows.reduce((a,r)=>a+r[1],0);
+$('ionsOut').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="r"><b>${fmt(r[1],0)}</b> ${r[2]}</td><td class="r">${fmt(r[1]/17.85)} °dH</td></tr>`).join('')+ionRows.map(r=>`<tr><td>${r[0]}</td><td class="r">${fmt(r[1],1)} mg/L</td><td></td></tr>`).join('')+(S.mode==='r'?`<tr><td>İyon toplamı (≈ TDS)</td><td class="r">${fmt(tds,0)} mg/L</td><td></td></tr>`:'');
+const M=meth[S.m],hp=kh/50*M.v/1000,cit=6*M.g,R=hp/(cit/64),acid=100*Math.exp(-R/0.61),bit=30+(100-acid)*0.6;
+$('verdict').textContent=R<0.05?'Tampon neredeyse yok: asitler olduğu gibi dile ulaşır. Açık kavrumda çok canlı, bazen keskin.':R<0.25?'Asitlerin küçük bir kısmı yumuşar; canlılık ve meyve korunur.':R<0.5?'Asidite belirgin biçimde söner; meyve notaları geri çekilmeye başlar.':'Düz, tebeşirimsi fincan: asidite ve meyve bastırılır, acı ve kavrulmuş öne çıkar.';
+$('meters').innerHTML=[['Asidite ve canlılık',acid,'var(--cherry)'],['Meyvemsilik',acid,'var(--bean)'],['Acı ve kavrulmuş öne çıkma',bit,'#8e5fb0']].map(([n,x,c])=>`<div class="wm"><div class="pl">${n}</div><div class="tr"><i style="width:${x}%;background:${c}"></i></div></div>`).join('');
+$('buf').innerHTML=`${M.n} (${M.g} g kahve, ${M.v} mL su): su yaklaşık <b>${fmt(hp,2)} mmol</b> proton yakalayabilir; fincandaki tahmini ${fmt(cit,0)} mg sitrik asidin bütün protonlarına oranla yaklaşık <b>%${fmt(Math.min(R*100,999),0)}</b> düzeyinde.`;
+const st=(ok,t)=>`<li style="--c:${ok?'var(--bean)':'var(--cherry)'}">${t}</li>`;
+$('chk').innerHTML=st(caH>=17&&caH<=85,`Kalsiyum sertliği ${fmt(caH,0)} · SCAA 2009: 17–85`)+st(kh>=30&&kh<=70,`Alkalinite ${fmt(kh,0)} · hedef 40 civarı (arşiv tablosu 40–70)`)+st(gh>=50&&gh<=175,`Toplam sertlik ${fmt(gh,0)} · arşiv tablosu: 50–175`)+(o.Na!==null?st(o.Na<=30,`Sodyum ${fmt(o.Na,1)} mg/L · hedef 10 civarı`):'')+(S.mode==='r'?st(tds>=75&&tds<=250,`İyon toplamı ${fmt(tds,0)} mg/L · TDS aralığı 75–250`):'');
+const ch=Math.min(gh,kh);
+$('mach').innerHTML=S.m==='e'?(gh<40||kh<40?`<b>Makine:</b> Sertlik ya da alkalinite 40 ppm'in altında. SCA yazısına göre kazanda koruyucu ince tabaka için ikisinin de en az 40 olması önerilir; çok yumuşak, RO bazlı sularda makine üreticisinin su önerisine bak.`:kh>150?`<b>Makine:</b> Alkalinite 150 ppm'in üstünde, SCA yazısındaki espresso güvenli bölgesinin dışında. Karbonat sertliği ${fmt(ch,0)} ppm; ısınan suda kireç riski artar.`:`<b>Makine:</b> Karbonat sertliği ${fmt(ch,0)} ppm. Değerler SCA yazısındaki espresso güvenli bölgesinin içinde görünüyor.`):`<b>Makine:</b> Karbonat sertliği (sertlik ile alkaliniteden küçük olanı) ${fmt(ch,0)} ppm; yükseldikçe ısıtıcıda kireç artar.`;
+}
+$('mode').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;S.mode=b.dataset.k;draw()});
+$('meth').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m)S.m=b.dataset.m;if(b.dataset.mp){const p=mPre[+b.dataset.mp];Object.assign(S,{kh:p.kh,ca:p.ca,mg:p.mg,mp:+b.dataset.mp})}draw()});
+$('rPre').addEventListener('click',e=>{const b=e.target.closest('[data-rp]');if(!b)return;S.rp=+b.dataset.rp;S.rec={...rPre[S.rp].v};draw()});
+$('salts').addEventListener('input',e=>{const el=e.target.closest('[data-s]');if(!el)return;S.rec[el.dataset.s]=+el.value||0;S.rp=-1;draw()});
+[['iKH','kh'],['iCa','ca'],['iMg','mg']].forEach(([id,k])=>$(id).addEventListener('input',()=>{S[k]=+$(id).value;S.mp=-1;draw()}));
+draw();
+
+/* ---------- drops ---------- */
+function drawD(){const p=+$('dP').value||0,v=+$('dV').value||1,y=+$('dY').value||1,n=+$('dN').value||0;$('dOut').innerHTML=`${n} damla, ${fmt(y,0)} mL suya yaklaşık <b>${fmt(p*n*v/y,1)} ppm</b> ekler. Örnek: Lotus potasyum bikarbonat konsantresinde 1 damla, 450 mL suya 5 ppm (CaCO₃) alkalinite ekler.`}
+['dP','dV','dY','dN'].forEach(id=>$(id).addEventListener('input',drawD));drawD();
+}
+{
+const $=id=>document.getElementById(id);
+const fmt=(n,d=0)=>Number(n).toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const M={ep:246.47,mg:24.305,so4:96.06,kb:100.115,k:39.098,hco3:61.017};
+const meth={v60:{n:'V60',g:15,v:250,c:'var(--v60)'},esp:{n:'Espresso',g:18,v:50,c:'var(--espc)'}};
+const acid=(kh,m)=>100*Math.exp(-((kh/50*m.v/1000)/(6*m.g/64))/0.61);
+function rec(gh,kh){const mgI=gh/4.118,ep=mgI/M.mg*M.ep,hc=kh*1.2203,kb=hc/M.hco3*M.kb,so4=ep/M.ep*M.so4,k=kb/M.kb*M.k;return{ep,kb,mgI,so4,k,hc,tds:mgI+so4+k+hc}}
+
+/* ---------- hero labels ---------- */
+const R=[{id:'v60',n:'V60 suyu',sub:'filtre, açık kavrum',gh:60,kh:20,c:'var(--v60)',c2:'var(--v60Bg)',tip:'Kettle için. Asit keskinse KH 35, düz geliyorsa KH 10 dene.'},
+{id:'esp',n:'Espresso suyu',sub:'paslanmaz kazanlı makine',gh:40,kh:50,c:'var(--espc)',c2:'var(--espBg)',tip:'Klorür 0 · Bianca kılavuzundaki 35–85 sertlik aralığında · SCA alt sınırı 40/40.'}];
+$('labels').innerHTML=R.map(r=>{const x=rec(r.gh,r.kh);return`<div class="bottle" style="--c:${r.c};--c2:${r.c2}"><h3>${r.n}<span>${r.sub}</span></h3><div class="figs"><div>GH ${r.gh}<small>sertlik, Mg</small></div><div>KH ${r.kh}<small>alkalinite</small></div></div><table><tbody><tr><td>Epsom tuzu (MgSO₄·7H₂O)</td><td class="r"><b>${fmt(x.ep)} mg/L</b></td></tr><tr><td>Potasyum bikarbonat (KHCO₃)</td><td class="r"><b>${fmt(x.kb)} mg/L</b></td></tr><tr><td class="mute">Mg ${fmt(x.mgI,1)} · K ${fmt(x.k,1)} · HCO₃⁻ ${fmt(x.hc,1)} · SO₄²⁻ ${fmt(x.so4,1)}</td><td class="r mute">TDS ≈ ${fmt(x.tds)}</td></tr></tbody></table><p class="tip">${r.tip}</p></div>`}).join('');
+
+/* ---------- chart ---------- */
+const sv=$('sv'),fig=$('fig'),sl=$('khS');let cur=+sl.value;
+function draw(){
+const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
+const nar=W<520,ml=40,mr=nar?58:86,mt=12,mb=40,pw=W-ml-mr,ph=H-mt-mb;
+const X=k=>ml+k/150*pw,Y=a=>mt+(100-a)/100*ph;
+let s='';
+[0,25,50,75,100].forEach(a=>{s+=`<line x1="${ml}" x2="${ml+pw}" y1="${Y(a)}" y2="${Y(a)}" stroke="#ebe3dd"/><text x="${ml-6}" y="${Y(a)+4}" text-anchor="end">${a}</text>`});
+(nar?[0,50,100,150]:[0,25,50,75,100,125,150]).forEach(k=>{s+=`<text x="${X(k)}" y="${mt+ph+18}" text-anchor="middle">${k}</text>`});
+s+=`<text x="${ml+pw/2}" y="${H-4}" text-anchor="middle">Alkalinite, mg/L CaCO₃</text>`;
+[[49,'49: fark','edilmedi'],[98,'98: fark','edildi']].forEach(([k,a,b],i)=>{s+=`<line x1="${X(k)}" x2="${X(k)}" y1="${mt}" y2="${mt+ph}" stroke="#b81d2e" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${X(k)+6}" y="${Y(22)}" style="fill:#b81d2e">${a}</text><text x="${X(k)+6}" y="${Y(22)+16}" style="fill:#b81d2e">${b}</text>`});
+Object.entries(meth).forEach(([id,m])=>{const pts=[];for(let k=0;k<=150;k+=2)pts.push(`${X(k).toFixed(1)},${Y(acid(k,m)).toFixed(1)}`);const col=id==='v60'?'#1d70b8':'#a8501e';s+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/><text class="lab" x="${X(150)+6}" y="${Y(acid(150,m))+5}" style="fill:${col}">${nar?(id==='v60'?'V60':'Esp.'):m.n}</text>`});
+R.forEach(r=>{const m=meth[r.id],col=r.id==='v60'?'#1d70b8':'#a8501e',x=X(r.kh),y=Y(acid(r.kh,m));if(r.id==='v60'){s+=`<line x1="${x}" y1="${y}" x2="${X(9)}" y2="${Y(75)}" stroke="${col}" stroke-width="1.5"/><text x="${X(2)}" y="${Y(72)+4}" style="fill:${col};font-weight:650">V60 tarifi</text>`}else{s+=`<text x="${x+10}" y="${y+26}" style="fill:${col};font-weight:650">${nar?'espresso':'espresso tarifi'}</text>`}s+=`<circle cx="${x}" cy="${y}" r="6.5" fill="${col}" stroke="#fff" stroke-width="2"/>`});
+s+=`<line x1="${X(cur)}" x2="${X(cur)}" y1="${mt}" y2="${mt+ph}" stroke="#1f1612" stroke-width="1"/>`;
+Object.values(meth).forEach(m=>{s+=`<circle cx="${X(cur)}" cy="${Y(acid(cur,m))}" r="4.5" fill="#fff" stroke="#1f1612" stroke-width="1.5"/>`});
+sv.innerHTML=s;
+$('khV').textContent=`${cur} mg/L CaCO₃ · ${fmt(cur/17.85,1)} °dH`;
+$('read').innerHTML=Object.values(meth).map(m=>`<span><i class="key" style="background:${m.c}"></i>${m.n} (${m.g} g / ${m.v} mL): <b>%${fmt(acid(cur,m))}</b></span>`).join('');
+}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+sl.addEventListener('input',()=>{cur=+sl.value;draw()});
+const pick=e=>{const W=fig.clientWidth,nar=W<520,ml=40,mr=nar?58:86,r=fig.getBoundingClientRect();let k=Math.round((e.clientX-r.left-ml)/(W-ml-mr)*150);cur=Math.max(0,Math.min(150,k));sl.value=cur;draw()};
+fig.addEventListener('pointerdown',pick);fig.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='mouse')pick(e)});
+
+/* ---------- evidence ---------- */
+const duo=[{n:'Kalsiyum',lv:[15,30,60,120,240],p:['0,022','0,788','0,945','0,115','0,054'],s:[1,0,0,0,0]},{n:'Magnezyum',lv:[5,10,20,40,80],p:['0,900','0,900','0,708','0,999','0,708'],s:[0,0,0,0,0]},{n:'Bikarbonat',lv:[15,30,60,120,240],p:['0,428','0,708','0,819','0,049','<0,001'],s:[0,0,0,1,1]},{n:'Ca + 60 HCO₃⁻',lv:[15,30,60,120,240],p:['0,500','0,978','0,500','0,885','0,655'],s:[0,0,0,0,0]},{n:'Mg + 60 HCO₃⁻',lv:[5,10,20,40,80],p:['0,237','0,141','0,237','0,500','0,015'],s:[0,0,0,0,1]}];
+$('duo').innerHTML=duo.map(d=>`<tr><td><b>${d.n}</b></td>${d.lv.map((l,i)=>`<td><span class="dot${d.s[i]?' on':''}"></span>${l}<span class="p">${d.p[i]}</span></td>`).join('')}</tr>`).join('');
+const smp=[['Saf su',0],['+ Kalsiyum',0],['+ Bikarbonat',1],['+ İkisi birden',1],['+ İkisi (yarım)',1]];
+const at=[['Asidite',[12.0,10.8,2.9,6.1,9.8]],['Meyvemsilik',[10.2,9.2,2.4,6.4,9.0]],['Kompleksite',[8.7,7.2,4.6,7.1,8.6]],['Acılık',[6.9,6.0,9.5,9.5,8.3]],['Kavrulmuş',[7.9,6.5,10.1,9.9,8.3]],['Çikolata',[7.4,5.3,7.5,7.7,8.1]]];
+$('attrs').innerHTML=at.map(([n,v])=>`<div class="attr"><h4>${n}</h4>${v.map((x,i)=>`<div class="br"><span>${smp[i][0]}</span><span class="tr"><i style="width:${x/15*100}%;background:${smp[i][1]?'var(--cherry)':'var(--v60)'}"></i></span><span class="v">${fmt(x,1)}</span></div>`).join('')}</div>`).join('');
+$('ph').innerHTML=[['Kolombiya',[4.89,4.73,5.44,5.20,5.03]],['Brezilya',[4.85,4.70,5.44,5.12,4.99]],['Etiyopya',[4.91,4.70,5.70,5.18,5.05]]].map(([n,v])=>`<tr${n==='Etiyopya'?' class="hl"':''}><td>${n}</td>${v.map(x=>`<td class="r">${fmt(x,2)}</td>`).join('')}</tr>`).join('');
+const tw=[['A',17.3,6.1,5.7,48.6,2.6,7.78,16.70],['B',60.3,11.3,20.2,153.18,27.9,5.00,17.74],['C',32.2,4.2,5.4,104.92,1.2,6.56,16.15],['D',22.0,3.0,6.0,85.4,1.95,7.22,16.82],['E',22.7,2.4,2.2,146.4,1.5,6.33,18.32]];
+$('trk').innerHTML=tw.map(([n,ca,mg,na,hc,cl,ar,ey])=>`<tr><td><b>${n}</b></td><td class="r">${fmt(ca*2.497+mg*4.118)}</td><td class="r">${fmt(hc*0.8195)}</td><td class="r">${fmt(na,1)}</td><td class="r">${fmt(cl,1)}</td><td class="r">${fmt(ar,2)}</td><td class="r">%${fmt(ey,1)}</td></tr>`).join('');
+
+/* ---------- ladder ---------- */
+$('lad').innerHTML=[10,20,35,50].map(k=>`<tr${k===20?' class="hl"':''}><td><b>${k}</b>${k===20?' · tarif':''}</td><td class="r">${fmt(rec(60,k).kb)}</td><td class="r">${fmt(k/2.25)}</td><td class="r">%${fmt(acid(k,meth.v60))}</td></tr>`).join('');
+
+
+/* ---------- kits ---------- */
+const kits=[
+['<b>Third Wave Water · Classic</b>','1 çubuk / 3,79 L RO ya da damıtık','Mg sülfat, Ca sitrat, sodyum klorür; eski formülde bikarbonat yoktu; sitenin genel içerik listesinde bikarbonat da geçiyor','Hayır: klorür içerir','Evet; açık ve orta kavrum için'],
+['<b>Third Wave Water · Espresso Machine</b>','1 çubuk / 3,79 L','Mg sülfat, Ca sitrat, potasyum bikarbonat; klorürsüz','Evet; Bianca kılavuzu RO suya Third Wave Water eklemeyi önerir','Olur; GH/KH açıklanmıyor, ölç'],
+['<b>Third Wave Water · Medium, Dark, Low Acid, Cold Brew</b>','1 çubuk / 3,79 L','Dark profil sodyum bikarbonatlı, daha alkali','Profil makine için tasarlanmadı','Açık Etiyopya için fazla alkali'],
+['<b>Lotus Water</b>','4 damla şişesi; 450 mL şişeye ya da litreye damla','CaCl₂, MgCl₂, KHCO₃, NaHCO₃','Yalnız K ve Na şişeleri','Evet; fincan fincan denemek için en esnek'],
+['<b>APAX Lab</b> (Tonik, Jamm, Lylac, Konflux)','1 L suya 3–4 g ya da fincana 1–10 damla; hesaplayıcı fincana ölçekler','Profil karışımları; dördünde de klorür var','Hayır: klorür içerir','Evet; tat profiline göre'],
+['<b>La Cabra Mineral Drops</b>','ZeroWater sürahisiyle arıtılmış suya damla','30.000 ppm konsantre','Hayır: üretici makinede kullanmayı önermiyor','Evet'],
+['<b>Peak Water sürahisi</b>','musluk suyundan ayarlanabilir filtre; 2 ayda bir filtre','reçine; 40–80 ppm karbonat sertliği hedefler','Tasarım amacı filtre kahve','Evet; musluk suyu çok sert değilse'],
+['<b>Yerli damla kitleri</b> (ör. Sweet Water)','4 şişe M, K, P, S; 450 mL\'ye damla, dört haneli kodla','M = MgCl₂·6H₂O, K = CaCl₂·2H₂O, P = KHCO₃, S = NaHCO₃','M ve K kazana girmesin; yalnız P ile 0-0-10-0 olur','Evet; forumda tarifler bol'],
+['<b>Kendi iki tuzun</b> (bu sayfa)','iki stok şişe, tartı','Epsom + potasyum bikarbonat','Evet; klorürsüz','Evet; en ucuz ve en kesin']];
+$('kits').innerHTML=kits.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+/* ---------- calculator ---------- */
+const P=[['V60 tarifi',60,20],['Espresso tarifi',40,50],['rpavlis',0,50],['Brewers Cup düzeyi',51,40]];
+const C={gh:60,kh:20,v:5,s:10,p:0};
+const drawP=()=>{$('pre').innerHTML=P.map((p,i)=>`<button class="chip" type="button" data-p="${i}" aria-pressed="${C.p===i}">${p[0]}</button>`).join('')};
+let txt='';
+function calc(){
+const x=rec(C.gh,C.kh),v=C.v,s=C.s||10,e=x.ep*v,b=x.kb*v;
+$('o1').innerHTML=`Epsom <span>${fmt(e)} mg</span> · KHCO₃ <span>${fmt(b)} mg</span>`;
+$('o2').innerHTML=`${fmt(v,1)} litrelik bidon için. ${fmt(s)} g/L stokla: Epsom stoğundan <b>${fmt(e/s,1)} g</b>, bikarbonat stoğundan <b>${fmt(b/s,1)} g</b>. Lotus ile litreye ${fmt(C.gh/4.5)} Mg + ${fmt(C.kh/2.25)} K damla (Mg şişesi klorürlüdür, makineye değil).`;
+$('oT').innerHTML=[['Mg²⁺',x.mgI],['K⁺',x.k],['HCO₃⁻',x.hc],['SO₄²⁻',x.so4],['İyon toplamı (≈ TDS)',x.tds]].map(([n,y])=>`<tr><td>${n}</td><td class="r">${fmt(y,1)} mg/L</td></tr>`).join('')+Object.values(meth).map(m=>`<tr><td>${m.n}: korunan asidite (model)</td><td class="r">%${fmt(acid(C.kh,m))}</td></tr>`).join('');
+const st=(ok,t)=>`<li style="--c:${ok?'var(--ok)':'var(--cherry)'}">${t}</li>`;
+$('oC').innerHTML=st(true,'Klorür 0: kazan için uygun anyonlar')+st(C.gh>=35&&C.gh<=85,`Makine · sertlik ${fmt(C.gh)}; Bianca kılavuzu 35–85`)+st(C.kh>=40&&C.kh<=150,`Makine · alkalinite ${fmt(C.kh)}; SCA espresso: en az 40, en çok 150`)+st(C.kh>=10&&C.kh<=35,`V60 · alkalinite ${fmt(C.kh)}; açık kavrum için 10–35 iyi bir başlangıç`);
+txt=`${P[C.p]?.[0]||'Özel tarif'} · GH ${C.gh} / KH ${C.kh} · ${fmt(v,1)} L: Epsom ${fmt(e)} mg (${fmt(e/s,1)} g stok), KHCO3 ${fmt(b)} mg (${fmt(b/s,1)} g stok)`;
+}
+function sync(){$('cGH').value=C.gh;$('cKH').value=C.kh;$('cV').value=C.v;$('cS').value=C.s;drawP();calc()}
+$('pre').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;C.p=+b.dataset.p;C.gh=P[C.p][1];C.kh=P[C.p][2];sync()});
+[['cGH','gh'],['cKH','kh'],['cV','v'],['cS','s']].forEach(([id,k])=>$(id).addEventListener('input',()=>{const n=parseFloat($(id).value);C[k]=isFinite(n)&&n>=0?n:0;if(k==='gh'||k==='kh'){C.p=P.findIndex(p=>p[1]===C.gh&&p[2]===C.kh);drawP()}calc()}));
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(txt);$('cpM').textContent='Kopyalandı.'}catch(e){$('cpM').textContent='Kopyalanamadı; metni elle seç.'}});
+sync();
+}
+</script>
+<script>
+{const $=id=>document.getElementById(id);
+const Y={m:'v',e:'k',t:1};
+const M=[['v','V60 · açık kavrum filtre'],['e','Espresso makinesi']];
+const EF=[['h','Hiç uğraşmam'],['k','Damla kiti'],['t','Tartı ile tam kontrol']];
+const T=[['En meyvemsi',10],['Dengeli',20],['Daha yumuşak',35]];
+const v60=(kh,e)=>{const kc=Math.round(kh*2), lk=Math.round(kh/5), sp=Math.round(kh/4.78), hc=Math.round(kh*1.22);
+ if(e==='h')return{s:[`RO ya da damıtık suya <b>Third Wave Water Classic</b> (1 çubuk / 3,79 L); açık ve orta kavrum için.`,`Ya da şişe su: etikette <b>bikarbonat ≈ ${hc} mg/L ve altı</b>, sodyum ve klorür düşük. KH ≈ bikarbonat × 0,82.`,`Fincan fazla ekşiyse bikarbonatı biraz daha yüksek bir suya geç; yavansa daha düşüğüne.`],l:[['#hazir','Hazır kitler ve şişe su']]};
+ if(e==='k')return{s:[`450 mL RO suya <b>Lotus</b>: 6 Mg + ${lk} K damla.`,`Ya da <b>Sweet Water</b> (M-K-P-S): <b style="white-space:nowrap">7-0-${sp}-0</b>.`,`Önce bu tarifle demle; fincan yavansa bir damla tampon (K/P) eksilt, fazla ekşiyse ekle.`],l:[['#hazir','Kitler'],['#saha','Sweet Water kodları']]};
+ return{s:[`İki stok şişe: 1 L suya 10 g Epsom, 1 L suya 10 g potasyum bikarbonat.`,`Her litre RO'ya <b>14,8 g Epsom stoğu + ${(kc/10).toFixed(1).replace('.',',')} g bikarbonat stoğu</b> (= ${kc} mg/L KHCO₃).`,`Tarif klorürsüz; aynı stoklar espresso suyuna da yeter.`],l:[['#tarifler','Tarif ve gerekçesi'],['#araclar','Hesaplayıcı'],['#formlar','Hangi tuz, hangi form']]};};
+const esp=e=>{
+ if(e==='h')return{s:[`RO suya <b>Third Wave Water Espresso Machine</b> profili (1 çubuk / 3,79 L); klorürsüz tek profil.`,`Şişe su kullanacaksan kalsiyumu ve bikarbonatı düşük, klorürü sıfıra yakın bir su seç ve ölç.`,`Tank içindeki yumuşatıcı reçineyi çıkar.`],l:[['#hazir','Hazır kitler'],['#tarifler','Bianca kontrol listesi']]};
+ if(e==='k')return{s:[`Yalnız tampon damlası: <b>Lotus</b> K şişesinden litreye 22 damla, ya da <b style="white-space:nowrap">Sweet Water 0-0-10-0</b> (450 mL'ye 10 P; 2,5 L tanka 56 damla).`,`Bu, Pavlis tarifiyle aynı su: GH 0, KH ≈ 50.`,`Kitlerin Ca ve Mg şişeleri klorürdür: kazana girmesin.`],l:[['#saha','Sweet Water ve makine'],['#tarifler','Bianca kontrol listesi']]};
+ return{s:[`Her litre RO'ya <b>9,9 g Epsom stoğu + 10 g potasyum bikarbonat stoğu</b> (10 g/L stoklar).`,`Sonuç GH 40, KH 50, klorür yok. En sade hâli: yalnız bikarbonat (GH 0, KH 50).`,`İlk dolumda buhar kazanını ve grubu birkaç kez boşaltıp yeni suyla doldur.`],l:[['#tarifler','Espresso tarifi'],['#araclar','Hesaplayıcı']]};};
+const chips=(el,arr,key)=>{$(el).innerHTML=arr.map((x,i)=>`<button class="chip" type="button" data-${key}="${key==='t'?i:x[0]}" aria-pressed="${String(key==='t'?Y.t===i:Y[key]===x[0])}">${x[1]===undefined?x[0]:(key==='t'?x[0]:x[1])}</button>`).join('')};
+const draw=()=>{chips('yM',M,'m');chips('yE',EF,'e');chips('yT',T,'t');$('yTrow').style.display=Y.m==='v'?'':'none';
+ let h,r,w;
+ if(Y.m==='v'){const kh=T[Y.t][1];h=`<div class="yolT" style="color:var(--v60)">GH 60 · KH ${kh}<small>${['Asit en canlı; meyve ve çiçek öne çıkar. Çok asitli kahvede keskinleşebilir.','Bu sayfanın varsayılanı: meyve yerinde, ekşilik dengeli.','Asit yumuşar, fincan yuvarlanır; açık kavrumda meyve azalır.'][Y.t]}</small></div><div class="small" style="margin-top:8px"><b>Kural:</b> meyveyi alkalinite (KH) belirler; sertlik (GH) daha çok doku ve çözünme içindir.</div>`;r=v60(kh,Y.e);w='';}
+ else if(Y.e==='k'){h=`<div class="yolT" style="color:var(--espc)">GH 0 · KH 50<small>Pavlis suyu: yalnız potasyum bikarbonat. Sertlik olmadığı için kireç riski en düşük; tampon kazanı korozyondan, seviye sensörü de iletkenlik sayesinde çalışır.</small></div>`;r=esp(Y.e);w='<div class="yolWarn"><b>Kazana asla:</b> kitlerin Ca ve Mg (klorür) şişeleri, sofra tuzu, kabartma tozu.</div>';}
+ else{h=`<div class="yolT" style="color:var(--espc)">GH 40 · KH 50<small>Klorürsüz. Önce makine güvenliği: kireç ve korozyon yok. Espressoda oran kısa olduğu için bu tampon asiti fazla söndürmez.</small></div>`;r=esp(Y.e);w='<div class="yolWarn"><b>Kazana asla:</b> kalsiyum klorür, magnezyum klorür, sofra tuzu, kabartma tozu.</div>';}
+ $('yHead').innerHTML=h;$('yBody').innerHTML=`<ol>${r.s.map(x=>`<li>${x}</li>`).join('')}</ol>${w}<div class="yolMore">Ayrıntı: ${r.l.map(([a,n])=>`<a href="${a}">${n}</a>`).join(' · ')}</div>`;};
+$('yol').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.m)Y.m=b.dataset.m;if(b.dataset.e)Y.e=b.dataset.e;if(b.dataset.t!==undefined)Y.t=+b.dataset.t;draw()});
+draw();}
+</script>
+</body>
+</html>

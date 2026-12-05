@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rengimiz Kahve — Kahve yolculuğuna hoş geldiniz</title>
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<meta name="description" content="Rengimiz Kahve: espresso, filtre, kavurma, su kimyası, tadım ve kahve kültürü üzerine rehberler ve atlaslar.">
+<meta name="theme-color" content="#1c120c">
+<link rel="canonical" href="/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rengimiz Kahve">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Rengimiz Kahve — Kahve yolculuğuna hoş geldiniz">
+<meta property="og:description" content="Rengimiz Kahve: espresso, filtre, kavurma, su kimyası, tadım ve kahve kültürü üzerine rehberler ve atlaslar.">
+<meta property="og:url" content="/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Rengimiz Kahve — Kahve yolculuğuna hoş geldiniz">
+<meta name="twitter:description" content="Rengimiz Kahve: espresso, filtre, kavurma, su kimyası, tadım ve kahve kültürü üzerine rehberler ve atlaslar.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Rengimiz Kahve","url":"/","inLanguage":"tr","description":"Rengimiz Kahve: espresso, filtre, kavurma, su kimyası, tadım ve kahve kültürü üzerine rehberler ve atlaslar.","sameAs":["https://instagram.com/rengimizkahve"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6efe4; --bg2:#efe4d3; --card:#fffaf2; --ink:#241810; --muted:#6f5a49;
+  --line:#e2d3bd; --accent:#b8672a; --accent2:#8a4a1c; --hero:#1c120c; --hero-ink:#f6efe4;
+  --shadow:0 1px 2px rgba(60,35,15,.06),0 8px 24px rgba(60,35,15,.07);
+  --serif:'Fraunces',Georgia,'Times New Roman',serif; --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#150d08;--bg2:#1c120c;--card:#221710;--ink:#f1e7d8;--muted:#b9a58f;--line:#35261b;--accent:#d98a45;--accent2:#e9a766;--hero:#0f0804;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--hero) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--hero-ink);display:flex;align-items:center;gap:.55rem;letter-spacing:.01em}
+.brand img{width:36px;height:36px;border-radius:50%;display:block;flex-shrink:0;box-shadow:0 0 0 2px rgba(217,138,69,.35)} .brand i{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(217,138,69,.22)}
+.top nav{display:flex;gap:.4rem}
+.top nav a{color:#dccdb9;font-size:.9rem;padding:.4rem .8rem;border-radius:999px;transition:.2s}
+.top nav a.ig{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;background:rgba(255,255,255,.1);color:#fff}.top nav a.ig:hover{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888);color:#fff}
+.top nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+
+/* hero */
+.hero{animation:glow 14s ease-in-out infinite alternate;background-size:140% 140%;background:radial-gradient(1200px 500px at 80% -10%,#4a2a14 0%,transparent 60%),radial-gradient(800px 400px at 0% 110%,#33200f 0%,transparent 60%),var(--hero);color:var(--hero-ink);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:2rem;align-items:center;padding:5.5rem 0 5rem}
+.eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#e3a468;border:1px solid rgba(227,164,104,.4);padding:.3rem .8rem;border-radius:999px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.05;margin:1.2rem 0 1rem;letter-spacing:-.02em}
+.hero h1 em{color:#e9a766;font-style:italic}
+.hero p.lead{font-size:1.1rem;color:#d4c3ad;max-width:34em;margin:0 0 2rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.3rem;border-radius:999px;font-weight:500;font-size:.95rem;transition:.2s}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:#cb7a38;transform:translateY(-1px)}
+.btn.ghost{border:1px solid rgba(255,255,255,.28);color:var(--hero-ink)}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.stats{display:flex;gap:2.2rem;margin-top:2.6rem;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.12)}
+.stats b{display:block;font-family:var(--serif);font-size:2rem;font-weight:600;color:#fff;line-height:1}
+.stats span{font-size:.82rem;color:#b9a58f}
+.cup{justify-self:center;width:min(300px,70%)}
+.cup svg{width:100%;height:auto;display:block}
+.steam path{fill:none;stroke:#e9c9a3;stroke-linecap:round;stroke-width:5;opacity:0;animation:steam 4.5s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.2s}.steam path:nth-child(3){animation-delay:2.4s}
+@keyframes steam{0%{opacity:0;transform:translateY(14px)}35%{opacity:.7}100%{opacity:0;transform:translateY(-22px)}}
+
+@keyframes glow{to{filter:hue-rotate(-12deg) saturate(1.25)}}
+.bean{position:absolute;width:26px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a5230,#4a2a14 70%);opacity:.55;animation:float 9s ease-in-out infinite;z-index:0}
+.bean::after{content:"";position:absolute;left:50%;top:6%;bottom:6%;width:3px;margin-left:-1.5px;background:#1c120c;border-radius:3px;transform:rotate(14deg)}
+.b1{left:6%;top:18%}.b2{left:44%;top:70%;scale:.7;animation-delay:-3s}.b3{right:7%;top:12%;scale:1.2;animation-delay:-5s}.b4{right:30%;bottom:10%;scale:.6;animation-delay:-2s}.b5{left:22%;bottom:12%;scale:.9;animation-delay:-6s}
+@keyframes float{50%{transform:translateY(-22px) rotate(25deg)}}
+.hero .wrap{position:relative;z-index:1}
+.hero h1 em{background:linear-gradient(90deg,#ffb36b,#ff7a59,#ffd08a,#ffb36b);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:250% 0}}
+.ticker{background:var(--accent);color:#fff;overflow:hidden;white-space:nowrap;border-block:1px solid rgba(0,0,0,.15)}
+.ticker div{display:inline-flex;gap:0;animation:tick 55s linear infinite;padding:.7rem 0}
+.ticker span{font-family:var(--serif);font-style:italic;font-size:1.05rem;padding:0 1.4rem}
+.ticker span::after{content:"✦";margin-left:2.8rem;opacity:.7}
+@keyframes tick{to{transform:translateX(-50%)}}
+.ticker:hover div{animation-play-state:paused}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+/* controls */
+.controls{padding:2.6rem 0 1rem}
+.search{position:relative;max-width:560px}
+.search input{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.95rem 1.2rem .95rem 3rem;box-shadow:var(--shadow);outline:none;transition:.2s}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+.search svg{position:absolute;left:1.05rem;top:50%;translate:0 -50%;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.chip{font:inherit;font-size:.88rem;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--muted);padding:.45rem .95rem;border-radius:999px;transition:.2s}
+.chip:hover{border-color:var(--accent);color:var(--ink)}
+.chip i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:.5rem}
+.chip:hover{border-color:var(--c,var(--accent))}
+.chip.active{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.chip.active i{background:#fff}
+.chip[data-f=hepsi].active{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.count{margin:1rem 0 0;font-size:.85rem;color:var(--muted)}
+
+/* groups */
+.group{margin:2.4rem 0 0}
+.ghead{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;margin-bottom:1rem;padding-bottom:.8rem;border-bottom:1px solid var(--line)}
+.ico{font-size:1.6rem;align-self:center;filter:drop-shadow(0 2px 4px rgba(0,0,0,.15))}
+.ghead{border-bottom:2px solid color-mix(in srgb,var(--c) 45%,var(--line))}
+.ghead h2{color:var(--c);font-family:var(--serif);font-weight:600;font-size:1.65rem;margin:0}
+.ghead p{margin:0;color:var(--muted);font-size:.93rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.3rem 1.3rem 1.1rem;box-shadow:var(--shadow);transition:transform .25s,border-color .25s,box-shadow .25s;min-height:190px}
+.card{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 13%,var(--card)),var(--card) 62%);overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--c)}
+.card::after{content:"";position:absolute;right:-40px;bottom:-40px;width:130px;height:130px;border-radius:50%;background:var(--c);opacity:.09;transition:.4s}
+.card:hover::after{transform:scale(2.3);opacity:.16}
+.card:hover,.card:focus-visible{transform:translateY(-6px) rotate(-.4deg);border-color:var(--c);box-shadow:0 14px 34px color-mix(in srgb,var(--c) 28%,transparent);outline:none}
+
+.num{align-self:flex-start;font-family:var(--serif);font-size:.85rem;font-weight:600;color:#fff;background:var(--c);padding:.1rem .6rem;border-radius:999px;letter-spacing:.06em;margin-top:.2rem}
+.card h3{font-family:var(--serif);font-weight:600;font-size:1.28rem;line-height:1.2;margin:.5rem 0 .45rem}
+.card p{margin:0 0 1rem;color:var(--muted);font-size:.92rem}
+.go{margin-top:auto;display:inline-flex;align-items:center;gap:.4rem;font-size:.86rem;font-weight:500;color:var(--c);transition:gap .2s;position:relative;z-index:1}
+.card:hover .go{gap:.7rem}
+.empty{display:none;text-align:center;color:var(--muted);padding:3rem 0}
+.empty.show{display:block}
+
+/* about / footer */
+.insta{margin:4rem 0 0;background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:2.2rem;display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;justify-content:space-between}
+.insta h2{font-family:var(--serif);font-weight:600;font-size:1.6rem;margin:0 0 .3rem}
+.insta p{margin:0;color:var(--muted)}
+.insta .btn.ghost{border-color:var(--line);color:var(--ink)}
+.insta .btn.ghost:hover{background:var(--card)}
+footer{margin-top:3.5rem;padding:2rem 0 2.6rem;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem}
+
+@media (max-width:820px){
+  .hero .wrap{grid-template-columns:1fr;padding:3.6rem 0 3.2rem}
+  .cup{order:-1;width:150px;justify-self:start}
+  .top nav a:not(.keep){display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---- estetik katman ---- */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.06;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero .wrap{grid-template-columns:1.1fr .9fr}
+.cup{width:min(420px,100%)}
+.pour{stroke-dasharray:6 8;animation:pour 1.2s linear infinite}
+@keyframes pour{to{stroke-dashoffset:-28}}
+.drip{animation:drip 1.6s ease-in infinite}
+@keyframes drip{0%{opacity:0;transform:translateY(-6px)}40%{opacity:1}100%{opacity:0;transform:translateY(40px)}}
+.lvl{animation:lvl 6s ease-in-out infinite alternate}
+@keyframes lvl{to{transform:translate(-20px,-8px)}}
+.leaf{transform-origin:40px 120px;animation:sway 6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(-4deg)}}
+.kettle{transform-origin:270px 80px;animation:tilt 6s ease-in-out infinite}
+@keyframes tilt{50%{transform:rotate(-3deg)}}
+.ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--c);box-shadow:0 6px 16px color-mix(in srgb,var(--c) 40%,transparent);filter:none}
+.ico svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.card{padding:0;min-height:0;background:var(--card)}
+.card::before,.card::after{display:none}
+.art{position:relative;height:160px;overflow:hidden;display:grid;place-items:center;
+  background:radial-gradient(circle at 25% 20%,rgba(255,255,255,.35),transparent 45%),radial-gradient(rgba(255,255,255,.18) 1.2px,transparent 1.4px) 0 0/14px 14px,linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c) 55%,#1c120c))}
+.art .big{width:84px;height:84px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.art .ghost{position:absolute;right:-26px;bottom:-30px;width:170px;height:170px;fill:none;stroke:#fff;stroke-width:1.2;opacity:.14;transform:rotate(-14deg);transition:transform .8s}
+.card:hover .art .big{transform:scale(1.12) rotate(-4deg)}
+.card:hover .art .ghost{transform:rotate(4deg) scale(1.1)}
+.art .num{position:absolute;top:12px;left:12px;margin:0;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35)}
+.body{display:flex;flex-direction:column;flex:1;padding:1.1rem 1.3rem 1.2rem}
+.card h3{margin-top:0}
+.ticker{background:linear-gradient(90deg,#c8553d,#b23a6b,#6d4aa5,#2a72b5,#3f8f5e,#c8553d);background-size:200% 100%;animation:band 18s linear infinite}
+@keyframes band{to{background-position:200% 0}}
+.insta{background:radial-gradient(circle at 90% 10%,color-mix(in srgb,#b23a6b 22%,transparent),transparent 50%),radial-gradient(circle at 5% 90%,color-mix(in srgb,#c8553d 22%,transparent),transparent 50%),var(--bg2)}
+@media (max-width:820px){.cup{width:min(300px,80%);justify-self:center;order:0}.hero .wrap{grid-template-columns:1fr}}
+
+/* ÖNE ÇIKANLAR SLIDER */
+.feat{width:min(1120px,92%);margin:2.5rem auto 0;position:relative}
+.feat-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
+.feat-head h2{font-family:var(--serif);font-weight:500;font-size:1.5rem;margin:0;color:var(--ink)}
+.feat-head p{margin:0;color:var(--muted);font-size:.92rem}
+.feat-track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border-radius:20px}
+.feat-track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:1.05fr .95fr;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);text-decoration:none;color:inherit}
+.slide .sart{background:radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--c) 62%,#fff) 0,var(--c) 55%,color-mix(in srgb,var(--c) 55%,#000) 100%);min-height:280px;display:flex;align-items:center;justify-content:center;padding:1.5rem}
+.slide .sart svg{width:min(100%,380px);height:auto;display:block}
+.slide .stext{padding:2rem 2.2rem;display:flex;flex-direction:column;justify-content:center;gap:.7rem}
+.slide .tag{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c);font-weight:600}
+.slide h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.1;margin:0;color:var(--ink)}
+.slide p{color:var(--muted);margin:0;max-width:32em}
+.slide .cta{display:inline-flex;gap:.4rem;align-items:center;margin-top:.6rem;color:color-mix(in srgb,var(--c) 80%,#000);font-weight:600}
+.slide:hover .cta{gap:.7rem}
+.feat-ctrl{display:flex;align-items:center;justify-content:center;gap:.8rem;margin-top:.9rem}
+.feat-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:1.1rem;line-height:1}
+.feat-btn:hover{border-color:var(--accent);color:var(--accent)}
+.feat-dots{display:flex;gap:.45rem}
+.feat-dots button{width:9px;height:9px;border-radius:99px;border:0;padding:0;background:var(--line);cursor:pointer;transition:all .25s}
+.feat-dots button.on{width:26px;background:var(--accent)}
+.feat.single .feat-ctrl{display:none}
+@media (max-width:820px){.slide{grid-template-columns:1fr}.slide .sart{min-height:220px}.slide .stext{padding:1.4rem}}
+@media (prefers-reduced-motion:reduce){.feat-track{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="data:image/webp;base64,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" alt="Rengimiz Kahve logosu" width="36" height="36">Rengimiz Kahve</a>
+    <nav aria-label="Üst menü">
+      <a href="#sayfalar">Sayfalar</a>
+      <a class="keep" href="mailto:rengimizkahve@gmail.com">İletişim</a>
+      <a class="keep ig" href="https://instagram.com/rengimizkahve" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <i class="bean b1"></i><i class="bean b2"></i><i class="bean b3"></i><i class="bean b4"></i><i class="bean b5"></i>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Specialty kahve üzerine</span>
+      <h1>Kahve yolculuğuna <em>hoş geldiniz</em></h1>
+      <p class="lead">Espresso ve filtre ekipmanından kavurmaya, su kimyasından tadıma; kahveyi merakla ve derinlemesine anlatan rehberler, atlaslar ve denemeler.</p>
+      <div class="cta">
+        <a class="btn primary" href="#sayfalar">Sayfaları keşfet
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn ghost" href="https://instagram.com/rengimizkahve" target="_blank" rel="noopener">@rengimizkahve</a>
+      </div>
+    </div>
+    <div class="cup" aria-hidden="true">
+      <svg viewBox="0 0 360 380">
+        <defs>
+          <radialGradient id="sun" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#ffb070"/><stop offset=".6" stop-color="#e0703f"/><stop offset="1" stop-color="#9c3f22"/></radialGradient>
+          <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient>
+          <linearGradient id="brew" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a5527"/><stop offset="1" stop-color="#3e1e0b"/></linearGradient>
+          <clipPath id="car"><path d="M128 238c-22 18-30 40-30 62 0 30 24 52 82 52s82-22 82-52c0-22-8-44-30-62z"/></clipPath>
+        </defs>
+        <circle cx="180" cy="190" r="158" fill="url(#sun)"/>
+        <circle cx="180" cy="190" r="158" fill="none" stroke="#ffd2a6" stroke-opacity=".35" stroke-dasharray="2 9" stroke-width="3"/>
+        <g class="leaf"><path d="M40 120c30-30 70-34 96-20-24 26-62 36-96 20z" fill="#3f8f5e"/><path d="M40 120c34-6 62-12 96-20" stroke="#2c6b44" stroke-width="2" fill="none"/>
+        <circle cx="70" cy="146" r="13" fill="#c8312e"/><circle cx="94" cy="152" r="11" fill="#e0453a"/><circle cx="66" cy="142" r="3.5" fill="#fff" opacity=".45"/></g>
+        <g class="kettle"><path d="M248 54h56v52a12 12 0 0 1-12 12h-32a12 12 0 0 1-12-12z" fill="#2b2b30"/><rect x="258" y="44" width="36" height="12" rx="4" fill="#3a3a40"/><path d="M304 68c18 0 18 36 0 36" stroke="#2b2b30" stroke-width="8" fill="none"/>
+        <path d="M250 98c-24 0-36-14-52-36" stroke="#2b2b30" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+        <path class="pour" d="M197 62c-4 30-8 60-12 110" stroke="#c98a52" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M120 176h120l-30 50h-60z" fill="#f6efe4"/><path d="M110 176h140" stroke="#f6efe4" stroke-width="8" stroke-linecap="round"/>
+        <path d="M140 186l20 34M180 186v34M220 186l-20 34" stroke="#e2d3bd" stroke-width="2"/>
+        <rect x="160" y="226" width="40" height="10" fill="#e2d3bd"/>
+        <path d="M128 238c-22 18-30 40-30 62 0 30 24 52 82 52s82-22 82-52c0-22-8-44-30-62z" fill="url(#glass)" stroke="#f6efe4" stroke-opacity=".8" stroke-width="3"/>
+        <g clip-path="url(#car)"><path class="lvl" d="M80 296c40-8 60 8 100 0s60-8 100 0v80H80z" fill="url(#brew)"/></g>
+        <path class="drip" d="M180 238v14" stroke="#7a3e18" stroke-width="3" stroke-linecap="round"/>
+        <rect x="140" y="232" width="80" height="10" rx="3" fill="#7a4a2a"/>
+        <ellipse cx="180" cy="358" rx="110" ry="9" fill="#000" opacity=".25"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="feat" aria-label="Öne çıkanlar">
+  <div class="feat-head"><h2>Öne çıkanlar</h2><p>Şimdi keşfetmeye değer sayfalar</p></div>
+  <div class="feat-track">
+    <a class="slide" style="--c:#c8553d" href="/dripper-atlasi">
+      <div class="sart"><svg viewBox="0 0 400 300" role="img" aria-label="Koni dripper ve sürahi çizimi" fill="none" stroke="#fff3df" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g opacity=".35" stroke-width="2"><path d="M40 120h56l-10 52H50z"/><path d="M304 112h56v50h-56z"/><path d="M312 162h40v14h-40z"/></g><path d="M184 56c-6-8 6-14 0-24M216 56c-6-8 6-14 0-24" opacity=".6"/><path d="M122 66h156"/><path d="M128 66l46 104h52l46-104"/><path d="M146 100l30 70M170 82l22 88M200 72v98M230 82l-22 88M254 100l-30 70" opacity=".45" stroke-width="2"/><path d="M172 170h56v10h-56z"/><path d="M200 192c-4 7-4 11 0 11s4-4 0-11z" fill="#fff3df"/><path d="M200 214c-3 5-3 8 0 8s3-3 0-8z" fill="#fff3df" opacity=".7"/><path d="M148 262h104l2 14q1 8-8 8H154q-9 0-8-8z" fill="#fff3df" fill-opacity=".25" stroke="none"/><path d="M156 232h88l10 44q1 8-8 8H154q-9 0-8-8z"/></svg></div>
+      <div class="stext"><span class="tag">Ekipman · Atlas</span><h3>Dripper Atlası</h3><p>Dripper'ların haritası: farklı tasarımları, aralarındaki farkları ve demlemeye etkilerini tek yerde keşfedin.</p><span class="cta">Atlası aç <span aria-hidden="true">→</span></span></div>
+    </a>
+    <a class="slide" style="--c:#3f8f5e" href="/kaffelogic-kavurma-kayitlari">
+      <div class="sart"><svg viewBox="0 0 400 300" role="img" aria-label="Kavurma eğrisi çizimi" fill="none" stroke="#fff3df" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g opacity=".25" stroke-width="1.5"><path d="M60 80H350M60 120H350M60 160H350M60 200H350M130 40V240M200 40V240M270 40V240M340 40V240"/></g><path d="M60 36V240H352" opacity=".8"/><path d="M62 222C100 204 130 156 172 130S252 92 330 62"/><path d="M66 66C112 112 172 152 250 178S318 196 336 200" stroke-dasharray="2 9" opacity=".8"/><circle cx="250" cy="97" r="6" fill="#fff3df"/><path d="M250 109V240" opacity=".4" stroke-dasharray="3 6" stroke-width="2"/><g transform="translate(318 258) rotate(-25)"><ellipse rx="17" ry="11" fill="#fff3df" fill-opacity=".2"/><path d="M-13 0C-5 -5 5 5 13 0"/></g><g transform="translate(92 262) rotate(20)" opacity=".7"><ellipse rx="14" ry="9" fill="#fff3df" fill-opacity=".15"/><path d="M-10 0C-4 -4 4 4 10 0" stroke-width="2.5"/></g></svg></div>
+      <div class="stext"><span class="tag">Kavurma · Kayıtlar</span><h3>Kaffelogic Kavurma Kayıtları</h3><p>Kavurma profilleri ve kayıtlar: eğrileri, sıcaklık gidişatını ve her kavurmanın notlarını bir arada inceleyin.</p><span class="cta">Kayıtları aç <span aria-hidden="true">→</span></span></div>
+    </a>
+  </div>
+  <div class="feat-ctrl"><button class="feat-btn prev" type="button" aria-label="Önceki">‹</button><div class="feat-dots"></div><button class="feat-btn next" type="button" aria-label="Sonraki">›</button></div>
+</section>
+
+<main class="wrap" id="sayfalar">
+  <div class="controls">
+    <label class="search">
+      <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Sayfalarda ara: espresso, su, dripper, kavurma…" autocomplete="off" aria-label="Sayfalarda ara">
+    </label>
+    <div class="chips" role="group" aria-label="Kategori"><button class="chip active" data-f="hepsi" type="button">Hepsi</button><button class="chip" style="--c:#c8553d" data-f="ekipman" type="button"><i></i>Ekipman</button><button class="chip" style="--c:#3f8f5e" data-f="kaynak" type="button"><i></i>Kavurma &amp; Kaynak</button><button class="chip" style="--c:#2a72b5" data-f="bilim" type="button"><i></i>Demleme &amp; Bilim</button><button class="chip" style="--c:#b23a6b" data-f="tadim" type="button"><i></i>Tadım &amp; Değerlendirme</button><button class="chip" style="--c:#6d4aa5" data-f="kultur" type="button"><i></i>Kültür &amp; Fikir</button></div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </div>
+
+  <section class="group" style="--c:#c8553d" data-group="ekipman" aria-labelledby="g-ekipman">
+      <header class="ghead"><span class="ico"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="10" width="40" height="12" rx="3"/><path d="M16 22v28h32V22"/><path d="M24 22v6h16v-6"/><path d="M28 28v4M36 28v4"/><path d="M26 40h12v6a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4z"/><circle cx="45" cy="16" r="2"/></svg></span><h2 id="g-ekipman">Ekipman</h2><p>Makine, değirmen, dripper ve aksesuar rehberleri</p></header>
+      <div class="grid"><a class="card" href="/hangi-espresso-makinesi" data-cat="ekipman" data-s="hangi espresso makinesi hangi makine size uygun? karar rehberi. ekipman">
+          <div class="art"><svg class="ghost" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="10" width="40" height="12" rx="3"/><path d="M16 22v28h32V22"/><path d="M24 22v6h16v-6"/><path d="M28 28v4M36 28v4"/><path d="M26 40h12v6a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4z"/><circle cx="45" cy="16" r="2"/></svg><span class="num">01</span><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="10" width="40" height="12" rx="3"/><path d="M16 22v28h32V22"/><path d="M24 22v6h16v-6"/><path d="M28 28v4M36 28v4"/><path d="M26 40h12v6a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4z"/><circle cx="45" cy="16" r="2"/></svg></div>
+          <div class="body"><h3>Hangi Espresso Makinesi</h3><p>Hangi makine size uygun? Karar rehberi.</p>
+          <span class="go" aria-hidden="true">Keşfet <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+<a class="card" href="/otomatik-espresso-makinesi" data-cat="ekipman" data-s="otomatik espresso makinesi tam otomatik makineler üzerine bir bakış. ekipman">
+          <div class="art"><svg class="ghost" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="8" width="36" height="48" rx="5"/><rect x="20" y="14" width="24" height="10" rx="2"/><circle cx="26" cy="31" r="2"/><circle cx="38" cy="31" r="2"/><path d="M24 40h16v7a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z"/></svg><span class="num">02</span><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="8" width="36" height="48" rx="5"/><rect x="20" y="14" width="24" height="10" rx="2"/><circle cx="26" cy="31" r="2"/><circle cx="38" cy="31" r="2"/><path d="M24 40h16v7a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z"/></svg></div>
+          <div class="body"><h3>Otomatik Espresso Makinesi</h3><p>Tam otomatik makineler üzerine bir bakış.</p>
+          <span class="go" aria-hidden="true">Keşfet <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+<a class="card" href="/kahve-degirmenleri" data-cat="ekipman" data-s="kahve değirmenleri değirmen türleri, bıçak setleri ve kimin neyi seçmesi gerektiği. ekipman">
+          <div class="art"><svg class="ghost" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 24h20l-3 30H25z"/><path d="M24 24v-6h16v6"/><path d="M32 18V8h14"/><circle cx="49" cy="8" r="3"/><path d="M26 36h12M27 44h10"/></svg><span class="num">03</span><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 24h20l-3 30H25z"/><path d="M24 24v-6h16v6"/><path d="M32 18V8h14"/><circle cx="49" cy="8" r="3"/><path d="M26 36h12M27 44h10"/></svg></div>
+          <div class="body"><h3>Kahve Değirmenleri</h3><p>Değirmen türleri, bıçak setleri ve kimin neyi seçmesi gerektiği.</p>
+          <span class="go" aria-hidden="true">Keşfet <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+<a class="card" href="/espresso-sepetleri" data-cat="ekipman" data-s="espresso sepetleri sepet tasarımları, yöntemler ve etkileşimli ekstraksiyon hesaplayıcı. ekipman">
+          <div class="art"><svg class="ghost" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="22" rx="20" ry="6"/><path d="M12 22v8c0 8 9 14 20 14s20-6 20-14v-8"/><path d="M22 34h0M28 36h0M34 36h0M40 34h0M25 40h0M31 41h0M37 40h0" stroke-width="3.2"/></svg><span class="num">04</span><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="22" rx="20" ry="6"/><path d="M12 22v8c0 8 9 14 20 14s20-6 20-14v-8"/><path d="M22 34h0M28 36h0M34 36h0M40 34h0M25 40h0M31 41h0M37 40h0" stroke-width="3.2"/></svg></div>
+          <div class="body"><h3>Espresso Sepetleri</h3><p>Sepet tasarımları, yöntemler ve etkileşimli ekstraksiyon hesaplayıcı.</p>
+          <span class="go" aria-hidden="true">Keşfet <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+<a class="card" href="/konik-filtreler" data-cat="ekipman" data-s="konik filtreler konik filtre kahvesinin ekipmanı ve ayrıntıları. ekipman">
+          <div class="art"><svg class="ghost" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h44L36 52h-8z"/><path d="M32 14v38M21 14l9 38M43 14l-9 38"/></svg><span class="num">05</span><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h44L36 52h-8z"/><path d="M32 14v38M21 14l9 38M43 14l-9 38"/></svg></div>
+          <div class="body"><h3>Konik Filtreler</h3><p>Konik filtre kahvesinin ekipmanı ve ayrıntıları.</p>
+          <span class="go" aria-hidden="true">Keşfet <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+<a class="card" href="/dripper-atlasi" data-cat="ekipman" data-s="dripper atlası dripper&#x27;ların haritası: şekiller, akış ve karakter. ekipman">
+          <div class="art"><svg class="ghost" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 16h36l-8 18H22z"/><path d="M10 16h44"/><path d="M26 34v4h12v-4"/><path d="M18 42h28v6a7 7 0 0 1-7 7H25a7 7 0 0 1-7-7z"/></svg><span class="num">06</span><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 16h36l-8 18H22z"/><path d="M10 16h44"/><path d="M26 34v4h12v-4"/><path d="M18 42h28v6a7 7 0 0 1-7 7H25a7 7 0 0 1-7-7z"/></svg></div>
+          <div class="body"><h3>Dripper Atlası</h3><p>Dripper&#x27;ların haritası: şekiller, akış ve karakter.</p>
+          <span class="go" aria-hidden="true">Keşfet <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+<a class="card" href="/modern-espresso" data-cat="ekipman" data-s="modern espresso günümüz espresso anlayışı ve yaklaşımları. ekipman">
+          <div class="art"><svg class="ghost" viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="26" r="14"/><circle cx="24" cy="26" r="8"/><path d="M36 33l20 12"/><path d="M20 44v4M28 44v4M20 52v2M28 52v2"/></svg><span class="num">07</span><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="26" r="14"/><circle cx="24" cy="26" r="8"/><path d="M36 33l20 12"/><path d="M20 44v4M28 44v4M20 52v2M28 52v2"/></svg></div>
+          <div class="body"><h3>Modern Espresso</h3><p>Günümüz espresso anlayışı ve yaklaşımları.</p>
+          <span class="go" aria-hidden="true">Keşfet <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+</div></section>
+<section class="group" style="--c:#3f8f5e" data-group="kaynak" aria-labelledby="g-kaynak">
+      <header class="ghead"><span class="ico"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 10c14 4 22 12 26 26"/><path d="M20 15c4-6 12-8 18-6-2 6-10 10-18 6z"/><circle cx="33" cy="44" r="8"/><circle cx="48" cy="38" r="7"/><path d="M30 26l3 10M38 24l9 7"/></svg></span><h2 id="g-kaynak">Kavurma &amp; Kaynak</h2><p>Çekirdeğin yolculuğu: ağaçtan kavurmaya</p></header>
+      <div class="grid"><a class="card" href="/kaffelogic-kavurma-kayitlari" data-cat="kaynak" data-s="kaffelogic kavurma kayıtları kavurma profilleri ve kayıtlar. kavurma &amp; kaynak">
+          <div class="art"><svg class="ghost" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56h48M8 56V8"/><path d="M10 50c10-2 14-16 22-24s14-10 22-12"/><path d="M10 44c12 0 18-6 24-8s14 2 20 6" stroke-dasharray="3 4"/><circle cx="40" cy="20" r="2.5"/></svg><span class="num">08</span><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56h48M8 56V8"/><path d="M10 50c10-2 14-16 22-24s14-10 22-12"/><path d="M10 44c12 0 18-6 24-8s14 2 20 6" stroke-dasharray="3 4"/><circle cx="40" cy="20" r="2.5"/></svg></div>
+          <div class="body"><h3>Kaffelogic Kavurma Kayıtları</h3><p>Kavurma profilleri ve kayıtlar.</p>
+          <span class="go" aria-hidden="true">Keşfet <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+<a class="card" href="/kirazdan-fincana" data-cat="kaynak" data-s="kirazdan fincana bir kahvenin kirazdan fincana uzanan yolculuğu. kavurma &amp; kaynak">
+          <div class="art"><svg class="ghost" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 10c14 4 22 12 26 26"/><path d="M20 15c4-6 12-8 18-6-2 6-10 10-18 6z"/><circle cx="33" cy="44" r="8"/><circle cx="48" cy="38" r="7"/><path d="M30 26l3 10M38 24l9 7"/></svg><span class="num">09</span><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 10c14 4 22 12 26 26"/><path d="M20 15c4-6 12-8 18-6-2 6-10 10-18 6z"/><circle cx="33" cy="44" r="8"/><circle cx="48" cy="38" r="7"/><path d="M30 26l3 10M38 24l9 7"/></svg></div>
+          <div class="body"><h3>Kirazdan Fincana</h3><p>Bir kahvenin kirazdan fincana uzanan yolculuğu.</p>
+          <span class="go" aria-hidden="true">Keşfet <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+<a class="card" href="/kahvenin-katmanlari-ve-islenmesi" data-cat="kaynak" data-s="kahvenin katmanları ve i̇şlenmesi kahve kirazının katmanları ve işleme yöntemleri. kavurma &amp; kaynak">
+          <div class="art"><svg class="ghost" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="32" rx="24" ry="17"/><ellipse cx="32" cy="32" rx="17" ry="12"/><ellipse cx="32" cy="32" rx="10" ry="7"/><path d="M32 25c-3 4 3 10 0 14"/></svg><span class="num">10</span><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="32" rx="24" ry="17"/><ellipse cx="32" cy="32" rx="17" ry="12"/><ellipse cx="32" cy="32" rx="10" ry="7"/><path d="M32 25c-3 4 3 10 0 14"/></svg></div>
+          <div class="body"><h3>Kahvenin Katmanları ve İşlenmesi</h3><p>Kahve kirazının katmanları ve işleme yöntemleri.</p>
+          <span class="go" aria-hidden="true">Keşfet <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+<a class="card" href="/kahvenin-ailesi" data-cat="kaynak" data-s="kahvenin ailesi kahve türleri ve botanik akrabalıklar. kavurma &amp; kaynak">
+          <div class="art"><svg class="ghost" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58V20"/><path d="M32 32c-10 0-16-6-16-14 10 0 16 6 16 14z"/><path d="M32 42c10 0 16-6 16-14-10 0-16 6-16 14z"/><path d="M32 20c-4-4-4-10 0-14 4 4 4 10 0 14z"/><path d="M22 58h20"/></svg><span class="num">11</span><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58V20"/><path d="M32 32c-10 0-16-6-16-14 10 0 16 6 16 14z"/><path d="M32 42c10 0 16-6 16-14-10 0-16 6-16 14z"/><path d="M32 20c-4-4-4-10 0-14 4 4 4 10 0 14z"/><path d="M22 58h20"/></svg></div>
+          <div class="body"><h3>Kahvenin Ailesi</h3><p>Kahve türleri ve botanik akrabalıklar.</p>
+          <span class="go" aria-hidden="true">Keşfet <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+</div></section>
+<section class="group" style="--c:#2a72b5" data-group="bilim" aria-labelledby="g-bilim">
+      <header class="ghead"><span class="ico"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><path d="M24 8h16M26 8v16L12 50a4 4 0 0 0 4 6h32a4 4 0 0 0 4-6L38 24V8"/><path d="M17 42h30"/><circle cx="28" cy="49" r="2"/><circle cx="37" cy="47" r="1.5"/><circle cx="33" cy="34" r="1.5"/></svg></span><h2 id="g-bilim">Demleme &amp; Bilim</h2><p>Ekstraksiyon, su ve aromanın arkasındaki kimya</p></header>
+      <div class="grid"><a class="card" href="/ekstraksiyon" data-cat="bilim" data-s="extraction kahvede çözünme ve ekstraksiyon rehberi. demleme &amp; bilim">
+          <div class="art"><svg class="ghost" viewBox="0 0 64 64" aria-hidden="true"><path d="M24 8h16M26 8v16L12 50a4 4 0 0 0 4 6h32a4 4 0 0 0 4-6L38 24V8"/><path d="M17 42h30"/><circle cx="28" cy="49" r="2"/><circle cx="37" cy="47" r="1.5"/><circle cx="33" cy="34" r="1.5"/></svg><span class="num">12</span><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><path d="M24 8h16M26 8v16L12 50a4 4 0 0 0 4 6h32a4 4 0 0 0 4-6L38 24V8"/><path d="M17 42h30"/><circle cx="28" cy="49" r="2"/><circle cx="37" cy="47" r="1.5"/><circle cx="33" cy="34" r="1.5"/></svg></div>
+          <div class="body"><h3>Extraction</h3><p>Kahvede çözünme ve ekstraksiyon rehberi.</p>
+          <span class="go" aria-hidden="true">Keşfet <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+<a class="card" href="/fincanda-payi" data-cat="bilim" data-s="fincanda payı filtreden öğütüme, sudan çekirdeğe fincanı ne belirler? demleme &amp; bilim">
+          <div class="art"><svg class="ghost" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6C24 20 16 28 16 38a16 16 0 0 0 32 0c0-10-8-18-16-32z"/><path d="M24 40a8 8 0 0 0 8 8"/></svg><span class="num">13</span><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6C24 20 16 28 16 38a16 16 0 0 0 32 0c0-10-8-18-16-32z"/><path d="M24 40a8 8 0 0 0 8 8"/></svg></div>
+          <div class="body"><h3>Fincanda Payı</h3><p>Filtreden öğütüme, sudan çekirdeğe fincanı ne belirler?</p>
+          <span class="go" aria-hidden="true">Keşfet <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+<a class="card" href="/kahvenin-suyu" data-cat="bilim" data-s="kahvenin suyu kahve için su kimyası ve tarifler. demleme &amp; bilim">
+          <div class="art"><svg class="ghost" viewBox="0 0 64 64" aria-hidden="true"><path d="M26 10C20 22 14 28 14 36a12 12 0 0 0 24 0c0-8-6-14-12-26z"/><path d="M48 28l6 3.5v7L48 42l-6-3.5v-7z"/><circle cx="50" cy="15" r="3"/><circle cx="44" cy="52" r="2.5"/></svg><span class="num">14</span><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><path d="M26 10C20 22 14 28 14 36a12 12 0 0 0 24 0c0-8-6-14-12-26z"/><path d="M48 28l6 3.5v7L48 42l-6-3.5v-7z"/><circle cx="50" cy="15" r="3"/><circle cx="44" cy="52" r="2.5"/></svg></div>
+          <div class="body"><h3>Kahvenin Suyu</h3><p>Kahve için su kimyası ve tarifler.</p>
+          <span class="go" aria-hidden="true">Keşfet <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+<a class="card" href="/koku" data-cat="bilim" data-s="koku aromanın ve kokunun dünyası. demleme &amp; bilim">
+          <div class="art"><svg class="ghost" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 54c0-10 10-10 10-20S14 22 14 12"/><path d="M32 56c0-10 10-10 10-20S32 24 32 14"/><path d="M48 52c0-8 8-8 8-16s-8-8-8-16"/></svg><span class="num">15</span><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 54c0-10 10-10 10-20S14 22 14 12"/><path d="M32 56c0-10 10-10 10-20S32 24 32 14"/><path d="M48 52c0-8 8-8 8-16s-8-8-8-16"/></svg></div>
+          <div class="body"><h3>Koku</h3><p>Aromanın ve kokunun dünyası.</p>
+          <span class="go" aria-hidden="true">Keşfet <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+<a class="card" href="/bir-yudumun-anatomisi" data-cat="bilim" data-s="bir yudumun anatomisi tek bir yudumun içinde olup bitenler. demleme &amp; bilim">
+          <div class="art"><svg class="ghost" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 28h32v10a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14z"/><path d="M44 31h4a6 6 0 0 1 0 12h-5"/><circle cx="28" cy="14" r="3"/><circle cx="28" cy="14" r="9" stroke-dasharray="2 4"/></svg><span class="num">16</span><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 28h32v10a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14z"/><path d="M44 31h4a6 6 0 0 1 0 12h-5"/><circle cx="28" cy="14" r="3"/><circle cx="28" cy="14" r="9" stroke-dasharray="2 4"/></svg></div>
+          <div class="body"><h3>Bir Yudumun Anatomisi</h3><p>Tek bir yudumun içinde olup bitenler.</p>
+          <span class="go" aria-hidden="true">Keşfet <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+<a class="card" href="/kahve-ve-saglik-atlasi" data-cat="bilim" data-s="kahve ve sağlık atlası kahve sağlık kafein meta-analiz diyabet karaciğer gebelik kafein hesaplayıcı kanıt">
+          <div class="art"><svg class="ghost" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54C14 42 8 31 8 22a12 12 0 0 1 24-3 12 12 0 0 1 24 3c0 9-6 20-24 32z"/><path d="M14 30h10l4-8 6 14 4-6h12"/></svg><span class="num">24</span><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54C14 42 8 31 8 22a12 12 0 0 1 24-3 12 12 0 0 1 24 3c0 9-6 20-24 32z"/><path d="M14 30h10l4-8 6 14 4-6h12"/></svg></div>
+          <div class="body"><h3>Kahve ve Sağlık Atlası</h3><p>Beden haritası, orman grafiği ve kafein hesaplayıcıyla kanıtlar.</p>
+          <span class="go" aria-hidden="true">Keşfet <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+
+</div></section>
+<section class="group" style="--c:#b23a6b" data-group="tadim" aria-labelledby="g-tadim">
+      <header class="ghead"><span class="ico"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l6.5 13.5L53 21.5 42.5 32 45 46.5 32 39.5 19 46.5 21.5 32 11 21.5l14.5-2z"/><path d="M12 57h40"/></svg></span><h2 id="g-tadim">Tadım &amp; Değerlendirme</h2><p>Fincanı okumayı ve puanlamayı öğrenin</p></header>
+      <div class="grid"><a class="card" href="/kahveyi-evde-puanla" data-cat="tadim" data-s="kahveyi evde puanla evde kahve puanlama ve tadım rehberi. tadım &amp; değerlendirme">
+          <div class="art"><svg class="ghost" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l6.5 13.5L53 21.5 42.5 32 45 46.5 32 39.5 19 46.5 21.5 32 11 21.5l14.5-2z"/><path d="M12 57h40"/></svg><span class="num">17</span><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l6.5 13.5L53 21.5 42.5 32 45 46.5 32 39.5 19 46.5 21.5 32 11 21.5l14.5-2z"/><path d="M12 57h40"/></svg></div>
+          <div class="body"><h3>Kahveyi Evde Puanla</h3><p>Evde kahve puanlama ve tadım rehberi.</p>
+          <span class="go" aria-hidden="true">Keşfet <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+<a class="card" href="/fincani-okumak" data-cat="tadim" data-s="fincanı okumak fincandaki tatları ve notaları okumak. tadım &amp; değerlendirme">
+          <div class="art"><svg class="ghost" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30h38a19 19 0 0 1-38 0z"/><path d="M40 24L56 8"/><ellipse cx="38" cy="26" rx="6" ry="3.5" transform="rotate(-45 38 26)"/><path d="M14 30c4 3 8 3 12 0s8-3 12 0"/></svg><span class="num">18</span><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30h38a19 19 0 0 1-38 0z"/><path d="M40 24L56 8"/><ellipse cx="38" cy="26" rx="6" ry="3.5" transform="rotate(-45 38 26)"/><path d="M14 30c4 3 8 3 12 0s8-3 12 0"/></svg></div>
+          <div class="body"><h3>Fincanı Okumak</h3><p>Fincandaki tatları ve notaları okumak.</p>
+          <span class="go" aria-hidden="true">Keşfet <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+<a class="card" href="/sca-demleme-yarismalari" data-cat="tadim" data-s="sca yarışmalar sca demleme yarışmaları. tadım &amp; değerlendirme">
+          <div class="art"><svg class="ghost" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8h24v14a12 12 0 0 1-24 0z"/><path d="M20 12h-8a8 8 0 0 0 8 10M44 12h8a8 8 0 0 1-8 10"/><path d="M32 34v10M24 44h16v10H24zM20 56h24"/></svg><span class="num">19</span><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8h24v14a12 12 0 0 1-24 0z"/><path d="M20 12h-8a8 8 0 0 0 8 10M44 12h8a8 8 0 0 1-8 10"/><path d="M32 34v10M24 44h16v10H24zM20 56h24"/></svg></div>
+          <div class="body"><h3>SCA Yarışmalar</h3><p>SCA demleme yarışmaları.</p>
+          <span class="go" aria-hidden="true">Keşfet <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+</div></section>
+<section class="group" style="--c:#6d4aa5" data-group="kultur" aria-labelledby="g-kultur">
+      <header class="ghead"><span class="ico"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 36h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z"/><path d="M38 36h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z"/><path d="M4 56h56"/><path d="M24 8h16a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-6l-5 5v-5h-5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z"/></svg></span><h2 id="g-kultur">Kültür &amp; Fikir</h2><p>Kahve etrafında düşünce, tarih ve sohbet</p></header>
+      <div class="grid"><a class="card" href="/kahve-bahane" data-cat="kultur" data-s="kahve bahane kahvehane kültürü ve bir araya gelmenin tarihi. kültür &amp; fikir">
+          <div class="art"><svg class="ghost" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 36h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z"/><path d="M38 36h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z"/><path d="M4 56h56"/><path d="M24 8h16a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-6l-5 5v-5h-5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z"/></svg><span class="num">20</span><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 36h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z"/><path d="M38 36h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z"/><path d="M4 56h56"/><path d="M24 8h16a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-6l-5 5v-5h-5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z"/></svg></div>
+          <div class="body"><h3>Kahve Bahane</h3><p>Kahvehane kültürü ve bir araya gelmenin tarihi.</p>
+          <span class="go" aria-hidden="true">Keşfet <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+<a class="card" href="/kesfin-epistemolojisi" data-cat="kultur" data-s="keşfin epistemolojisi keşif ve bilgi üzerine felsefi bir okuma. kültür &amp; fikir">
+          <div class="art"><svg class="ghost" viewBox="0 0 64 64" aria-hidden="true"><path d="M24 42a15 15 0 1 1 16 0v5H24z"/><path d="M26 53h12M28 59h8"/><path d="M32 47V34l-5-5M32 34l5-5"/><path d="M32 3v5M7 28H3M61 28h-4M13 10l3 3M51 10l-3 3"/></svg><span class="num">21</span><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><path d="M24 42a15 15 0 1 1 16 0v5H24z"/><path d="M26 53h12M28 59h8"/><path d="M32 47V34l-5-5M32 34l5-5"/><path d="M32 3v5M7 28H3M61 28h-4M13 10l3 3M51 10l-3 3"/></svg></div>
+          <div class="body"><h3>Keşfin Epistemolojisi</h3><p>Keşif ve bilgi üzerine felsefi bir okuma.</p>
+          <span class="go" aria-hidden="true">Keşfet <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+<a class="card" href="/fincandaki-guzel" data-cat="kultur" data-s="fincandaki güzel fincanın içindeki güzelliği keşfetmek. kültür &amp; fikir">
+          <div class="art"><svg class="ghost" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 24h38v10a18 18 0 0 1-18 18h-2A18 18 0 0 1 10 34z"/><path d="M48 28h3a7 7 0 0 1 0 14h-5"/><path d="M29 38c-7-4-7-10-2.5-10 2 0 2.5 2 2.5 2s.5-2 2.5-2c4.5 0 4.5 6-2.5 10z"/><path d="M6 57h46"/></svg><span class="num">22</span><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 24h38v10a18 18 0 0 1-18 18h-2A18 18 0 0 1 10 34z"/><path d="M48 28h3a7 7 0 0 1 0 14h-5"/><path d="M29 38c-7-4-7-10-2.5-10 2 0 2.5 2 2.5 2s.5-2 2.5-2c4.5 0 4.5 6-2.5 10z"/><path d="M6 57h46"/></svg></div>
+          <div class="body"><h3>Fincandaki Güzel</h3><p>Fincanın içindeki güzelliği keşfetmek.</p>
+          <span class="go" aria-hidden="true">Keşfet <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+<a class="card" href="/kahvede-nesiller" data-cat="kultur" data-s="kahvede nesiller birinci ikinci üçüncü dalga nesil kahve kökeni kaynakları eleştirisi rothgeb manzo. kültür &amp; fikir">
+          <div class="art"><svg class="ghost" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 16c6-6 10 6 16 0s10 6 16 0 10 6 20 0"/><path d="M6 30c6-6 10 6 16 0s10 6 16 0 10 6 20 0"/><path d="M6 44c6-6 10 6 16 0s10 6 16 0 10 6 20 0"/><path d="M6 57h52"/></svg><span class="num">23</span><svg class="big" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 16c6-6 10 6 16 0s10 6 16 0 10 6 20 0"/><path d="M6 30c6-6 10 6 16 0s10 6 16 0 10 6 20 0"/><path d="M6 44c6-6 10 6 16 0s10 6 16 0 10 6 20 0"/><path d="M6 57h52"/></svg></div>
+          <div class="body"><h3>Kahvede Nesiller</h3><p>Birinci, ikinci, üçüncü dalga anlatısı: kökeni, kaynakları, eleştirisi.</p>
+          <span class="go" aria-hidden="true">Keşfet <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        </a>
+</div></section>
+
+
+  <p class="empty" id="empty">Aradığınız ifadeyle eşleşen bir sayfa bulunamadı.</p>
+
+  <aside class="insta">
+    <div>
+      <h2>Fincandan haberler</h2>
+      <p>Yeni sayfalar, kavurma notları ve kahve üzerine paylaşımlar için bizi takip edin.</p>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="https://instagram.com/rengimizkahve" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn ghost" href="mailto:rengimizkahve@gmail.com">E-posta gönder</a>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 · Rengimiz Kahve</span>
+    <span>rengimizkahve.workers.dev</span>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.card,.ghead,.insta'));
+  els.forEach(function(el,i){el.classList.add('reveal');el.style.transitionDelay=(i%4)*70+'ms'});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});
+    els.forEach(function(el){io.observe(el)});
+  }else els.forEach(function(el){el.classList.add('in')});
+})();
+(function(){
+  var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card')),
+      groups=[].slice.call(document.querySelectorAll('.group')),chips=[].slice.call(document.querySelectorAll('.chip')),
+      count=document.getElementById('count'),empty=document.getElementById('empty'),f='hepsi';
+  function tr(s){return s.toLocaleLowerCase('tr')}
+  function run(){
+    var t=tr(q.value.trim()),shown=0;
+    cards.forEach(function(c){
+      var ok=(f==='hepsi'||c.dataset.cat===f)&&(!t||tr(c.dataset.s).indexOf(t)>-1);
+      c.style.display=ok?'':'none'; if(ok)shown++;
+    });
+    groups.forEach(function(g){
+      g.style.display=[].some.call(g.querySelectorAll('.card'),function(c){return c.style.display!=='none'})?'':'none';
+    });
+    count.textContent=shown+' sayfa gösteriliyor';
+    empty.classList.toggle('show',shown===0);
+  }
+  chips.forEach(function(b){b.addEventListener('click',function(){
+    f=b.dataset.f;chips.forEach(function(x){x.classList.toggle('active',x===b)});run();
+  })});
+  q.addEventListener('input',run);run();
+})();
+</script>
+<script>
+(function(){var f=document.querySelector('.feat');if(!f)return;var tr=f.querySelector('.feat-track'),sl=[].slice.call(tr.children),dots=f.querySelector('.feat-dots'),i=0,timer;
+if(sl.length<2){f.classList.add('single');return;}
+sl.forEach(function(_,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(k+1)+'. slayt');b.onclick=function(){go(k)};dots.appendChild(b)});
+function mark(){[].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i)})}
+function go(k){i=(k+sl.length)%sl.length;tr.scrollTo({left:sl[i].offsetLeft-sl[0].offsetLeft,behavior:'smooth'});mark()}
+tr.addEventListener('scroll',function(){var k=Math.round(tr.scrollLeft/(sl[0].offsetWidth+16));if(k!==i&&k>=0&&k<sl.length){i=k;mark()}});
+f.querySelector('.prev').onclick=function(){go(i-1)};f.querySelector('.next').onclick=function(){go(i+1)};
+mark();
+var rm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+function stop(){clearInterval(timer)}function start(){if(rm)return;stop();timer=setInterval(function(){go(i+1)},6500)}
+f.addEventListener('mouseenter',stop);f.addEventListener('mouseleave',start);f.addEventListener('focusin',stop);f.addEventListener('focusout',start);start();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kahve Değirmenleri Rehberi: burr yapısı, espresso ve filtreye etkisi, tüm modeller</title>
+<meta name="description" content="Konik ve flat burr, çap, devir, çelik ve kaplama fincanı nasıl değiştirir? Unimodal ve bimodal dağılım, toz, V60 ve espressoya etkiler; manuel ve elektrikli 450'den fazla değirmen ve burr kataloğu.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EEF0F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171B1F" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Kahve Değirmenleri Rehberi">
+<meta property="og:description" content="Konik ve flat burr, çap, devir, çelik ve kaplama fincanı nasıl değiştirir? Dağılım, toz, V60 ve espresso; 450'den fazla değirmen ve burr kataloğu.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2327476E'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23EEF0F1' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23EEF0F1'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light dark;
+  --paper:#EEF0F1;--surface:#F8F9FA;--ink:#20272C;--ink2:#4A555D;--rule:#BFC6CC;--rule2:#D9DEE2;
+  --blue:#27476E;--blue-bg:#DDE6F0;--gold:#A97B1C;--gold-bg:#F1E6CB;--s1:#2F6FB5;--s2:#C2761A;
+  --fd:"DIN Alternate","Bahnschrift","Roboto Condensed","sans-serif-condensed","Avenir Next Condensed","Arial Narrow",sans-serif;
+  --fu:"Avenir Next Condensed","Roboto Condensed","sans-serif-condensed","Bahnschrift","Arial Narrow",system-ui,sans-serif;
+  --fb:Charter,"Bitstream Charter","Sitka Text",Cambria,"Noto Serif",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#171B1F;--surface:#1F252A;--ink:#E6E9EB;--ink2:#A9B2B9;--rule:#3B444B;--rule2:#2B3238;
+  --blue:#8DB3E2;--blue-bg:#1F2E40;--gold:#D2A546;--gold-bg:#3A2F16;--s1:#3987e5;--s2:#C98500}
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.62 var(--fb);overflow-wrap:break-word}
+a{color:var(--blue);text-underline-offset:.16em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:.5rem 1rem;z-index:20}
+.skip:focus{left:8px;top:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* hero */
+.hero{border-bottom:1px solid var(--rule)}
+.hero-g{display:grid;gap:8px 48px;padding-top:28px;padding-bottom:20px}
+.hero h1{font:700 clamp(2.5rem,10.5vw,5rem)/.94 var(--fd);letter-spacing:-.012em;margin:0 0 1.1rem;text-wrap:balance}
+.lead{font-size:1.16rem;line-height:1.5;margin:0 0 1rem;max-width:34em}
+.stamp{font:0.92rem/1.4 var(--fu);color:var(--ink2);margin:0}
+.hero-f{margin:0;max-width:400px;justify-self:center;width:100%}
+.hero-f svg{display:block;width:100%;height:auto}
+.hero-f figcaption,.fig figcaption{font:0.9rem/1.4 var(--fu);color:var(--ink2);margin-top:.5rem}
+.dw-c{fill:none;stroke:var(--ink);stroke-width:1.4}
+.dw-t{fill:none;stroke:var(--rule);}
+.dw-x{stroke:var(--ink2);stroke-width:.7;stroke-dasharray:9 3 2 3;fill:none}
+.dw-e{stroke:var(--ink2);stroke-width:.6;stroke-dasharray:2 3;fill:none}
+.dw-d{stroke:var(--blue);stroke-width:1.1;fill:none}
+.dw-a{fill:var(--blue)}
+.dw-n{font:700 13.5px var(--fd);fill:var(--ink);text-anchor:middle}
+@media (prefers-reduced-motion:no-preference){
+  .dw-c{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s ease-out forwards}
+  .dw-c:nth-of-type(2){animation-delay:.12s}.dw-c:nth-of-type(3){animation-delay:.24s}
+  .dw-c:nth-of-type(4){animation-delay:.36s}.dw-c:nth-of-type(5){animation-delay:.48s}
+  .dw-dim{opacity:0;animation:fade .6s ease-out 1.25s forwards}
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+@media (min-width:860px){
+  .hero-g{grid-template-columns:minmax(0,1fr) 360px;align-items:center;padding-top:56px;padding-bottom:40px}
+}
+
+/* layout */
+.layout{display:block}
+.toc{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--rule);margin:0 -20px;padding:0 20px}
+.toc summary{font:700 1.02rem/1 var(--fd);padding:.85rem 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:"";width:.55em;height:.55em;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.toc[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.toc nav{max-height:68vh;overflow:auto;padding-bottom:.8rem}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li a{display:block;padding:.42rem 0;font:1rem/1.25 var(--fu);text-decoration:none;color:var(--ink);border-top:1px solid var(--rule2)}
+.toc li a:hover{color:var(--blue)}
+.toc li a[aria-current="true"]{color:var(--blue);font-weight:700}
+main{padding-bottom:64px;min-width:0}
+@media (min-width:1000px){
+  .layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:64px;align-items:start}
+  .toc{top:20px;margin:28px 0 0;padding:0;border:0;max-height:calc(100vh - 40px);overflow:auto}
+  .toc summary{cursor:default;padding-top:0}
+  .toc summary::after{display:none}
+  .toc nav{max-height:none}
+}
+
+/* sections and type */
+section{scroll-margin-top:64px;padding-top:44px}
+@media (min-width:1000px){section{scroll-margin-top:12px}}
+section>h2{font:700 clamp(1.75rem,5.4vw,2.35rem)/1.05 var(--fd);margin:0 0 1rem;padding-top:22px;text-wrap:balance;
+  background:
+   repeating-linear-gradient(90deg,var(--ink2) 0 1px,transparent 1px 25px) 0 0/100% 10px no-repeat,
+   repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 5px) 0 0/100% 5px no-repeat}
+h3{font:700 1.32rem/1.2 var(--fd);margin:2.1rem 0 .6rem}
+h4{font:700 1.05rem/1.25 var(--fu);margin:1.5rem 0 .4rem}
+p,ul,ol,dl{margin:0 0 1rem}
+.prose{max-width:41em}
+.prose ul,.prose ol{padding-left:1.25em}
+.prose li{margin-bottom:.45rem}
+strong{font-weight:700}
+.r{font:0.74em/1 var(--fu);vertical-align:super;text-decoration:none;padding:0 1px}
+.r.c::before{content:", ";color:var(--ink2)}
+.brief{border-left:3px solid var(--blue);padding:.1rem 0 .1rem 1rem;margin:0 0 1.5rem;max-width:41em}
+.brief>p:first-child{font:700 1.02rem/1.2 var(--fd);margin-bottom:.45rem}
+.brief ul{padding-left:1.1em;margin-bottom:0}
+.brief li{margin-bottom:.4rem}
+.note{font:0.95rem/1.45 var(--fu);color:var(--ink2);max-width:46em}
+
+/* tables */
+.tw{overflow-x:auto;margin:1.2rem -20px 1.4rem;padding:0 20px}
+.tb{border-collapse:collapse;width:100%;font:0.96rem/1.38 var(--fu)}
+.tb caption{caption-side:top;text-align:left;font:700 1.05rem/1.25 var(--fd);padding-bottom:.5rem}
+.tb th,.tb td{text-align:left;vertical-align:top;padding:.55rem .9rem .55rem 0;border-bottom:1px solid var(--rule2)}
+.tb thead th{border-bottom:2px solid var(--ink);font-weight:700;white-space:nowrap}
+.tb tbody th{font-weight:700;white-space:nowrap}
+.tb td small,.tb th small{display:block;font-weight:400;color:var(--ink2);white-space:normal}
+.tb.w3{min-width:640px}.tb.w4{min-width:760px}.tb.w2{min-width:520px}
+@media (min-width:1000px){.tw{margin-left:0;margin-right:0;padding:0}}
+
+/* figures */
+.fig{margin:1.4rem 0 1.6rem;max-width:560px}
+.fig svg{display:block;width:100%;height:auto}
+.ax{stroke:var(--ink2);stroke-width:1;fill:none}
+.gr{stroke:var(--rule2);stroke-width:1}
+.tk{font:11px var(--fu);fill:var(--ink2)}
+.lb{font:700 12px var(--fu);fill:var(--ink)}
+.zone{fill:var(--gold-bg);opacity:.7}
+.l1{fill:none;stroke:var(--s1);stroke-width:2.2;stroke-linejoin:round}
+.l2{fill:none;stroke:var(--s2);stroke-width:2.2;stroke-linejoin:round}
+.lg{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font:0.92rem/1.3 var(--fu);margin:.6rem 0 0;padding:0;list-style:none}
+.lg i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:.4rem}
+.lg .k1 i{border-color:var(--s1)}.lg .k2 i{border-color:var(--s2)}
+
+/* rpm range chart */
+.rng{display:grid;grid-template-columns:minmax(132px,38%) 1fr;gap:.5rem .9rem;align-items:center;font:0.95rem/1.25 var(--fu);margin:1.2rem 0 .4rem;max-width:640px}
+.rng b{font-weight:700;display:block}
+.rng span.v{color:var(--ink2)}
+.trk{position:relative;height:20px;background:
+  linear-gradient(var(--rule2),var(--rule2)) 0 50%/100% 1px no-repeat,
+  linear-gradient(var(--rule2),var(--rule2)) 33.333% 0/1px 100% no-repeat,
+  linear-gradient(var(--rule2),var(--rule2)) 66.667% 0/1px 100% no-repeat}
+.trk i{position:absolute;top:6px;height:8px;border-radius:4px;background:var(--s1)}
+.trk i.pt{width:10px;height:10px;top:5px;margin-left:-5px;border-radius:50%}
+.rng-ax{grid-column:2;position:relative;height:1.5rem;font-size:.84rem;color:var(--ink2);border-top:1px solid var(--rule)}
+.rng-ax span{position:absolute;top:.25rem;transform:translateX(-50%);white-space:nowrap}
+.rng-ax span:first-child{transform:none}
+.rng-ax span:last-child{transform:translateX(-100%)}
+
+/* inventory */
+.flt{display:grid;gap:.8rem 1.4rem;margin:1rem 0 .6rem;font:0.98rem/1.2 var(--fu)}
+.flt label,.flt .fl{display:block;font-weight:700;margin-bottom:.3rem}
+.flt input[type=search]{width:100%;font:1rem var(--fu);padding:.6rem .7rem;border:1px solid var(--ink2);border-radius:4px;background:var(--surface);color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:1rem var(--fu);padding:.45rem .8rem;border:1px solid var(--ink2);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.flt .chk{display:flex;align-items:center;gap:.5rem;font-weight:400;margin:0;cursor:pointer}
+.chk input{width:1.1rem;height:1.1rem;accent-color:var(--blue);margin:0}
+.flt .chk:has(:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+.g-h a.vf{color:var(--blue);cursor:pointer;padding:0 .2rem}
+@media (min-width:760px){
+  .flt{grid-template-columns:auto auto 1fr;align-items:end}
+  .flt>div:first-child{grid-column:1/-1;max-width:460px}
+  .flt .chk{padding-bottom:.55rem}
+}
+.cnt{font:0.98rem/1.3 var(--fu);color:var(--ink2);margin:.4rem 0 1rem}
+.grp{border-top:2px solid var(--ink);margin:0}
+.grp summary{font:700 1.22rem/1.2 var(--fd);padding:.8rem 0;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:baseline;list-style:none}
+.grp summary::-webkit-details-marker{display:none}
+.grp summary span:last-child{font:400 .95rem var(--fu);color:var(--ink2);white-space:nowrap}
+.grp summary::before{content:"+";font:700 1.2rem/1 var(--fd);width:1rem;flex:none}
+.grp[open] summary::before{content:"\2212"}
+.grp summary span:first-child{flex:1}
+.gl{list-style:none;margin:0;padding:0}
+.g{border-top:1px solid var(--rule2);padding:.65rem 0}
+.g-h{font:1.05rem/1.25 var(--fu)}
+.g-h b{font-weight:700}
+.g-h .vf{font-size:.95rem;color:var(--ink2);margin-left:.2rem;padding:.15rem .35rem;text-decoration:none;cursor:help}
+.g-t{display:flex;flex-wrap:wrap;gap:4px 6px;margin:.3rem 0}
+.ch{font:0.84rem/1.2 var(--fu);border:1px solid var(--rule);border-radius:3px;padding:2px 7px;white-space:nowrap}
+.ch.tK{background:var(--blue-bg);border-color:transparent}
+.ch.tF{background:var(--gold-bg);border-color:transparent}
+.ch.sU{color:var(--ink2);border-style:dashed}
+.g-n{font:0.95rem/1.4 var(--fu);color:var(--ink2);margin:0}
+@media (min-width:900px){
+  .g{display:grid;grid-template-columns:250px 300px minmax(0,1fr);gap:0 20px;align-items:start}
+  .g-t{margin:0}
+}
+.empty{font:1rem/1.4 var(--fu);padding:1rem 0;border-top:2px solid var(--ink)}
+
+/* sources */
+.src{font:0.95rem/1.4 var(--fu);padding-left:2.2em;max-width:52em}
+.src li{margin-bottom:.35rem;scroll-margin-top:70px}
+.src li:target{background:var(--gold-bg)}
+footer{border-top:1px solid var(--rule);padding:24px 0 48px;font:0.92rem/1.5 var(--fu);color:var(--ink2)}
+.contact{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.contact a{display:inline-flex;align-items:center;gap:.5rem;font:1rem/1 var(--fu);color:var(--ink);text-decoration:none;padding:.7rem 1.1rem;border:1px solid var(--ink);border-radius:4px;background:var(--surface);transition:background-color .15s,color .15s}
+.contact a:hover{background:var(--ink);color:var(--paper)}
+.contact a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.contact svg{width:1.1em;height:1.1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.contact small{display:block;font:0.84rem/1.2 var(--fu);color:var(--ink2)}
+.toc .contact{flex-direction:column;gap:0;margin:.6rem 0 0;padding-top:.2rem;border-top:2px solid var(--ink)}
+.toc .contact a{width:auto;padding:.42rem 0;border:0;border-top:1px solid var(--rule2);border-radius:0;background:none;font:1rem/1.25 var(--fu);color:var(--ink)}
+.toc .contact a:hover{background:none;color:var(--blue)}
+.toc .contact a:focus-visible{outline-offset:1px}
+.toc .contact svg{width:.95em;height:.95em}
+.toc .contact small{display:inline;margin-left:.35rem;font-size:.84rem;color:var(--ink2)}
+.toc .contact a:hover small{color:var(--ink2)}
+.contact a:hover small{color:var(--paper)}
+@media (prefers-reduced-motion:reduce){.contact a{transition:none}}
+@media print{.toc,.flt{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+
+<header class="hero">
+  <div class="wrap hero-g">
+    <div>
+      <h1>Kahve Değirmenleri Rehberi</h1>
+      <p class="lead">Aynı çekirdek, iki değirmende iki ayrı kahve verir. Farkı burr'ün şekli, çapı, devri ve çeliği yaratır. Bu rehber o yapının espressoda ve filtrede fincana nasıl yansıdığını anlatır; ardından manuel ve elektrikli <span id="n-total">450'den fazla</span> değirmeni ve bunlara takılan burr'leri listeler.</p>
+      <p class="stamp">Kasım 2026 itibarıyla derlendi. Bağımsız bir derlemedir; satın alma tavsiyesi değildir.</p>
+    </div>
+    <figure class="hero-f">
+      <svg viewBox="0 0 320 420" role="img" aria-labelledby="dw-t dw-d">
+        <title id="dw-t">Burr çapları ölçekli çizim</title>
+        <desc id="dw-d">İç içe beş daire: 38, 48, 64, 80 ve 98 milimetre çaplı burr'ler aynı ölçekte çizilmiş, altlarında ölçü çizgileri var.</desc>
+        <circle class="dw-t" cx="160" cy="148" r="30" stroke-width="36" stroke-dasharray="1.5 25.43"/>
+        <circle class="dw-t" cx="160" cy="148" r="122.4" stroke-width="20" stroke-dasharray="1.4 14.62"/>
+        <path class="dw-x" d="M8 148H312M160 4V292"/>
+        <circle class="dw-c" cx="160" cy="148" r="52.25" pathLength="1"/>
+        <circle class="dw-c" cx="160" cy="148" r="66" pathLength="1"/>
+        <circle class="dw-c" cx="160" cy="148" r="88" pathLength="1"/>
+        <circle class="dw-c" cx="160" cy="148" r="110" pathLength="1"/>
+        <circle class="dw-c" cx="160" cy="148" r="134.75" pathLength="1"/>
+        <circle cx="160" cy="148" r="7" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+        <g class="dw-dim">
+          <path class="dw-e" d="M107.75 148V311M212.25 148V311M94 148V335M226 148V335M72 148V359M248 148V359M50 148V383M270 148V383M25.25 148V407M294.75 148V407"/>
+          <path class="dw-d" d="M107.75 306H212.25M94 330H226M72 354H248M50 378H270M25.25 402H294.75"/>
+          <path class="dw-a" d="M107.75 306l7-2.6v5.2zM212.25 306l-7-2.6v5.2zM94 330l7-2.6v5.2zM226 330l-7-2.6v5.2zM72 354l7-2.6v5.2zM248 354l-7-2.6v5.2zM50 378l7-2.6v5.2zM270 378l-7-2.6v5.2zM25.25 402l7-2.6v5.2zM294.75 402l-7-2.6v5.2z"/>
+          <text class="dw-n" x="160" y="301">Ø 38</text>
+          <text class="dw-n" x="160" y="325">Ø 48</text>
+          <text class="dw-n" x="160" y="349">Ø 64</text>
+          <text class="dw-n" x="160" y="373">Ø 80</text>
+          <text class="dw-n" x="160" y="397">Ø 98 mm</text>
+        </g>
+      </svg>
+      <figcaption>Burr çapları aynı ölçekte: 38 mm'lik seyahat el değirmeninden 98 mm'lik EK43 sınıfına.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="wrap layout">
+<details class="toc" id="toc">
+  <summary>İçindekiler</summary>
+  <nav aria-label="İçindekiler">
+    <ol>
+      <li><a href="#ozet">Bir bakışta</a></li>
+      <li><a href="#dagilim">Dağılım: unimodal ve bimodal</a></li>
+      <li><a href="#toz">Toz: espressoda ve filtrede</a></li>
+      <li><a href="#konik-flat">Konik ve flat burr</a></li>
+      <li><a href="#cap">Burr çapı</a></li>
+      <li><a href="#devir">Devir (RPM)</a></li>
+      <li><a href="#teknoloji">Burr teknolojisi: şekil ve çelik</a></li>
+      <li><a href="#katalog">Burr kataloğu ve uyumluluk</a></li>
+      <li><a href="#vakalar">Yapıdan fincana: örnek değirmenler</a></li>
+      <li><a href="#v60">V60 ve filtre</a></li>
+      <li><a href="#espresso">Espresso</a></li>
+      <li><a href="#kime">Kime hangi değirmen</a></li>
+      <li><a href="#envanter">Değirmen envanteri</a></li>
+      <li><a href="#kaynaklar">Yöntem ve kaynaklar</a></li>
+    </ol>
+  </nav>
+  <nav class="contact" aria-label="Rengimiz Kahve iletişim">
+    <a href="https://www.instagram.com/rengimizkahve/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
+      <span>Instagram<small>@rengimizkahve</small></span>
+    </a>
+    <a href="mailto:rengimizkahve@gmail.com">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg>
+      <span>E-posta<small>rengimizkahve@gmail.com</small></span>
+    </a>
+  </nav>
+</details>
+
+<main id="icerik">
+
+<section id="ozet">
+  <h2>Bir bakışta</h2>
+  <div class="prose">
+    <p>Bu sayfada "burr", değirmenin öğütücü çelik çiftini anlatır; Türkçede bıçak, dişli ya da disk de denir. "Toz" ise İngilizce kaynaklarda "fines" diye geçen, çok ince parçacıklardır.</p>
+    <ul>
+      <li><strong>Her değirmen toz üretir.</strong> Öğütülmüş kahvede bir ana tepe, bir de toz tepesi bulunur. "Unimodal" denen değirmenler tozu yok etmez; toz tepesini küçültür, ana tepeyi daraltır.<a class="r" href="#k2">2</a><a class="r c" href="#k6">6</a></li>
+      <li><strong>Toz espressoda yapı taşıdır, filtrede risktir.</strong> Espressoda akışı ve gövdeyi toz belirler; V60'ta fazlası yatağı tıkar ve burukluk getirir.<a class="r" href="#k1">1</a><a class="r c" href="#k4">4</a></li>
+      <li><strong>Konik burr gövdeye, flat burr berraklığa eğilimlidir;</strong> ama etiketten çok geometri belirleyicidir. 1Zpresso ZP6 Special konik olduğu halde az tozludur; SSP'nin HU burr'ü flat olduğu halde espresso için kesilmiştir.<a class="r" href="#k8">8</a><a class="r c" href="#k13">13</a></li>
+      <li><strong>Çap büyüdükçe</strong> öğütme hızlanır ve burr seçenekleri değişir. Filtre için en çok aranan geometriler 64, 80 ve 98 mm montajlarındadır.<a class="r" href="#k21">21</a></li>
+      <li><strong>Devir bir ince ayardır.</strong> Ölçümler, devrin etkisinin burr'e göre değiştiğini, kimi değirmende ölçülemeyecek kadar küçük kaldığını gösteriyor.<a class="r" href="#k24">24</a><a class="r c" href="#k25">25</a></li>
+      <li><strong>Çelik ve kaplama</strong> keskinliğin ne kadar süre korunacağını belirler. Fincandaki karakteri asıl kuran geometri ve hizalamadır.<a class="r" href="#k17">17</a><a class="r c" href="#k13">13</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="dagilim">
+  <h2>Dağılım: unimodal ve bimodal</h2>
+  <div class="prose">
+    <p>Bir değirmen çekirdeği tek bir boya indirmez; inceden kabaya uzanan bir yelpaze üretir. Bu yelpazeye parçacık boyut dağılımı denir. Ölçümlerde üç şeye bakılır: ortanca boy (x50), ana tepenin genişliği ve 100 mikronun altındaki tozun payı.<a class="r" href="#k2">2</a></p>
+    <p>Espresso inceliğinde öğütülen kahvenin dağılımı karakteristik olarak iki tepelidir: biri ayarladığınız boyun çevresindeki ana tepe, diğeri çok ince parçacıklardan oluşan toz tepesi.<a class="r" href="#k1">1</a><a class="r c" href="#k2">2</a> Home-Barista'nın lazer ölçümlerinde konik değirmenler de flat değirmenler de iki tepeli çıktı; fark tepelerin biçimindeydi.<a class="r" href="#k7">7</a></p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 340 214" role="img" aria-labelledby="ps-t ps-d">
+      <title id="ps-t">İki dağılım tipi, şematik</title>
+      <desc id="ps-d">Yatay eksen parçacık boyutu, logaritmik. Mavi eğride toz tepesi küçük, ana tepe dar ve yüksek. Turuncu eğride toz tepesi belirgin, ana tepe geniş ve alçak.</desc>
+      <rect class="zone" x="44" y="14" width="124.3" height="154"/>
+      <line class="gr" x1="168.3" y1="14" x2="168.3" y2="168"/>
+      <line class="gr" x1="292.6" y1="14" x2="292.6" y2="168"/>
+      <path class="l2" d="M44.0 163.2 L48.8 161.4 L53.5 159.1 L58.3 156.3 L63.1 153.1 L67.8 149.5 L72.6 145.6 L77.4 141.5 L82.1 137.4 L86.9 133.7 L91.7 130.5 L96.4 127.9 L101.2 126.3 L106.0 125.8 L110.7 126.3 L115.5 127.8 L120.3 130.2 L125.0 133.4 L129.8 137.2 L134.6 141.2 L139.3 145.2 L144.1 149.2 L148.9 152.8 L153.6 156.0 L158.4 158.6 L163.2 160.7 L167.9 162.2 L172.7 163.1 L177.5 163.4 L182.2 162.9 L187.0 161.7 L191.8 159.6 L196.5 156.5 L201.3 152.3 L206.1 147.1 L210.8 140.8 L215.6 133.7 L220.4 125.8 L225.1 117.7 L229.9 109.9 L234.7 102.8 L239.4 97.1 L244.2 93.1 L249.0 91.3 L253.7 91.8 L258.5 94.6 L263.3 99.3 L268.0 105.7 L272.8 113.2 L277.6 121.2 L282.3 129.3 L287.1 136.9 L291.9 143.8 L296.6 149.7 L301.4 154.6 L306.2 158.5 L310.9 161.4 L315.7 163.6 L320.5 165.1 L325.2 166.2 L330.0 166.9"/>
+      <path class="l1" d="M44.0 167.4 L51.1 166.9 L58.3 166.0 L65.5 164.6 L72.6 162.9 L79.8 160.7 L86.9 158.5 L94.0 156.6 L101.2 155.5 L106.0 155.2 L110.7 155.4 L117.9 156.6 L125.0 158.4 L132.2 160.6 L139.3 162.7 L146.5 164.6 L153.6 165.9 L160.8 166.9 L167.9 167.4 L177.5 167.8 L191.8 168.0 L206.1 167.9 L213.2 167.4 L218.0 166.4 L222.8 163.9 L225.1 161.8 L227.5 158.7 L229.9 154.6 L232.3 149.2 L234.7 142.3 L237.1 133.8 L239.4 123.8 L241.8 112.4 L244.2 100.0 L246.6 87.1 L249.0 74.4 L251.3 62.6 L253.7 52.7 L256.1 45.3 L258.5 41.0 L260.9 40.1 L263.3 42.8 L265.6 48.8 L268.0 57.6 L270.4 68.5 L272.8 80.8 L275.2 93.7 L277.6 106.5 L279.9 118.4 L282.3 129.1 L284.7 138.4 L287.1 146.0 L289.5 152.1 L291.9 156.9 L294.3 160.4 L296.6 163.0 L299.0 164.8 L303.8 166.8 L308.6 167.6 L315.7 167.9 L330.0 168.0"/>
+      <path class="ax" d="M44 14V168H332"/>
+      <text class="lb" x="50" y="28">toz bölgesi</text>
+      <text class="tk" x="50" y="42">100 µm altı</text>
+      <text class="lb" x="262" y="30" text-anchor="middle">dar ana tepe</text>
+      <text class="lb" text-anchor="end"><tspan x="218" y="102">geniş</tspan><tspan x="218" y="116">ana tepe</tspan></text>
+      <text class="tk" x="44" y="184" text-anchor="middle">10</text>
+      <text class="tk" x="168.3" y="184" text-anchor="middle">100</text>
+      <text class="tk" x="292.6" y="184" text-anchor="middle">1.000</text>
+      <text class="tk" x="188" y="204" text-anchor="middle">parçacık boyutu, mikron (logaritmik)</text>
+      <text class="tk" x="12" y="96" text-anchor="middle" transform="rotate(-90 12 96)">hacim payı</text>
+    </svg>
+    <ul class="lg">
+      <li class="k1"><i></i>Tozu az, tepesi dar ("unimodal" denen tip)</li>
+      <li class="k2"><i></i>Tozlu, tepesi geniş (belirgin bimodal)</li>
+    </ul>
+    <figcaption>Şematik çizimdir, ölçüm değildir. Gerçek eğriler çekirdeğe, kavruma ve ölçüm yöntemine göre değişir.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h3>"Unimodal" ne demek, ne demek değil</h3>
+    <p>"Unimodal" (tek tepeli) sözcüğü pazarlamada sık geçer; oysa hiç toz üretmeyen değirmen yoktur.<a class="r" href="#k6">6</a> Pratikte kastedilen, toz tepesi küçük ve ana tepesi dar bir dağılımdır. "Bimodal" ise toz tepesinin belirgin olduğu dağılımı anlatır. Fiorenzato Pietro'nun iki burr'ü adını buradan alır: B-Modal espresso için iki tepeli bir dağılımı, M-Modal filtre için tek tepeliye yakın bir dağılımı hedefler.<a class="r" href="#k52">52</a></p>
+  </div>
+
+  <div class="tw">
+    <table class="tb w3">
+      <caption>İki dağılım tipinin fincandaki karşılığı</caption>
+      <thead><tr><th>Dağılım</th><th>Espressoda</th><th>Filtrede</th></tr></thead>
+      <tbody>
+        <tr><th>Tozu az, tepesi dar<small>unimodal eğilimli</small></th>
+          <td>Çok daha ince ayarlanabilir; akış hızlıdır. Berraklık ve nota ayrışması yüksek, gövde hafif. Puck daha kırılgandır, kanal riski artar.<a class="r" href="#k2">2</a><a class="r c" href="#k13">13</a></td>
+          <td>Akış hızlı, fincan temiz. Berraklık yüksek, gövde hafif. Çekirdek iyiyse parlar; kusurları da açığa çıkarır.<a class="r" href="#k9">9</a><a class="r c" href="#k59">59</a></td></tr>
+        <tr><th>Tozlu, tepesi geniş<small>belirgin bimodal</small></th>
+          <td>Daha kaba ayarda bile direnç oluşur. Gövde ve yoğunluk yüksek, notalar harmanlanır. Fazlası aşırı demleme ve acılık getirir.<a class="r" href="#k2">2</a><a class="r c" href="#k1">1</a></td>
+          <td>Akış yavaşlar. Gövde ve tatlılık artabilir; fazlasında burukluk ve bulanıklık baş gösterir.<a class="r" href="#k4">4</a><a class="r c" href="#k5">5</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prose">
+    <p>Bir uyarı: aynı geometri adı her çapta aynı sonucu vermez. Kullanıcı deneyimlerinde SSP'nin "HU" burr'ü 64 mm'de iki tepeli bir espresso burr'ü gibi, 80 mm'de filtreye yakın, 98 mm'de ise berraklığı yüksek bir espresso burr'ü gibi davranır.<a class="r" href="#k72">72</a> Karşılaştırmayı adla değil, çap ve geometriyle birlikte yapmak gerekir.</p>
+  </div>
+</section>
+
+<section id="toz">
+  <h2>Toz: espressoda ve filtrede</h2>
+  <aside class="brief">
+    <p>Kısaca</p>
+    <ul>
+      <li>Toz her değirmende oluşur; fark miktarındadır.</li>
+      <li>Espresso toza ihtiyaç duyar, filtre ise azını ister. Hedef sıfır toz değil, o demleme için doğru miktardır.</li>
+    </ul>
+  </aside>
+  <div class="prose">
+    <h3>Toz nedir, neden kaçınılmazdır</h3>
+    <p>Toz, genellikle 100 mikronun altındaki parçacıklara denir.<a class="r" href="#k1">1</a><a class="r c" href="#k2">2</a> Kavrulmuş çekirdek kırılgandır; kırılırken her değirmende kayda değer miktarda toz çıkar.<a class="r" href="#k6">6</a> Kütle olarak küçük bir pay tutar ama sayıca ezici çoğunluktadır: pour-over'a uygun bir öğütümde 100 mikrondan büyük her parçacığa karşılık bu boyun altında yaklaşık 100 milyon parçacık bulunduğu hesaplanmıştır.<a class="r" href="#k6">6</a> Yüzey alanı büyük olduğu için toz, iri parçalardan çok daha hızlı demlenir.<a class="r" href="#k5">5</a></p>
+
+    <h3>Espressoda toz</h3>
+    <p>2024'te Scientific Reports'ta yayımlanan bir çalışma, öğütülmüş kahveye elenmiş toz ekleyerek etkiyi tek başına ölçtü. Toz payı arttıkça kahve yatağının geçirgenliği düştü, akış yavaşladı ve demleme süresi uzadı. Araştırmacılara göre espressonun akış hızında toz payı kilit rol oynar.<a class="r" href="#k1">1</a></p>
+    <p>Fincandaki karşılığı iki yönlüdür. Toz espressoya direnç ve gövde kazandırır; ince parçacıkların bir kısmı fincana geçerek yoğunluk hissini artırır. Öte yandan hızlı demlendiği için fazlası aşırı demleme ve acılık riskini büyütür. Tozu bol değirmenler espressoda daha kaba ayar ister; tozu az olanlar ise shot kesilmeden çok daha ince ayarlanabilir.<a class="r" href="#k2">2</a></p>
+    <p>Scott Rao'nun özetiyle, iyi bir espresso filtreye göre daha yüksek bir toz oranına ihtiyaç duyar.<a class="r" href="#k4">4</a> Çok az tozlu filtre burr'leriyle klasik espresso denendiğinde puck'ın bütünlüğünü yitirip kanal açması bundandır.<a class="r" href="#k13">13</a></p>
+
+    <h3>Filtrede ve V60'ta toz</h3>
+    <p>Filtre kahvede pompa yoktur; suyu yalnızca yerçekimi çeker. Bu yüzden pour-over, toz fazlasına karşı çok hassastır.<a class="r" href="#k6">6</a> Toz çoğaldıkça yatak içindeki akış yolları tıkanır, su tıkalı bölgelerin çevresinden kanal açar ve fincana burukluk gelir.<a class="r" href="#k4">4</a> Tozun kendisi de aşırı demlenerek acılık katar.<a class="r" href="#k5">5</a></p>
+    <p>Yine de hedef sıfır toz değildir. Rao'nun "mutlu orta" dediği yaklaşıma göre bir miktar toz, iri parçacıklar arasındaki boşlukları doldurarak akışı eşitler; çok az tozda bu boşluklar büyük kalır. Doğru miktar, o demlemede burukluğu en aza indirendir. Aynı yazı, "flat iyidir, konik kötüdür" ya da "az tozlu flat her zaman daha iyidir" genellemelerini fazla basit bulur.<a class="r" href="#k4">4</a></p>
+
+    <h3>Tozu ne artırır, ne azaltır</h3>
+    <ul>
+      <li><strong>Burr geometrisi.</strong> En büyük etkendir. Aynı markanın iki konik burr'ü bile farklı miktarda toz üretir: 2022 Dünya Brewers Cup şampiyonu Sherry Hsu, ZP6'nın K-Ultra'dan daha az toz çıkardığını ve bunun fincanı temizlediğini anlatır.<a class="r" href="#k8">8</a></li>
+      <li><strong>Hizalama ve keskinlik.</strong> Toz tepesinin büyüklüğü çekirdeğe, kavruma, burr'ün keskinliğine ve hizalamasına göre değişir.<a class="r" href="#k5">5</a></li>
+      <li><strong>Besleme hızı.</strong> Kaffeemacher'ın ölçümlerinde çekirdeği yavaş beslemek, aynı ayarda öğütümü kabalaştırdı ve toz payını belirgin biçimde düşürdü.<a class="r" href="#k3">3</a> Besleme helezonu (auger) ve ön kırıcısı olan değirmenler bunu mekanik olarak yapar.<a class="r" href="#k15">15</a></li>
+      <li><strong>Devir.</strong> Etkisi değirmene göre değişir; <a href="#devir">Devir</a> bölümüne bakın.</li>
+      <li><strong>Eleme.</strong> Rao, tozu eleyerek ayırmayı ev kullanımı ve yarışma için denemeye değer bulur; iyi yapmanın zor olduğunu da ekler.<a class="r" href="#k5">5</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="konik-flat">
+  <h2>Konik ve flat burr</h2>
+  <aside class="brief">
+    <p>Kısaca</p>
+    <ul>
+      <li>Konik: daha çok toz, daha çok gövde, harmanlanmış tat. Flat: daha tekdüze öğütüm, daha çok berraklık.</li>
+      <li>Bu bir eğilimdir. Az tozlu konikler ve bol tozlu flat'ler de vardır; belirleyici olan burr'ün hangi dağılım için kesildiğidir.</li>
+    </ul>
+  </aside>
+  <div class="prose">
+    <h3>Mekanik fark</h3>
+    <p>Konik burr'de dişli bir koni, dişli bir halkanın içinde döner. Çekirdek yerçekimiyle aşağı iner ve daralan aralıkta kırılır. Düşük devirde iyi çalışır: el değirmenlerinin neredeyse tamamı ve dakikada yaklaşık 330 devirle dönen Niche Zero bu yapıdadır.<a class="r" href="#k45">45</a></p>
+    <p>Flat burr'de iki paralel disk karşılıklı durur. Çekirdek merkezden girer, dışa doğru savrulurken öğütülür ve kenardan çıkar. Ev tipi flat değirmenler çoğunlukla dakikada 1.350 ile 1.600 devir arasında döner.<a class="r" href="#k70">70</a><a class="r c" href="#k87">87</a></p>
+
+    <h3>Fincana etkisi</h3>
+    <p>Ölçümlerde ve tadımlarda tekrar eden eğilim şudur: konik burr'ler daha fazla toz ve daha geniş bir dağılım, flat burr'ler daha tekdüze bir öğütüm verir.<a class="r" href="#k7">7</a> Varia, iki seti de aynı gövdeye takılabilen VS6 için farkı böyle tarif eder: konik daha çok toz üretir, espressoda direnç ve gövde sağlar; flat daha temiz bir fincan verir.<a class="r" href="#k40">40</a> Fellow da 64 mm flat burr'lü Ode'un berraklığının 40 mm konik burr'lü Opus'tan beklenmemesi gerektiğini söyler.<a class="r" href="#k42">42</a></p>
+  </div>
+
+  <div class="tw">
+    <table class="tb w4">
+      <caption>Espressoda üç yapı</caption>
+      <thead><tr><th></th><th>Konik, klasik<small>Niche Zero, Mazzer Kony, 1Zpresso J-Ultra, Kinu M47</small></th><th>Flat, geleneksel espresso geometrisi<small>SSP HU 64, Mazzer I189D, Mizen 64ES</small></th><th>Flat, az tozlu geometri<small>SSP MP ve Brew, Mazzer I200D, Mizen 64OM</small></th></tr></thead>
+      <tbody>
+        <tr><th>Berraklık</th><td>Düşük ile orta arası. Notalar birbirine karışır, tek ve bütün bir tat öne çıkar.</td><td>Orta. Dokulu; notalar konikten daha ayrışık.</td><td>Yüksek. Asidite ve meyve notaları tek tek seçilir.</td></tr>
+        <tr><th>Gövde</th><td>Yüksek. Şurupsu, yoğun.</td><td>Orta ile yüksek arası. Kadifemsi.</td><td>Düşük ile orta arası. İnce, yer yer çay benzeri.</td></tr>
+        <tr><th>Tatlılık</th><td>Karamel ve çikolata yönünde, yuvarlak.</td><td>Yumuşak ve dengeli.</td><td>Meyve tatlılığı. İyi ayarlanırsa çok tatlı, kaçarsa ekşi.</td></tr>
+        <tr><th>Denge ve tolerans</th><td>Hoşgörülü. Orta ve koyu kavrumda, sütlü içecekte güçlü.</td><td>Dar oranlarda (1:1 ile 1:2,5 arası) ve sütlüde güçlü.</td><td>Ayar penceresi dar. Açık kavrumda, uzun oranlarda ve turbo shot'ta güçlü; kanal riski yüksek.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tw">
+    <table class="tb w4">
+      <caption>Filtrede üç yapı</caption>
+      <thead><tr><th></th><th>Konik, çok amaçlı<small>Comandante C40, 1Zpresso K-Ultra</small></th><th>Konik, az tozlu<small>1Zpresso ZP6 Special, Kinu Pour Over burr'ü</small></th><th>Flat, filtre geometrisi<small>SSP Brew ve MP, Fellow Ode Gen 2, EK43</small></th></tr></thead>
+      <tbody>
+        <tr><th>Berraklık</th><td>Orta ile yüksek arası.</td><td>Yüksek. Çiçeksi aromalar belirginleşir.</td><td>Yüksek ile çok yüksek arası. Notalar keskin biçimde ayrışır.</td></tr>
+        <tr><th>Gövde</th><td>Orta. Dolgun ve yuvarlak.</td><td>Düşük ile orta arası.</td><td>Düşük ile orta arası. Lab Sweet tarzı geometrilerde orta.</td></tr>
+        <tr><th>Tatlılık</th><td>Yüksek. Meyve ağırlıklı kahvelerde öne çıkar.</td><td>Orta. Berraklık uğruna bir miktar karmaşıklıktan vazgeçilir.</td><td>Geometriye bağlı: Brew ve MP'de asidite, Lab Sweet'te tatlılık öne çıkar.</td></tr>
+        <tr><th>Denge ve tolerans</th><td>Hoşgörülü. Aynı değirmenle espresso da yapılabilir.</td><td>Kaliteli, açık kavrum çekirdek ister. Espressoya uygun değildir.</td><td>Açık kavrumda çok güçlü. İyi çekirdekte parlar, kusuru da gösterir.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">İki tablo da ölçüm değil, eğilim özetidir. Üretici burr tanımlarından<a class="r" href="#k13">13</a><a class="r c" href="#k26">26</a><a class="r c" href="#k16">16</a>, yarışmacı ve satıcı değerlendirmelerinden<a class="r" href="#k8">8</a><a class="r c" href="#k9">9</a><a class="r c" href="#k76">76</a> ve bağımsız incelemelerden<a class="r" href="#k20">20</a><a class="r c" href="#k59">59</a> derlenmiştir.</p>
+
+  <div class="prose">
+    <p>Bu eğilimler kural değildir. Bir Mazzer satış rehberi, flat burr'leri "çikolatamsı", konikleri "parlak ve meyvemsi" diye tam ters yönde tarif eder;<a class="r" href="#k61">61</a> çünkü geleneksel İtalyan flat espresso burr'leri de bol toz üretir. Etiket yerine burr'ün hangi dağılım için tasarlandığına bakmak gerekir.</p>
+
+    <h3>Ghost burr</h3>
+    <p>Ghost (ghost tooth) burr'ler kesmek yerine çıkıntılı dişlerle ezerek kırar. Japon filtre geleneğinin burr'üdür; Fuji Royal değirmenlerinde, son yıllarda da birkaç el değirmeninde bulunur. Kullanıcılar kaba öğütümde az toz ve yuvarlak, tatlı bir fincan bildiriyor. Bir kullanıcı elekle yaptığı karşılaştırmada Fuji Royal R-220'nin, çelik flat burr'lü Baratza Forte BG'nin yaklaşık yarısı kadar ince parçacık ürettiğini ölçmüş.<a class="r" href="#k85">85</a> Yine de nesnel dağılım verisi sınırlıdır<a class="r" href="#k43">43</a> ve ghost burr espresso inceliğine uygun değildir.<a class="r" href="#k98">98</a></p>
+
+    <h3>Hibrit ve özel yapılar</h3>
+    <ul>
+      <li><strong>Çift aşamalı yapılar.</strong> Versalab M4, Titus, Hedone Honne ve Kafatek Monolith SDRM'de konik bir ön kırıcı çekirdeği kırar, flat burr inceltir.<a class="r" href="#k46">46</a></li>
+      <li><strong>Timemore Pineapple.</strong> Millab M01'deki 44 mm'lik bu burr, öğütmeyi beş aşamaya yayan uzun bir koniktir. Üreticinin hedefi konik gövdede flat burr profilidir.<a class="r" href="#k32">32</a><a class="r c" href="#k33">33</a></li>
+      <li><strong>Ön kırıcısı gömülü flat.</strong> Lagom P80'in Mizen 80OM burr'ünde kırıcı, burr'ün kendi gövdesine işlenmiştir.<a class="r" href="#k15">15</a></li>
+      <li><strong>Değiştirilebilir yapı.</strong> Varia VS6, 58 mm flat ve 63 mm konik setleri aynı gövdede kullanır.<a class="r" href="#k41">41</a></li>
+    </ul>
+  </div>
+</section>
+<section id="cap">
+  <h2>Burr çapı</h2>
+  <aside class="brief">
+    <p>Kısaca</p>
+    <ul>
+      <li>Büyük burr daha hızlı öğütür ve aynı devirde daha "sert" çalışır.</li>
+      <li>Çap aynı zamanda hangi burr'leri takabileceğinizi belirler. Filtre için en itibarlı geometriler 80 ve 98 mm'dedir; en geniş ve ucuz seçenek 64 mm'dedir.</li>
+    </ul>
+  </aside>
+  <div class="prose">
+    <p>Çap tek başına kalite ölçüsü değildir. Option-O'nun ifadesiyle bir değirmenin performansını yalnızca burr çapı belirlemez; hizalama ve kesici tasarımı da belirler.<a class="r" href="#k13">13</a> Yine de çap üç şeyi değiştirir.</p>
+    <ul>
+      <li><strong>Hız ve efor.</strong> Büyük burr aynı sürede daha çok çekirdek işler. El değirmenlerinde 38 mm'den 48 mm'ye geçiş öğütme süresini ve harcanan eforu azaltır.</li>
+      <li><strong>Çevresel hız ve öğütme yolu.</strong> Aynı devirde burr büyüdükçe dış kenarın hızı artar, çekirdeğin dişler arasında kat ettiği yol uzar. Bir Home-Barista tartışmasındaki özetle, geometri aynı kalırsa 98 mm'lik burr 80 mm'ye göre daha agresif çalışır; 64 mm ise 80 mm'den daha yumuşaktır.<a class="r" href="#k22">22</a> Büyük burr'lü değirmenlerde değişken devrin yaygın olması bundandır.</li>
+      <li><strong>Burr ekosistemi.</strong> Her çapın kendi montaj standardı ve kataloğu vardır. 83 mm'lik burr'ün iç çapı geniş olduğu için kesme yüzeyi 64 mm'den sanıldığı kadar büyük değildir; 80 mm ise fiilen 83 mm'den "büyük" davranır.<a class="r" href="#k99">99</a></li>
+    </ul>
+  </div>
+
+  <div class="tw">
+    <table class="tb w3">
+      <caption>Çap sınıfları</caption>
+      <thead><tr><th>Çap ve tip</th><th>Örnek değirmenler</th><th>Öne çıkan özellik</th></tr></thead>
+      <tbody>
+        <tr><th>38–40 mm konik</th><td>1Zpresso Q Air ve X-Ultra, Timemore C3, Kingrinder P serisi, Fellow Opus, Baratza Encore</td><td>Hafif ve taşınabilir. Öğütme yavaş, efor fazla.</td></tr>
+        <tr><th>47–50 mm konik</th><td>Kinu M47, 1Zpresso K-Ultra, J-Ultra ve ZP6 Special, Kingrinder K6, Diamond A</td><td>El değirmeninde hız ile tutarlılığın dengesi.</td></tr>
+        <tr><th>63–83 mm konik</th><td>Niche Zero (63), Femobook A68 (68), Kinu M68, Kafatek MC6 (71), Weber Key ve HG-2 (83)</td><td>Düşük devirde yüksek verim. Klasik espresso gövdesi.</td></tr>
+        <tr><th>50–58 mm flat</th><td>Eureka Mignon (50 ve 55), DF54, Baratza Vario (54), Pietro (58), Varia VS6 (58)</td><td>Kompakt gövde. Üçüncü parti burr seçeneği az.</td></tr>
+        <tr><th>64–65 mm flat</th><td>DF64, Lagom P64, Zerno Z1, Mazzer Philos, Acaia Orbit, Fellow Ode, Mahlkönig E65</td><td>En geniş burr ekosistemi.</td></tr>
+        <tr><th>74–78 mm flat</th><td>Mythos, Eureka Atom 75, MHW-3Bomber F74, Timemore 078</td><td>Ticari espresso; Timemore'un Turbo burr'ü.</td></tr>
+        <tr><th>80 mm flat</th><td>Ditting 807, Mahlkönig E80, Weber EG-1, Zerno Z2, Lagom P80, BooKoo Motto80</td><td>Lab Sweet ve Ultra gibi filtre klasikleri.</td></tr>
+        <tr><th>83 mm flat</th><td>Mazzer Major, DF83, Niche Duo, Ceado E37</td><td>Hızlı espresso. Filtreye dönük geometri az.</td></tr>
+        <tr><th>98–102 mm flat</th><td>Mahlkönig EK43 ve EK Omnia, Lagom P100 ve 01, Monolith Flat Max</td><td>Yarışma ve laboratuvar sınıfı.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prose">
+    <p>Büyük flat burr'lerin filtredeki itibarı, o çaplarda bulunan geometrilerden gelir: 80 mm'de Ditting'in Lab Sweet'i ve Weber'in Ultra'sı, 98 mm'de EK43'ün döküm burr'ü ve SSP'nin Brew'ü.<a class="r" href="#k21">21</a> Yarışma sahnesi de bunu yansıtır. Dünya Brewers Cup, 2026'dan itibaren zorunlu ve serbest turların ikisinde de standart değirmen olarak Option-O Lagom 01'i kullanıyor.<a class="r" href="#k29">29</a> Dünya Barista Şampiyonası'nın 2026–2027 dönemindeki espresso değirmenleri ise 83 mm flat burr'lü Ceado REV Zero ve E37Z-Naked.<a class="r" href="#k30">30</a></p>
+  </div>
+</section>
+<section id="devir">
+  <h2>Devir (RPM)</h2>
+  <aside class="brief">
+    <p>Kısaca</p>
+    <ul>
+      <li>Yaygın kanı: düşük devir daha az toz ve daha çok berraklık, yüksek devir daha çok toz ve gövde verir.</li>
+      <li>Ölçümler bunu her değirmende doğrulamıyor. Devir, burr geometrisinin yerini tutmaz.</li>
+    </ul>
+  </aside>
+  <div class="prose">
+    <p>Konik burr'ler düşük, flat burr'ler yüksek devirde çalışır. Femobook A68'in 68 mm'lik koniği dakikada 60 devir yapar;<a class="r" href="#k69">69</a> aşağıdaki sabit devirli flat değirmenler ise yaklaşık 950 ile 1.600 arasında döner.<a class="r" href="#k70">70</a><a class="r c" href="#k86">86</a><a class="r c" href="#k87">87</a> Son yıllarda tek dozluk flat değirmenlerin birçoğu devri kullanıcıya bıraktı.</p>
+  </div>
+
+  <div class="rng" role="group" aria-label="Seçilmiş değirmenlerin devir değerleri">
+    <div><b>Femobook A68</b><span class="v">60, sabit</span></div><div class="trk"><i class="pt" style="left:3.33%"></i></div>
+    <div><b>Niche Zero</b><span class="v">yaklaşık 330, sabit</span></div><div class="trk"><i class="pt" style="left:18.33%"></i></div>
+    <div><b>Ceado E37Z-Naked</b><span class="v">960 (50 Hz) ya da 1.150 (60 Hz)</span></div><div class="trk"><i class="pt" style="left:53.33%"></i><i class="pt" style="left:63.89%"></i></div>
+    <div><b>Eureka Mignon Specialità</b><span class="v">1.350, sabit</span></div><div class="trk"><i class="pt" style="left:75%"></i></div>
+    <div><b>Eureka Atom 75</b><span class="v">1.400, sabit</span></div><div class="trk"><i class="pt" style="left:77.78%"></i></div>
+    <div><b>Mazzer Philos</b><span class="v">1.400 (50 Hz) ya da 1.600 (60 Hz)</span></div><div class="trk"><i class="pt" style="left:77.78%"></i><i class="pt" style="left:88.89%"></i></div>
+    <div><b>Lagom 01 ve P100</b><span class="v">200–1.700</span></div><div class="trk"><i style="left:11.11%;width:83.33%"></i></div>
+    <div><b>Lagom P64</b><span class="v">300–1.400</span></div><div class="trk"><i style="left:16.67%;width:61.11%"></i></div>
+    <div><b>Lagom P80</b><span class="v">300–1.700</span></div><div class="trk"><i style="left:16.67%;width:77.78%"></i></div>
+    <div><b>Varia VS6</b><span class="v">500–1.600</span></div><div class="trk"><i style="left:27.78%;width:61.11%"></i></div>
+    <div><b>Acaia Orbit</b><span class="v">600–1.500</span></div><div class="trk"><i style="left:33.33%;width:50%"></i></div>
+    <div><b>WPM ZP-1</b><span class="v">600–1.300</span></div><div class="trk"><i style="left:33.33%;width:38.89%"></i></div>
+    <div><b>Timemore Sculptor 064 ve 064S</b><span class="v">800–1.200</span></div><div class="trk"><i style="left:44.44%;width:22.22%"></i></div>
+    <div><b>Timemore Sculptor 078 ve 078S</b><span class="v">800–1.400</span></div><div class="trk"><i style="left:44.44%;width:33.33%"></i></div>
+    <div><b>Weber EG-1</b><span class="v">800–1.400</span></div><div class="trk"><i style="left:44.44%;width:33.33%"></i></div>
+    <div class="rng-ax" aria-hidden="true"><span style="left:0">0</span><span style="left:33.333%">600</span><span style="left:66.667%">1.200</span><span style="left:100%">1.800</span></div>
+  </div>
+  <p class="note">Eksen dakikadaki devir sayısıdır. Nokta sabit devri, çubuk ayarlanabilir aralığı gösterir. Değerler üretici ve satıcı verisidir.<a class="r" href="#k69">69</a><a class="r c" href="#k45">45</a><a class="r c" href="#k86">86</a><a class="r c" href="#k70">70</a><a class="r c" href="#k87">87</a><a class="r c" href="#k14">14</a><a class="r c" href="#k41">41</a><a class="r c" href="#k44">44</a><a class="r c" href="#k24">24</a><a class="r c" href="#k67">67</a><a class="r c" href="#k68">68</a></p>
+
+  <div class="prose">
+    <h3>Ne söyleniyor, ne ölçülüyor</h3>
+    <p>Üreticilerin ve kullanıcıların sık tekrarladığı açıklama şöyle: düşük devirde çekirdek daha sakin beslenir, daha az toz çıkar ve fincan berraklaşır; yüksek devirde toz artar, gövde güçlenir. Option-O, P80'de ayarlanabilir devri besleme helezonu ve gömülü kırıcıyla birlikte sunar.<a class="r" href="#k15">15</a> Kafatek ise koyu kavrumlarda yavaş, yoğun açık kavrumlarda hızlı öğütmeyi önerir.<a class="r" href="#k66">66</a></p>
+    <p>Bağımsız ölçümler daha temkinli bir tablo çiziyor. Kaffeemacher, WPM ZP-1'i fabrika burr'leriyle 600 ile 1.300 devir arasında ölçtüğünde dağılımda ölçülebilir bir fark bulamadı.<a class="r" href="#k24">24</a> Timemore Sculptor 064S ve 078S'te de ölçüm değerleri anlamlı biçimde ayrışmadı; yine de tadımda filtre kahveleri düşük devirde daha iyi buldular.<a class="r" href="#k25">25</a> Bir Home-Barista tartışmasının işaret ettiği tuzak da önemli: devir düşünce öğütüm kabalaşır. Ayarı yeniden yapmadan yapılan kıyas, devrin değil boyutun etkisini gösterir.<a class="r" href="#k50">50</a></p>
+    <p>Etki burr'e göre de değişir. The Coffee Chronicler, 64 mm'lik SSP Lab Sweet V2'nin 1.400 devirde bulanık, 500 ile 900 devir arasında daha temiz tat verdiğini bildirir.<a class="r" href="#k20">20</a></p>
+    <p>Pratikte devir bir ince ayar düğmesidir. Devri değiştirdiğinizde öğütme ayarını yeniden yapın ve farkı tadarak değerlendirin. Besleme hızı çoğu zaman devirden daha etkilidir: çekirdeği yavaş beslemek toz payını belirgin biçimde düşürür.<a class="r" href="#k3">3</a></p>
+  </div>
+</section>
+<section id="teknoloji">
+  <h2>Burr teknolojisi: şekil ve çelik</h2>
+  <aside class="brief">
+    <p>Kısaca</p>
+    <ul>
+      <li>Şekil fincanın karakterini kurar: toz miktarını, tepenin genişliğini, burr'ün hangi incelikte iyi çalışacağını.</li>
+      <li>Çelik ve kaplama o karakterin ne kadar süre korunacağını belirler. Tada doğrudan etkileri küçüktür.</li>
+    </ul>
+  </aside>
+  <div class="prose">
+    <h3>Şekil: bir burr nasıl okunur</h3>
+    <p>Bir burr merkezden kenara üç iş yapar: çekirdeği içeri çeker, kırar, sonra inceltir. Tasarımcı bu bölgelerin diş sayısını, açısını ve derinliğini değiştirerek dağılımı biçimlendirir.</p>
+    <ul>
+      <li><strong>Bitiş düzlükleri.</strong> Flat burr'ün dış kenarındaki düz bant, parçacıkları son kez boylar. SSP'nin Brew burr'ünde bu düzlük yoktur; espresso inceliğine inmek bu yüzden zordur.<a class="r" href="#k20">20</a> MP, aynı burr'e düzlük eklenmiş halidir ve espresso ayarında biraz daha toz üretir.<a class="r" href="#k73">73</a></li>
+      <li><strong>Köşe ve diş sayısı.</strong> Konik burr'lerde iç koni beş, altı ya da yedi köşeli olabilir. Kingrinder'da K2, K3 ve K4 altı köşeli, K5 ve K6 yedi köşelidir;<a class="r" href="#k78">78</a> K4 espressoya, K6 çok amaçlı kullanıma dönük tanıtılır.<a class="r" href="#k88">88</a> 1Zpresso'da K serisi yedi köşeli, ZP6 ve J serisi altı köşeli burr kullanır.<a class="r" href="#k38">38</a></li>
+      <li><strong>Döküm ya da işleme.</strong> SSP burr'lerinin çoğu CNC ile işlenir. Lab Sweet geometrisi ise dökülür, sonra CBN taşla bitirilir.<a class="r" href="#k16">16</a></li>
+      <li><strong>Vidasız (blind) montaj.</strong> Vida delikleri kesme yüzeyinden alan çalar. Blind burr'ler arkadan ya da mıknatısla tutulur. Kaffeemacher, bir üreticinin burr'ün yalnızca bir yüzünü blind yapmasıyla ana tepenin 30 mikron daraldığını ölçtü.<a class="r" href="#k23">23</a></li>
+      <li><strong>Ön kırıcı ve besleme helezonu.</strong> Çekirdeği burr'e varmadan kırmak ya da yavaş beslemek burr'ün yükünü azaltır. Lagom P80'de kırıcı burr'e gömülüdür;<a class="r" href="#k15">15</a> Kafatek'in SDRM yapısında ise konik bir ön kırıcı, flat burr'ün önünde ayrı bir aşama olarak çalışır.<a class="r" href="#k46">46</a></li>
+      <li><strong>Çok aşamalı konik.</strong> Timemore'un Pineapple burr'ü tek aşamalı kesim yerine beş aşamalı uzun bir öğütme yolu kullanır.<a class="r" href="#k32">32</a><a class="r c" href="#k33">33</a></li>
+    </ul>
+
+    <h3>Çelik: hangi malzeme, ne kadar sert</h3>
+  </div>
+  <div class="tw">
+    <table class="tb w3">
+      <thead><tr><th>Malzeme</th><th>Kimde</th><th>Not</th></tr></thead>
+      <tbody>
+        <tr><th>420 sınıfı paslanmaz çelik</th><td>Timemore, Kingrinder</td><td>El değirmenlerinin yaygın malzemesi. Timemore Millab M01'de 58 HRC.<a class="r" href="#k33">33</a><a class="r c" href="#k78">78</a></td></tr>
+        <tr><th>Yüksek azotlu martensitik paslanmaz çelik</th><td>Comandante Nitro Blade</td><td>Yaklaşık 58 HRC. Üretici yüzeyin inert olduğunu, çekirdekle tepkimeye girmediğini belirtir.<a class="r" href="#k10">10</a><a class="r c" href="#k11">11</a></td></tr>
+        <tr><th>Sertleştirilmiş çelik, Black Fusion işlemli</th><td>Kinu M47</td><td>63 HRC.<a class="r" href="#k51">51</a></td></tr>
+        <tr><th>Böhler M340 paslanmaz çelik</th><td>Fiorenzato Pietro</td><td>58 mm dikey flat burr.<a class="r" href="#k53">53</a></td></tr>
+        <tr><th>Takım çeliği</th><td>SSP</td><td>CNC işleme; Red Speed ya da Silver Knight kaplamalı.<a class="r" href="#k16">16</a></td></tr>
+        <tr><th>Dökme çelik, özel çelik, seramik, tungsten karbür</th><td>Mahlkönig</td><td>Aynı üreticide dört ayrı malzeme. EK43'ün standart burr'ü dökme çeliktir.<a class="r" href="#k48">48</a></td></tr>
+        <tr><th>Seramik flat</th><td>Baratza Vario+ ve Forte AP</td><td>Aynı gövdelerin çelik burr'lü sürümleri de vardır: Vario W+ ve Forte BG.<a class="r" href="#k71">71</a></td></tr>
+        <tr><th>Kademeli sertlik</th><td>Varia VS6</td><td>Supernova 58–60, Hypernova Iridescent 65, Hypernova Ultra 67, Kilonova 70 HRC.<a class="r" href="#k40">40</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <h3>Kaplamalar</h3>
+    <p>Sık karşılaşılan kaplamalar: altın rengi TiN (titanyum nitrür), Red Speed adıyla satılan TiAlCN, SSP'nin daha sert ve kaygan Silver Knight'ı, Ceado ve DF değirmenlerinde görülen DLC (elmas benzeri karbon), Fiorenzato'nun Dark-T'si ve Kinu'nun Black Fusion'ı. Hepsinin işi aynıdır: yüzeyi sertleştirmek ve sürtünmeyi azaltmak.</p>
+    <ul>
+      <li>SSP'nin Red Speed kaplamalı 83 mm burr'ü için yaklaşık 5.000 kg, kaplamasız çelik için yaklaşık 1.000 kg ömür verilir.<a class="r" href="#k81">81</a></li>
+      <li>Ceado'nun tablosunda burr ömrü paslanmaz çelikte 800–900 kg, TiN kaplamada yaklaşık 2.270 kg, Red Speed'de yaklaşık 3.630 kg, DLC'de 9 tondur.<a class="r" href="#k31">31</a></li>
+      <li>Gorilla Gear, kaplamasının sertliği 800 HV'den 2.500–3.000 HV'ye çıkardığını, sürtünme katsayısını 0,8–1,0'dan 0,1'e indirdiğini bildirir.<a class="r" href="#k39">39</a></li>
+    </ul>
+
+    <h3>Bunlar demlemeyi nasıl etkiler</h3>
+    <p><strong>Kaplama tadı pek değiştirmez.</strong> SSP burr'leri satan Cafuné'ye göre kaplama seçimi dağılımı belirgin biçimde etkilemez; dağılımı geometri belirler. Aynı satıcıya göre Red Speed daha çok espresso, Silver Knight daha çok filtre için tercih edilir.<a class="r" href="#k17">17</a></p>
+    <p><strong>Sertliğin katkısı zamandır.</strong> Toz tepesinin büyüklüğü burr'ün keskinliğine de bağlıdır.<a class="r" href="#k5">5</a> Sert çelik ve kaplama keskinliği daha uzun korur; değirmen ilk günkü dağılımını yıllarca sürdürür.</p>
+    <p><strong>Alıştırma.</strong> Yeni burr'ler ilk kilolarda farklı davranabilir; kaplamalı SSP setlerinin oturması yaklaşık 2–3 kg kahve alır.<a class="r" href="#k20">20</a> Gorilla Gear burr'lerini bu yüzden fabrikada alıştırır.<a class="r" href="#k39">39</a> Mazzer, Philos'ta yalnızca ilk 50 gramın atılmasını ister.<a class="r" href="#k26">26</a></p>
+    <p><strong>Hizalama her şeyin önündedir.</strong> En iyi burr bile paralel dönmüyorsa dağılım genişler. Option-O, P64'te hizalamayı CNC işlenmiş gövdenin kendisine bağlar;<a class="r" href="#k13">13</a> Kinu burr'ü Morse konisi ilkesiyle kendiliğinden merkezler.<a class="r" href="#k51">51</a> Burr değiştirdikten sonra hizalamayı yeniden kontrol etmek bu yüzden şarttır.</p>
+    <p><strong>Malzemenin tada doğrudan etkisi.</strong> Bu konudaki en açık iddia Comandante'den gelir: Nitro Blade çeliğinin yüzeyi inerttir, öğütme sırasında çekirdekle tepkimeye girmez.<a class="r" href="#k10">10</a> Bu bir üretici beyanıdır; bu derlemede onu sınayan bağımsız bir ölçüme rastlanmadı.</p>
+  </div>
+</section>
+<section id="katalog">
+  <h2>Burr kataloğu ve uyumluluk</h2>
+  <aside class="brief">
+    <p>Kısaca</p>
+    <ul>
+      <li>Bir burr'ü üç şey tanımlar: çap ve montaj, geometri, kaplama. Fincanı geometri belirler.</li>
+      <li>Aynı çap, uyum demek değildir. Vida düzeni, iç çap ve blind montaj değirmenden değirmene değişir.</li>
+    </ul>
+  </aside>
+
+  <div class="prose">
+    <h3>SSP: geometri aileleri</h3>
+    <p>Güney Koreli SSP, başka üreticilerin değirmenlerine takılan flat burr'lerin en bilinen kaynağıdır. Adlandırması karışıktır: aynı geometri yıllar içinde birkaç ad taşımış, aynı ad farklı çaplarda farklı tasarımlara verilmiştir.<a class="r" href="#k20">20</a></p>
+  </div>
+  <div class="tw">
+    <table class="tb w4">
+      <caption>SSP geometrileri</caption>
+      <thead><tr><th>Geometri</th><th>Ne için</th><th>Fincanda</th><th>Dikkat</th></tr></thead>
+      <tbody>
+        <tr><th>HU<small>High Uniformity</small></th>
+          <td>Espresso. 1:1 ile 1:2,5 arası dar oranlar, her kavrum.<a class="r" href="#k13">13</a></td>
+          <td>Dokulu ve gövdeli. Klasik bir espresso burr'üne göre notalar daha belirgin. Sütlüde güçlü.<a class="r" href="#k13">13</a><a class="r c" href="#k20">20</a></td>
+          <td>98 mm'deki HU, EK43'ten esinlenen ayrı bir tasarımdır.<a class="r" href="#k20">20</a></td></tr>
+        <tr><th>MP<small>Multi Purpose. Eski adları: Unimodal V2, Unimodal Espresso</small></th>
+          <td>Filtre ve açık kavrum espresso.<a class="r" href="#k13">13</a></td>
+          <td>Çok temiz ve asidik. Gövde düşük, doku çay benzeri. Espressoda odaklı bir profil, uzun bitiş.<a class="r" href="#k20">20</a></td>
+          <td>Hoşgörüsüzdür; yumuşak yıkanmış kahveler ince kalabilir.<a class="r" href="#k20">20</a> Option-O 6–7 bar gibi düşük basınç önerir.<a class="r" href="#k13">13</a></td></tr>
+        <tr><th>Brew<small>Eski adları: Unimodal V1, MPv1</small></th>
+          <td>Pour-over ve damla filtre. Yüksek oranlı turbo shot.<a class="r" href="#k13">13</a></td>
+          <td>Çok yüksek berraklık, düşük gövde, tatlı ve uzun bir bitiş.<a class="r" href="#k20">20</a></td>
+          <td>Bitiş düzlüğü yoktur. Espressoda puck bütünlüğünü çabuk yitirebilir.<a class="r" href="#k13">13</a><a class="r c" href="#k20">20</a></td></tr>
+        <tr><th>Lab Sweet<small>Cast. Ditting'in 80 mm Lab Sweet'inden türetildi</small></th>
+          <td>Filtre. Büyük çaplarda espresso da.<a class="r" href="#k20">20</a></td>
+          <td>Yüksek berraklık; MP'den daha fazla gövde ve doku. Tatlı.<a class="r" href="#k20">20</a></td>
+          <td>64 mm V2 espresso inceliğinde zorlanabilir; V3 espressoya dönüktür. Kimi değirmen bu burr'le zorlanır.<a class="r" href="#k20">20</a></td></tr>
+        <tr><th>BP<small>Brew Purpose</small></th>
+          <td>Filtre, lungo, modern ve geleneksel espresso.<a class="r" href="#k20">20</a></td>
+          <td>Dengeli bir orta yol. Temiz, saydam bir doku.<a class="r" href="#k20">20</a></td>
+          <td>Ditting 804 ve 807'nin işlenmiş burr'lerinden esinlenmiştir. Bulması zordur.<a class="r" href="#k20">20</a></td></tr>
+        <tr><th>LU ve ULF<small>Low Uniformity, Ultra Low Fines</small></th>
+          <td>LU 80 ve 98 mm'de, ULF 98 mm'de listelenir.<a class="r" href="#k17">17</a><a class="r c" href="#k18">18</a></td>
+          <td>Bu derlemede ikisi için güvenilir bir tadım kaynağına ulaşılamadı.</td>
+          <td>Satıcılar 98 mm'de aynı aileyi ULF, ULU ya da BP adıyla anabiliyor.<a class="r" href="#k93">93</a> Siparişten önce geometriyi satıcıya doğrulatın.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tw">
+    <table class="tb w3">
+      <caption>SSP: çapa göre geometriler ve takıldığı değirmenler</caption>
+      <thead><tr><th>Çap</th><th>Geometriler</th><th>Takıldığı değirmenler</th></tr></thead>
+      <tbody>
+        <tr><th>58 mm</th><td>Brew<a class="r" href="#k20">20</a></td><td>58 mm'lik eski Mazzer Mini, Wilfa Uniform.<a class="r" href="#k95">95</a></td></tr>
+        <tr><th>64 mm</th><td>HU, MP (V2 ve V3), Brew, Lab Sweet (V2 ve V3)</td><td>DF64 ailesi (Gen 2, DF64V, DF64P, DF64E, CF64V), Lagom P64, Mazzer Super Jolly ve Mini Electronic, Ceado E5P, E6P ve E37J, Anfim Caimano ve Cody II, Profitec Pro T64, Fellow Ode, Acaia Orbit, Timemore 064S. Zerno Z1 için blind sürümler.<a class="r" href="#k16">16</a><a class="r c" href="#k92">92</a><small>Uymaz: Turbo burr'lü Timemore 064, Eureka değirmenleri.</small></td></tr>
+        <tr><th>65 mm</th><td>HU, MP, Lab Sweet</td><td>Mahlkönig K30 ve E65S.<a class="r" href="#k96">96</a></td></tr>
+        <tr><th>74 mm</th><td>Espresso geometrisi</td><td>Mythos ailesi.<a class="r" href="#k96">96</a></td></tr>
+        <tr><th>80 mm</th><td>HU, LU, Brew, Lab Sweet</td><td>Üç ayrı montaj vardır: Ditting 804 ve 807 ile Mahlkönig Peak ve E80; Mahlkönig Tanzania ve Ditting 805; blind montaj (Lagom P80, Zerno Z2, Weber EG-1).<a class="r" href="#k17">17</a></td></tr>
+        <tr><th>83 mm</th><td>HU, MP, Lab Sweet, BP</td><td>Mazzer Major, Major V ve ZM, DF83 ve DF83V, Niche Duo, Ceado E37S, E37SD ve E37SL.<a class="r" href="#k19">19</a><a class="r c" href="#k81">81</a></td></tr>
+        <tr><th>98 mm</th><td>HU, LU, ULF, Brew, Lab Sweet. Vidalı ve blind sürümler</td><td>Mahlkönig EK43, EK43 S ve EK Omnia, Lagom P100 ve Lagom 01.<a class="r" href="#k18">18</a><a class="r c" href="#k93">93</a><a class="r c" href="#k58">58</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">SSP setleri Red Speed ya da Silver Knight kaplamayla satılır; farkı için <a href="#teknoloji">Burr teknolojisi</a> bölümüne bakın. Fellow, Ode'un espresso inceliğinde kullanılmasını garanti kapsamı dışında tutar.<a class="r" href="#k16">16</a></p>
+
+  <div class="prose">
+    <h3>Red Speed ayrı bir burr mü?</h3>
+    <p>Hayır. Red Speed bir geometri değil, kaplamadır: titanyum, alüminyum, karbon ve azottan oluşan TiAlCN katmanı.<a class="r" href="#k113">113</a> SSP'nin HU, MP, Brew ya da Lab Sweet setleri bu kaplamayla satılır; Compak ve Ceado da kendi burr'lerinde aynı adı kullanır.<a class="r" href="#k112">112</a><a class="r c" href="#k31">31</a></p>
+    <p>Kaplama fincanın karakterini değil, burr'ün ömrünü ve sürtünmesini değiştirir. Bir satıcı Red Speed kaplı 64 mm SSP seti için 5 tonun üzerinde kahve ömrü verir.<a class="r" href="#k113">113</a> "Red Speed burr" diye satılan bir ürün alırken asıl bakılacak şey, kaplamanın altındaki geometridir: HU ile Brew aynı kırmızı renkte olabilir ama bambaşka fincan verir.</p>
+  </div>
+
+  <div class="prose">
+    <h3>Değirmen üreticilerinin kendi burr'leri</h3>
+    <p>Son yıllarda değirmen üreticileri SSP'ye alternatif olarak kendi geometrilerini geliştirdi. Çoğu yalnızca kendi gövdesine uyar.</p>
+  </div>
+  <div class="tw">
+    <table class="tb w4">
+      <caption>Üreticiye özgü flat ve konik burr'ler</caption>
+      <thead><tr><th>Üretici</th><th>Burr</th><th>Karakter</th><th>Değirmen</th></tr></thead>
+      <tbody>
+        <tr><th rowspan="5">Option-O<small>Mizen serisi</small></th>
+          <td>64OM (Omni)</td><td>Çok amaçlı. Espressoda nota ayrışması ve berraklık; filtrede az toz, sulu ve karmaşık fincan.<a class="r" href="#k13">13</a></td><td>Lagom P64</td></tr>
+        <tr><td>64ES</td><td>Espresso. Tatlı, yumuşak, dengeli; kadifemsi doku.<a class="r" href="#k13">13</a></td><td>Lagom P64</td></tr>
+        <tr><td>80OM</td><td>Ön kırıcısı gömülü. Üreticiye göre Lab Sweet tarzında, berraklığı daha yüksek.<a class="r" href="#k15">15</a></td><td>Lagom P80. Gövde üç pimli blind ve iki vidalı 80 mm burr'leri de alır.<a class="r" href="#k15">15</a></td></tr>
+        <tr><td>102OM</td><td>Blind montajlı 102 mm flat.<a class="r" href="#k14">14</a></td><td>Lagom 01</td></tr>
+        <tr><td>48MS ve 65 mm konik</td><td>Konik setler.<a class="r" href="#k14">14</a></td><td>Lagom Mini 2 (ilk Mini ile uyumsuz) ve Lagom Casa</td></tr>
+        <tr><th rowspan="4">Mazzer</th>
+          <td>I189D</td><td>Gövde ve doku yönünde.<a class="r" href="#k26">26</a></td><td>Philos</td></tr>
+        <tr><td>I200D</td><td>Berraklık yönünde.<a class="r" href="#k26">26</a></td><td>Philos</td></tr>
+        <tr><td>33M</td><td>64 mm flat.<a class="r" href="#k44">44</a></td><td>Acaia Orbit</td></tr>
+        <tr><td>Kony 63 mm konik</td><td>Klasik espresso koniği.<a class="r" href="#k45">45</a></td><td>Mazzer Kony, Niche Zero</td></tr>
+        <tr><th rowspan="2">Ditting ve Mahlkönig</th>
+          <td>80 mm Lab Sweet (döküm) ve 804 (işlenmiş)</td><td>Lab Sweet filtrede tatlılığıyla tanınır.<a class="r" href="#k21">21</a></td><td>Ditting 807 ve 804</td></tr>
+        <tr><td>98 mm döküm çelik; Türk kahvesi burr'ü</td><td>EK43'ün standart burr'ü. 2015 öncesi ve sonrası iki sürümü vardır.<a class="r" href="#k21">21</a><a class="r c" href="#k48">48</a></td><td>EK43 ailesi</td></tr>
+        <tr><th>Weber Workshops</th><td>Core, Ultra, Base</td><td>Üç ayrı 80 mm blind set. Ultra filtre burr'ü olarak bilinir.<a class="r" href="#k27">27</a><a class="r c" href="#k21">21</a></td><td>EG-1</td></tr>
+        <tr><th>Zerno</th><td>Core, ULF</td><td>80 mm blind. SSP Lab Sweet, LU ve Brew'ün blind sürümleri de sunulur.<a class="r" href="#k28">28</a></td><td>Z2</td></tr>
+        <tr><th>BooKoo</th><td>Omni80, SweetCore</td><td>80 mm.<a class="r" href="#k47">47</a></td><td>Motto80</td></tr>
+        <tr><th>Kafatek</th><td>Shuriken LM ve MD; Shurikone (konik)</td><td>LM açık ve orta, MD orta ve koyu kavrumlar için.<a class="r" href="#k66">66</a></td><td>Monolith Flat, Flat Max, Conical</td></tr>
+        <tr><th rowspan="2">Timemore</th>
+          <td>Turbo burr</td><td>Filtreye dönük.<a class="r" href="#k67">67</a></td><td>Sculptor 064 ve 078</td></tr>
+        <tr><td>Klasik flat</td><td>Espressoya da uygun.<a class="r" href="#k67">67</a></td><td>Sculptor 064S ve 078S</td></tr>
+        <tr><th>Fellow</th><td>Gen 2 Brew Burrs</td><td>64 mm, filtre. SSP MP takılı sürüm de satılır.<a class="r" href="#k42">42</a></td><td>Ode Gen 2</td></tr>
+        <tr><th>Varia</th><td>Flat 58 mm ve konik 63 mm; Supernova, Hypernova, Kilonova</td><td>Sertlik kademeleri 58 ile 70 HRC arası. Montaj markaya özgüdür.<a class="r" href="#k40">40</a><a class="r c" href="#k41">41</a></td><td>VS6</td></tr>
+        <tr><th>Fiorenzato</th><td>B-Modal, M-Modal</td><td>58 mm dikey flat. B-Modal espresso, M-Modal filtre için.<a class="r" href="#k52">52</a><a class="r c" href="#k53">53</a></td><td>Pietro</td></tr>
+        <tr><th>Gorilla Gear</th><td>Kaplamalı yedek setler</td><td>Fabrikada alıştırılmış.<a class="r" href="#k39">39</a></td><td>EK43, Mythos, 63 ve 71 mm konikler</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prose">
+    <h3>Ticari değirmenlerin fabrika seçenekleri</h3>
+    <p>Ticari değirmenlerde seçenek iki türdür. Çoğu marka aynı geometriyi farklı dayanıklılık düzeylerinde sunar: düz çelik, ısıl işlemli ya da kaplamalı. Birkaç marka ise demlemeye göre ayrı geometriler satar; fincanı değiştiren bunlardır. Mazzer'in ZM için sunduğu dört set bu rehberin ana fikrinin fabrika çıkışlı örneğidir: aynı gövde, toz miktarına göre dört ayrı fincan.</p>
+  </div>
+  <div class="tw">
+    <table class="tb w4">
+      <caption>Ticari değirmenlerde fabrika burr seçenekleri</caption>
+      <thead><tr><th>Üretici</th><th>Seçenek</th><th>Ne değişir</th><th>Değirmen</th></tr></thead>
+      <tbody>
+        <tr><th rowspan="4">Mazzer<small>geometri seçenekleri</small></th>
+          <td>k151B</td><td>Espresso. Dört set içinde en çok toz üreten.<a class="r" href="#k100">100</a></td><td rowspan="4">ZM ve ZM Plus, 83 mm.<a class="r" href="#k101">101</a></td></tr>
+        <tr><td>k151I</td><td>Hibrit: espresso ve filtre.<a class="r" href="#k100">100</a></td></tr>
+        <tr><td>k151F</td><td>Gövdeli filtre. Fabrikadan takılı gelen set.<a class="r" href="#k100">100</a><a class="r c" href="#k101">101</a></td></tr>
+        <tr><td>k151G</td><td>Berraklığı yüksek filtre. Dört set içinde en az toz üreten.<a class="r" href="#k100">100</a></td></tr>
+        <tr><th rowspan="2">Eureka<small>ısıl işlem, kaplama ve geometri</small></th>
+          <td>Diamond Inside</td><td>Burr −193 °C'de kriyojenik işlemden geçer; aşınma direnci artar.<a class="r" href="#k103">103</a> 65 mm set için yaklaşık 1.000 kg ömür verilir.<a class="r" href="#k104">104</a></td><td>55 mm'lik Mignon gövdeleri; Zenith ve Atom 65 ailesi.<a class="r" href="#k103">103</a><a class="r c" href="#k104">104</a></td></tr>
+        <tr><td>Black Diamond</td><td>Kriyojenik işleme DLC kaplama eklenir. Dört geometriyle satılır: Espresso Specialty, Italian Espresso Taste, High Performance, All Purpose.<a class="r" href="#k102">102</a></td><td>65 mm'lik Mignon ve Atom gövdeleri.<a class="r" href="#k105">105</a></td></tr>
+        <tr><th rowspan="3">Mahlkönig<small>geometri ve malzeme</small></th>
+          <td>EK43 standart seti</td><td>98 mm döküm çelik; orta ayarda yaklaşık 6.000 kg ömür.<a class="r" href="#k106">106</a> Sertlik 64–66 HRC.<a class="r" href="#k107">107</a></td><td>EK43, EK43 S</td></tr>
+        <tr><td>EK43 Türk kahvesi seti</td><td>Geometrisi çok ince öğütüm için ayrıca tasarlanmıştır.<a class="r" href="#k108">108</a></td><td>EK43, EK43 S, EKK43.<a class="r" href="#k108">108</a></td></tr>
+        <tr><td>65 mm özel çelik; 80 mm döküm çelik</td><td>Espresso değirmenlerinin fabrika setleri.<a class="r" href="#k108">108</a></td><td>E65 ve K30; E80 ve Peak</td></tr>
+        <tr><th rowspan="2">Fiorenzato<small>kaplama</small></th>
+          <td>M340 çelik</td><td>Standart set. Üretici burr'lerini kendi atölyesinde keser ve kaplar.<a class="r" href="#k110">110</a></td><td rowspan="2">Her çapta: F4, F64, F83, AllGround.<a class="r" href="#k110">110</a></td></tr>
+        <tr><td>Dark-T</td><td>M340 üzerine titanyum, alüminyum, karbon ve azot içeren kaplama. Üretici testine göre beş kat ömür; 83 mm'de yaklaşık 4.500 kg.<a class="r" href="#k109">109</a></td></tr>
+        <tr><th rowspan="2">Compak<small>kaplama</small></th>
+          <td>Standart çelik</td><td>83 mm'de yaklaşık 800 kg ömür.<a class="r" href="#k111">111</a></td><td rowspan="2">E6, E8, F8.<a class="r" href="#k111">111</a><a class="r c" href="#k112">112</a></td></tr>
+        <tr><td>Red Speed</td><td>64 ve 83 mm'de. Standart çeliğin beş katına varan ömür.<a class="r" href="#k112">112</a></td></tr>
+        <tr><th>Ceado<small>kaplama</small></th>
+          <td>Paslanmaz çelik, TiN, Red Speed, DLC</td><td>Dört dayanıklılık düzeyi: 800–900 kg'dan 9 tona.<a class="r" href="#k31">31</a></td><td>Modele göre değişir</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Mahlkönig, kendi üretimi olmayan setlerin performansı, ömrü ve garantiyi etkilediğini belirtir.<a class="r" href="#k108">108</a> SSP gibi üçüncü parti bir sete geçmeden önce garanti koşullarını kontrol edin. Ditting'in Lab Sweet ve işlenmiş setleri yukarıdaki tablodadır.</p>
+
+  <div class="prose">
+    <h3>El değirmenlerinde konik burr aileleri</h3>
+    <p>El değirmenlerinde burr çoğunlukla gövdeyle birlikte gelir. Üç marka aynı gövdeye farklı burr sunar: Comandante, Kinu ve Normcore.</p>
+  </div>
+  <div class="tw">
+    <table class="tb w3">
+      <caption>Konik burr aileleri</caption>
+      <thead><tr><th>Marka</th><th>Burr</th><th>Karakter ve kullanım</th></tr></thead>
+      <tbody>
+        <tr><th rowspan="4">Comandante</th>
+          <td>Nitro Blade<small>39 mm, yedi köşeli</small></td><td>C40'ın standart burr'ü. Çok amaçlı; markanın referans profili.<a class="r" href="#k11">11</a><a class="r c" href="#k12">12</a></td></tr>
+        <tr><td>Tigershark</td><td>Lab Series. Yoğun çekirdekler ve filtrede berraklık için.<a class="r" href="#k12">12</a><a class="r c" href="#k65">65</a></td></tr>
+        <tr><td>Hammerhead</td><td>Lab Series. Tatlılık ve gövde; espresso ve sütlü içecekler için.<a class="r" href="#k12">12</a></td></tr>
+        <tr><td>Baracuda</td><td>Büyük gövdeli C60'ın burr'ü.<a class="r" href="#k97">97</a></td></tr>
+        <tr><th rowspan="2">Kinu</th>
+          <td>Standart<small>47 mm, Black Fusion</small></td><td>Espresso ağırlıklı çok amaçlı burr.<a class="r" href="#k36">36</a><a class="r c" href="#k51">51</a></td></tr>
+        <tr><td>Pour Over burr'ü<small>altın rengi kaplamalı</small></td><td>Filtre için. Tüm M47 gövdelerine takılır.<a class="r" href="#k36">36</a></td></tr>
+        <tr><th rowspan="4">1Zpresso</th>
+          <td>K burr<small>48 mm, yedi köşeli</small></td><td>K-Ultra. Espresso ve filtre; tık başına 20 mikron.<a class="r" href="#k38">38</a></td></tr>
+        <tr><td>Italmill<small>48 mm, altı köşeli</small></td><td>J-Ultra. Espresso; tık başına 8 mikron.<a class="r" href="#k38">38</a></td></tr>
+        <tr><td>Z burr<small>48 mm, altı köşeli</small></td><td>ZP6 Special. Yalnız filtre; tık başına 22 mikron. Femobook A4Z de bu burr'ü kullanır.<a class="r" href="#k38">38</a><a class="r c" href="#k56">56</a></td></tr>
+        <tr><td>40 ve 38 mm<small>yedi köşeli</small></td><td>X-Ultra (40 mm, 12,5 mikron) ve Q Air (38 mm, 25 mikron).<a class="r" href="#k38">38</a></td></tr>
+        <tr><th>Kingrinder</th><td>Altı ve yedi köşeli setler</td><td>K2, K3 ve K4 altı köşeli; K5 ve K6 yedi köşeli. K4 espressoya, K6 çok amaçlı kullanıma dönük.<a class="r" href="#k78">78</a><a class="r c" href="#k88">88</a></td></tr>
+        <tr><th>Timemore</th><td>Pineapple<small>44 mm, beş aşamalı</small></td><td>Millab M01. Konik gövdede flat burr profili hedefi.<a class="r" href="#k32">32</a></td></tr>
+        <tr><th>Normcore</th><td>V2 için dört set</td><td>Konik setlerin yanında 49 mm titanyum kaplı flat ve ghost seçenekleri.<a class="r" href="#k55">55</a><a class="r c" href="#k98">98</a></td></tr>
+        <tr><th>Etzinger</th><td>40 mm konik</td><td>Baratza'nın konik değirmenlerindeki burr'leri üretir.<a class="r" href="#k71">71</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">1Zpresso'nun tık değerleri modelleri birbiriyle kıyaslamak içindir; mutlak öğütüm boyutu değildir.<a class="r" href="#k38">38</a> MHW-3Bomber Blade R3, Kinu'nun Pour Over burr'ünü kabul ediyordu; R3 Pro etmiyor.<a class="r" href="#k94">94</a></p>
+
+  <div class="prose">
+    <h3>Burr değiştirmeden önce</h3>
+    <ul>
+      <li><strong>Montajı doğrulayın.</strong> Çap tutsa bile vida sayısı, vida düzeni, iç çap ve kalınlık tutmayabilir. 80 mm'de üç ayrı montaj standardı vardır.<a class="r" href="#k17">17</a> Eski 64 mm SSP setlerinde küçük çap farkları yüzünden oturma sorunu bildirilmiştir.<a class="r" href="#k20">20</a></li>
+      <li><strong>Ne öğüteceğinize göre seçin.</strong> Brew gibi bitiş düzlüğü olmayan bir burr'le klasik espresso beklemeyin; HU ile de en berrak V60'ı.</li>
+      <li><strong>Alıştırma payı bırakın.</strong> Kaplamalı SSP setleri yaklaşık 2–3 kg kahveden sonra oturur; o zamana dek öğütme yavaştır.<a class="r" href="#k20">20</a></li>
+      <li><strong>Değişimden sonra hizalayın.</strong> Sıfır noktasını yeniden bulun, burr'lerin paralel döndüğünü kontrol edin.</li>
+      <li><strong>Devri burr'e göre ayarlayın.</strong> 64 mm Lab Sweet V2'nin 1.400 devirde bulanık, 500–900 devirde daha temiz tat verdiği bildirilmiştir.<a class="r" href="#k20">20</a></li>
+    </ul>
+  </div>
+</section>
+<section id="vakalar">
+  <h2>Yapıdan fincana: örnek değirmenler</h2>
+  <div class="prose">
+    <p>Buraya kadar anlatılan ilkeler, birkaç değirmende çok açık görülür. Aşağıdaki örnekler "en iyi" listesi değildir; yapının fincana nasıl yansıdığını en iyi gösteren değirmenlerdir.</p>
+
+    <h3>1Zpresso ZP6 Special: az tozlu konik</h3>
+    <p><strong>Yapı.</strong> 48 mm'lik, altı köşeli bir konik burr. Z burr adını taşır ve yalnızca filtre içindir; espressoya uygun değildir.<a class="r" href="#k38">38</a> Tasarımın amacı mikro tozu azaltmaktır.<a class="r" href="#k9">9</a></p>
+    <p><strong>Neden önemli.</strong> Konik burr'lerin "bol toz, çok gövde" eğilimini bilerek kırar. Şilili Carlos Medina 2023 Dünya Brewers Cup'ı bu değirmenle kazandı.<a class="r" href="#k9">9</a><a class="r c" href="#k64">64</a> 2022 şampiyonu Sherry Hsu'nun anlatımıyla ZP6 çok eşit bir dağılım ve en az tozu verir; fincan temizlenir, çiçeksi notalar incelir.<a class="r" href="#k8">8</a></p>
+    <p><strong>V60'ta.</strong> Toz az olduğu için yatak tıkanmaz, su hızlı iner. Bu sayede daha ince öğütüp demlemeyi yükseltebilir, yine de burukluktan uzak kalabilirsiniz. Karşılığında gövde hafifler; bir miktar karmaşıklıktan vazgeçilir.<a class="r" href="#k9">9</a> Açık kavrum, yıkanmış ve çiçeksi kahvelerde güçlüdür. Sıradan bir çekirdekte fincan boş kalabilir.</p>
+
+    <h3>1Zpresso K-Ultra: aynı markanın öbür ucu</h3>
+    <p>Çap aynı, 48 mm; ama burr yedi köşelidir.<a class="r" href="#k38">38</a> Hsu'ya göre K-Ultra, ZP6'dan daha fazla toz üretir; bu da fincanı tatlılaştırır ve meyve ağırlıklı kahvelere yakışır. Kendi örnek tarifi 15 gram kahve ve 230 ml sudur.<a class="r" href="#k8">8</a> Hsu 2022'deki şampiyonluğunu K serisinin o dönemki modeli K-Pro ile kazanmıştı.<a class="r" href="#k64">64</a> K-Ultra espresso da öğütür; ZP6 öğütmez.<a class="r" href="#k38">38</a> İki değirmen, aynı markanın aynı çaptaki iki burr'ünün ne kadar farklı fincan verebileceğinin en temiz örneğidir.</p>
+
+    <h3>Comandante C40: referans noktası</h3>
+    <p><strong>Yapı.</strong> 39 mm'lik, yedi köşeli Nitro Blade burr. Çeliği yüksek alaşımlı, yüksek azotlu martensitik paslanmazdır; sertliği 58 HRC dolayındadır.<a class="r" href="#k10">10</a><a class="r c" href="#k11">11</a></p>
+    <p><strong>Neden önemli.</strong> Çapı küçüktür ama dağılımı dengelidir: ZP6 kadar az tozlu değil, klasik bir espresso koniği kadar tozlu da değil. 2019 Dünya Brewers Cup şampiyonu Du Jianing, değirmenin parçacık dağılımını özellikle övmüştü.<a class="r" href="#k10">10</a> Birçok tarifin öğütümü "Comandante tıkı" ile vermesi, değirmeni fiilen bir ölçü birimine çevirdi.</p>
+    <p><strong>V60'ta.</strong> Orta düzeydeki toz, fincana tatlılık ve dolgun bir gövde katar; berraklık yine de yüksektir. ZP6'nın yanında daha yuvarlak ve tatlı, daha az keskin durur. Hoşgörülüdür: tarif küçük hataları affeder.</p>
+    <p><strong>Seçenekler.</strong> Lab Series ile marka tek profile bağlı kalmadı: Tigershark berraklık ve yoğun çekirdekler, Hammerhead tatlılık, gövde ve espresso içindir.<a class="r" href="#k12">12</a><a class="r c" href="#k65">65</a> Red Clix aksesuarı tık adımını yarıya indirir; espressoda ve hassas filtre ayarında işe yarar.</p>
+
+    <h3>Kinu M47: tek gövde, iki burr</h3>
+    <p>47 mm'lik konik burr 63 HRC sertliğindedir ve Morse konisi ilkesiyle kendiliğinden merkezlenir.<a class="r" href="#k51">51</a> Standart burr espressoda güçlüdür. Kinu, filtre için ayrıca bir Pour Over burr'ü satar ve bu burr tüm M47 gövdelerine takılır.<a class="r" href="#k36">36</a> Phoenix, Simplicity, Rebel ve Classic arasındaki fark gövdede ve işçiliktedir; burr ortaktır.<a class="r" href="#k35">35</a></p>
+
+    <h3>Fiorenzato Pietro: elde flat burr</h3>
+    <p>58 mm'lik burr'leri dikey duran, Böhler M340 çeliğinden bir el değirmeni.<a class="r" href="#k53">53</a> İki burr seçeneği, bu rehberin ana ayrımının adını taşır: B-Modal espresso, M-Modal filtre içindir.<a class="r" href="#k52">52</a> Flat burr berraklığını prize bağlanmadan arayanlar için başlıca seçenektir.</p>
+
+    <h3>Timemore Millab M01: uzatılmış konik</h3>
+    <p>44 mm'lik Pineapple burr öğütmeyi beş aşamaya yayar; üreticinin hedefi konik gövdede flat burr profilidir.<a class="r" href="#k32">32</a><a class="r c" href="#k33">33</a> ZP6 ile aynı soruya başka bir geometriyle yanıt arar: konik bir el değirmeninde toz nasıl azaltılır?</p>
+
+    <h3>Niche Zero: klasik espresso koniği</h3>
+    <p>Mazzer Kony'nin 63 mm'lik konik burr'ünü dakikada yaklaşık 330 devirle döndürür.<a class="r" href="#k45">45</a> Espressoda gövde, doku ve hoşgörü verir; orta ve koyu kavrumda, sütlü içecekte rahattır. Filtrede fincan yuvarlak ve gövdelidir, berraklık sınırlı kalır. Scott Rao, burukluğu düşük olduğu için bu dengeyi kimi yöntemlerde kabul edilebilir bulur.<a class="r" href="#k4">4</a></p>
+
+    <h3>EK43 ve Lagom 01: yarışma standardı</h3>
+    <p>Mahlkönig EK43'ün 98 mm'lik döküm burr'ü yıllarca filtre ve yarışma dünyasının ölçüsü oldu.<a class="r" href="#k21">21</a> 2026'dan itibaren Dünya Brewers Cup'ın standart değirmeni, 102 mm blind burr'lü Option-O Lagom 01'dir.<a class="r" href="#k29">29</a><a class="r c" href="#k14">14</a> İkisi de büyük çaplı, az tozlu flat burr'ün V60'ta verdiği yüksek berraklığı temsil eder.</p>
+
+    <h3>Burr'ü değişen gövdeler</h3>
+    <p>DF64, Lagom P64, Zerno Z1 ve Mazzer Philos gibi 64 mm'lik değirmenlerde gövde bir platformdur; karakteri taktığınız burr belirler.<a class="r" href="#k16">16</a><a class="r c" href="#k13">13</a><a class="r c" href="#k26">26</a> Aynı Philos, I189D ile gövdeli, I200D ile berrak bir espresso değirmenidir.<a class="r" href="#k26">26</a> Değirmen seçerken gövdeyi ve burr'ü ayrı ayrı düşünmek bu yüzden doğrudur.</p>
+  </div>
+
+  <div class="tw">
+    <table class="tb w4">
+      <caption>Örnek değirmenler: yapı ve iki demlemedeki eğilim</caption>
+      <thead><tr><th>Değirmen</th><th>Yapı</th><th>V60 ve filtrede</th><th>Espressoda</th></tr></thead>
+      <tbody>
+        <tr><th>1Zpresso ZP6 Special</th><td>48 mm altı köşeli konik, az tozlu</td><td>Berraklık çok yüksek, gövde hafif, tatlılık orta. Akış hızlı.</td><td>Uygun değil.</td></tr>
+        <tr><th>1Zpresso K-Ultra</th><td>48 mm yedi köşeli konik</td><td>Tatlılık yüksek, gövde orta, berraklık orta ile yüksek arası.</td><td>Yapılır. Dengeli, orta gövdeli.</td></tr>
+        <tr><th>Comandante C40</th><td>39 mm yedi köşeli konik</td><td>Dengeli: tatlılık ve gövde belirgin, berraklık yüksek. Hoşgörülü.</td><td>Yapılır; Red Clix ayarı kolaylaştırır. Gövdeli.</td></tr>
+        <tr><th>Kinu M47</th><td>47 mm konik; standart ya da Pour Over burr'ü</td><td>Standart burr'le gövdeli ve yuvarlak; Pour Over burr'üyle daha berrak.</td><td>Standart burr'le güçlü: gövde ve doku.</td></tr>
+        <tr><th>Fiorenzato Pietro</th><td>58 mm dikey flat</td><td>M-Modal ile berraklık yüksek, gövde hafif.</td><td>B-Modal ile.</td></tr>
+        <tr><th>Niche Zero</th><td>63 mm konik, düşük devir</td><td>Gövdeli ve yuvarlak; berraklık sınırlı.</td><td>Klasik profil: gövde yüksek, tatlılık karamel yönünde, hoşgörülü.</td></tr>
+        <tr><th>64 mm flat ve SSP MP</th><td>Az tozlu flat geometri</td><td>Berraklık çok yüksek, gövde düşük, asidite öne çıkar.</td><td>Modern profil: berrak ve parlak. Ayar penceresi dar.</td></tr>
+        <tr><th>Mazzer Philos</th><td>64 mm flat; I189D ya da I200D</td><td>I200D ile berrak.</td><td>I189D ile gövdeli, I200D ile berrak.</td></tr>
+        <tr><th>EK43 ve Lagom 01</th><td>98 ve 102 mm flat</td><td>Berraklık çok yüksek; notalar keskin biçimde ayrışır.</td><td>Burr'e bağlı; çoğunlukla filtre ve toplu öğütme için seçilir.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Tablo ölçüm değil, eğilim özetidir; üretici burr tanımlarından ve yukarıda anılan değerlendirmelerden derlenmiştir.<a class="r" href="#k8">8</a><a class="r c" href="#k9">9</a><a class="r c" href="#k13">13</a><a class="r c" href="#k26">26</a><a class="r c" href="#k36">36</a><a class="r c" href="#k52">52</a></p>
+</section>
+<section id="v60">
+  <h2>V60 ve filtre</h2>
+  <aside class="brief">
+    <p>Kısaca</p>
+    <ul>
+      <li>V60'ta suyu yalnızca yerçekimi çeker. Akışı ve burukluğu tozun miktarı yönetir.</li>
+      <li>Tarifi değirmenin yapısına göre kurun: az tozlu yapıda daha ince öğütün; tozlu yapıda daha kaba öğütün ve yatağı daha az karıştırın.</li>
+    </ul>
+  </aside>
+  <div class="prose">
+    <h3>Yapı V60'ı nereden etkiler</h3>
+    <p>V60'ta kahve yatağı hem demleme odası hem süzgeçtir. Suyun ne kadar hızlı ineceğini parçacıkların arasındaki boşluklar belirler. Toz bu boşluklara yerleşir: azı akışı eşitler, fazlası yolları tıkar. Su tıkalı bölgelerin çevresinden kanal açar ve fincana burukluk gelir.<a class="r" href="#k4">4</a> Pour-over'ın toza bu kadar duyarlı olması bundandır.<a class="r" href="#k6">6</a></p>
+    <p>Değirmenin yapısı bu yüzden iki şeyi birden belirler: ne kadar ince öğütebileceğinizi ve fincanın hangi yöne eğileceğini. İnce öğütmek demlemeyi artırır; ama tozlu bir değirmende incelik çabuk tıkanmaya döner. Az tozlu bir değirmen, aynı akış hızında daha ince öğütmenize izin verir.</p>
+  </div>
+
+  <div class="tw">
+    <table class="tb w4">
+      <caption>V60'ta yapıya göre davranış</caption>
+      <thead><tr><th></th><th>Az tozlu yapı<small>1Zpresso ZP6 Special, Kinu Pour Over burr'ü, Pietro M-Modal, SSP Brew ve MP, EK43 sınıfı</small></th><th>Orta tozlu yapı<small>Comandante C40, 1Zpresso K-Ultra, Lab Sweet tarzı flat burr'ler</small></th><th>Bol tozlu yapı<small>Niche Zero, Kinu standart burr'ü, espresso geometrili flat burr'ler</small></th></tr></thead>
+      <tbody>
+        <tr><th>Akış</th><td>Hızlı. Yatak geç tıkanır.</td><td>Orta.</td><td>Yavaş. Son dökmelerde yatak tıkanabilir.</td></tr>
+        <tr><th>Öğütüm</th><td>Daha ince öğütülebilir.</td><td>Yaygın tariflerin aralığı.</td><td>Daha kaba öğütmek gerekir.</td></tr>
+        <tr><th>Dökme ve karıştırma</th><td>Çok dökmeyi ve karıştırmayı kaldırır.</td><td>Orta düzeyde karıştırma.</td><td>Az dökme, yumuşak akış. Yatağı karıştırmaktan kaçının.</td></tr>
+        <tr><th>Fincan</th><td>Berrak ve parlak. Gövde hafif, çay benzeri.</td><td>Tatlı ve dolgun. Berraklık yine yüksek.</td><td>Gövdeli ve yuvarlak. Notalar harmanlanır.</td></tr>
+        <tr><th>Risk</th><td>İnce, boş bir fincan. Çekirdeğin kusurları ortaya çıkar.</td><td>Düşük. Hoşgörülüdür.</td><td>Burukluk, bulanıklık, uzayan demleme.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Eğilim özetidir. Dayandığı kaynaklar: toz ve akış üzerine yazılar<a class="r" href="#k4">4</a><a class="r c" href="#k5">5</a><a class="r c" href="#k6">6</a> ile yarışmacı ve satıcı değerlendirmeleri.<a class="r" href="#k8">8</a><a class="r c" href="#k9">9</a></p>
+
+  <div class="prose">
+    <h3>Demleme süresi bir teşhis aracıdır</h3>
+    <ul>
+      <li><strong>Su geç iniyor, fincan buruk ve acı.</strong> Toz fazla ya da öğütüm çok ince. Kabalaştırın, dökme sayısını azaltın, suyu daha yumuşak dökün.</li>
+      <li><strong>Su hızlı iniyor, fincan ekşi ve ince.</strong> Demleme eksik kalmış. İnceltin; karıştırmayı ya da su sıcaklığını artırın.</li>
+      <li><strong>Su hızlı iniyor ama fincan yine buruk.</strong> Yatakta kanal açılmıştır. Dökmeyi eşitleyin, öğütümü bir miktar kabalaştırın.</li>
+    </ul>
+    <p>Tarif bir değirmenden ötekine olduğu gibi taşınmaz. ZP6 Special için yazılmış ince öğütümlü, çok dökmeli bir tarif Niche Zero'da tıkanır. Niche için yazılmış kaba öğütümlü tarif ise ZP6'da su gibi akar ve zayıf kalır.</p>
+
+    <h3>Flat burr'lü değirmenlerle V60</h3>
+    <p>Filtreye dönük flat burr'ler berraklığı en yukarı taşır: Fellow Ode Gen 2'nin Brew burr'ü, SSP'nin Brew ve MP'si, EK43'ün döküm burr'ü. Lab Sweet ailesi aynı berraklığa daha fazla gövde ve tatlılık ekler;<a class="r" href="#k20">20</a> Option-O'nun 80OM'si de bu tarzın berraklığı artırılmış yorumudur.<a class="r" href="#k15">15</a> Espresso için kesilmiş flat burr'ler ise V60'ta konik bir espresso değirmeni gibi davranır: gövdeli, daha az ayrışık.</p>
+
+    <h3>Öteki filtre yöntemleri</h3>
+    <p>Düz tabanlı demleyicilerde (Kalita Wave ve benzerleri) akışı demleyicinin delikleri de sınırlar; orta tozlu yapılar burada rahat çalışır. Daldırma yöntemlerinde (French press, Clever, AeroPress) süreyi akış değil siz belirlersiniz. Tozlu değirmenler bu yöntemlerde daha az sorun çıkarır; fincanda gövde ve tortu artar.</p>
+  </div>
+</section>
+<section id="espresso">
+  <h2>Espresso</h2>
+  <aside class="brief">
+    <p>Kısaca</p>
+    <ul>
+      <li>Espressoda toz dirençtir. Akışı, gövdeyi ve ayarın ne kadar ince olacağını o belirler.</li>
+      <li>Tozlu yapılar klasik, gövdeli espressoya; az tozlu yapılar açık kavrumlu, berrak espressoya yatkındır.</li>
+    </ul>
+  </aside>
+  <div class="prose">
+    <h3>Yapı espressoyu nereden etkiler</h3>
+    <p>Makine suyu basınçla iter; direnci kahve yatağı kurar. Ölçümler bu direncin büyük ölçüde toz payına bağlı olduğunu gösteriyor: toz arttıkça yatağın geçirgenliği düşer, akış yavaşlar.<a class="r" href="#k1">1</a> Tozlu bir değirmen bu yüzden kaba ayarda bile shot'ı tutar. Az tozlu bir değirmende aynı süreye ulaşmak için çok daha ince öğütmek gerekir.<a class="r" href="#k2">2</a></p>
+    <p>Fincandaki fark da buradan doğar. Tozlu dağılım yoğun, şurupsu ve harmanlanmış bir tat verir. Az tozlu dağılımda notalar ayrışır, asidite öne çıkar, gövde hafifler. Dört ölçütteki karşılaştırma için <a href="#konik-flat">Konik ve flat burr</a> bölümündeki tabloya bakın; aşağıdaki tablo aynı üç yapının makine başındaki davranışını özetler.</p>
+  </div>
+
+  <div class="tw">
+    <table class="tb w4">
+      <caption>Espressoda yapıya göre ayar</caption>
+      <thead><tr><th></th><th>Konik, klasik<small>Niche Zero, Mazzer Kony, 1Zpresso J-Ultra, Kinu M47</small></th><th>Flat, geleneksel espresso geometrisi<small>SSP HU 64, Mazzer I189D, Mizen 64ES</small></th><th>Flat, az tozlu geometri<small>SSP MP ve Brew, Mazzer I200D, Mizen 64OM</small></th></tr></thead>
+      <tbody>
+        <tr><th>Öğütüm</th><td>Görece kaba ayarda direnç kurar.</td><td>Orta.</td><td>Çok ince ayar ister.<a class="r" href="#k2">2</a></td></tr>
+        <tr><th>Oran ve kavrum</th><td>Dar ve orta oranlar. Orta ve koyu kavrum.</td><td>1:1 ile 1:2,5 arası. Her kavrum.<a class="r" href="#k13">13</a></td><td>1:2 ve üstü; açık kavrum. Brew ile yüksek oranlı turbo shot.<a class="r" href="#k13">13</a></td></tr>
+        <tr><th>Basınç ve sepet</th><td>9 bar, standart sepet.</td><td>9 bar, standart sepet.</td><td>Option-O 6–7 bar önerir. Çok açık kavrum, 14 gramın altında doz ve hassas sepetler bir araya gelince zorlaşır.<a class="r" href="#k13">13</a></td></tr>
+        <tr><th>Puck</th><td>Sağlam. Kanal riski düşük.</td><td>Sağlam.</td><td>Kırılgan. Dağıtım ve tamper özeni ister.<a class="r" href="#k13">13</a><a class="r c" href="#k59">59</a></td></tr>
+        <tr><th>Sütlü içecek</th><td>Güçlü. Süt içinde kaybolmaz.</td><td>Güçlü.<a class="r" href="#k13">13</a></td><td>Zayıf kalabilir.</td></tr>
+        <tr><th>Fincanda öne çıkan</th><td>Gövde ve tatlılık.</td><td>Doku ve denge.</td><td>Berraklık ve asidite.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prose">
+    <h3>Büyük çap espressoda ne katar</h3>
+    <p>Çap büyüdükçe öğütme hızlanır; yoğun servis yapan işletmeler için belirleyici olan budur. Ev kullanıcısı için asıl fark, o çapta bulunan burr'lerdir. 98 mm'deki HU, kullanıcı deneyimlerinde berraklığı yüksek bir espresso burr'ü gibi davranır.<a class="r" href="#k72">72</a> 71 ve 83 mm'lik büyük konikler (Mazzer Robur, Kafatek MC6, Weber HG-2 ve Key) ise klasik, dokulu profilin en bilinen temsilcileridir.</p>
+
+    <h3>İş akışı da tadı etkiler</h3>
+    <ul>
+      <li><strong>Tek doz ve tutma.</strong> Hazneli değirmenlerde burr'lerin arasında ve çıkış kanalında kalan kahve bir sonraki shot'a karışır. Tek dozluk tasarımlar bu payı azaltır.</li>
+      <li><strong>Besleme.</strong> Çekirdeğin burr'e ne hızla girdiği dağılımı değiştirir. Yavaş besleme toz payını düşürür ve aynı ayarda öğütümü kabalaştırır.<a class="r" href="#k3">3</a> Hazne dolu öğütmekle tek doz öğütmek aynı ayarda aynı sonucu vermez.</li>
+      <li><strong>Devir.</strong> Değişken devirli değirmenlerde espressoyu yüksek, filtreyi düşük devirde tercih edenler vardır;<a class="r" href="#k25">25</a> etkisi burr'e göre değişir.</li>
+    </ul>
+  </div>
+</section>
+<section id="kime">
+  <h2>Kime hangi değirmen</h2>
+  <aside class="brief">
+    <p>Kısaca</p>
+    <ul>
+      <li>Önce demlemeyi ve aradığınız tadı belirleyin; yapı ondan sonra gelir.</li>
+      <li>Aşağıdaki eşleştirmeler yapıya dayanır. Fiyat, servis ve bulunabilirlik ülkeden ülkeye değişir.</li>
+    </ul>
+  </aside>
+  <div class="prose">
+    <h3>Karar sırası</h3>
+    <ol>
+      <li><strong>Ne demliyorsunuz?</strong> Yalnız filtre, yalnız espresso ya da ikisi. İkisini tek değirmenden beklemek her zaman bir ödünleşimdir.</li>
+      <li><strong>Hangi tadı arıyorsunuz?</strong> Berraklık ve asidite mi, gövde ve tatlılık mı? Açık kavrum içenlere az tozlu, orta ve koyu kavrum içenlere tozlu yapılar daha yakındır.</li>
+      <li><strong>Manuel mi, elektrikli mi?</strong> Günde bir iki filtre için el değirmeni yeterlidir. Açık kavrum espressoyu her gün elle öğütmek efor ister.</li>
+      <li><strong>Burr'ü değiştirmek isteyecek misiniz?</strong> İsteyecekseniz 64 mm'lik bir gövde en geniş seçeneği sunar.</li>
+      <li><strong>İş akışınız nasıl?</strong> Tek doz mu, hazne mi; tezgâhta ne kadar yer var; hız ve ses ne kadar önemli?</li>
+    </ol>
+  </div>
+
+  <div class="tw">
+    <table class="tb w4">
+      <caption>Kullanıma göre yapı ve örnek değirmenler</caption>
+      <thead><tr><th>Kullanım</th><th>Aranacak yapı</th><th>Manuel örnekler</th><th>Elektrikli örnekler</th></tr></thead>
+      <tbody>
+        <tr><th>Yalnız V60 ve filtre<small>en yüksek berraklık</small></th>
+          <td>Az tozlu konik ya da filtre geometrili flat.</td>
+          <td>1Zpresso ZP6 Special; Kinu M47 ve Pour Over burr'ü; Fiorenzato Pietro (M-Modal); Comandante C40 Tigershark.</td>
+          <td>Fellow Ode Gen 2; Timemore Sculptor 078; SSP Brew ya da MP takılı 64 mm'lik bir gövde; Weber EG-1; Mahlkönig EK43; Lagom 01.</td></tr>
+        <tr><th>Filtre<small>tatlılık ve gövde de olsun</small></th>
+          <td>Orta tozlu konik ya da Lab Sweet tarzı flat.</td>
+          <td>Comandante C40; 1Zpresso K-Ultra; Kingrinder K6; Timemore Millab M01.</td>
+          <td>Ditting 807 Lab Sweet; SSP Lab Sweet takılı gövdeler; Lagom P80 (80OM).</td></tr>
+        <tr><th>Klasik espresso<small>ve sütlü içecek</small></th>
+          <td>Konik ya da geleneksel espresso geometrili flat.</td>
+          <td>1Zpresso J-Ultra; Kinu M47; Kingrinder K4; Comandante C40 Hammerhead.</td>
+          <td>Niche Zero; Eureka Mignon Specialità; Mazzer Philos (I189D); Lagom P64 (64ES ya da SSP HU); DF64 Gen 2 (SSP HU).</td></tr>
+        <tr><th>Modern espresso<small>açık kavrum</small></th>
+          <td>Az tozlu flat. Değişken devir işe yarar.</td>
+          <td>Elle zahmetlidir. Espresso inceliğinde en rahat çalışanlar: 1Zpresso J-Ultra, Kinu M47.</td>
+          <td>Lagom P64 (64OM ya da SSP MP); Zerno Z1; Mazzer Philos (I200D); DF64V ya da DF83V (SSP MP); Lagom P100; Weber EG-1.</td></tr>
+        <tr><th>Tek değirmenle<small>espresso ve filtre</small></th>
+          <td>Çok amaçlı burr; ayarı hızlı değişen gövde.</td>
+          <td>Comandante C40; 1Zpresso K-Ultra ya da X-Ultra; Kingrinder K6; Kinu M47 (iki burr'le).</td>
+          <td>Lagom P64 (64OM); Zerno Z1; Timemore Sculptor 064S ya da 078S; Varia VS6 (flat ve konik set); Mazzer Philos; Niche Zero (espresso ağırlıklı).</td></tr>
+        <tr><th>Seyahat</th>
+          <td>38–40 mm konik, hafif gövde.</td>
+          <td>1Zpresso Q Air ve X-Ultra; Comandante X25 Trailmaster; Kingrinder P serisi; Timemore C3.</td>
+          <td>Şarjlı taşınabilirler: Femobook A4Z.</td></tr>
+        <tr><th>Giriş düzeyi</th>
+          <td>Çelik burr'lü bir konik. Pervaneli (bıçaklı) öğütücüler bu rehberin konusu değildir.</td>
+          <td>Timemore C2 ve C3; Kingrinder'ın alt modelleri.</td>
+          <td>Baratza Encore (filtre) ve Encore ESP; Fellow Opus; DF54.</td></tr>
+        <tr><th>Türk kahvesi</th>
+          <td>Çok ince öğütebilen burr; kademesiz ya da çok ince adımlı ayar.</td>
+          <td>Geleneksel pirinç el değirmenleri; ince adımlı espresso el değirmenleri.</td>
+          <td>Mahlkönig EK43 (Türk kahvesi burr'üyle).<a class="r" href="#k48">48</a></td></tr>
+        <tr><th>Kafe ve işletme</th>
+          <td>Espressoda hız ve tutarlılık; filtrede büyük flat.</td>
+          <td>Kullanılmaz.</td>
+          <td>Espresso: Mahlkönig E65S ve E80S, Victoria Arduino Mythos, Mazzer Major V ve Robur S, Eureka Atom, Ceado E37, Fiorenzato F64 ve F83. Filtre ve toplu öğütme: Mahlkönig EK43, Ditting 807.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prose">
+    <p>Bu tablo bir alışveriş listesi değildir; hangi yapının hangi kullanıma yatkın olduğunu gösterir. Aynı yapıdaki değirmenler arasında seçimi işçilik, ayar mekanizması, servis ve fiyat belirler. Tüm modeller aşağıdaki envanterdedir.</p>
+    <h3>Sık yapılan üç hata</h3>
+    <ul>
+      <li><strong>Çapa bakıp geometriyi atlamak.</strong> 83 mm'lik bir espresso burr'ü, 64 mm'lik bir filtre burr'ünden daha berrak V60 vermez.</li>
+      <li><strong>Etikete güvenmek.</strong> "Unimodal", "konik" ya da "flat" sözcükleri tek başına fincanı anlatmaz. Burr'ün ne için kesildiğine bakın.</li>
+      <li><strong>Filtre burr'ünden klasik espresso beklemek.</strong> Az tozlu burr'ler espressoda başka bir tarif, başka bir fincan demektir.</li>
+    </ul>
+  </div>
+</section>
+<section id="envanter">
+  <h2>Değirmen envanteri</h2>
+  <div class="prose">
+    <p>Burr'lü kahve değirmenlerinin Kasım 2026 itibarıyla derlenmiş listesi. Güncel modellerin yanında, ikinci elde hâlâ sık karşılaşılan üretimden kalkmış modeller de yer alır. Pervaneli (bıçaklı) öğütücüler ve endüstriyel valsli değirmenler kapsam dışındadır.</p>
+  </div>
+  <div class="flt" role="search">
+    <div><label for="q">Marka, model ya da özellik ara</label><input type="search" id="q" placeholder="örneğin Kinu, 64 mm, ghost" autocomplete="off"></div>
+    <div><span class="fl" id="f-odak">Kullanım</span><div class="seg" role="group" aria-labelledby="f-odak" data-f="f">
+      <button type="button" aria-pressed="true" data-v="">Tümü</button>
+      <button type="button" aria-pressed="false" data-v="E">Espresso</button>
+      <button type="button" aria-pressed="false" data-v="F">Filtre</button>
+      <button type="button" aria-pressed="false" data-v="A">Çok amaçlı</button>
+    </div></div>
+    <div><span class="fl" id="f-durum">Durum</span><div class="seg" role="group" aria-labelledby="f-durum" data-f="s">
+      <button type="button" aria-pressed="true" data-v="">Tümü</button>
+      <button type="button" aria-pressed="false" data-v="G">Güncel</button>
+      <button type="button" aria-pressed="false" data-v="U">Üretimden kalkan</button>
+    </div></div>
+    <label class="chk"><input type="checkbox" id="ver"> Yalnız kaynağı gösterilenler</label>
+  </div>
+  <p class="cnt" id="cnt" aria-live="polite"></p>
+  <div id="inv"></div>
+  <p class="empty" id="empty" hidden>Bu aramayla eşleşen değirmen yok. Aramayı kısaltın ya da filtreleri "Tümü"ne alın.</p>
+  <noscript><p class="note">Envanter listesi JavaScript ile oluşturulur. Görmek için tarayıcınızda JavaScript'i açın.</p></noscript>
+  <p class="note">✓ işareti, modelin bu derleme sırasında bir üretici, satıcı ya da inceleme sayfasında görüldüğünü gösterir; dokununca ilgili kaynağa gider. ○ işaretli satırlar genel bilgiye dayanır; karar vermeden önce üreticiden doğrulayın. Çap ve devir yalnızca bilinen yerlerde yazılmıştır. "Espresso" ve "Filtre" süzgeçleri çok amaçlı modelleri de içerir.</p>
+</section>
+<section id="kaynaklar">
+  <h2>Yöntem ve kaynaklar</h2>
+  <div class="prose">
+    <h3>Nasıl derlendi</h3>
+    <ul>
+      <li><strong>Teknik veriler</strong> (çap, devir, çelik, sertlik, uyumluluk) üretici ve satıcı sayfalarından alındı.</li>
+      <li><strong>Ölçüme dayanan bilgiler</strong> hakemli bir çalışmadan ve Kaffeemacher'ın lazer kırınımı ölçümlerinden geliyor.</li>
+      <li><strong>Tat değerlendirmeleri</strong> üretici burr tanımlarına, yarışmacı ve uzman yazılarına, kullanıcı forumlarına dayanıyor. Forum kaynaklı bilgiler metinde "kullanıcı deneyimi" diye belirtildi. Duyusal tablolar ölçüm değil, eğilim özetidir.</li>
+    </ul>
+    <h3>Açık kalan noktalar</h3>
+    <ul>
+      <li>SSP'nin 98 mm'deki ULF, ULU ve BP adlandırması satıcıdan satıcıya değişiyor; tek bir resmî listeyle doğrulanamadı.</li>
+      <li>Option-O Lagom GDS, Varia VS4 ve La Marzocco Pico'nun burr ayrıntıları doğrulanamadı.</li>
+      <li>Envanterde ○ işaretli satırlar kaynakla tek tek doğrulanmadı. Yerel pazarlara özgü ya da kısa ömürlü modeller eksik kalmış olabilir.</li>
+      <li>Üreticiler model ve burr değiştirir. Bu sayfa Kasım 2026'daki durumu yansıtır.</li>
+    </ul>
+    <h3>Kaynaklar</h3>
+  </div>
+  <ol class="src">
+    <li id="k1"><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10920694/">Smrke, Eiermann ve Yeretzian (2024): The role of fines in espresso extraction dynamics. Scientific Reports</a></li>
+    <li id="k2"><a href="https://kaffeemacher.de/en/blogs/kaffeewissen/coffee-particle-distribution">Kaffeemacher: parçacık boyut dağılımı</a></li>
+    <li id="k3"><a href="https://kaffeemacher.de/en/blogs/kaffeewissen/slow-feeding">Kaffeemacher: slow feeding</a></li>
+    <li id="k4"><a href="https://www.scottrao.com/blog/happymediumfines">Scott Rao: tozun "mutlu orta" miktarı</a></li>
+    <li id="k5"><a href="https://www.scottrao.com/blog/2017/8/27/fines-fine-for-espresso-not-so-fine-for-filter">Scott Rao (2017): Fines, fine for espresso, not so fine for filter</a></li>
+    <li id="k6"><a href="https://baristahustle.com/lesson/p-2-04-grind">Barista Hustle: Grind dersi</a></li>
+    <li id="k7"><a href="https://www.home-barista.com/blog/titan-grinder-project-particle-size-distributions-ground-coffee-t4203.html">Home-Barista: Titan Grinder Project, parçacık boyut dağılımları</a></li>
+    <li id="k8"><a href="https://1zpresso.coffee/zp6-kultra-xultra-review-sherry/">1Zpresso: Sherry Hsu ile ZP6, K-Ultra ve X-Ultra</a></li>
+    <li id="k9"><a href="https://www.roguewavecoffee.ca/blogs/education-journal/1zpresso-how-to-choose-your-grinder">Rogue Wave Coffee: 1Zpresso değirmeni nasıl seçilir</a></li>
+    <li id="k10"><a href="https://artizancoffee.com/s/Comandante-Manual-Grinders-User-Manual.pdf">Comandante el değirmenleri kullanım kılavuzu (PDF)</a></li>
+    <li id="k11"><a href="https://ozonecoffee.co.uk/products/comandante-c40-nitro-blade-coffee-grinder-mk4-alpine-lagoon">Ozone Coffee: Comandante C40 MK4 Nitro Blade</a></li>
+    <li id="k12"><a href="https://rhinocoffeegear.com/news/post/comandante-c40-lab-series-expanding-an-icon">Rhino Coffee Gear: Comandante C40 Lab Series</a></li>
+    <li id="k13"><a href="https://www.option-o.com/faq-lagom-p64">Option-O: Lagom P64 sık sorulan sorular</a></li>
+    <li id="k14"><a href="https://www.option-o.com/lagom-navi">Option-O: Lagom ürün ailesi</a></li>
+    <li id="k15"><a href="https://www.option-o.com/lagom-p80">Option-O: Lagom P80</a></li>
+    <li id="k16"><a href="https://cafune.ca/products/ssp-64mm-flat-burrs">Cafuné: SSP 64 mm flat burr'ler</a></li>
+    <li id="k17"><a href="https://cafune.ca/products/ssp-80mm-flat-burrs">Cafuné: SSP 80 mm flat burr'ler</a></li>
+    <li id="k18"><a href="https://www.centralcoastcoffee.com.au/products/ssp-flat-burrs-red-speed-98mm-diameter-for-mahlkoenig-ek43-ek43s">Central Coast Coffee: SSP 98 mm Red Speed</a></li>
+    <li id="k19"><a href="https://www.kaffebox.no/?p=453362">KaffeBox: SSP 83 mm Multi Purpose</a></li>
+    <li id="k20"><a href="https://coffeechronicler.com/ssp-burrs-explained/">The Coffee Chronicler: SSP burrs explained</a></li>
+    <li id="k21"><a href="https://espressoaf.com/guides/burr_catalog.html">Espresso Aficionados: Burr Catalog</a></li>
+    <li id="k22"><a href="https://www.home-barista.com/grinders/ssp-98mm-lab-sweet-coming-2023-t82435-20.html">Home-Barista: SSP 98 mm Lab Sweet başlığı</a></li>
+    <li id="k23"><a href="https://kaffeemacher.de/en/blogs/kaffeewissen/zerno-z1">Kaffeemacher: Zerno Z1 testi</a></li>
+    <li id="k24"><a href="https://kaffeemacher.ch/en/blogs/kaffeewissen/wpm-zp1">Kaffeemacher: WPM ZP-1 testi</a></li>
+    <li id="k25"><a href="https://kaffeemacher.de/en/blogs/kaffeewissen/timemore-sculptor-78s-und-64s-im-test">Kaffeemacher: Timemore Sculptor 078S ve 064S testi</a></li>
+    <li id="k26"><a href="https://shop-us.mazzer.com/products/philos">Mazzer: Philos</a></li>
+    <li id="k27"><a href="https://weberworkshops.com/products/eg1-burrs">Weber Workshops: EG-1 burr'leri</a></li>
+    <li id="k28"><a href="https://zerno.co/products/80mm-burrs">Zerno: 80 mm burr'ler</a></li>
+    <li id="k29"><a href="https://wcc.coffee/latest-news/20262029-world-brewers-cup-grinder-procedure">World Coffee Championships: 2026–2029 World Brewers Cup değirmen prosedürü</a></li>
+    <li id="k30"><a href="https://eightouncecoffee.ca/blogs/news/ceado-announced-as-the-qualified-grinder-sponsor-for-2026-2027-world-barista-championships">Eight Ounce Coffee: Ceado, 2026–2027 Dünya Barista Şampiyonası değirmen sponsoru</a></li>
+    <li id="k31"><a href="https://eightouncecoffee.ca/blogs/news/ceado-coffee-grinders-which-is-best-for-you">Eight Ounce Coffee: Ceado değirmenleri karşılaştırması</a></li>
+    <li id="k32"><a href="https://www.timemore.com/products/timemore-x-millab-m01-coffee-grinder">Timemore: Millab M01</a></li>
+    <li id="k33"><a href="https://sigmacoffee.co.uk/products/timemore-x-millab-m01-manual-coffee-grinder">Sigma Coffee: Timemore x Millab M01</a></li>
+    <li id="k34"><a href="https://sprudge.com/molo-mill-a-new-vertically-integrated-flat-burr-hand-grinder-948956.html">Sprudge: Molo Mill</a></li>
+    <li id="k35"><a href="https://www.centralcoastcoffee.com.au/collections/coffee-grinders/kinu">Central Coast Coffee: Kinu değirmenleri</a></li>
+    <li id="k36"><a href="https://cafune.ca/products/kinu-standard-espresso-burr">Cafuné: Kinu burr'leri</a></li>
+    <li id="k37"><a href="https://honestcoffeeguide.com/coffee-grind-size-chart/">Honest Coffee Guide: öğütüm boyutu tablosu</a></li>
+    <li id="k38"><a href="https://honestcoffeeguide.com/1zpresso-comparison-guide/">Honest Coffee Guide: 1Zpresso karşılaştırma rehberi</a></li>
+    <li id="k39"><a href="https://www.hasbean.co.uk/products/gorilla-gear-mythos-black">Hasbean: Gorilla Gear burr'leri</a></li>
+    <li id="k40"><a href="https://wholelattelove.com/products/varia-vs6-63mm-conical-burr-sets">Whole Latte Love: Varia VS6 konik burr setleri</a></li>
+    <li id="k41"><a href="https://dipacci.com.au/blogs/news/varia-vs6-review-australia">Di Pacci: Varia VS6 incelemesi</a></li>
+    <li id="k42"><a href="https://www.home-barista.com/marketplace/fellow-news-and-information-t82332-140.html">Home-Barista: Fellow başlığı</a></li>
+    <li id="k43"><a href="https://www.home-barista.com/grinders/ghost-burr-opposite-world-t57209-10.html">Home-Barista: ghost burr başlığı</a></li>
+    <li id="k44"><a href="https://alternativebrewing.com.au/products/acaia-orbit-coffee-grinder">Alternative Brewing: Acaia Orbit</a></li>
+    <li id="k45"><a href="https://dipacci.com.au/products/niche-coffee-grinder">Di Pacci: Niche Zero</a></li>
+    <li id="k46"><a href="https://www.koffiepraat.nl/forum/viewtopic.php?p=181422">Koffiepraat: Kafatek SDRM başlığı</a></li>
+    <li id="k47"><a href="https://sigmacoffee.co.uk/products/bookoo-motto80">Sigma Coffee: BooKoo Motto80</a></li>
+    <li id="k48"><a href="https://www.mahlkoenig.com/collections/burrs">Mahlkönig: burr'ler</a></li>
+    <li id="k49"><a href="https://kaffeemacher.de/en/blogs/kaffeewissen/eureka-grinders">Kaffeemacher: Eureka değirmenleri</a></li>
+    <li id="k50"><a href="https://www.home-barista.com/grinders/burr-rpm-affects-grind-particle-size-distribution-significantly-t29969-10.html">Home-Barista: devrin parçacık dağılımına etkisi</a></li>
+    <li id="k51"><a href="https://www.roeststaette.com/en/product/kinu-m47-rebel/">Röststätte: Kinu M47 Rebel</a></li>
+    <li id="k52"><a href="https://eightouncecoffee.ca/products/pietro-probrew-grinder">Eight Ounce Coffee: Pietro</a></li>
+    <li id="k53"><a href="https://sigmacoffee.co.uk/collections/top-tier-grinders-filter-leaning/products/pietro-hand-coffee-grinder">Sigma Coffee: Pietro el değirmeni</a></li>
+    <li id="k54"><a href="https://prima-coffee.com/equipment/orphan-espresso/apex-or-es-sp">Prima Coffee: Orphan Espresso Apex</a></li>
+    <li id="k55"><a href="https://www.normcorewares.com/products/normcore-manual-coffee-grinder-v2-49mm-flat-burr">Normcore: V2, 49 mm flat burr</a></li>
+    <li id="k56"><a href="https://coffeechronicler.com/femobook-a4z-a5-review/">The Coffee Chronicler: Femobook A4Z ve A5 incelemesi</a></li>
+    <li id="k57"><a href="https://sigmacoffee.co.uk/products/1zpresso-diamond-a-table-top-grinder">Sigma Coffee: 1Zpresso Diamond A</a></li>
+    <li id="k58"><a href="https://www.home-barista.com/grinders/80mm-burrs-experience-ssp-ditting-eg1-ultra-uber-t81374-260.html">Home-Barista: 80 mm burr deneyimleri</a></li>
+    <li id="k59"><a href="https://www.home-barista.com/grinders/ssp-burrs-for-ek43-user-experiences-t83888.html">Home-Barista: EK43 için SSP burr deneyimleri</a></li>
+    <li id="k60"><a href="https://cliffandpebble.com/blogs/our-blog/turin-coffee-grinder-comparison">Cliff &amp; Pebble: Turin değirmenleri karşılaştırması</a></li>
+    <li id="k61"><a href="https://visionsespresso.com/blog/your-guide-to-picking-the-perfect-mazzer-grinder/">Visions Espresso: Mazzer değirmeni seçme rehberi</a></li>
+    <li id="k62"><a href="https://wholelattelove.com/blogs/comparisons/compare-ecm-espresso-grinders">Whole Latte Love: ECM değirmenleri karşılaştırması</a></li>
+    <li id="k63"><a href="https://services.unitedbaristas.com/equipment-catalogue/grinder-catalogue/victoria-arduino-mythos/">United Baristas: Victoria Arduino Mythos kataloğu</a></li>
+    <li id="k64"><a href="https://1zpresso.coffee/kultra-review-wbrc-champion-sherry/">1Zpresso: K-Ultra ve Sherry Hsu</a></li>
+    <li id="k65"><a href="https://www.centralcoastcoffee.com.au/products/comandante-c40-mk4-lab-series-tigershark">Central Coast Coffee: Comandante C40 Lab Series Tigershark</a></li>
+    <li id="k66"><a href="https://www.homegrounds.co/kafatek-monolith-grinder-review/">Homegrounds: Kafatek Monolith incelemesi</a></li>
+    <li id="k67"><a href="https://www.coffeeparts.com.au/brands/timemore/timemore-sculptor-electric-coffee-grinder">Coffee Parts: Timemore Sculptor</a></li>
+    <li id="k68"><a href="https://sigmacoffee.co.uk/products/weber-workshops-the-eg1">Sigma Coffee: Weber Workshops EG-1</a></li>
+    <li id="k69"><a href="https://kaffeemacher.de/en/blogs/kaffeewissen/femobook-a68-test">Kaffeemacher: Femobook A68 testi</a></li>
+    <li id="k70"><a href="https://coffeebros.com/collections/espresso-grinders">Coffee Bros: espresso değirmenleri</a></li>
+    <li id="k71"><a href="https://prima-coffee.com/learn/video/comparisons/product-comparison-baratza-grinders-coffee-and-espresso/33067">Prima Coffee: Baratza değirmenleri karşılaştırması</a></li>
+    <li id="k72"><a href="https://www.home-barista.com/grinders/zerno-grinder-t74659-300.html">Home-Barista: Zerno başlığı</a></li>
+    <li id="k73"><a href="https://df64coffee.com/products/ssp-burrs">DF64 Coffee: SSP burr'ler</a></li>
+    <li id="k74"><a href="https://espressooutlet.com/collections/turin-grinders">Espresso Outlet: Turin değirmenleri</a></li>
+    <li id="k75"><a href="https://coffee-labo.co.jp/1zpresso/">Coffee Labo: 1Zpresso</a></li>
+    <li id="k76"><a href="https://pullandpourcoffee.com/niche-zero-and-niche-duo-comparison/">Pull &amp; Pour: Niche Zero ve Niche Duo karşılaştırması</a></li>
+    <li id="k77"><a href="https://reach.dog/shop/cafesing/products/orca-g1-grinder">CafeSing: Orca G1</a></li>
+    <li id="k78"><a href="https://manuals.plus/ae/1005002474222000">Kingrinder kullanım kılavuzu</a></li>
+    <li id="k79"><a href="https://partners.procoffeegear.com/cdn/shop/files/EUREKACAT_Eureka_Grinders_Catalogue_2023.pdf">Eureka değirmen kataloğu 2023 (PDF)</a></li>
+    <li id="k80"><a href="https://www.mahlkoenig.com/blogs/news/product-update-5-models-are-leaving-the-portfolio">Mahlkönig: portföyden çıkan beş model</a></li>
+    <li id="k81"><a href="https://www.kaffebox.no/?p=453367">KaffeBox: SSP 83 mm Lab Sweet</a></li>
+    <li id="k82"><a href="https://www.comunicaffe.com/ceado-presents-the-new-series-of-coffee-grinders-rev">Comunicaffe: Ceado REV serisi</a></li>
+    <li id="k83"><a href="https://www.comunicaffe.com/?p=202830">Comunicaffe: AeroPress el değirmeni</a></li>
+    <li id="k84"><a href="https://artizancoffee.com/grinders">Artizan Coffee: değirmenler</a></li>
+    <li id="k85"><a href="https://www.home-barista.com/grinders/fuji-royal-r-220-t44826-60.html">Home-Barista: Fuji Royal R-220 başlığı</a></li>
+    <li id="k86"><a href="https://eightouncecoffee.ca/products/ceado-e37z-naked-single-dose-grinder-120v-83mm">Eight Ounce Coffee: Ceado E37Z-Naked</a></li>
+    <li id="k87"><a href="https://www.voltagerestaurantsupply.com/products/mazzer-philos-single-dose-coffee-grinder">Voltage Restaurant Supply: Mazzer Philos teknik verileri</a></li>
+    <li id="k88"><a href="https://www.brewcoffeehome.com/?p=16910">Brew Coffee Home: Kingrinder K6 incelemesi</a></li>
+    <li id="k89"><a href="https://dipacci.com.au/products/lelit-william-pl72-coffee-grinder">Di Pacci: Lelit William PL72</a></li>
+    <li id="k90"><a href="https://www.espressocoffeeshop.com/de/kaffeemuhlen/1650-ecm-c-automatik-54-kaffeemuhle.html">Espresso Coffee Shop: ECM C-Automatik 54</a></li>
+    <li id="k91"><a href="https://prima-coffee.com/blog/product-comparison-anfim-alba-and-anfim-luna/">Prima Coffee: Anfim Alba ve Luna karşılaştırması</a></li>
+    <li id="k92"><a href="https://www.centralcoastcoffee.com.au/products/ssp-high-uniformity-hu-silver-knight-64mm-burrs-to-fit-fellow-ode-mazzer-mini-super-jolly-lagom-64">Central Coast Coffee: SSP 64 mm HU uyumluluk listesi</a></li>
+    <li id="k93"><a href="https://espressoretro.com/products/ssp-98mm-burr">Espresso Retro: SSP 98 mm burr</a></li>
+    <li id="k94"><a href="https://coffeechronicler.com/gear/grinders/manual/best-manual-coffee-grinder/">The Coffee Chronicler: en iyi el değirmenleri</a></li>
+    <li id="k95"><a href="https://wholesale.cafune.ca/products/ssp-58mm-flat-burrs">Cafuné: SSP 58 mm flat burr'ler</a></li>
+    <li id="k96"><a href="https://cmsale.com/products/grinders/ssp-burrs">CMSale: SSP burr'ler</a></li>
+    <li id="k97"><a href="https://dailycoffeenews.com/2023/06/12/comandantes-new-c60-and-x25-trailmaster-grinders-command-attention">Daily Coffee News: Comandante C60 ve X25 Trailmaster</a></li>
+    <li id="k98"><a href="https://alternativebrewing.com.au/products/normcore-manual-coffee-grinder">Alternative Brewing: Normcore V2 el değirmeni</a></li>
+    <li id="k99"><a href="https://www.home-barista.com/advice/new-single-dose-grinder-t100649-10.html">Home-Barista: "New single dose grinder" başlığı</a></li>
+    <li id="k100"><a href="https://www.beanscenemag.com.au/mazzer-embraces-75-years-of-grinding-expertise/">BeanScene: Mazzer ve ZM burr setleri</a></li>
+    <li id="k101"><a href="https://www.espressoparts.com/products/mazzer-zm-commercial-filter-grinder-black">Espresso Parts: Mazzer ZM</a></li>
+    <li id="k102"><a href="https://www.chanchao.com.tw/COFFEE/en/visitorProductDetail.asp?no=203053">Eureka Burr Technology (CICA, Tayvan distribütörü)</a></li>
+    <li id="k103"><a href="https://www.espressocoffeeshop.com/en/accessories/782-eureka-55-mm-diamond-inside-burrs.html">Espresso Coffee Shop: Eureka 55 mm Diamond Inside</a></li>
+    <li id="k104"><a href="https://www.voltagerestaurantsupply.com/products/eureka-65mm-diamond-inside-burr-set">Voltage Restaurant Supply: Eureka 65 mm Diamond Inside</a></li>
+    <li id="k105"><a href="https://www.wholelattelove.com/products/eureka-black-diamond-65mm-regular-burrs">Whole Latte Love: Eureka Black Diamond 65 mm</a></li>
+    <li id="k106"><a href="https://www.mahlkoenig.com/products/ek43">Mahlkönig: EK43</a></li>
+    <li id="k107"><a href="https://dipacci.com.au/products/premium-cast-steel-burrs-ek43">Di Pacci: EK43 döküm çelik burr'leri</a></li>
+    <li id="k108"><a href="https://www.mahlkoenig.us/collections/burrs">Mahlkönig US: burr'ler</a></li>
+    <li id="k109"><a href="https://prima-coffee.com/equipment/fiorenzato/f83-e-pro-sense-mb-fiore-pp">Prima Coffee: Fiorenzato F83 E Pro Sense</a></li>
+    <li id="k110"><a href="https://www.beanscenemag.com.au/coffee-machine-technologies-on-the-evolution-of-fiorenzatos-coffee-grinder-burrs/">BeanScene: Fiorenzato burr'lerinin gelişimi</a></li>
+    <li id="k111"><a href="https://extractcoffee.co.uk/compak-f8-coffee-grinder/">Extract Coffee: Compak F8</a></li>
+    <li id="k112"><a href="https://www.jsbeverage.com/?p=593">JS Beverage: Compak değirmenleri ve Red Speed</a></li>
+    <li id="k113"><a href="https://alternativebrewing.com.au/products/ssp-64mm-flat-burrs">Alternative Brewing: SSP 64 mm flat burr'ler</a></li>
+  </ol>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <nav class="contact" aria-label="Rengimiz Kahve iletişim">
+      <a href="https://www.instagram.com/rengimizkahve/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
+        <span>Instagram<small>@rengimizkahve</small></span>
+      </a>
+      <a href="mailto:rengimizkahve@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg>
+        <span>E-posta<small>rengimizkahve@gmail.com</small></span>
+      </a>
+    </nav>
+    <p>Marka ve model adları sahiplerine aittir. Teknik değerler üretici ve satıcı sayfalarından alınmıştır; satın almadan önce güncel veriyi üreticiden doğrulayın.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+/* grup|marka|model(ler)|tip|çap|devir|kullanım|durum|kaynak|not
+   tip: K konik, F flat, G ghost, H hibrit · kullanım: E espresso, F filtre, A çok amaçlı, T Türk kahvesi
+   durum: G güncel, Y yeni, U üretimden kalktı, K ön sipariş, ? belirsiz */
+var RAW=`mk|1Zpresso|K-Ultra|K|48||A|G|38|Yedi köşeli K burr. Dıştan ayar; tık başına 20 mikron.
+mk|1Zpresso|J-Ultra|K|48||E|G|38|Altı köşeli Italmill burr. Dıştan ayar; tık başına 8 mikron.
+mk|1Zpresso|X-Ultra|K|40||A|G|38|Yedi köşeli burr. Dıştan ayar; tık başına 12,5 mikron.
+mk|1Zpresso|ZP6 Special|K|48||F|G|38|Altı köşeli Z burr; az tozlu, yalnız filtre. 2023 Dünya Brewers Cup şampiyonunun değirmeni.
+mk|1Zpresso|J|K|48||A|G|38|Altı köşeli burr. İçten ayar; tık başına 25 mikron.
+mk|1Zpresso|Q Air|K|38||F|G|38|Hafif seyahat gövdesi. Tık başına 25 mikron.
+mk|1Zpresso|Q2 S / Q|K|38||F|G|38|AeroPress'in içine sığan gövdeler.
+mk|1Zpresso|Diamond A|K|50||A|G|57|Masaüstü el değirmeni. Yaklaşık 3 kg; 80 g hazne; 15 mikron adım.
+mk|1Zpresso|JE-Plus|K|47||E|?|75|Italmill burr. Yalnızca bazı pazarlarda satılır.
+mk|1Zpresso|JX / JX-Pro / J-Max / JS|K|48||A|U|38|J serisinin önceki modelleri. J-Max espresso odaklıydı.
+mk|1Zpresso|JE / JE-Pro|K|||E|U|38|Italmill burr'lü önceki espresso modelleri.
+mk|1Zpresso|K-Max / K-Plus / K-Pro / JP-Pro|K|48||A|U|38|K burr'lü önceki modeller. K-Pro, 2022 Dünya Brewers Cup şampiyonunun değirmeniydi.
+mk|1Zpresso|X-Pro|K|40||A|U|38|X-Ultra'nın öncülü.
+mk|1Zpresso|Z-Pro / ZP6 / KS|K|48||F|U|38|Z burr'lü önceki modeller.
+mk|1Zpresso|E / E-Pro / Q1 / Q2|K|38|||U|38|Küçük gövdeli önceki modeller.
+mk|Comandante|C40 MK4 Nitro Blade|K|39||A|G|11|Yedi köşeli Nitro Blade burr; yüksek azotlu martensitik çelik. Red Clix aksesuarı tık adımını yarıya indirir.
+mk|Comandante|C40 Lab Series|K|||A|G|12|Aynı gövde, üç burr seçeneği: Nitro Blade, Tigershark (filtre) ve Hammerhead (espresso).
+mk|Comandante|C60 Baracuda|K|||A|G|97|Büyük gövde; Baracuda burr.
+mk|Comandante|X25 Trailmaster|K|||A|G|97|Hafif seyahat modeli.
+mk|Kingrinder|K0 / K1 / K2 / K3|K|||A|G|78|Alt ve orta modeller. K2 ve K3 altı köşeli burr kullanır.
+mk|Kingrinder|K4|K|48||E|G|88|Altı köşeli burr; espressoya dönük. Dıştan ayar.
+mk|Kingrinder|K5|K|||A|G|78|Yedi köşeli burr.
+mk|Kingrinder|K6|K|48||A|G|88|Yedi köşeli burr; çok amaçlı. Dıştan ayar.
+mk|Kingrinder|K7|K|||A|?||Serinin üst modeli.
+mk|Kingrinder|P0 / P1 / P2|K|||F|G||Hafif gövdeli seyahat serisi.
+mk|Timemore|Millab M01|K|44||A|G|32|Beş aşamalı Pineapple burr. SUS420 çelik, 58 HRC.
+mk|Timemore|Chestnut C2 / C2 Max / C2 Fold|K|38||F|G||Giriş sınıfının yaygın modeli.
+mk|Timemore|Chestnut C3 / C3 Max / C3S / C3 ESP / C3 ESP Pro|K|38||A|G||S2C burr. ESP sürümlerinin ayar adımı espresso için daha incedir.
+mk|Timemore|Chestnut C5 Pro / C5 ESP Pro|K|42||A|G||42 mm burr.
+mk|Timemore|Chestnut S3 / S3 ESP|K|42||A|G||Dıştan ayar halkası.
+mk|Timemore|Chestnut S5|K|||A|Y||Serinin yeni modeli.
+mk|Timemore|Chestnut X / X Lite|K|42||A|G||Katlanır kol.
+mk|Timemore|Nano / Nano Plus / Slim / Slim Plus|K|38||F|G||İnce gövdeli taşınabilir modeller.
+mk|Timemore|Chestnut G1 / G1 Plus|K|38||F|?||Ahşap kaplamalı ilk seri.
+mk|Kinu|M47 Phoenix|K|47||A|G|35|M47 ailesinin en hafif gövdesi. Kademesiz ayar; Pour Over burr'ü takılabilir.
+mk|Kinu|M47 Simplicity|K|47||A|G|35|Paslanmaz çelik gövde.
+mk|Kinu|M47 Rebel|K|47||A|G|51|63 HRC, Black Fusion işlemli burr. Morse konisiyle kendiliğinden merkezlenir.
+mk|Kinu|M47 Classic|K|47||A|G|35|Tam çelik, ağır gövde.
+mk|Kinu|M47 Titan|K|47||A|?|35|Sınırlı üretim.
+mk|Kinu|M47 Wave|K|47||A|?|35|M47 ailesinin bir başka gövdesi.
+mk|Kinu|M47 Traveler|K|47||A|U|35|Kısa gövdeli seyahat sürümü.
+mk|Kinu|M68|K|68||E|G|35|Masaüstü el değirmeni.
+mk|Orphan Espresso|Lido 3 / Lido E / Lido ET / Lido OG|K|48||A|G||48 mm konik burr; büyük hazne.
+mk|Orphan Espresso|Pharos 2.0|K|68||E|G||Masaüstü; 68 mm konik.
+mk|Orphan Espresso|Fixie|K|||F|G||Sabit ayarlı, hafif seyahat değirmeni.
+mk|Knock|Aergrind / Feldgrind / Feld2 / Feld47 / Hausgrind|K|||A|?||İskoç yapımı; üretimi düzensizdir.
+mk|Etzinger|etz-I / etz-U|K|||A|G||İsviçre yapımı; özgün ayar düzeni.
+mk|Mazzer|Omega|K|47||A|G||Mazzer'in el değirmeni.
+mk|Weber Workshops|HG-2|K|83||E|G||83 mm konik; volanlı masaüstü gövde.
+mk|Craig Lyn|HG-1 Prime|K|83||E|G||HG-1 tasarımının sürdürülen sürümü.
+mk|Helor|101 / 106 Flux|K|||A|?||Alüminyum gövdeli modeller.
+mk|Option-O|Remi|K|||A|U||Option-O'nun el değirmeni.
+mk|Bplus|Apollo|K|48||E|G||
+mk|Kanso|Hiku|K|||A|?||
+mk|Flair|Royal Grinder|K|||E|G||Flair'in espresso el değirmeni.
+mk|ROK|GrinderGC|K|||E|G||Yatay kollu masaüstü gövde.
+mk|Handground|Precision Grinder|K|||F|?||Yandan kollu; seramik burr.
+mk|MHW-3Bomber|Blade R3|K|||A|?|94|Kinu'nun Pour Over burr'ünü kabul ediyordu.
+mk|MHW-3Bomber|Blade R3 Pro|K|||A|G|94|Kinu Pour Over burr'ü bu gövdeye uymaz.
+mk|MHW-3Bomber|Racing M1|K|||A|G||
+mk|Mavo|Phantox Pro|K|||A|G||
+mk|Varia|Hand Grinder / Evo Hybrid|K|||A|G||Evo Hybrid elle ve motorla kullanılır.
+mk|Normcore|V2 / V3|K|||A|G|98|V2 için konik, flat ve ghost burr setleri satılır.
+mk|Wacaco|Exagrind|K|||E|G||Taşınabilir espresso makinelerine eşlik eder.
+mk|VSSL|Java / Java G25 / Java G45|K|||F|G||Kamp için sağlam gövde.
+mk|Goat Story|Arco|K|||A|G||Elle ve motorlu tabanla kullanılır.
+mk|SAI|Millwright|K|||A|?||
+mk|Bru|Trek|K|||F|?||
+mk|Cafflano|Krinder|K|||F|?||
+mk|Hario|Skerton Plus / Skerton Pro / Mini Mill Plus / Mini Slim Plus / Mini Slim Pro / Smart G|K|||F|G||Seramik burr'lü giriş modelleri.
+mk|Porlex|Mini II / Tall II|K|||F|G||Seramik burr. Mini, AeroPress'in içine sığar.
+mk|Rhinowares|Compact / Tall|K|||F|G||Seramik burr.
+mk|Zassenhaus|Santiago / Brasilia / Panama / Barista Pro|K|||F|G||Geleneksel Alman el değirmenleri.
+mk|Peugeot|Kronos / Brésil / Nostalgie|K|||F|G||Geleneksel Fransız el değirmenleri.
+mk|JavaPresse|Manual Burr Grinder|K|||F|G||Seramik burr.
+mk|Barista & Co|Core All Grind / Core All Grind Plus|K|||F|G||
+mk|Barista Space|Hand Grinder|K|||A|?||
+mk|Kaldi|Hand Grinder|K|||F|?||
+mk|Hongbei|Hand Grinder|K|||F|?||
+mk|Vevok Chef|06|K|||A|?||
+mk|Turin|H40|K|40||A|G|60|
+mk|Turin|H63|K|||E|?||
+mk|AeroPress|Manual Coffee Grinder|K|||F|Y|83|2026'da duyuruldu.
+mk|Nuttii|Goosey|K|||F|?||
+mk|Staresso|Flavor Matrix|K|||A|?||
+mk|Portaspresso|Rosco / Rosco Mini|K|||E|?||Avustralya yapımı; küçük seriler.
+mk|Mahlgut|Grist|K|||A|?||Alman yapımı.
+mk|Sözen|Pirinç el değirmeni|K|||T|G||Türk kahvesi için geleneksel pirinç gövde.
+mf|Fiorenzato|Pietro|F|58||A|G|52|Dikey flat burr; Böhler M340 çeliği. B-Modal (espresso) ve M-Modal (filtre) setleri.
+mf|Orphan Espresso|Apex|G|||F|G|54|Büyük çaplı ghost burr; dişli aktarmalı kol.
+mf|Normcore|V2 Flat|F|49||F|G|55|49 mm titanyum kaplı flat burr. Ghost burr seçeneği de var.
+mf|CafeSing|Orca G1 / Orca Go|F|49||F|G|77|49 mm flat; 49 ve 46 mm ghost burr seçenekleri.
+mf|Molo|Molo Mill|F|58||A|K|34|58 mm dikey flat. Kickstarter projesi.
+ek|Niche|Zero|K|63|330|E|G|45|Mazzer Kony burr'ü; tek doz.
+ek|Baratza|Encore|K|40||F|G|71|Etzinger yapımı konik burr.
+ek|Baratza|Encore ESP|K|40||A|G|71|Espresso için ince adımlı ayar bölgesi.
+ek|Baratza|Encore ESP Pro|K|||A|Y||Encore ESP'nin üst sürümü.
+ek|Baratza|Virtuoso+|K|40||F|G|71|
+ek|Baratza|Sette 30 / Sette 270 / Sette 270Wi|K|40||E|G|71|Dış halkası dönen özgün yapı. 270Wi tartarak dozlar.
+ek|Fellow|Opus|K|40||A|G|42|
+ek|Fellow|Opus Gen 2|K|||A|?||
+ek|Varia|VS3|K|||A|G||Tek dozluk konik.
+ek|Varia|VS4||||A|?||Burr yapısı doğrulanamadı.
+ek|Option-O|Lagom Mini 2|K|48||A|G|14|Mizen 48MS burr; ilk Mini'nin burr'leriyle uyumsuz.
+ek|Option-O|Lagom Mini|K|||A|U|14|
+ek|Option-O|Lagom Casa|K|65||E|G|14|65 mm konik.
+ek|Weber Workshops|Key Mk2|K|83||E|G||83 mm konik.
+ek|Kafatek|Monolith Conical MC6|K|71||E|G|66|Shurikone burr.
+ek|Femobook|A68|K|68|60|A|G|69|Şarjlı; 68 mm konik, dakikada 60 devir.
+ek|Femobook|A4Z|K|48||F|G|56|Şarjlı. 1Zpresso'nun Z burr'ünü kullanır.
+ek|Femobook|A5|K|||A|G|56|Şarjlı.
+ek|Femobook|A4 / A3 / A2|K|||A|G||Şarjlı taşınabilir modeller.
+ek|Turin|SK40 / SD40|K|40||A|G|60|
+ek|Turin|DC63|K|63||E|?||
+ek|MiiCoffee|D40+|K|40||A|G||
+ek|Timemore|Whirly|K|||A|?||Şarjlı taşınabilir model.
+ek|Timemore|Millab E01|K|||A|?||M01'in motorlu sürümü.
+ek|MHW-3Bomber|Sniper|K|||A|G||
+ek|Breville (Sage)|Smart Grinder Pro / Dose Control Pro|K|||A|G||
+ek|OXO|Brew Conical Burr Grinder|K|||F|G||
+ek|Capresso|Infinity / Infinity Plus|K|||F|G||
+ek|Wilfa|Svart / Svart Aroma|K|||F|G||
+ek|Bodum|Bistro|K|||F|G||
+ek|Smeg|CGF01 / CGF11|K|||F|G||
+ek|Hario|V60 Electric Coffee Grinder|K|||F|G||
+ek|Lelit|Fred PL043 / PL044|K|38||E|G||
+ek|Bezzera|BB005|K|48||E|G||
+ek|La Marzocco|Swift Mini|K|||E|?||
+ek|xBloom|Studio|K|||F|G||Demleme makinesiyle bütünleşik değirmen.
+ek|Viesimple, AMZCHEF, Wirsh, Starseeker|Bütçe sınıfı konik modeller|K|||A|?||Çevrim içi pazaryerlerinde satılan modeller.
+ekt|Mazzer|Kony S / Kony SG|K|63||E|G|61|
+ekt|Mazzer|Robur S|K|71||E|G|61|
+ekt|Eureka|Olympus KR E|K|68||E|G|79|
+ekt|Compak|E10 Conic|K|68||E|G||
+ekt|Ceado|E92|K|||E|?||Doğrulanamadı.
+ekt|Fiorenzato|F71 EK / F71 AK|K|71||E|G||
+ekt|La Marzocco|Vulcano|K|63||E|U||Mazzer Kony burr'lerini kullanır.
+ekt|Etzinger|etzMAX|K|||E|G||
+ef|DF (Turin)|DF54|F|54||A|G|60|
+ef|DF (Turin)|DF64 Gen 2|F|64||A|G|60|64 mm SSP burr'lerini kabul eder.
+ef|DF (Turin)|DF64V|F|64||A|G|74|Değişken devir.
+ef|DF (Turin)|CF64V|F|64||A|G|16|
+ef|DF (Turin)|DF64P / DF64E|F|64||A|U|16|
+ef|DF (Turin)|DF83 Gen 2|F|83||A|G|60|
+ef|DF (Turin)|DF83V|F|83||A|G|74|Değişken devir.
+ef|Creyke|GF64|F|64||A|?||
+ef|Timemore|Sculptor 064|F|64|800–1.200|F|G|67|Turbo burr; filtre.
+ef|Timemore|Sculptor 064S|F|64|800–1.200|A|G|67|Klasik flat burr; 64 mm SSP burr'lerini kabul eder. 064S II 2027 için duyuruldu.
+ef|Timemore|Sculptor 078|F|78|800–1.400|F|G|67|Turbo burr; filtre.
+ef|Timemore|Sculptor 078S|F|78|800–1.400|A|G|67|Klasik flat burr; espresso ve filtre.
+ef|Option-O|Lagom P64|F|64|300–1.400|A|G|13|Mizen 64OM, 64ES ya da SSP burr'leri.
+ef|Option-O|Lagom P80|F|80|300–1.700|A|G|15|Ön kırıcısı gömülü Mizen 80OM.
+ef|Option-O|Lagom P100|F|98|200–1.700|A|G|14|98 mm burr'ler.
+ef|Option-O|Lagom 01|F|102|200–1.700|A|G|14|102 mm blind Mizen 102OM. 2026–2029 Dünya Brewers Cup değirmeni.
+ef|Zerno|Z1|F|64||A|G|23|Blind burr'ler; geniş burr kataloğu.
+ef|Zerno|Z2|F|80||A|G|28|80 mm blind; Core, ULF ve SSP setleri.
+ef|Acaia|Orbit|F|64|600–1.500|A|G|44|Mazzer 33M burr; 64 mm SSP burr'lerini kabul eder.
+ef|Niche|Duo|F|83||A|G|76|83 mm; espresso ve filtre için ayrı burr setleri.
+ef|Weber Workshops|EG-1|F|80|800–1.400|A|G|68|80 mm blind; Core, Ultra ve Base burr'leri.
+ef|Kafatek|Monolith Flat|F|75||A|G|66|Shuriken burr.
+ef|Kafatek|Monolith Flat MAX|F|98||A|G|66|98 mm Shuriken burr.
+ef|Mazzer|Philos|F|64|1.400–1.600|A|G|26|I189D ya da I200D burr. 50 Hz'de 1.400, 60 Hz'de 1.600 devir.
+ef|Mahlkönig|X54|F|54||A|G||
+ef|Mahlkönig|X64 SD|F|64||A|Y||Tek doz.
+ef|Fellow|Ode Gen 2|F|64||F|G|42|Gen 2 Brew burr'leri; filtre için.
+ef|Fellow|Ode Gen 1|F|64||F|U|42|
+ef|Varia|VS6|F|58|500–1.600|A|G|41|58 mm flat ve 63 mm konik setler aynı gövdeye takılır.
+ef|Wilfa|Uniform|F|58||F|G|95|58 mm SSP burr'lerini kabul eder.
+ef|Moccamaster|KM5|F|50||F|G||
+ef|Baratza|Vario+ / Forte AP|F|54||A|G|71|Seramik flat burr.
+ef|Baratza|Vario W+ / Forte BG|F|54||F|G|71|Çelik flat burr; filtre.
+ef|BooKoo|Motto80|F|80||A|Y|47|Omni80 ya da SweetCore burr.
+ef|Levercraft|Ultra|F|98||A|G||
+ef|Bentwood|Vertical 63|F|63||A|G||Dikey flat burr.
+ef|MHW-3Bomber|F74 Navigator|F|74||A|G||
+ef|WPM|ZP-1|F||600–1.300|A|G|24|
+ef|Urbanic|070 / 070s / 080|F|||A|G||Kore pazarının yaygın modelleri.
+ef|Fiorenzato|AllGround / AllGround Sense|F|64||A|G||
+ef|Eureka|Mignon Manuale / Mignon Silenzio / Mignon Perfetto / Mignon Crono / Mignon Filtro / Mignon Facile / Mignon Notte|F|50||A|G|79|50 mm burr'lü gövdeler. Crono ve Filtro filtreye dönüktür.
+ef|Eureka|Mignon Specialità / Mignon Libra / Mignon Zero / Mignon Zero Brew / Mignon Brew Pro|F|55||A|G|49|55 mm. Specialità 1.350 devirle döner; Libra tartarak dozlar.
+ef|Eureka|Mignon Turbo / Mignon XL / Oro Mignon Single Dose / Mignon Single Dose Pro / Mignon Zero 65 AP / Mignon Libra 65 AP|F|65||A|G|49|65 mm.
+ef|Eureka|Mignon Magnifico / Mignon Design|F|||E|?||
+ef|Lelit|William PL72|F|64||E|G|89|
+ef|ECM|C-Manuale 54 / C-Automatik 54|F|54||E|G|90|
+ef|ECM|S-Manuale 64 / S-Automatik 64 / V-Titan 64|F|64||E|G|62|
+ef|Profitec|Pro T64|F|64||E|G|16|64 mm SSP burr'lerini kabul eder.
+ef|Profitec|Pro M54 / Twist A54|F|54||E|?||
+ef|Rocket|Faustino 3.1 / Fausto 2.1 / Giannino / Super Fausto|F|||E|G||
+ef|Rancilio|Rocky / Rocky SD|F|50||E|G||
+ef|Rancilio|Stile|F|||E|G||
+ef|Ascaso|i-Mini / i-Steel||||E|G||Flat ve konik burr'lü sürümleri vardır.
+ef|Quamar|Q50 / M80|F|||E|G||
+ef|Macap|M2 / M42 / Leo 55|F|||E|G||
+ef|Ceado|E5SD / E6C Chameleon|F|64||A|G|31|Tek doz.
+ef|Ceado|E37SD|F|83||A|G|31|83 mm; tek doz.
+ef|Ceado|Life / Life X|F|||E|G|31|
+ef|Mahlgut|MG1|F|||A|?||Doğrulanamadı.
+ef|Nuova Simonelli|Grinta|F|||E|G||
+ef|Gaggia|MD15|F|||E|G||
+ef|La Pavoni|Cilindro / Kube Mill||||E|?||
+ek|Solis|Scala / Scala Zero Static|K|||A|G||
+ef|Shardor, Mokkom, Gevi, Huanyu, Tuni|Bütçe sınıfı flat modeller|F|||A|?||Çevrim içi pazaryerlerinde satılan modeller.
+eft|Ceado|E37Z-Naked|F|83|960–1.150|E|G|86|Tek doz. 50 Hz'de 960, 60 Hz'de 1.150 devir. 2026–2027 Dünya Barista Şampiyonası değirmenlerinden.
+eft|Ceado|E37Z-Hero / E37Z-Barista|F|83||E|G|31|
+eft|Ceado|E5P / E6P / E6X / E37J|F|64||E|G|31|E5P, E6P ve E37J 64 mm SSP burr'lerini kabul eder.
+eft|Ceado|E37S / E37T|F|83||E|G|31|
+eft|Ceado|REV Steel / REV Titan / REV Zero|F|83||E|Y|82|REV Zero, 2026–2027 Dünya Barista Şampiyonası değirmenlerinden.
+eft|Ceado|Leon 700 / Leon 800 PFA|F|||E|?||
+eft|Eureka|Atom 60 / Atom Specialty 65 / Atom Touch 65 / Atom Excellence 65|F|||E|G|79|65 mm'lik modellere Diamond Inside ve Black Diamond setleri takılır.
+eft|Eureka|Atom 75 / Atom Specialty 75 / Atom Excellence 75 / Atom Pro 75|F|75||E|G|79|Atom 75, 1.400 devirle döner.
+eft|Eureka|Atom W 65 / Atom W 75|F|||E|G|79|Tartarak dozlar.
+eft|Eureka|Helios 65 / Helios 75 / Helios 80|F|||E|G|79|
+eft|Eureka|Zenith 65 Neo / Zenith 65 Touch / Olympus 75 Neo / Olympus 75 Touch|F|||E|G|79|
+eft|Eureka|Prometheus|F|||E|?|79|
+eft|Eureka|Drogheria MCD4 65 / Drogheria MCD4 85|F|||F|G|79|Dükkân tipi toplu öğütme.
+eft|Mahlkönig|E65S / E65S GbW|F|65||E|G|48|GbW tartarak dozlar.
+eft|Mahlkönig|E65T GbS / E65W GbS|F|65||E|G||
+eft|Mahlkönig|E80S / E80S GbW|F|80||E|G|48|
+eft|Mahlkönig|E80T GbS / E80W GbS|F|80||E|G||
+eft|Mahlkönig|E64 WS|F|64||E|G||
+eft|Mahlkönig|EK43 / EK43 S|F|98||F|G|48|98 mm döküm çelik burr. Filtre ve toplu öğütmenin ölçüsü; Türk kahvesi burr'ü de vardır.
+eft|Mahlkönig|EK Omnia|F|98||F|G|48|Ayarı ve dozu otomatikleşmiş EK.
+eft|Mahlkönig|Guatemala / VTA 6S / GH2|F|||F|G||Dükkân ve market tipi toplu öğütücüler.
+eft|Mahlkönig|Tanzania / K30 / Peak / EKK43|F||||U|80|
+eft|Ditting|807 Filter / 807 Lab Sweet / 807 Retail|F|80||F|G|21|807 Lab Sweet, döküm Lab Sweet burr'ünün asıl gövdesidir.
+eft|Ditting|804|F|80||F|?|21|İşlenmiş 80 mm burr.
+eft|Ditting|KR1203 / KR1403 / KFA1403|F|||F|G||Yüksek hacimli dükkân değirmenleri.
+eft|Mazzer|Mini / Mini Electronic|F|||E|G|61|Eski gövdeler 58 mm, yeniler 64 mm burr kullanır.
+eft|Mazzer|Mini G|F|64||E|Y||2026'da tanıtıldı.
+eft|Mazzer|Super Jolly V Up / Super Jolly V Pro|F|64||E|G|61|64 mm SSP burr'lerini kabul eder.
+eft|Mazzer|Major V / Major VP|F|83||E|G|61|
+eft|Mazzer|ZM / ZM Plus|F|83||A|G|100|Dijital ayar. Dört burr seti: k151B espresso, k151I hibrit, k151F ve k151G filtre.
+eft|Mazzer|Kold S||||E|G|61|Flat ve konik sürümleri vardır.
+eft|Mazzer|Mazzer x Slayer|F|||E|?||
+eft|Victoria Arduino|Mythos MY75 / Mythos MYG75 / Mythos MY85 / Mythos MYG85|F|||E|G|63|75 ve 85 mm burr. MYG modelleri tartarak dozlar.
+eft|Victoria Arduino|Mythos One|F|75||E|?|63|
+eft|Nuova Simonelli|MDXS / MDJ / G60|F|||E|G||
+eft|Fiorenzato|F4 / F5 / F6|F|||E|G||
+eft|Fiorenzato|F64 E / F64 EVO|F|64||E|G|110|M340 çelik; Dark-T kaplamalı set seçeneği.
+eft|Fiorenzato|F83 E|F|83||E|G|109|M340 çelik. Dark-T kaplamalı set için yaklaşık 4.500 kg ömür verilir.
+eft|Anfim|Luna / Alba|F|||E|G|91|
+eft|Anfim|Pratica / Scody II / SP II / Best / Caimano / Cody II|F|||E|?||Bir bölümü üretimden kalkmıştır. Caimano ve Cody II 64 mm SSP burr'lerini kabul eder.
+eft|Compak|E5 / E6 / E8 / F8 / Bolt 64 / Bolt 83|F|||E|G|112|E5 58 mm, E6 64 mm, E8 ve F8 83 mm. Red Speed burr seçeneği vardır.
+eft|Compak|K3 / K6 / i3|F|||E|?||
+eft|Compak|PK100 Shop / PK100 Single Dose / R8 / R120|F|||F|G||Dükkân ve laboratuvar tipi büyük flat değirmenler.
+eft|Rancilio|Kryo 65 / Kryo Evo 65|F|65||E|G||
+eft|Macap|M4D / M5D / M7 / MXD Xtreme|F|||E|G||
+eft|La Marzocco|Lux D|F|||E|?||
+eft|La Marzocco|Pico||||E|?||Burr ayrıntısı doğrulanamadı.
+eft|La Cimbali|Elective / Magnum On Demand|F|||E|G||
+eft|HeyCafé|H1 / HC-600 / HC-880 Lab / HC-880 Lab S|F|||A|G||
+eft|Markibar|Izaga W|F|||E|?||
+eft|Elektra|On Demand Mini / On Demand Maxi|F|||E|?||
+eft|Bunn|G1 / G2 / G3|F|||F|G||Market ve dükkân tipi toplu öğütücüler.
+eft|Grindmaster|810 / 875 / 890|F|||F|G||Market ve dükkân tipi toplu öğütücüler.
+eft|Santos|01 / 40A / 55|F|||A|?||Fransız yapımı bar ve dükkân değirmenleri.
+eft|Fetco|GR-1.3 / GR-2.3|F|||F|G||Toplu filtre demleme için dozlayan öğütücüler.
+eft|Sanremo|X-One|F|||A|?||
+eft|Dalla Corte|DC One / Max|F|||E|?||
+eft|Faema|Groundbreaker|F|||E|?||
+eft|Casadio|Enea On Demand / Theo|F|||E|G||
+eft|Cunill, Obel, La San Marco, Wega|Bar tipi espresso değirmenleri|F|||E|?||Güney Avrupa'nın yaygın bar değirmenleri; bir bölümü başka üreticilerin gövdeleridir.
+ho|Kafatek|Monolith MAX SDRM|H|80||A|G|46|Konik ön kırıcı ve 80 mm blind flat burr.
+ho|Versalab|M4|H|||E|G||Konik ön kırıcıyı flat burr'le birleştiren tasarım.
+ho|Titus|Nautilus|H|||A|G||Çift aşamalı burr düzeni.
+ho|Hedone|Honne|H|||A|?||Çift aşamalı burr düzeni.
+ho|Option-O|Lagom GDS||||A|?||Ayrıntıları doğrulanamadı.
+ho|Wug|Wug2|H|||A|G||Taşıyıcıya göre 71 ya da 83 mm konik ya da 80 mm blind flat burr alır.
+ho|Fuji Royal|R-220 Mirukko|G|||F|G|85|Ghost burr; Japon filtre geleneğinin değirmeni.
+ho|Fuji Royal|R-440|G|||F|G||
+ho|Kalita|Next G / Nice Cut G||||F|G||Japon filtre değirmenleri; burr tipi modele göre değişir.
+ho|Yang-Chia (Feima)|600N / 610N||||F|G||Tayvan yapımı dükkân değirmenleri; ghost ve flat burr'lü sürümler.
+ho|La Marzocco|Swift||||E|G||Seramik burr. Öğütür, dozlar ve tamperler.
+ho|Bonmac|BM-250N||||F|G||Japon ev ve dükkân değirmeni.
+ho|Kopi Deva|Deva||||A|?||Doğrulanamadı.
+ev|De'Longhi|KG79 / KG89 / Dedica KG521||||F|G||
+ev|Krups|GVX2 / Expert GX5000||||F|G||
+ev|Cuisinart|Supreme Grind DBM-8||||F|G||
+ev|Melitta|Molino / Calibra|F|||F|G||
+ev|KitchenAid|KCG8433 Burr Grinder||||A|G||
+ev|Graef|CM 702 / CM 800 / CM 802|K|||A|G||
+ev|Zwilling|Enfinigy||||F|G||
+ev|Mueller|SuperGrind||||F|?||
+ev|Cores|C330 Cone Grinder|K|||F|G||
+ev|Severin, Bosch, Rommelsbacher, Nivona, Gastroback|Ev tipi burr'lü modeller||||F|?||Avrupa pazarının yaygın giriş modelleri.`;
+var GR=[["mk","Manuel: konik"],["mf","Manuel: flat ve ghost"],["ek","Elektrikli konik: ev ve prosumer"],["ekt","Elektrikli konik: ticari"],["ef","Elektrikli flat: ev ve prosumer"],["eft","Elektrikli flat: ticari"],["ho","Hibrit, ghost ve özel yapılar"],["ev","Ev tipi giriş sınıfı"]];
+var TY={K:["Konik","tK"],F:["Flat","tF"],G:["Ghost","tF"],H:["Hibrit",""]};
+var FO={E:"Espresso",F:"Filtre",A:"Çok amaçlı",T:"Türk kahvesi"};
+var ST={Y:["Yeni model",""],U:["Üretimden kalktı","sU"],K:["Ön sipariş",""],"?":["Durumu belirsiz","sU"]};
+function nz(s){return s.toLocaleLowerCase("tr").replace(/ı/g,"i").normalize("NFD").replace(/[̀-ͯ]/g,"")}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var items=RAW.trim().split("\n").map(function(l){var r=l.split("|");return{g:r[0],b:r[1],m:r[2],t:r[3],d:r[4],r:r[5],f:r[6],s:r[7]||"G",k:r[8],n:r[9]||""}});
+var inv=document.getElementById("inv"),cnt=document.getElementById("cnt"),empty=document.getElementById("empty"),q=document.getElementById("q"),ver=document.getElementById("ver");
+var wide=window.matchMedia("(min-width:900px)"),total=0,groups=[],state={f:"",s:""},wasActive=false;
+GR.forEach(function(g){
+  var det=el("details","grp"),sm=el("summary"),n2=el("span"),ul=el("ul","gl");
+  sm.appendChild(el("span",null,g[1]));sm.appendChild(n2);det.appendChild(sm);det.appendChild(ul);
+  var list=items.filter(function(i){return i.g===g[0]});
+  list.forEach(function(i){
+    i.c=i.m.split(" / ").length;total+=i.c;
+    var li=el("li","g"),h=el("div","g-h"),t=el("div","g-t"),v;
+    h.appendChild(el("b",null,i.b));h.appendChild(document.createTextNode(" "+i.m+" "));
+    if(i.k){v=el("a","vf","✓");v.href="#k"+i.k;v.title="Kaynak "+i.k;v.setAttribute("aria-label","Kaynak "+i.k)}
+    else{v=el("span","vf","○");v.title="Genel bilgiye dayanır; kaynakla doğrulanmadı";v.setAttribute("aria-label","kaynakla doğrulanmadı")}
+    h.appendChild(v);
+    if(TY[i.t])t.appendChild(el("span",("ch "+TY[i.t][1]).trim(),TY[i.t][0]));
+    if(i.d)t.appendChild(el("span","ch",i.d+" mm"));
+    if(i.r)t.appendChild(el("span","ch",i.r+" dev/dk"));
+    if(FO[i.f])t.appendChild(el("span","ch",FO[i.f]));
+    if(ST[i.s])t.appendChild(el("span",("ch "+ST[i.s][1]).trim(),ST[i.s][0]));
+    li.appendChild(h);li.appendChild(t);li.appendChild(el("p","g-n",i.n));ul.appendChild(li);i.el=li;
+    i.h=nz([i.b,i.m,(TY[i.t]||[""])[0],i.d?i.d+" mm "+i.d+"mm":"",FO[i.f]||"",(ST[i.s]||[""])[0],i.n,g[1]].join(" "));
+  });
+  det.open=wide.matches;inv.appendChild(det);groups.push({det:det,n2:n2,list:list});
+});
+function match(i,toks){
+  if(state.f==="A"){if(i.f!=="A")return false}
+  else if(state.f&&i.f!==state.f&&i.f!=="A")return false;
+  if(state.s==="G"&&"GYK".indexOf(i.s)<0)return false;
+  if(state.s==="U"&&i.s!=="U")return false;
+  if(ver.checked&&!i.k)return false;
+  for(var j=0;j<toks.length;j++)if(i.h.indexOf(toks[j])<0)return false;
+  return true;
+}
+function apply(){
+  var toks=nz(q.value).split(/\s+/).filter(Boolean),active=!!(toks.length||state.f||state.s||ver.checked),shown=0;
+  groups.forEach(function(g){
+    var c=0;
+    g.list.forEach(function(i){var ok=match(i,toks);i.el.hidden=!ok;if(ok)c+=i.c});
+    g.n2.textContent=c+" model";g.det.hidden=!c;
+    if(active)g.det.open=c>0;else if(wasActive)g.det.open=wide.matches;
+    shown+=c;
+  });
+  wasActive=active;empty.hidden=shown>0;
+  cnt.textContent=active?"Gösterilen: "+shown+" model (toplam "+total+")":total+" model, "+groups.length+" grupta. Bir grubu açıp kapatmak için başlığına dokunun.";
+}
+document.querySelectorAll(".seg").forEach(function(seg){
+  seg.addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    state[seg.getAttribute("data-f")]=b.getAttribute("data-v");
+    seg.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    apply();
+  });
+});
+q.addEventListener("input",apply);ver.addEventListener("change",apply);apply();
+var nt=document.getElementById("n-total");if(nt)nt.textContent=total;
+
+/* içindekiler */
+var toc=document.getElementById("toc"),big=window.matchMedia("(min-width:1000px)");
+function setToc(){toc.open=big.matches}
+setToc();
+if(big.addEventListener)big.addEventListener("change",setToc);
+toc.querySelector("summary").addEventListener("click",function(e){if(big.matches)e.preventDefault()});
+toc.addEventListener("click",function(e){if(e.target.closest("a")&&!big.matches)toc.open=false});
+if("IntersectionObserver" in window){
+  var links={};
+  toc.querySelectorAll("a").forEach(function(a){links[a.getAttribute("href").slice(1)]=a});
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting||!links[e.target.id])return;
+      for(var k in links)links[k].removeAttribute("aria-current");
+      links[e.target.id].setAttribute("aria-current","true");
+    });
+  },{rootMargin:"-15% 0px -75% 0px"});
+  document.querySelectorAll("main section[id]").forEach(function(s){io.observe(s)});
+}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Burnun 400 Kilidi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Poppins:wght@500;600;700&display=swap">
+<style>
+/* Layout: tek sütunlu okuma akışı. Üstte özet ve desen tahtası, ardından açılır ayrıntılı altı basamak, sonra araştırma bölümleri ve numaralı kaynaklar. Videoyla aynı koyu kahve dünyası, tek tema. */
+:root{
+  --bg:#150E0A;
+  --surface:#1F1610;
+  --surface-2:#2A1E16;
+  --line:#3A2B20;
+  --fg:#F3E7D8;
+  --muted:#BFAA94;
+  --gold:#E3A94F;
+  --rose:#EE8FA0;
+  --cyan:#7FD6CC;
+  --pale:#FFE7BD;
+  --cell:#2B2018;
+  --bar:#8C7663;
+  --serif:'Lora', Georgia, 'Times New Roman', serif;
+  --sans:'Poppins', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--fg);
+  font:400 18px/1.65 var(--serif);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:0;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:760px;margin:0 auto}
+a{color:var(--gold);text-underline-offset:3px}
+a:hover{color:var(--pale)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+p{margin:0}
+b,strong{font-weight:600}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1{font:italic 600 clamp(38px,7.4vw,62px)/1.08 var(--serif);margin:0;text-wrap:balance}
+h1 .rose{color:var(--rose)}
+h2{font:700 clamp(25px,4.4vw,34px)/1.18 var(--sans);letter-spacing:-.01em;margin:0;text-wrap:balance}
+h3{font:600 20px/1.3 var(--sans);margin:0;text-wrap:balance}
+.muted{color:var(--muted)}
+.gold{color:var(--gold)}.rose{color:var(--rose)}.cyan{color:var(--cyan)}
+.small{font-size:15px;line-height:1.55}
+sup.r{font:600 11px/0 var(--sans);margin-left:1px;white-space:nowrap}
+sup.r a{color:var(--gold);text-decoration:none;padding:0 1px}
+sup.r a:hover{text-decoration:underline}
+
+/* hero */
+.hero{padding-block:72px 40px;display:grid;gap:22px}
+.hero .lead{font-size:20px;color:var(--muted);max-width:58ch}
+.hero .lead b{color:var(--fg)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;font:500 13px/1 var(--sans);color:var(--fg);text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 13px}
+.toc a:hover{border-color:var(--gold);color:var(--pale)}
+
+/* sections */
+section{padding-block:44px;border-top:1px solid var(--line);display:grid;gap:18px;scroll-margin-top:12px}
+section > p{max-width:62ch}
+section > p.callout{max-width:none}
+
+/* board */
+.board-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:16px;justify-items:center}
+.modes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.modes button{
+  font:600 14px/1 var(--sans);letter-spacing:.02em;color:var(--fg);
+  background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+  padding:11px 16px;cursor:pointer;transition:background .2s,border-color .2s,color .2s;
+}
+.modes button:hover{border-color:var(--gold)}
+.modes button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1A110B}
+.board{width:100%;max-width:520px;display:grid;grid-template-columns:repeat(20,1fr);gap:clamp(2px,0.9vw,5px)}
+.cell{aspect-ratio:1;border-radius:22%;background:var(--cell);transition:background-color .35s ease, box-shadow .35s ease, opacity .35s ease;max-width:100%}
+.board.m-dam .cell.d{background:var(--pale);box-shadow:0 0 12px rgba(255,231,189,.55)}
+.board.m-rose .cell.r,.board.m-rose .cell.d{background:var(--rose);box-shadow:0 0 10px rgba(238,143,160,.4)}
+.board.m-rose .cell.d{box-shadow:0 0 0 2px var(--pale),0 0 12px rgba(255,231,189,.5)}
+.board.m-coffee .cell.c,.board.m-coffee .cell.d{background:var(--gold);box-shadow:0 0 10px rgba(227,169,79,.4)}
+.board.m-coffee .cell.d{box-shadow:0 0 0 2px var(--pale),0 0 12px rgba(255,231,189,.5)}
+.board.m-both .cell.r{background:var(--rose);opacity:.55}
+.board.m-both .cell.c{background:var(--gold);opacity:.55}
+.board.m-both .cell.d{background:linear-gradient(135deg,var(--rose) 0 50%,var(--gold) 50% 100%);box-shadow:0 0 0 2px var(--pale),0 0 14px rgba(255,231,189,.6)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font:500 13px/1.3 var(--sans);color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block}
+.sw.r{background:var(--rose)}.sw.c{background:var(--gold)}
+.sw.d{background:linear-gradient(135deg,var(--rose) 0 50%,var(--gold) 50% 100%);box-shadow:0 0 0 2px var(--pale)}
+.caption{font-size:18px;text-align:center;max-width:52ch;min-height:3.3em}
+.note{font:500 13px/1.45 var(--sans);color:var(--muted);text-align:center;max-width:56ch}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:step}
+.step{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 20px 22px}
+.step::before{
+  counter-increment:step;content:counter(step);
+  font:700 22px/1 var(--sans);color:var(--bg);background:var(--gold);
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+}
+.step > div{display:grid;gap:8px;min-width:0}
+.step p{max-width:60ch}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font:500 14px/1.2 var(--sans);margin-top:4px}
+.flow .lbl{flex-basis:100%;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.chip{border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:7px 12px}
+.chip.cy{border-color:rgba(127,214,204,.6);background:rgba(127,214,204,.1)}
+.arr{color:var(--muted)}
+.seg{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.stop{background:var(--surface-2);border:1px solid rgba(127,214,204,.45);border-radius:14px;padding:12px 12px 14px;display:grid;gap:4px;align-content:start}
+.stop b{font:600 15px/1.25 var(--sans)}
+.stop i{font-size:15px;line-height:1.35}
+.stop span{font:600 11px/1 var(--sans);letter-spacing:.16em;color:var(--cyan)}
+.final{border:1px solid rgba(227,169,79,.75);background:rgba(227,169,79,.1);border-radius:14px;padding:12px 14px;display:grid;gap:4px}
+.final span{font:600 11px/1 var(--sans);letter-spacing:.16em;color:var(--gold)}
+.final b{font:600 16px/1.3 var(--sans)}
+.routes{display:grid;gap:8px;margin-top:4px}
+.route{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:baseline}
+.route .n{font:700 15px/1 var(--sans)}
+.tip{border-left:3px solid var(--cyan);padding:2px 0 2px 14px;font-size:16px}
+
+/* expandable details inside steps */
+details.more{margin-top:6px;border-top:1px dashed var(--line);padding-top:10px}
+details.more > summary{font:600 13px/1.2 var(--sans);letter-spacing:.06em;color:var(--cyan);cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;padding:6px 0}
+details.more > summary::-webkit-details-marker{display:none}
+details.more > summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid rgba(127,214,204,.6);font-size:14px;line-height:1}
+details.more[open] > summary::before{content:"−"}
+.more-body{display:grid;gap:12px;margin-top:8px}
+.more-body ul{margin:0;padding-left:20px;display:grid;gap:9px;font-size:16.5px;line-height:1.6}
+
+/* molecule */
+.mol{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:24px;align-items:center}
+.mol svg{width:100%;height:auto;max-width:260px}
+.facts{display:grid;gap:12px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.fact b{font-family:var(--sans)}
+
+/* card-style table (molecules) */
+.tbl-wrap{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--surface)}
+tr:last-child td{border-bottom:0}
+td.name{font:600 15.5px/1.35 var(--sans)}
+tr.hi td{background:rgba(227,169,79,.08)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.stat .v{font:700 30px/1 var(--sans);color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stat .k{font-size:15px;line-height:1.45}
+
+/* chart */
+.chart{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;display:grid;gap:12px}
+.chart figcaption{display:grid;gap:2px}
+.chart figcaption b{font:600 16px/1.3 var(--sans)}
+.chart figcaption span{font:500 13px/1.4 var(--sans);color:var(--muted)}
+.bars{display:grid;gap:8px}
+.barrow{display:grid;grid-template-columns:62px 1fr 56px;align-items:center;gap:10px;padding:4px 6px;margin:0 -6px;border-radius:10px;cursor:default;outline-offset:1px}
+.barrow:hover,.barrow:focus-visible{background:var(--surface-2)}
+.barrow .lb{font:500 14px/1 var(--sans)}
+.barrow .tr{height:22px;position:relative}
+.barrow .b{position:absolute;inset:0 auto 0 0;background:var(--bar);border-radius:0 4px 4px 0}
+.barrow.me .b{background:var(--gold)}
+.barrow .vl{font:600 14px/1 var(--sans);text-align:right;font-variant-numeric:tabular-nums}
+.chart-note{font:500 13px/1.45 var(--sans);color:var(--muted);min-height:2.9em}
+
+/* timeline cards */
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tl-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 16px 18px;display:grid;gap:8px;align-content:start}
+.tl-card .big{font:700 28px/1.05 var(--sans);color:var(--gold)}
+.tl-card .yr{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.tl-card p{font-size:16px;line-height:1.55}
+.tl-card.last{border-color:rgba(127,214,204,.55)}
+.tl-card.last .big{color:var(--cyan)}
+
+/* generic info list */
+.points{display:grid;gap:12px}
+.point{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:6px}
+.point h3{font-size:17px}
+.point p{font-size:16.5px;line-height:1.6}
+.callout{background:rgba(127,214,204,.08);border:1px solid rgba(127,214,204,.45);border-radius:16px;padding:14px 16px;font-size:16.5px}
+
+/* sense cards */
+.senses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sense{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px 18px;display:grid;gap:8px;align-content:start}
+.sense.hi{grid-column:1 / -1;border-color:rgba(227,169,79,.75);background:#24190F}
+.sense header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sense header h3{font-size:19px}
+.sense .num{font:700 30px/1 var(--sans);font-variant-numeric:tabular-nums}
+.sense.hi .num{color:var(--gold)}
+.sense dl{margin:0;display:grid;gap:8px}
+.sense dt{font:600 11px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sense dd{margin:2px 0 0;font-size:16px;line-height:1.5}
+
+/* compare */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.col{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:grid;gap:10px;align-content:start}
+.col ul{margin:0;padding-left:20px;display:grid;gap:8px}
+
+/* qa */
+.qa{display:grid;gap:10px}
+details.q{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+details.q summary{font:600 17px/1.35 var(--sans);cursor:pointer}
+details.q[open] summary{margin-bottom:10px}
+details.q p + p{margin-top:10px}
+
+/* try box */
+.try{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:t}
+.try li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.try li::before{counter-increment:t;content:counter(t);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 var(--sans);color:var(--bg);background:var(--cyan)}
+
+/* sources */
+.src{margin:0;padding-left:26px;display:grid;gap:9px;font-size:15px;line-height:1.5}
+.src li{scroll-margin-top:16px;padding-left:2px}
+.src li::marker{color:var(--gold);font-family:var(--sans);font-weight:600}
+.src li:target{background:rgba(227,169,79,.12);border-radius:6px}
+footer{padding-block:28px 56px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:grid;gap:6px}
+
+@media (max-width:640px){
+  body{font-size:17px}
+  .hero{padding-block:48px 28px}
+  .step{grid-template-columns:1fr;gap:12px;padding:18px}
+  .stops{grid-template-columns:1fr}
+  .mol{grid-template-columns:1fr;justify-items:center}
+  .two,.senses,.tl{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .board-card{padding:16px 12px}
+  .tbl-wrap{border:0;border-radius:0;overflow:visible}
+  thead{display:none}
+  tbody{display:grid;gap:10px}
+  tr{display:grid;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  tr.hi{border-color:rgba(227,169,79,.7);background:#24190F}
+  tr.hi td{background:transparent}
+  td{display:block;border:0;padding:0}
+  td[data-l]{font-size:15.5px}
+  td[data-l]::before{content:attr(data-l);display:block;font:600 11px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cell,.modes button{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">Koku · Kahve · Duyular</div>
+  <h1>Fincanında gül yok. Ama <span class="rose">gülün koku molekülü</span> var.</h1>
+  <p class="lead">Burnunda yaklaşık <b>400 çeşit koku reseptörü</b> var. Her biri bir kilit, her molekül bir anahtar. Bir kokunun burundan beyne yolculuğu, kahveyle bağı, diğer duyularla farkı ve bunların arkasındaki araştırmalar bu sayfada.</p>
+  <p class="small muted">Küçük sarı numaralar sayfa sonundaki kaynaklara gider. Basamaklardaki <span class="cyan">+ Ayrıntı</span> kutularını açarak derine inebilirsin.</p>
+  <nav aria-label="İçindekiler">
+    <ul class="toc">
+      <li><a href="#desen">Desen tahtası</a></li>
+      <li><a href="#basamaklar">Altı basamak</a></li>
+      <li><a href="#kahve">β-damaskenon</a></li>
+      <li><a href="#molekuller">Kahvenin kokuları</a></li>
+      <li><a href="#sayilar">Sayılarla burun</a></li>
+      <li><a href="#kac-koku">Kaç koku?</a></li>
+      <li><a href="#farklar">Herkes aynı kokmaz</a></li>
+      <li><a href="#hafiza">Koku ve hafıza</a></li>
+      <li><a href="#duyular">Duyuların kıyası</a></li>
+      <li><a href="#sorular">Sorular</a></li>
+      <li><a href="#dene">Fincanda dene</a></li>
+      <li><a href="#kaynaklar">Kaynaklar</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section id="desen" aria-labelledby="desen-h">
+  <div class="eyebrow">Desen tahtası</div>
+  <h2 id="desen-h">400 kilit, bir koku</h2>
+  <p>Her kare bir koku reseptörü çeşidi, yani bir kilit. Bir molekül birkaç kilidi birden açar. Beyin tek tek kilitlere değil, açılan kilitlerin desenine bakar.<sup class="r"><a href="#k1" aria-label="Kaynak 1">1</a></sup> Düğmelere basıp desenleri karşılaştır.</p>
+  <div class="board-card">
+    <div class="modes" role="group" aria-label="Desen seç">
+      <button type="button" id="m-dam" data-mode="dam" aria-pressed="false">β-damaskenon</button>
+      <button type="button" id="m-rose" data-mode="rose" aria-pressed="false">Gül</button>
+      <button type="button" id="m-coffee" data-mode="coffee" aria-pressed="false">Kahve</button>
+      <button type="button" id="m-both" data-mode="both" aria-pressed="true">İkisi birden</button>
+    </div>
+    <div class="board m-both" id="board" role="img" aria-label="20 sıra 20 sütunluk koku reseptörü tahtası"></div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="sw r"></i>gülde açılan</span>
+      <span><i class="sw c"></i>kahvede açılan</span>
+      <span><i class="sw d"></i>β-damaskenonun deseni (ikisinde de)</span>
+    </div>
+    <p class="caption" id="caption" aria-live="polite">Üst üste koyunca iki renkli kareler β-damaskenonun deseni: gülde de kahvede de aynı. Geri kalan kilitlerin çoğu farklı. Bu yüzden kahve gül gibi kokmaz, yalnızca gülü andıran bir nota taşır.</p>
+    <p class="note">Desenler temsilîdir. β-damaskenonun insanda tam olarak hangi reseptörleri açtığı bilinmiyor; insan koku reseptörlerinin çoğunun hangi moleküllerle eşleştiği hâlâ araştırılıyor.<sup class="r"><a href="#k4" aria-label="Kaynak 4">4</a></sup></p>
+  </div>
+</section>
+
+<section id="basamaklar" aria-labelledby="bas-h">
+  <div class="eyebrow">Altı basamak</div>
+  <h2 id="bas-h">Bir koku nasıl alınır?</h2>
+  <ol class="steps">
+    <li class="step"><div>
+      <h3>Molekül havalanır</h3>
+      <p>Çiçek, meyve ve sıcak kahve havaya minicik, uçucu koku molekülleri bırakır. Kahvede bugüne kadar 1000'den fazla uçucu bileşik tanımlandı.<sup class="r"><a href="#k15" aria-label="Kaynak 15">15</a></sup></p>
+      <details class="more"><summary>Ayrıntı</summary><div class="more-body"><ul>
+        <li>Bu bileşiklerin hepsi kokuya katkı yapmaz. Taze demlenmiş filtre kahvede yapılan bir analizde <b>40 koku-aktif bileşik</b> bulundu.<sup class="r"><a href="#k13" aria-label="Kaynak 13">13</a></sup></li>
+        <li>En yoğunları arasında β-damaskenon, metional, furaneol ve bazı fenoller vardı.<sup class="r"><a href="#k13" aria-label="Kaynak 13">13</a></sup></li>
+        <li>Aynı moleküller hazır kahvede de bulundu, ama çoğunun etkisi çok daha zayıftı. En büyük kayıp kükürtlü bileşiklerde (2-furfuriltiyol gibi) ve fenollerdeydi; karamelimsi kokular ise neredeyse hiç değişmedi. Araştırmacılar iki içeceğin aroma farkını buna bağlıyor.<sup class="r"><a href="#k13" aria-label="Kaynak 13">13</a></sup></li>
+        <li>Bir kokunun gücü yalnızca miktara bağlı değil. β-damaskenon gül yağının yalnızca %0,14'ü, ama gül kokusuna en büyük katkıyı yapanlardan.<sup class="r"><a href="#k12" aria-label="Kaynak 12">12</a></sup></li>
+      </ul></div></details>
+    </div></li>
+    <li class="step"><div>
+      <h3>Burna ulaşır</h3>
+      <p>Koku bölgesi burnun tavanında.<sup class="r"><a href="#k1" aria-label="Kaynak 1">1</a></sup> Molekül oraya iki yoldan ulaşır:<sup class="r"><a href="#k8" aria-label="Kaynak 8">8</a></sup></p>
+      <div class="routes">
+        <div class="route"><span class="n gold">①</span><p><b>Önden (ortonazal):</b> koklarken, nefes alırken, burun deliklerinden.</p></div>
+        <div class="route"><span class="n cyan">②</span><p><b>Arkadan (retronazal):</b> yudumlayıp nefes verirken, ağzın arkasındaki genizden.</p></div>
+      </div>
+      <p class="tip small">Dene: Burnunu tıkayıp bir yudum al. Geriye yalnızca tat kalır; burnunu bırakınca aroma geri gelir.<sup class="r"><a href="#k10" aria-label="Kaynak 10">10</a></sup></p>
+      <details class="more"><summary>Ayrıntı</summary><div class="more-body"><ul>
+        <li>Arkadan koku, önden kokudan <b>daha az hassastır</b>; hem eşik düzeyinde hem daha yüksek yoğunluklarda. Sebebi kısmen havanın koku bölgesi üzerinden farklı akması, kısmen öğrenme.<sup class="r"><a href="#k8" aria-label="Kaynak 8">8</a></sup></li>
+        <li>Sıçan deneylerinde aynı koku önden ve arkadan verildiğinde koku soğancığında farklı desenler oluştu; arkadan gelen yanıt yaklaşık yarı büyüklükteydi.<sup class="r"><a href="#k8" aria-label="Kaynak 8">8</a></sup></li>
+        <li>Hava yolunun biçimi aromayı nefes verirken ağızdan burna taşır.<sup class="r"><a href="#k9" aria-label="Kaynak 9">9</a></sup> Yudumdan sonra burundan nefes verdiğinde aroma bu yoldan gelir.</li>
+        <li>Yemeğin lezzeti ancak tat ve koku birleşince ortaya çıkar; burun tıkalıyken tat almak da zorlaşır.<sup class="r"><a href="#k11" aria-label="Kaynak 11">11</a></sup></li>
+      </ul></div></details>
+    </div></li>
+    <li class="step"><div>
+      <h3>Kilide oturur</h3>
+      <p>Koku bölgesinde yaklaşık 400 çeşit koku reseptörü var ve her koku hücresi bunlardan yalnızca birini taşır.<sup class="r"><a href="#k1" aria-label="Kaynak 1">1</a>,<a href="#k2" aria-label="Kaynak 2">2</a></sup> Molekül anahtar, reseptör kilit.</p>
+      <details class="more"><summary>Ayrıntı</summary><div class="more-body"><ul>
+        <li>Reseptör bir hücre değil, koku hücresinin zarındaki bir <b>proteindir</b>. Molekül oturunca hücrenin içinde bir G proteini devreye girer, cAMP adlı haberci molekül üretilir ve sonunda bir elektrik sinyali doğar.<sup class="r"><a href="#k1" aria-label="Kaynak 1">1</a></sup></li>
+        <li>İnsanda <b>388 işlevsel</b> koku reseptörü geni var; buna ek olarak <b>414 bozulmuş kopya</b> (psödogen) bulunuyor. Koku reseptörü genleri memelilerdeki en büyük gen ailesi.<sup class="r"><a href="#k2" aria-label="Kaynak 2">2</a></sup></li>
+        <li>Nobel metnindeki "yaklaşık 1000 gen" ve "genlerimizin %3'ü" ifadeleri ağırlıkla fare çalışmalarına dayanır; farede yaklaşık 1000, insanda yaklaşık 400 işlevsel gen var.<sup class="r"><a href="#k1" aria-label="Kaynak 1">1</a>,<a href="#k2" aria-label="Kaynak 2">2</a></sup></li>
+        <li>Koku hücreleri yetişkinlikte de sürekli yenilenir.<sup class="r"><a href="#k30" aria-label="Kaynak 30">30</a></sup></li>
+      </ul></div></details>
+    </div></li>
+    <li class="step"><div>
+      <h3>Desen oluşur</h3>
+      <p>Her molekül birkaç kilidi birden açar. Bir koku yüzlerce molekülün karışımı olduğu için açılan kilitler bir desen oluşturur. Bu desen koku soğancığında haritalanır; beyin kokuyu bu desenden tanır.<sup class="r"><a href="#k1" aria-label="Kaynak 1">1</a></sup></p>
+      <details class="more"><summary>Ayrıntı</summary><div class="more-body"><ul>
+        <li>Bir koku hücresi birbirine benzeyen birkaç molekülle, farklı güçlerde uyarılır; bir molekül de birkaç reseptör çeşidini birden uyarır.<sup class="r"><a href="#k1" aria-label="Kaynak 1">1</a></sup></li>
+        <li>Aynı reseptörü taşıyan hücreler, koku soğancığında aynı küçük düğüme (<b>glomerül</b>) bağlanır. Nobel metninde yaklaşık 2.000 glomerülden, yani reseptör çeşidinin iki katından söz edilir.<sup class="r"><a href="#k1" aria-label="Kaynak 1">1</a></sup></li>
+        <li>İnsanda ise ortalama <b>5.500'den fazla</b> glomerül sayıldı: reseptör çeşidi başına yaklaşık 16 glomerül.<sup class="r"><a href="#k3" aria-label="Kaynak 3">3</a></sup></li>
+        <li>Nobel Kurulu bu deseni bir yama yorgandaki ya da mozaikteki renklere benzetir.<sup class="r"><a href="#k1" aria-label="Kaynak 1">1</a></sup></li>
+      </ul></div></details>
+    </div></li>
+    <li class="step"><div>
+      <h3>Beyne kestirme</h3>
+      <p>Görme, işitme, tat ve dokunma önce talamustan geçer. Koku bu durağı atlar: koku soğancığı zaten beynin bir parçası.<sup class="r"><a href="#k1" aria-label="Kaynak 1">1</a>,<a href="#k16" aria-label="Kaynak 16">16</a></sup></p>
+      <div class="flow" aria-label="Diğer duyuların yolu">
+        <span class="lbl">Görme · İşitme · Tat · Dokunma</span>
+        <span class="chip">Duyu organı</span><span class="seg"><span class="arr">→</span><span class="chip">Talamus</span></span><span class="seg"><span class="arr">→</span><span class="chip">Beyin kabuğu</span></span>
+      </div>
+      <div class="flow" aria-label="Kokunun yolu">
+        <span class="lbl cyan">Koku</span>
+        <span class="chip cy">Burun</span><span class="seg"><span class="arr">→</span><span class="chip cy">Koku soğancığı</span></span><span class="seg"><span class="arr">→</span><span class="chip cy">Beyin kabuğu</span></span>
+      </div>
+      <details class="more"><summary>Ayrıntı</summary><div class="more-body"><ul>
+        <li>Nobel Kurulu koku soğancığını "beynin birincil koku alanı" olarak tanımlar.<sup class="r"><a href="#k1" aria-label="Kaynak 1">1</a></sup></li>
+        <li>"Talamus yok" ifadesi ilk durak için geçerli. Talamus sonradan devreye girer: koku korteksinden ön beyne giden yollardan biri talamusun mediodorsal çekirdeği üzerinden geçer.<sup class="r"><a href="#k17" aria-label="Kaynak 17">17</a></sup> Bu bölümün kokuya dikkat vermede rol oynadığı düşünülüyor.<sup class="r"><a href="#k19" aria-label="Kaynak 19">19</a></sup></li>
+      </ul></div></details>
+    </div></li>
+    <li class="step"><div>
+      <h3>Beyinde ne olur?</h3>
+      <p>Sinyal üç bölgeye dağılır, sonra ön beyinde buluşur.<sup class="r"><a href="#k16" aria-label="Kaynak 16">16</a></sup></p>
+      <div class="stops">
+        <div class="stop"><b>Koku korteksi</b><i>“Bu ne kokusu?”</i><span>TANIR</span></div>
+        <div class="stop"><b>Amigdala</b><i>“Hoş mu, kötü mü?”</i><span>DUYGU</span></div>
+        <div class="stop"><b>Hipokampus</b><i>“Bunu nereden hatırlıyorum?”</i><span>HAFIZA</span></div>
+      </div>
+      <div class="final"><span>SON DURAK</span><b>Ön beyin (orbitofrontal korteks)</b><p class="small">Koku ve tat, beyin kabuğunda ilk kez burada buluşur; lezzet bu buluşmadan doğar.<sup class="r"><a href="#k18" aria-label="Kaynak 18">18</a></sup> Talamus da burada, sonradan devreye girer.<sup class="r"><a href="#k17" aria-label="Kaynak 17">17</a></sup></p></div>
+      <details class="more"><summary>Ayrıntı</summary><div class="more-body"><ul>
+        <li>Orbitofrontal kortekste tat, koku ve görme bilgisi aynı bölgede birleşir; buradaki bazı sinir hücreleri hem tada hem kokuya yanıt verir.<sup class="r"><a href="#k18" aria-label="Kaynak 18">18</a></sup></li>
+        <li>Orbitofrontal korteks uyaranlara duygusal değer biçer: bir kokunun hoş mu, kötü mü olduğu burada da işlenir.<sup class="r"><a href="#k19" aria-label="Kaynak 19">19</a></sup></li>
+        <li>Amigdala ve hipokampus yalnızca kokuya ait değil, bütün duyulardan bilgi alır.<sup class="r"><a href="#k21" aria-label="Kaynak 21">21</a></sup> Koku bu merkezlere daha kısa yoldan ulaşır.<sup class="r"><a href="#k16" aria-label="Kaynak 16">16</a>,<a href="#k19" aria-label="Kaynak 19">19</a></sup> Ayrıntısı <a href="#hafiza">Koku ve hafıza</a> bölümünde.</li>
+      </ul></div></details>
+    </div></li>
+  </ol>
+</section>
+
+<section id="kahve" aria-labelledby="kahve-h">
+  <div class="eyebrow">Kahveyle bağ</div>
+  <h2 id="kahve-h">Ortak anahtar: β-damaskenon</h2>
+  <div class="mol">
+    <svg viewBox="360 556 362 222" role="img" aria-label="β-damaskenon yapı formülü, C13H18O">
+      <g stroke="var(--fg)" stroke-width="4.2" stroke-linecap="round" fill="none">
+        <line x1="430" y1="636" x2="485.4" y2="668"/><line x1="485.4" y1="668" x2="485.4" y2="732"/>
+        <line x1="485.4" y1="732" x2="430" y2="764"/><line x1="430" y1="764" x2="374.6" y2="732"/>
+        <line x1="374.6" y1="732" x2="374.6" y2="668"/><line x1="374.6" y1="668" x2="430" y2="636"/>
+        <line x1="476.4" y1="675.7" x2="476.4" y2="724.3"/><line x1="427.9" y1="752.4" x2="385.8" y2="728"/>
+        <line x1="430" y1="636" x2="398" y2="580.6"/><line x1="430" y1="636" x2="462" y2="580.6"/>
+        <line x1="485.4" y1="732" x2="540.8" y2="764"/><line x1="485.4" y1="668" x2="540.8" y2="636"/>
+        <line x1="536.3" y1="636" x2="536.3" y2="590" stroke="var(--gold)"/><line x1="545.3" y1="636" x2="545.3" y2="590" stroke="var(--gold)"/>
+        <line x1="540.8" y1="636" x2="596.2" y2="668"/><line x1="596.2" y1="668" x2="651.6" y2="636"/>
+        <line x1="607.3" y1="671.9" x2="649.4" y2="647.6"/><line x1="651.6" y1="636" x2="707" y2="668"/>
+      </g>
+      <text x="540.8" y="582" text-anchor="middle" font-family="Poppins, sans-serif" font-size="26" font-weight="600" fill="var(--gold)">O</text>
+    </svg>
+    <div class="facts">
+      <p class="fact"><b class="rose">Gülde:</b> Gül yağında yalnızca %0,14 oranında bulunur, ama gül kokusuna en büyük katkıyı yapan moleküllerdendir.<sup class="r"><a href="#k12" aria-label="Kaynak 12">12</a></sup></p>
+      <p class="fact"><b class="gold">Kahvede:</b> Taze demlenmiş filtre kahvenin en yoğun koku moleküllerinden biridir.<sup class="r"><a href="#k13" aria-label="Kaynak 13">13</a></sup></p>
+      <p class="small muted">Formül: C₁₃H₁₈O. Molekülün kendi deseni hem gülde hem kahvede ortaya çıkar; desen tahtasındaki iki renkli kareler bu. Gül verisi Bulgar gül yağı ölçümlerine dayanıyor.<sup class="r"><a href="#k12" aria-label="Kaynak 12">12</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section id="molekuller" aria-labelledby="mol-h">
+  <div class="eyebrow">Fincandaki moleküller</div>
+  <h2 id="mol-h">Kahvenin kokusunu kimler yapıyor?</h2>
+  <p>Kahvede binden fazla uçucu bileşik var, ama kokuyu birkaç düzinesi belirliyor.<sup class="r"><a href="#k13" aria-label="Kaynak 13">13</a>,<a href="#k15" aria-label="Kaynak 15">15</a></sup> Bazıları meyvelerde ve çiçeklerde de bulunuyor; kahvenin sana çileği ya da gülü hatırlatmasının sebebi bu ortak moleküller.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Molekül</th><th>Kokusu</th><th>Kahvede ve başka nerede</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td class="name">β-damaskenon</td><td data-l="Kokusu">Gül yağının en güçlü koku moleküllerinden<sup class="r"><a href="#k12" aria-label="Kaynak 12">12</a></sup></td><td data-l="Kahvede ve başka nerede">Filtre kahvenin en yoğunlarından<sup class="r"><a href="#k13" aria-label="Kaynak 13">13</a></sup> · gül yağı<sup class="r"><a href="#k12" aria-label="Kaynak 12">12</a></sup></td></tr>
+        <tr class="hi"><td class="name">Furaneol</td><td data-l="Kokusu">Karamelimsi, tatlı<sup class="r"><a href="#k14" aria-label="Kaynak 14">14</a></sup></td><td data-l="Kahvede ve başka nerede">Filtre kahvenin en yoğunlarından<sup class="r"><a href="#k13" aria-label="Kaynak 13">13</a></sup> · çileğin anahtar kokularından<sup class="r"><a href="#k14" aria-label="Kaynak 14">14</a></sup></td></tr>
+        <tr><td class="name">Linalool</td><td data-l="Kokusu">Odunsu, narenciye, çiçeksi<sup class="r"><a href="#k15" aria-label="Kaynak 15">15</a></sup></td><td data-l="Kahvede ve başka nerede">Kahvedeki hafif çiçek ve meyve kokusunun başlıca kaynaklarından<sup class="r"><a href="#k15" aria-label="Kaynak 15">15</a></sup></td></tr>
+        <tr><td class="name">Guaiakol, 4-vinilguaiakol</td><td data-l="Kokusu">Dumanlı, odunsu<sup class="r"><a href="#k15" aria-label="Kaynak 15">15</a></sup></td><td data-l="Kahvede ve başka nerede">Filtre kahvede güçlü; hazır kahvede çok daha zayıf<sup class="r"><a href="#k13" aria-label="Kaynak 13">13</a></sup></td></tr>
+        <tr><td class="name">Pirazinler</td><td data-l="Kokusu">Fındıksı, topraksı<sup class="r"><a href="#k15" aria-label="Kaynak 15">15</a></sup></td><td data-l="Kahvede ve başka nerede">Kahveye fındıksı ve topraksı notlar katar<sup class="r"><a href="#k15" aria-label="Kaynak 15">15</a></sup></td></tr>
+        <tr><td class="name">2,3-Pentandion</td><td data-l="Kokusu">Tereyağı, krema<sup class="r"><a href="#k15" aria-label="Kaynak 15">15</a></sup></td><td data-l="Kahvede ve başka nerede">Kahvenin tereyağımsı, kremamsı notlarından<sup class="r"><a href="#k15" aria-label="Kaynak 15">15</a></sup></td></tr>
+        <tr><td class="name">Furfural</td><td data-l="Kokusu">Badem ve kızarmış ekmek<sup class="r"><a href="#k15" aria-label="Kaynak 15">15</a></sup></td><td data-l="Kahvede ve başka nerede">Kahvenin kavrulmuş, ekmeksi notlarından<sup class="r"><a href="#k15" aria-label="Kaynak 15">15</a></sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="callout">Çilek suyuyla yapılan bir deneyde 12 koku molekülünden oluşan bir karışım, taze çilek suyuna çok benzer kokuyordu. Karışımdan furaneol çıkarılınca koku belirgin biçimde değişti.<sup class="r"><a href="#k14" aria-label="Kaynak 14">14</a></sup> Aynı furaneol, filtre kahvenin en yoğun kokuları arasında.<sup class="r"><a href="#k13" aria-label="Kaynak 13">13</a></sup></p>
+</section>
+
+<section id="sayilar" aria-labelledby="sayi-h">
+  <div class="eyebrow">Sayılarla burun</div>
+  <h2 id="sayi-h">Burnun rakamları</h2>
+  <div class="stats">
+    <div class="stat"><span class="v">388</span><span class="k">İnsanda işlevsel koku reseptörü geni<sup class="r"><a href="#k2" aria-label="Kaynak 2">2</a></sup></span></div>
+    <div class="stat"><span class="v">414</span><span class="k">İşlevini yitirmiş kopya (psödogen)<sup class="r"><a href="#k2" aria-label="Kaynak 2">2</a></sup></span></div>
+    <div class="stat"><span class="v">1</span><span class="k">Her koku hücresindeki reseptör çeşidi<sup class="r"><a href="#k1" aria-label="Kaynak 1">1</a></sup></span></div>
+    <div class="stat"><span class="v">5.500+</span><span class="k">İnsan koku soğancığındaki glomerül<sup class="r"><a href="#k3" aria-label="Kaynak 3">3</a></sup></span></div>
+    <div class="stat"><span class="v">≈%30</span><span class="k">İki kişinin koku reseptörleri arasındaki tahmini fark<sup class="r"><a href="#k4" aria-label="Kaynak 4">4</a></sup></span></div>
+    <div class="stat"><span class="v">40</span><span class="k">Filtre kahvede bulunan koku-aktif bileşik<sup class="r"><a href="#k13" aria-label="Kaynak 13">13</a></sup></span></div>
+  </div>
+  <figure class="chart">
+    <figcaption><b>İşlevsel koku reseptörü geni sayısı</b><span>İnsan ve üç memeli · Niimura &amp; Nei (2006)<sup class="r"><a href="#k2" aria-label="Kaynak 2">2</a></sup></span></figcaption>
+    <div class="bars" id="bars" role="list"></div>
+    <p class="chart-note" id="barnote" aria-live="polite">Bir çubuğa dokun ya da üzerine gel: işlevini yitirmiş kopya sayısı da görünür.</p>
+  </figure>
+  <p class="small muted">İnsanda gen sayısı daha az olsa da burun çok sayıda koku karışımını ayırt edebiliyor; kaç tane olduğu ise tartışmalı (aşağıda).<sup class="r"><a href="#k6" aria-label="Kaynak 6">6</a>,<a href="#k7" aria-label="Kaynak 7">7</a></sup></p>
+</section>
+
+<section id="kac-koku" aria-labelledby="kac-h">
+  <div class="eyebrow">Bir tartışma</div>
+  <h2 id="kac-h">Kaç koku ayırt edebiliriz?</h2>
+  <div class="tl">
+    <div class="tl-card"><span class="yr">Eski kabul</span><span class="big">10.000</span><p>Uzun süre kabul gören sayı. Nobel 2004 metninde de bu sayı geçer.<sup class="r"><a href="#k1" aria-label="Kaynak 1">1</a>,<a href="#k6" aria-label="Kaynak 6">6</a></sup></p></div>
+    <div class="tl-card"><span class="yr">2014</span><span class="big">1 trilyon</span><p>Katılımcılar 128 molekülden yapılmış 10, 20 ve 30 bileşenli karışımlarla test edildi: üç şişeden farklı olanı bulmaları istendi. Sonuç "en az 1 trilyon" olarak yorumlandı. Kıyas için: 2,3–7,5 milyon renk, yaklaşık 340.000 ses tonu.<sup class="r"><a href="#k6" aria-label="Kaynak 6">6</a></sup></p></div>
+    <div class="tl-card last"><span class="yr">2015</span><span class="big">Bilinmiyor</span><p>Eleştiri: aynı veriden, yöntem seçimine göre çok farklı sonuçlar çıkabiliyor; daha katı bir istatistik ölçütüyle sayı 5.000'in altına iniyor. Yazarlara göre trilyon iddiası için kanıt yok.<sup class="r"><a href="#k7" aria-label="Kaynak 7">7</a></sup></p></div>
+  </div>
+  <p class="callout">Bugünkü durum: burnun çok sayıda koku karışımını ayırt edebildiği açık, ama gerçek sayı bilinmiyor.<sup class="r"><a href="#k7" aria-label="Kaynak 7">7</a></sup></p>
+</section>
+
+<section id="farklar" aria-labelledby="fark-h">
+  <div class="eyebrow">Kişiden kişiye</div>
+  <h2 id="fark-h">Herkes aynı kokuyu almaz</h2>
+  <div class="points">
+    <div class="point"><h3>Reseptörler kişiden kişiye değişiyor</h3><p>Araştırmacılar 511 insan koku reseptörü varyantını 73 koku molekülüyle denedi. Araştırmacıların tahminine göre herhangi iki kişinin koku reseptörleri yaklaşık %30 oranında farklı.<sup class="r"><a href="#k4" aria-label="Kaynak 4">4</a></sup></p></div>
+    <div class="point"><h3>Aynı molekül, üç farklı koku</h3><p>Androstenon bazılarına ter ya da idrar gibi, bazılarına tatlı, hatta vanilya gibi kokuyor; bazıları ise hiç koku almıyor. Bu farkın önemli bir kısmı tek bir reseptörün (OR7D4) genindeki varyantlardan geliyor. Çalışmaya yaklaşık 400 kişi katıldı.<sup class="r"><a href="#k5" aria-label="Kaynak 5">5</a></sup></p></div>
+  </div>
+  <p class="callout">Kahve için anlamı: aynı fincanda iki kişinin farklı notalar alması şaşırtıcı değil. Tadım notlarındaki farkların bir kısmı burnun kendisinden gelebilir.</p>
+</section>
+
+<section id="hafiza" aria-labelledby="haf-h">
+  <div class="eyebrow">Proust etkisi</div>
+  <h2 id="haf-h">Koku ve hafıza</h2>
+  <p>Proust, ıhlamura batırılmış bir madlen kekinin kokusuyla çocukluğundaki bir ana geri döndüğünü anlatır. Bir kokunun unutulmuş, anlamlı bir anıyı geri çağırmasına bu yüzden "Proust etkisi" denir.<sup class="r"><a href="#k19" aria-label="Kaynak 19">19</a></sup> Araştırmalar bu anıların birkaç açıdan farklı olduğunu gösteriyor:</p>
+  <div class="points">
+    <div class="point"><h3>Daha eski</h3><p>Kokuyla uyanan anılar çoğunlukla hayatın ilk on yılından gelir. Sözcük ve resimle uyanan anılar ise daha çok 10–30 yaş arasından.<sup class="r"><a href="#k20" aria-label="Kaynak 20">20</a></sup></p></div>
+    <div class="point"><h3>Daha az sayıda</h3><p>Kokular, sözcük ve resimlere göre daha az anı uyandırır ve daha geç uyandırır.<sup class="r"><a href="#k20" aria-label="Kaynak 20">20</a></sup> Bir tahmine göre anılarımızın yaklaşık %16'sı kokuyla uyanıyor.<sup class="r"><a href="#k19" aria-label="Kaynak 19">19</a></sup></p></div>
+    <div class="point"><h3>Daha duygusal, "o ana dönmüş gibi"</h3><p>Çalışmaların çoğunda koku anıları daha duygusal bulundu; insanı o zamana ve o yere geri götürme hissi daha güçlü.<sup class="r"><a href="#k19" aria-label="Kaynak 19">19</a>,<a href="#k20" aria-label="Kaynak 20">20</a></sup> Kişiye özel kokular, kontrol kokularına göre yaklaşık 6,5 kat daha fazla nostalji uyandırdı.<sup class="r"><a href="#k19" aria-label="Kaynak 19">19</a></sup></p></div>
+    <div class="point"><h3>Beyinde</h3><p>Kokuyla uyanan bir anıyı hatırlarken amigdala, benzer ama anı uyandırmayan kokulara göre daha aktifti.<sup class="r"><a href="#k19" aria-label="Kaynak 19">19</a></sup> Koku, duygu ve öğrenmeyle ilgili amigdala ve hipokampusa ayrıcalıklı bir bağlantıyla ulaşır.<sup class="r"><a href="#k16" aria-label="Kaynak 16">16</a>,<a href="#k19" aria-label="Kaynak 19">19</a></sup></p></div>
+  </div>
+  <p class="callout">Amigdala ve hipokampus bütün duyulardan bilgi alır; bir fotoğraf ya da şarkı da anı uyandırır.<sup class="r"><a href="#k21" aria-label="Kaynak 21">21</a></sup> Kokunun farkı yolun kısalığında ve uyandırdığı anıların niteliğinde, sayısında değil.<sup class="r"><a href="#k16" aria-label="Kaynak 16">16</a>,<a href="#k20" aria-label="Kaynak 20">20</a></sup></p>
+</section>
+
+<section id="duyular" aria-labelledby="say-h">
+  <div class="eyebrow">Kıyas</div>
+  <h2 id="say-h">Neyi sayıyoruz?</h2>
+  <p>Her duyuda bir <b>duyu hücresi</b> var. Uyaranı çoğu zaman bu hücrenin zarındaki bir <b>protein</b> yakalar. Aşağıdaki sayılar bu yüzden aynı şeyi saymıyor.</p>
+  <div class="senses">
+    <article class="sense hi">
+      <header><h3>Burun</h3><span class="num">≈400</span></header>
+      <dl>
+        <div><dt>Sayılan şey</dt><dd>Koku reseptörü proteini çeşidi; her koku hücresinde yalnızca biri.<sup class="r"><a href="#k1" aria-label="Kaynak 1">1</a>,<a href="#k2" aria-label="Kaynak 2">2</a></sup></dd></div>
+        <div><dt>Duyu hücresi</dt><dd>Koku nöronu; yetişkinlikte de sürekli yenilenir.<sup class="r"><a href="#k30" aria-label="Kaynak 30">30</a></sup></dd></div>
+        <div><dt>Sayılarla</dt><dd>388 işlevsel gen ve 414 bozulmuş kopya<sup class="r"><a href="#k2" aria-label="Kaynak 2">2</a></sup>; 5.500'den fazla glomerül.<sup class="r"><a href="#k3" aria-label="Kaynak 3">3</a></sup></dd></div>
+      </dl>
+    </article>
+    <article class="sense">
+      <header><h3>Göz</h3><span class="num">3</span></header>
+      <dl>
+        <div><dt>Sayılan şey</dt><dd>Işığa duyarlı protein; her koni tipinde biri (kırmızı, yeşil, mavi). Loş ışıkta çubuk hücreler devreye girer.<sup class="r"><a href="#k23" aria-label="Kaynak 23">23</a></sup></dd></div>
+        <div><dt>Duyu hücresi</dt><dd>Koni ve çubuk hücreleri.</dd></div>
+        <div><dt>Sayılarla</dt><dd>Ortalama 4,6 milyon koni ve 92 milyon çubuk hücre.<sup class="r"><a href="#k22" aria-label="Kaynak 22">22</a></sup></dd></div>
+      </dl>
+    </article>
+    <article class="sense">
+      <header><h3>Dil</h3><span class="num">≈30</span></header>
+      <dl>
+        <div><dt>Sayılan şey</dt><dd>Tat proteini; 5 temel tat için.<sup class="r"><a href="#k11" aria-label="Kaynak 11">11</a></sup> Tatlı ve umami için 3 T1R, acı için 25'ten fazla T2R, tuzlu için ENaC, ekşi için OTOP1.<sup class="r"><a href="#k24" aria-label="Kaynak 24">24</a></sup></dd></div>
+        <div><dt>Duyu hücresi</dt><dd>Tat hücresi; haftada bir yenilenir.<sup class="r"><a href="#k11" aria-label="Kaynak 11">11</a></sup></dd></div>
+        <div><dt>Sayılarla</dt><dd>2.000–4.000 tat tomurcuğu, her birinde 10–50 duyu hücresi.<sup class="r"><a href="#k11" aria-label="Kaynak 11">11</a></sup></dd></div>
+      </dl>
+    </article>
+    <article class="sense">
+      <header><h3>Deri</h3><span class="num">4</span></header>
+      <dl>
+        <div><dt>Sayılan şey</dt><dd>Dört ana dokunma reseptörü tipi (Meissner, Merkel, Pacini, Ruffini). Farkı sinir ucunu saran yapı yaratır.<sup class="r"><a href="#k25" aria-label="Kaynak 25">25</a></sup></dd></div>
+        <div><dt>Duyu hücresi</dt><dd>Çoğunda ayrı hücre yok, sinir ucu var; Merkel hücreleri istisna.<sup class="r"><a href="#k25" aria-label="Kaynak 25">25</a></sup></dd></div>
+        <div><dt>Uyaranı yakalayan</dt><dd>İyon kanalları: dokunmada Piezo2, acı veren sıcakta TRPV1, soğukta TRPM8.<sup class="r"><a href="#k26" aria-label="Kaynak 26">26</a></sup></dd></div>
+      </dl>
+    </article>
+    <article class="sense">
+      <header><h3>Kulak</h3><span class="num">yer</span></header>
+      <dl>
+        <div><dt>Sayılan şey</dt><dd>Sayı yok; salyangozun her noktası başka bir ses perdesini yakalar.<sup class="r"><a href="#k27" aria-label="Kaynak 27">27</a></sup></dd></div>
+        <div><dt>Duyu hücresi</dt><dd>Tüylü hücre; tüyler hareket edince kanallar açılır.<sup class="r"><a href="#k27" aria-label="Kaynak 27">27</a></sup></dd></div>
+        <div><dt>Sayılarla</dt><dd>Yaklaşık 3.500 iç ve 12.000 dış tüylü hücre; doğumdan sonra yenilenmez.<sup class="r"><a href="#k28" aria-label="Kaynak 28">28</a>,<a href="#k30" aria-label="Kaynak 30">30</a></sup></dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section id="ortak" aria-labelledby="ort-h">
+  <div class="eyebrow">Özet</div>
+  <h2 id="ort-h">Ortak ve farklı</h2>
+  <div class="two">
+    <div class="col">
+      <h3 class="gold">Ortak yanları</h3>
+      <ul>
+        <li>Hepsi uyarıyı elektrik sinyaline çevirir.<sup class="r"><a href="#k29" aria-label="Kaynak 29">29</a></sup></li>
+        <li>Beyin tek alıcıya değil, alıcıların desenine bakar.<sup class="r"><a href="#k1" aria-label="Kaynak 1">1</a></sup></li>
+        <li>Sabit uyarıya alışır: odaya girince duyduğun koku bir süre sonra kaybolur.<sup class="r"><a href="#k29" aria-label="Kaynak 29">29</a></sup></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3 class="cyan">Farkları</h3>
+      <ul>
+        <li><b>Uyaran:</b> koku ve tat molekülü, göz ışığı, kulak ve deri titreşimle basıncı algılar.</li>
+        <li><b>Yol:</b> koku talamusa uğramadan beyin kabuğuna ulaşır; diğerleri önce talamustan geçer.<sup class="r"><a href="#k16" aria-label="Kaynak 16">16</a></sup></li>
+        <li><b>Yenilenme:</b> koku ve tat hücreleri yenilenir; kulaktaki tüylü hücreler doğumdan sonra yenilenmez.<sup class="r"><a href="#k11" aria-label="Kaynak 11">11</a>,<a href="#k28" aria-label="Kaynak 28">28</a>,<a href="#k30" aria-label="Kaynak 30">30</a></sup></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="sorular" aria-labelledby="soru-h">
+  <div class="eyebrow">Sık sorulan</div>
+  <h2 id="soru-h">Merak edilenler</h2>
+  <div class="qa">
+    <details class="q">
+      <summary>Ortak kilit ne demek?</summary>
+      <p>β-damaskenonun kendi deseni var: bu molekül hep aynı birkaç kilidi açar. Molekül hem gülde hem kahvede bulunduğu için bu küçük desen ikisinde de ortaya çıkar. Gülde ve kahvede bunun yanında başka moleküllerin desenleri de olduğu için ikisi aynı kokmaz.<sup class="r"><a href="#k1" aria-label="Kaynak 1">1</a>,<a href="#k12" aria-label="Kaynak 12">12</a>,<a href="#k13" aria-label="Kaynak 13">13</a></sup></p>
+    </details>
+    <details class="q">
+      <summary>Reseptör bir hücre mi?</summary>
+      <p>Hayır. Reseptör, duyu hücresinin zarındaki bir proteindir; uyarana ayarlı olan da bu proteindir. Burunda her koku hücresi yalnızca bir çeşit koku reseptörü taşır.<sup class="r"><a href="#k1" aria-label="Kaynak 1">1</a></sup> Gözde ışığa duyarlı proteinler, dilde tat proteinleri aynı işi görür.<sup class="r"><a href="#k23" aria-label="Kaynak 23">23</a>,<a href="#k24" aria-label="Kaynak 24">24</a></sup> Deride ise sinir ucundaki basınca duyarlı kanallar (Piezo2) uyaranı yakalar.<sup class="r"><a href="#k26" aria-label="Kaynak 26">26</a></sup></p>
+    </details>
+    <details class="q">
+      <summary>Amigdala ve hipokampus yalnızca kokuya mı ait?</summary>
+      <p>Hayır. Bu iki bölge bütün duyulardan bilgi alır.<sup class="r"><a href="#k21" aria-label="Kaynak 21">21</a></sup> Fark, kokunun bu merkezlere daha kısa yoldan ulaşmasında ve uyandırdığı anıların daha eski ve daha duygusal olmasında.<sup class="r"><a href="#k16" aria-label="Kaynak 16">16</a>,<a href="#k19" aria-label="Kaynak 19">19</a>,<a href="#k20" aria-label="Kaynak 20">20</a></sup> Ayrıntılar <a href="#hafiza">Koku ve hafıza</a> bölümünde.</p>
+    </details>
+    <details class="q">
+      <summary>Koku hiç talamustan geçmez mi?</summary>
+      <p>İlk durakta geçmez; koku soğancığından doğrudan koku korteksine gider.<sup class="r"><a href="#k1" aria-label="Kaynak 1">1</a>,<a href="#k16" aria-label="Kaynak 16">16</a></sup> Sonraki aşamada koku korteksinden ön beyne giden yollardan biri talamus üzerinden geçer.<sup class="r"><a href="#k17" aria-label="Kaynak 17">17</a></sup></p>
+    </details>
+  </div>
+</section>
+
+<section id="dene" aria-labelledby="dene-h">
+  <div class="eyebrow">Fincanda dene</div>
+  <h2 id="dene-h">Araştırmadan fincana</h2>
+  <ol class="try">
+    <li><p><b>Burnunu tıka, bir yudum al.</b> Geriye yalnızca tat kalır; burnunu bırakınca aroma geri gelir.<sup class="r"><a href="#k10" aria-label="Kaynak 10">10</a></sup></p></li>
+    <li><p><b>Önce kokla, sonra yudumla.</b> Yudumdan sonra ağzın kapalıyken burnundan nefes ver: aroma bu kez arkadan, genizden gelir.<sup class="r"><a href="#k8" aria-label="Kaynak 8">8</a>,<a href="#k9" aria-label="Kaynak 9">9</a></sup></p></li>
+    <li><p><b>Biriyle karşılaştır.</b> Aynı kahvede farklı notalar alırsanız şaşırmayın; iki kişinin koku reseptörleri yaklaşık %30 farklı.<sup class="r"><a href="#k4" aria-label="Kaynak 4">4</a></sup></p></li>
+  </ol>
+</section>
+
+<section id="kaynaklar" aria-labelledby="kay-h">
+  <div class="eyebrow">Kaynaklar</div>
+  <h2 id="kay-h">Kaynaklar</h2>
+  <ol class="src">
+    <li id="k1"><a href="https://www.nobelprize.org/prizes/medicine/2004/press-release/" target="_blank" rel="noopener">Nobel Kurulu (2004). Fizyoloji veya Tıp Ödülü basın bülteni (Axel &amp; Buck)</a>: koku reseptörleri, her hücrede tek reseptör, G proteini ve cAMP, glomerüller, mozaik benzetmesi, koku soğancığı.</li>
+    <li id="k2"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1850483" target="_blank" rel="noopener">Niimura, Y. &amp; Nei, M. (2006). J Hum Genet</a>: insanda 388 işlevsel gen ve 414 psödogen; fare, sıçan ve köpekle kıyas; en büyük gen ailesi.</li>
+    <li id="k3"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2440537" target="_blank" rel="noopener">Maresh, A. ve ark. (2008). PLoS ONE</a>: insan koku soğancığında ortalama 5.500'den fazla glomerül, yaklaşık 16:1 oran.</li>
+    <li id="k4"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3990440" target="_blank" rel="noopener">Mainland, J. D. ve ark. (2014). Nature Neuroscience</a>: insan koku reseptörlerindeki işlevsel çeşitlilik · <a href="https://sciencedaily.com/releases/2013/12/131208133402.htm" target="_blank" rel="noopener">Duke Üniversitesi haberi (ScienceDaily, 2013)</a>: 511 varyant, 73 molekül, iki kişi arasında yaklaşık %30 fark.</li>
+    <li id="k5"><a href="https://www.rockefeller.edu/news/2580-gene-determines-whether-male-body-odor-smells-pleasant/" target="_blank" rel="noopener">Keller, A. ve ark. (2007). Nature, Rockefeller Üniversitesi haberi</a>: OR7D4 geni ve androstenon algısı.</li>
+    <li id="k6"><a href="https://www.rockefeller.edu/news/7948-sniff-study-suggests-humans-can-distinguish-more-than-1-trillion-scents/" target="_blank" rel="noopener">Bushdid, C., Magnasco, M. O., Vosshall, L. B. &amp; Keller, A. (2014). Science 343: 1370–1372, Rockefeller Üniversitesi haberi</a>: 1 trilyon tahmini; renk ve ses tonu kıyası.</li>
+    <li id="k7"><a href="https://elifesciences.org/articles/08127.pdf" target="_blank" rel="noopener">Gerkin, R. C. &amp; Castro, J. B. (2015). eLife 4: e08127</a>: trilyon tahmininin eleştirisi.</li>
+    <li id="k8"><a href="https://www.frontiersin.org/journals/integrative-neuroscience/articles/10.3389/fnint.2014.00081/full" target="_blank" rel="noopener">Gautam, S. H., Short, S. M. &amp; Verhagen, J. V. (2014). Front Integr Neurosci 8: 81</a>: önden ve arkadan koku, hassasiyet farkı, sıçan deneyleri.</li>
+    <li id="k9"><a href="https://pure.psu.edu/en/publications/optimal-directional-volatile-transport-in-retronasal-olfaction/" target="_blank" rel="noopener">Ni, R. ve ark. (2015). PNAS 112: 14700–14704</a>: nefes verirken aroma ağızdan burna taşınır.</li>
+    <li id="k10"><a href="https://achems.org/web/resources-education-activity-1.php" target="_blank" rel="noopener">AChemS (Kemoreseptör Bilimleri Derneği) Eğitim Köşesi</a>: burun tıkama deneyi.</li>
+    <li id="k11"><a href="https://www.ncbi.nlm.nih.gov/books/NBK279408/" target="_blank" rel="noopener">IQWiG, InformedHealth.org (NCBI Bookshelf): How does our sense of taste work?</a>: 5 temel tat, tat tomurcuğu ve hücre sayıları, haftalık yenilenme, tat ve kokunun birleşmesi.</li>
+    <li id="k12"><a href="https://www.chm.bris.ac.uk/motm/damascenone/damascenoneh.htm" target="_blank" rel="noopener">Cotton, S. Molecule of the Month: Damascenone (Bristol Üniversitesi)</a>: gül yağında %0,14, koku katkısında en büyük pay.</li>
+    <li id="k13"><a href="https://portal.fis.tum.de/en/publications/comparison-of-potent-odorants-in-a-filtered-coffee-brew-and-in-an/" target="_blank" rel="noopener">Sanz, C., Czerny, M., Cid, C. &amp; Schieberle, P. (2002). Eur Food Res Technol 214: 299–302</a>: filtre kahvede 40 koku-aktif bileşik; filtre ve hazır kahve kıyası.</li>
+    <li id="k14"><a href="https://portal.fis.leibniz-lsb.tum.de/en/publications/evaluation-of-the-character-impact-odorants-in-fresh-strawberry-j-3/" target="_blank" rel="noopener">Schieberle, P. &amp; Hofmann, T. (1997). J Agric Food Chem 45: 227–232</a>: taze çilek suyunun anahtar kokuları, furaneol.</li>
+    <li id="k15"><a href="https://www.mdpi.com/2304-8158/14/18/3192" target="_blank" rel="noopener">Chen, X. ve ark. (2025). Foods 14: 3192</a>: kahvede 1000'den fazla uçucu bileşik; linalool, fenoller, pirazinler, ketonlar ve furanların kokuları.</li>
+    <li id="k16"><a href="https://magazine.hms.harvard.edu/articles/connections-between-smell-memory-and-health" target="_blank" rel="noopener">Harvard Medical School Magazine (2024)</a>: koku korteksi, amigdala, hipokampus; diğer duyular önce talamustan geçer.</li>
+    <li id="k17"><a href="https://doaj.org/article/909af7e97fd24d228f4e58eea842a581" target="_blank" rel="noopener">Courtiol, E. &amp; Wilson, D. A. (2015). Frontiers in Neural Circuits</a>: koku ve talamus; ön beyne giden ikinci yol.</li>
+    <li id="k18"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6577073" target="_blank" rel="noopener">Rolls, E. T. &amp; Baylis, L. L. (1994). J Neurosci</a>: orbitofrontal kortekste tat, koku ve görmenin buluşması.</li>
+    <li id="k19"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5039451" target="_blank" rel="noopener">Herz, R. S. (2016). Brain Sciences 6: 22</a>: kokuyla uyanan anılar, Proust etkisi, nostalji, amigdala bulguları, talamus ve dikkat.</li>
+    <li id="k20"><a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2014.00312/full" target="_blank" rel="noopener">Larsson, M., Willander, J., Karlsson, K. &amp; Arshamian, A. (2014). Frontiers in Psychology 5: 312</a>: koku anılarının yaşı, sayısı ve duygusallığı.</li>
+    <li id="k21"><a href="https://nba.uth.tmc.edu/neuroscience/s4/chapter06.html" target="_blank" rel="noopener">Neuroscience Online, UTHealth Houston: Limbic System, Amygdala</a>: amigdala bütün duyulardan bilgi alır.</li>
+    <li id="k22"><a href="https://pubmed.ncbi.nlm.nih.gov/2324310/" target="_blank" rel="noopener">Curcio, C. A. ve ark. (1990). Human photoreceptor topography</a>: ortalama 4,6 milyon koni ve 92 milyon çubuk.</li>
+    <li id="k23"><a href="https://aao.org/eye-health/diseases/how-humans-see-in-color" target="_blank" rel="noopener">American Academy of Ophthalmology: How humans see in color</a>: üç koni tipi ve ışığa duyarlı pigmentler.</li>
+    <li id="k24">Tat proteinleri: <a href="https://digfir-published.macmillanusa.com/lodish8e/lodish8e_ch22_39.html" target="_blank" rel="noopener">Lodish, Molecular Cell Biology</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/4764331/" target="_blank" rel="noopener">Bachmanov, A. A. ve ark. (2014)</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7943026" target="_blank" rel="noopener">Ekşi tat alıcısı OTOP1 derlemesi</a>.</li>
+    <li id="k25"><a href="https://www.ncbi.nlm.nih.gov/books/NBK541068/" target="_blank" rel="noopener">StatPearls (NCBI Bookshelf): Physiology, Mechanoreceptors</a>: dört ana dokunma reseptörü, sinir uçları.</li>
+    <li id="k26"><a href="https://nobelprize.org/prizes/medicine/2021/press-release" target="_blank" rel="noopener">Nobel Kurulu (2021). Fizyoloji veya Tıp Ödülü basın bülteni (Julius &amp; Patapoutian)</a>: TRPV1, TRPM8, Piezo1 ve Piezo2.</li>
+    <li id="k27"><a href="https://www.nidcd.nih.gov/health/how-do-we-hear" target="_blank" rel="noopener">NIDCD: How do we hear?</a>: tüylü hücreler, ses perdesi ve konum.</li>
+    <li id="k28"><a href="https://www.cochlea.eu/en/hair-cells" target="_blank" rel="noopener">Cochlea.eu: Hair cells</a>: 3.500 iç ve yaklaşık 12.000 dış tüylü hücre; çoğalmazlar.</li>
+    <li id="k29"><a href="https://uw.pressbooks.pub/physiology/chapter/sensory-receptors/" target="_blank" rel="noopener">Tuthill, J. C. ve ark. (2023). Physiology, açık ders kitabı: Sensory Receptors</a>: uyarıyı elektrik sinyaline çevirme, alışma.</li>
+    <li id="k30"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3525344" target="_blank" rel="noopener">Bermingham-McDonogh, O. ve ark. (2012). J Neurosci</a>: koku nöronlarının yenilenmesi; insan kulağında tüylü hücre üretilmemesi.</li>
+  </ol>
+</section>
+
+<footer>
+  <p>Desen tahtasındaki kareler temsilîdir. Şemalar basitleştirilmiştir; ayrıntılar açılır kutularda.</p>
+  <p>Kaynakların çoğu birincil çalışma; bazıları üniversite haberleri, sağlık bilgi sayfaları ve ders kitapları.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  /* desen tahtası */
+  var board=document.getElementById('board');
+  var caption=document.getElementById('caption');
+  var buttons=document.querySelectorAll('.modes button');
+  var s=77;function rnd(){s=(s*1664525+1013904223)>>>0;return s/4294967296;}
+  function pick(n,excl){var out=new Set();while(out.size<n){var k=Math.floor(rnd()*400);if(!excl||!excl.has(k))out.add(k);}return out;}
+  var dam=pick(6);
+  var roseOnly=pick(30,dam);
+  var used=new Set([].concat(Array.from(dam),Array.from(roseOnly)));
+  var coffeeOnly=pick(44,used);
+  var frag=document.createDocumentFragment();
+  for(var k=0;k<400;k++){
+    var c=document.createElement('div');c.className='cell';
+    if(dam.has(k))c.classList.add('d');
+    else if(roseOnly.has(k))c.classList.add('r');
+    else if(coffeeOnly.has(k))c.classList.add('c');
+    frag.appendChild(c);
+  }
+  board.appendChild(frag);
+  var text={
+    dam:'β-damaskenonun kendi deseni: bu molekül hep aynı birkaç kilidi açar.',
+    rose:'Gül kokusu: gülün yüzlerce molekülünün açtığı kilitler. Çerçeveli kareler β-damaskenonun deseni; o da burada.',
+    coffee:'Kahve kokusu: bambaşka moleküllerin açtığı kilitler. Çerçeveli kareler yine β-damaskenonun deseni; o burada da var.',
+    both:'Üst üste koyunca iki renkli kareler β-damaskenonun deseni: gülde de kahvede de aynı. Geri kalan kilitlerin çoğu farklı. Bu yüzden kahve gül gibi kokmaz, yalnızca gülü andıran bir nota taşır.'
+  };
+  function setMode(m){
+    board.className='board m-'+m;
+    caption.textContent=text[m];
+    buttons.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mode===m?'true':'false');});
+  }
+  buttons.forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode);});});
+
+  /* gen sayısı grafiği: Niimura & Nei 2006, Tablo 1 */
+  var data=[
+    {n:'Sıçan',f:1201,p:292},
+    {n:'Fare',f:1037,p:354},
+    {n:'Köpek',f:872,p:222},
+    {n:'İnsan',f:388,p:414,me:true}
+  ];
+  var max=1201, fmt=function(x){return x.toLocaleString('tr-TR');};
+  var bars=document.getElementById('bars'), note=document.getElementById('barnote');
+  var defaultNote=note.textContent;
+  data.forEach(function(d){
+    var row=document.createElement('div');
+    row.className='barrow'+(d.me?' me':'');
+    row.setAttribute('role','listitem');
+    row.tabIndex=0;
+    var msg=d.n+': '+fmt(d.f)+' işlevsel gen, '+fmt(d.p)+' işlevini yitirmiş kopya.';
+    row.setAttribute('aria-label',msg);
+    row.innerHTML='<span class="lb">'+d.n+'</span><span class="tr"><span class="b" style="width:'+(d.f/max*100).toFixed(1)+'%"></span></span><span class="vl">'+fmt(d.f)+'</span>';
+    function show(){note.textContent=msg;}
+    row.addEventListener('mouseenter',show);
+    row.addEventListener('focus',show);
+    row.addEventListener('click',show);
+    row.addEventListener('mouseleave',function(){if(document.activeElement!==row)note.textContent=defaultNote;});
+    row.addEventListener('blur',function(){note.textContent=defaultNote;});
+    bars.appendChild(row);
+  });
+})();
+</script>
+</body>
+</html>

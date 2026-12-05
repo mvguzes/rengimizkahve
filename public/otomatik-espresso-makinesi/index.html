@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espresso Makinesi Rehberi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday guide for someone about to buy their first espresso machine
+   IDEA a manufacturer's service manual: cutaway first, then each organ of the machine on its own page
+   PICTURE large animated cutaway in the brown hero; small schematic drawings beside each heater and group type
+   COLOUR espresso brown band, crema tan, water blue, heater red; white page below
+   TYPE Archivo + Source Sans 3
+   LAYOUT hero: drawing left, step card right; below: numbered-free sections of cards in grids, stacking under 700px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14100d);--ink:light-dark(#1d1510,#f2ebe4);--soft:light-dark(#6b5b50,#b9aa9d);--rule:light-dark(#e6ddd5,#3a2e26);--panel:light-dark(#faf6f2,#1d1712);--card:light-dark(#ffffff,#211a15);--esp:#2b1b12;--esp2:#3a261a;--crema:#d39a5c;--water:#3d8ff0;--heat:#ee5a37;--metal:light-dark(#8c705e,#a88e7c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:800;text-wrap:balance;margin-bottom:10px}
+h3{font-size:20px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.alt{background:var(--panel)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--soft)}
+.note{font-size:15px;color:var(--soft)}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg)}
+.nav a{flex:none;text-decoration:none;font:600 15px "Source Sans 3",sans-serif;padding:10px 14px;border-radius:999px;border:1px solid var(--rule);min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--crema)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.hero{background:var(--esp);color:#f6ede3}
+.hero .lead{color:#e3cfbb}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:24px;align-items:start}
+.seg{display:inline-flex;background:#1b100a;border-radius:999px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{font:600 16px "Source Sans 3",sans-serif;border:0;border-radius:999px;padding:10px 18px;min-height:44px;background:transparent;color:#e3cfbb;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--crema);color:#22150d}
+button:focus-visible,input:focus-visible,.nav a:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+.cut{background:var(--esp2);border-radius:18px;padding:10px;margin-top:14px}
+.cut svg{display:block;width:100%;height:auto}
+.cut text{font-family:Archivo,sans-serif;font-weight:700;fill:#f6ede3;font-size:21px}
+.cut .sm{font-size:18px;font-weight:500;fill:#e3cfbb}
+.part{transition:opacity .3s}
+.dim .part{opacity:.38}
+.dim .part.on{opacity:1}
+.pipe{fill:none;stroke:#6d5547;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.flow{fill:none;stroke:var(--water);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:10 14;opacity:0}
+.flowing .flow{opacity:1;animation:run 1s linear infinite}
+.flowing .flow.hot{stroke:#ff9a6b}
+@keyframes run{to{stroke-dashoffset:-24}}
+#piston,#puck{transition:transform .5s ease}
+@media(prefers-reduced-motion:reduce){.flowing .flow{animation:none}.part,#piston,#puck{transition:none!important}}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.steps button{font:700 15px Archivo,sans-serif;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #6d5547;background:transparent;color:#f6ede3;cursor:pointer}
+.steps button[aria-current=true]{background:#f6ede3;color:var(--esp);border-color:#f6ede3}
+.card{background:#3a261a;border-radius:18px;padding:22px}
+.card .n{font:800 15px Archivo,sans-serif;color:var(--crema)}
+.card h3{font-size:26px;color:#fff;margin:4px 0 10px}
+.card p{color:#eadccd}
+.card .vs{border-top:1px solid #5a4335;padding-top:12px;margin-top:14px;font-size:16px;color:#d8c4b1}
+.card .vs b{color:var(--crema)}
+.ctl{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.ctl button{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--crema);color:#22150d;cursor:pointer}
+.ctl button.ghost{background:transparent;color:#f6ede3;border:1.5px solid #6d5547}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:20px 0 22px}
+.num{border-top:3px solid var(--crema);padding-top:10px}
+.num b{display:block;font:800 clamp(24px,2.8vw,32px)/1.1 Archivo,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.num span{font-size:15px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px}
+.alt .box{background:var(--card)}
+.box h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tag{font:600 13px "Source Sans 3",sans-serif;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--crema) 22%,transparent);white-space:nowrap}
+.box ul{margin:8px 0 0;padding-left:20px}
+.box li{margin-bottom:4px}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:10px;font-size:16px}
+.pc div b{display:block;font-size:14px;margin-bottom:2px}
+.plus b{color:#2f9e6a}
+.minus b{color:var(--heat)}
+.where{font-size:15px;color:var(--soft);border-top:1px solid var(--rule);padding-top:10px;margin-top:12px}
+.mini{display:block;width:100%;height:auto;max-height:150px;margin:6px 0 12px}
+.mini text{font:600 13px "Source Sans 3",sans-serif;fill:var(--soft)}
+.analogy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:16px 0 22px}
+.analogy div{padding:16px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--rule)}
+.alt .analogy div{background:var(--card)}
+.analogy b{font:700 18px Archivo,sans-serif;display:block;margin-bottom:4px}
+.callout{border-left:4px solid var(--crema);padding:6px 0 6px 16px;margin:18px 0;max-width:80ch}
+.press{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:22px}
+.slider label{font-weight:700;display:block;margin-bottom:6px}
+input[type=range]{width:100%;height:44px;accent-color:var(--crema)}
+.ends{display:flex;justify-content:space-between;color:var(--soft);font-size:15px}
+.bars{display:grid;gap:20px}
+.bar h3{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:18px}
+.bar h3 span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.track{position:relative;height:30px;background:var(--panel);border:1px solid var(--rule);border-radius:8px;overflow:hidden;display:flex}
+.alt .track{background:var(--card)}
+.seg-p{background:var(--crema);height:100%;transition:width .25s}
+.seg-v{background:var(--water);height:100%;transition:width .25s}
+.mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.bar small{display:block;color:var(--soft);font-size:15px;margin-top:6px}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;color:var(--soft)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.tds{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:20px;align-items:start}
+.tdsrows{display:grid;gap:14px;margin:10px 0 26px}
+.tr-l{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:16px}
+.tr-l span{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--soft)}
+.tr-t{position:relative;height:20px;background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+.tr-b{position:absolute;top:2px;bottom:2px;border-radius:4px}
+.tr-x{position:absolute;bottom:-20px;font-size:13px;color:var(--soft);transform:translateX(-50%)}
+.calc{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:20px}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pre button,.opt button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.pre button[aria-pressed=true],.opt button[aria-pressed=true]{border-color:var(--crema);background:color-mix(in srgb,var(--crema) 22%,var(--bg))}
+.inp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.inp label{font-weight:600;font-size:15px;display:grid;gap:4px}
+.inp input{font:16px "Source Sans 3",sans-serif;min-height:44px;padding:0 10px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.res{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:16px}
+.res>span:first-child{font:800 clamp(40px,6vw,54px)/1 Archivo,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.res .r{margin-left:auto;font:700 20px Archivo,sans-serif;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--rule)}
+thead th{font:700 16px Archivo,sans-serif;border-bottom:2px solid var(--ink)}
+tbody th{font-weight:700;width:11em}
+.chooser{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:18px}
+.q{margin-bottom:18px}
+.q b{display:block;margin-bottom:8px}
+.opt{display:flex;flex-wrap:wrap;gap:8px}
+.verdict{background:var(--esp);color:#f6ede3;border-radius:18px;padding:24px;position:sticky;top:80px}
+.verdict .k{font:800 15px Archivo,sans-serif;color:var(--crema)}
+.verdict h3{font-size:clamp(24px,3vw,30px);color:#fff;margin:6px 0 10px}
+.verdict p{color:#eadccd}
+.verdict ul{color:#eadccd;padding-left:20px;margin:0}
+.meter{display:flex;height:12px;border-radius:999px;overflow:hidden;margin:6px 0 16px;background:#1b100a}
+.meter i{display:block;height:100%}
+.meterl{display:flex;justify-content:space-between;font-size:14px;color:#d8c4b1}
+.src{font-size:15px;color:var(--soft);padding-left:20px}
+.src li{margin-bottom:4px}
+@media(max-width:900px){.top,.press,.tds,.chooser{grid-template-columns:minmax(0,1fr)}.verdict{position:static}.nums{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.two,.three,.four,.analogy{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}tbody th{width:auto}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack th,.stack td{border:0;padding:3px 0}.stack td{display:flex;justify-content:space-between;gap:14px;text-align:right}.stack td::before{content:attr(data-l);font-weight:700;text-align:left;flex:none;max-width:45%}.pc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan||1;const h=c.closest('table').tHead;c.dataset.l=h?.rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band hero">
+<div class="wrap">
+<h1>Espresso makinesi içeriden nasıl çalışır?</h1>
+<p class="lead">Tam otomatik mi alsam, portafiltreli bir makine mi? Bu sayfa iki makine ailesini içeriden anlatıyor: ısıtıcı, pompa ve grup nasıl çalışır, fincanda ne değişir. Sonunda da hangisinin sana uygun olduğunu seçmene yardım ediyor.</p>
+<div class="top">
+<div>
+<div class="seg" role="group" aria-label="Makine tipi">
+<button id="m-auto" aria-pressed="true">Tam otomatik</button>
+<button id="m-pro" aria-pressed="false">Portafiltreli (E61)</button>
+</div>
+<div class="cut">
+<svg id="dia" viewBox="0 0 640 560" role="img" aria-label="Makinenin su ve kahve yolu şeması">
+<defs>
+<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#5a2a1c"/><rect width="3" height="8" fill="#7a3522"/></pattern>
+</defs>
+<!-- pipes -->
+<path class="pipe" d="M75 480 V522 H190 V470"/>
+<path class="pipe" d="M190 390 V332"/>
+<path class="pipe" d="M190 226 V192 H372 V172"/>
+<path class="flow" d="M75 480 V522 H190 V470"/>
+<path class="flow" d="M190 390 V332"/>
+<path class="flow hot" d="M190 226 V192 H372 V172"/>
+<!-- tank -->
+<g class="part" data-p="tank">
+<rect x="28" y="150" width="94" height="330" rx="10" fill="#4a3528" stroke="#8c705e" stroke-width="2"/>
+<rect x="34" y="236" width="82" height="238" rx="6" fill="#2f6fbf" opacity=".75"/>
+<rect x="34" y="236" width="82" height="10" fill="#7fb6ff" opacity=".7"/>
+<text x="75" y="138" text-anchor="middle">Su</text>
+</g>
+<!-- flowmeter -->
+<g class="part" data-p="flowm">
+<circle cx="132" cy="522" r="17" fill="#3d2a1f" stroke="#c9b4a2" stroke-width="3"/>
+<path d="M122 522 h20 M132 512 v20" stroke="#c9b4a2" stroke-width="3"/>
+<text class="sm" x="132" y="556" text-anchor="middle" id="t-flowm">Debimetre</text>
+</g>
+<!-- pump -->
+<g class="part" data-p="pump">
+<rect x="146" y="390" width="88" height="80" rx="10" fill="#55606b" stroke="#a9b4bf" stroke-width="2"/>
+<path d="M156 430 q8-14 16 0 t16 0 t16 0 t16 0" fill="none" stroke="#d9e2ea" stroke-width="3"/>
+<text x="250" y="425" id="t-pump">Titreşimli</text>
+<text class="sm" x="250" y="450" id="t-pump2">pompa</text>
+</g>
+<!-- OPV (pro) -->
+<g class="pro part" data-p="opv">
+<path d="M234 412 H300 V120 H75 V150" fill="none" stroke="#6d5547" stroke-width="5" stroke-dasharray="8 8"/>
+<circle cx="300" cy="300" r="15" fill="#3d2a1f" stroke="var(--crema)" stroke-width="3"/>
+<text class="sm" x="316" y="306" text-anchor="start">OPV ≈9 bar</text>
+</g>
+<!-- heater auto -->
+<g class="auto part" data-p="heat">
+<rect x="128" y="226" width="124" height="106" rx="10" fill="url(#hatch)" stroke="#ff8a63" stroke-width="2"/>
+<path d="M146 246 H232 V266 H146 V286 H232 V306 H146" fill="none" stroke="#ffb08f" stroke-width="4"/>
+<text x="190" y="214" text-anchor="middle">Termoblok</text>
+</g>
+<!-- heater pro -->
+<g class="pro part" data-p="heat">
+<rect x="118" y="214" width="144" height="120" rx="44" fill="#6b3a26" stroke="#ff8a63" stroke-width="2"/>
+<rect x="128" y="262" width="124" height="62" rx="26" fill="#2f6fbf" opacity=".6"/>
+<text x="190" y="252" text-anchor="middle">Kazan</text>
+</g>
+<!-- grinder auto -->
+<g class="auto part" data-p="grind">
+<path d="M392 20 H528 L500 82 H420 Z" fill="#6b4a33" stroke="#b08a6c" stroke-width="2"/>
+<g fill="#2b1b12"><ellipse cx="430" cy="44" rx="9" ry="6"/><ellipse cx="456" cy="38" rx="9" ry="6"/><ellipse cx="482" cy="46" rx="9" ry="6"/><ellipse cx="446" cy="62" rx="9" ry="6"/><ellipse cx="472" cy="64" rx="9" ry="6"/><ellipse cx="500" cy="34" rx="9" ry="6"/></g>
+<rect x="420" y="84" width="80" height="42" rx="8" fill="#8a8f96" stroke="#d0d4d8" stroke-width="2"/>
+<path d="M432 105 l10-10 l10 10 l10-10 l10 10 l10-10 l10 10" fill="none" stroke="#2b2f33" stroke-width="3"/>
+<text x="546" y="112" text-anchor="start">Değirmen</text>
+<path d="M440 126 L410 168" stroke="#b08a6c" stroke-width="10" stroke-linecap="round"/>
+</g>
+<!-- brew unit auto -->
+<g class="auto part" data-p="unit">
+<rect x="326" y="168" width="158" height="236" rx="14" fill="#3d2a1f" stroke="#c9b4a2" stroke-width="2"/>
+<rect x="346" y="226" width="118" height="124" fill="#2b1b12"/>
+<g id="puck"><rect x="352" y="262" width="106" height="66" rx="4" fill="#7a4b2a"/><rect x="352" y="262" width="106" height="6" fill="#9a643a"/></g>
+<g id="piston"><rect x="344" y="182" width="122" height="40" rx="6" fill="#a9b4bf"/><rect x="398" y="170" width="14" height="14" fill="#a9b4bf"/></g>
+<rect x="344" y="330" width="122" height="18" rx="4" fill="#a9b4bf"/>
+<path d="M352 339 H458" stroke="#55606b" stroke-width="3" stroke-dasharray="4 4"/>
+<text x="405" y="384" text-anchor="middle">Demleme ünitesi</text>
+</g>
+<!-- crema valve auto -->
+<g class="auto part" data-p="valve">
+<path class="pipe" d="M466 339 H540 V430"/>
+<path class="flow" d="M466 339 H540 V430"/>
+<circle cx="540" cy="300" r="22" fill="#3d2a1f" stroke="var(--crema)" stroke-width="3"/>
+<circle cx="540" cy="312" r="7" fill="#e8eef3"/>
+<path d="M540 304 l-8-5 l16-5 l-16-5 l8-5" fill="none" stroke="#e8eef3" stroke-width="2.5"/>
+<path d="M540 322 V339" stroke="var(--crema)" stroke-width="3"/>
+<text class="sm" x="572" y="292" text-anchor="start">Krema</text>
+<text class="sm" x="572" y="314" text-anchor="start">valfi</text>
+</g>
+<!-- waste auto -->
+<g class="auto part" data-p="waste">
+<path d="M334 440 H476 L466 510 H344 Z" fill="#4a3528" stroke="#8c705e" stroke-width="2"/>
+<rect id="waste-puck" x="372" y="476" width="66" height="26" rx="4" fill="#7a4b2a" opacity="0"/>
+<text class="sm" x="405" y="534" text-anchor="middle">Posa kabı</text>
+</g>
+<!-- cup auto -->
+<g class="auto part" data-p="cup">
+<path d="M506 444 H574 L566 506 H514 Z" fill="#f3ece6"/>
+<path d="M574 458 q18 4 0 26" fill="none" stroke="#f3ece6" stroke-width="5"/>
+<rect id="coffee-a" x="512" y="452" width="56" height="10" fill="#7a4b2a" opacity="0"/>
+</g>
+<!-- pro group + portafilter -->
+<g class="pro part" data-p="unit">
+<rect x="340" y="168" width="132" height="84" rx="12" fill="#a9b4bf" stroke="#e8eef3" stroke-width="2"/>
+<circle cx="406" cy="196" r="10" fill="#55606b"/>
+<text x="406" y="236" text-anchor="middle" style="fill:#2b1b12">E61 grup</text>
+<path d="M352 256 H460 L450 318 H362 Z" fill="#c9b4a2" stroke="#e8eef3" stroke-width="2"/>
+<rect x="364" y="266" width="84" height="30" fill="#7a4b2a"/>
+<path d="M460 286 H600" stroke="#2b1b12" stroke-width="14" stroke-linecap="round"/>
+<text class="sm" x="560" y="270" text-anchor="middle">Sepet</text>
+<path class="pipe" d="M406 318 V418"/>
+<path class="flow" d="M406 318 V418"/>
+</g>
+<g class="pro part" data-p="cup">
+<path d="M372 430 H440 L432 492 H380 Z" fill="#f3ece6"/>
+<rect id="coffee-p" x="378" y="438" width="56" height="10" fill="#7a4b2a" opacity="0"/>
+</g>
+</svg>
+
+</div>
+<div class="steps" id="steps" aria-label="Adımlar"></div>
+</div>
+<div class="card" aria-live="polite">
+<div class="n" id="c-n"></div>
+<h3 id="c-h"></h3>
+<p id="c-p"></p>
+<div class="vs" id="c-vs"></div>
+<div class="ctl">
+<button class="ghost" id="prev">Geri</button>
+<button id="next">İleri</button>
+<button class="ghost" id="play">Otomatik oynat</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<nav class="nav" aria-label="Bölümler">
+<a href="#espresso">Espresso nedir</a><a href="#aileler">İki aile</a><a href="#isitma">Isıtma</a><a href="#grup">Grup</a><a href="#ust">Üst segment</a><a href="#basinc">Pompa ve basınç</a><a href="#fincan">Fincandaki fark</a><a href="#otomatik">Tam otomatiği tanımak</a><a href="#markalar">Markalar</a><a href="#karar">Hangisi bana uygun?</a>
+</nav>
+
+<section class="band" id="espresso">
+<div class="wrap">
+<h2>Önce espresso: makinenin vurması gereken hedef</h2>
+<p>Espresso, ince öğütülmüş kahveden sıcak suyu basınçla hızlıca geçirerek yapılan yoğun bir demleme. Hangi makineyi alırsan al, yapmaya çalıştığı şey aşağıdaki değerleri tutturmak.</p>
+<div class="nums">
+<div class="num"><b>18 g</b><span>kahve, çift shot için</span></div>
+<div class="num"><b>≈36 g</b><span>fincandaki espresso (1:2)</span></div>
+<div class="num"><b>25–30 sn</b><span>akış süresi</span></div>
+<div class="num"><b>≈9 bar</b><span>kekin gördüğü basınç</span></div>
+<div class="num"><b>90–96 °C</b><span>suyun sıcaklığı</span></div>
+</div>
+<p><b>Akılda tutulacak tek kural:</b> basıncı pompa üretmez, kek kurar. Pompa suyu iter. Sıkıştırılmış kahve (kek) bu suya direnç gösterdiği için basınç oluşur. Öğütme kabalaşırsa direnç ve basınç düşer, kahve hızlı akar ve ekşi olur. Öğütme incelirse direnç ve basınç artar, kahve yavaş akar ve acılaşır. Makineler bu dengeyi kurmak için farklı yollar izliyor.</p>
+</div>
+</section>
+
+<section class="band alt" id="aileler">
+<div class="wrap">
+<h2>İki makine ailesi</h2>
+<p>Piyasadaki ev tipi espresso makineleri iki ana aileye ayrılıyor. Arada bir de karma bir grup var.</p>
+<div class="three">
+<div class="box">
+<h3>Tam otomatik <span class="tag">tuşa bas</span></h3>
+<p>Değirmen, doz, sıkıştırma, demleme ve posa atma makinenin içinde. Bazılarında süt de otomatik köpürtülüyor. De'Longhi, Philips ve Siemens'in "tam otomatik espresso makinesi" diye sattığı makineler bu aileden.</p>
+<div class="pc"><div class="plus"><b>Sana kalan</b>Çekirdek koymak, su doldurmak, temizlik</div><div class="minus"><b>Kontrolün</b>Öğütme kademesi, aroma, miktar, sıcaklık</div></div>
+<p class="where">Fincanda: tutarlı, pratik, genelde daha hafif gövdeli bir espresso. Orta ve koyu kavrumlarla iyi sonuç verir.</p>
+</div>
+<div class="box">
+<h3>Portafiltreli <span class="tag">elle</span></h3>
+<p>Makine yalnızca suyu ısıtıp basınçla gönderir. Değirmen ayrıdır. Dozu tartar, keki hazırlar, shot'ı sen izlersin. Lelit, Rocket, ECM, Profitec, La Marzocco bu ailedendir.</p>
+<div class="pc"><div class="plus"><b>Sana kalan</b>Öğütme, tartım, dağıtma, tamp, süre takibi</div><div class="minus"><b>Kontrolün</b>Hepsi: doz, oran, sıcaklık, bazen basınç profili</div></div>
+<p class="where">Fincanda: iyi bir değirmen ve biraz pratikle daha yoğun ve gövdeli espresso. Açık kavrumlarla da başa çıkar.</p>
+</div>
+<div class="box">
+<h3>Arada: değirmenli yarı otomatik <span class="tag">karma</span></h3>
+<p>Portafiltreli makine ile değirmen aynı kasada. Değirmen dozu doğrudan portafiltreye öğütür, tamp ve shot yine sende. Sage/Breville Barista serisi ve De'Longhi La Specialista bu gruptan.</p>
+<div class="pc"><div class="plus"><b>Artısı</b>Gerçek portafiltre espressosu, tek cihaz</div><div class="minus"><b>Eksisi</b>Dahili değirmen sınırlı, yükseltme zor</div></div>
+<p class="where">Fincanda: tam otomatikten belirgin şekilde daha yoğun, ayrı iyi bir değirmen kadar esnek değil.</p>
+</div>
+</div>
+<p class="callout">Bir makinenin içinde üç ana organ var: <b>ısıtıcı</b> (suyun sıcaklığı), <b>pompa</b> (suyu iten güç) ve <b>grup</b> (suyun kahveyle buluştuğu yer). Aşağıdaki bölümler bunları tek tek anlatıyor. İki aile asıl olarak bu organların türünde ayrılıyor.</p>
+</div>
+</section>
+
+<section class="band" id="isitma">
+<div class="wrap">
+<h2>Isıtma: kazan mı, termoblok mu?</h2>
+<p>Her ısıtıcıda aynı şey var: suyun içinde ya da bir metalin içinde, elektriği ısıya çeviren bir rezistans. Isıtıcıları birbirinden ayıran şey rezistansın kendisi değil, ısıyı <b>önceden depolayıp depolamadıkları</b>.</p>
+<div class="analogy">
+<div><b>Kazan, evdeki termosifon gibi</b>Suyu depolar ve sıcak tutar. Isınması zaman alır, ama shot sırasında sıcak su zaten hazırdır. Litrelerce su ve metal bir ısı deposu gibi çalışır, sıcaklığın oynamasını önler.</div>
+<div><b>Termoblok, şofben gibi</b>Su depolanmaz, akarken ısınır. Bir dakikada hazırdır ve az enerji harcar. Ama gereken ısıyı o anda üretmek zorundadır. Akış hızlanır ya da yavaşlarsa sıcaklık da değişir.</div>
+</div>
+<div class="four">
+<div class="box">
+<h3>Termoblok <span class="tag">tam otomatiklerin çoğu</span></h3>
+<svg class="mini" viewBox="0 0 260 120" role="img" aria-label="Termoblok: metal blok içinde zigzag kanal"><rect x="40" y="14" width="180" height="92" rx="10" fill="color-mix(in srgb,var(--heat) 18%,transparent)" stroke="var(--heat)" stroke-width="2"/><path d="M8 36 H200 V56 H60 V76 H200 V96 H252" fill="none" stroke="var(--water)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 76 H200 V96 H252" fill="none" stroke="var(--heat)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p>İçine rezistans gömülü alüminyum bir blok. Su, bloğun içinden geçen zigzag bir kanalda akarken ısınır. Bir türü olan <b>thick-film</b> ısıtıcıda rezistans doğrudan suyun geçtiği yüzeyde durur. Kütlesi daha da azdır, daha hızlı tepki verir (Sage'in ThermoJet'i).</p>
+<div class="pc"><div class="plus"><b>Artı</b>≈1 dakikada hazır, az yer, az enerji</div><div class="minus"><b>Eksi</b>Isı deposu yok, kararlılık kontrol yazılımına bağlı</div></div>
+<p class="where">Nerede: ev tipi tam otomatikler, giriş seviyesi portafiltreler (De'Longhi Dedica), bazı prosumer modeller (Ascaso, Quick Mill). Victoria Arduino Eagle One ve Ascaso'nun ticari makineleri gibi kafe makinelerinde de anlık ısıtma, küçük bir kazanla ya da buhar kazanıyla birlikte kullanılıyor.</p>
+</div>
+<div class="box">
+<h3>Tek kazan <span class="tag">giriş portafiltre</span></h3>
+<svg class="mini" viewBox="0 0 260 120" role="img" aria-label="Tek kazan: tek depo, rezistans, iki çıkış"><rect x="70" y="12" width="120" height="96" rx="22" fill="none" stroke="var(--metal)" stroke-width="3"/><rect x="76" y="40" width="108" height="62" rx="16" fill="color-mix(in srgb,var(--water) 45%,var(--heat) 25%)"/><path d="M86 94 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8" fill="none" stroke="var(--heat)" stroke-width="2.5"/><path d="M190 40 H236" stroke="var(--heat)" stroke-width="5" stroke-linecap="round"/><path d="M190 70 H236" stroke="var(--heat)" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 8"/><text x="40" y="66" text-anchor="middle">su</text></svg>
+<p>Tek bir kazan. Kahve için ~93 °C'de tutulur. Süt köpürtmek için ~125 °C'ye çıkarılması gerekir. Kahve ile buhar arasında beklersin.</p>
+<div class="pc"><div class="plus"><b>Artı</b>Basit, kararlı, uygun fiyatlı, PID ile çok iyi espresso</div><div class="minus"><b>Eksi</b>Kahve ve buhar aynı anda yok, sütlü içecekte bekleme</div></div>
+<p class="where">Nerede: Rancilio Silvia, Gaggia Classic, Lelit Anna gibi makineler. Sade espresso içenler için iyi bir giriş.</p>
+</div>
+<div class="box">
+<h3>HX (ısı eşanjörü) <span class="tag">sütlü içecek</span></h3>
+<svg class="mini" viewBox="0 0 260 120" role="img" aria-label="HX: buhar kazanının içinden geçen boru"><rect x="50" y="10" width="160" height="100" rx="22" fill="none" stroke="var(--metal)" stroke-width="3"/><rect x="56" y="44" width="148" height="60" rx="16" fill="color-mix(in srgb,var(--heat) 30%,transparent)"/><path d="M8 78 H120" fill="none" stroke="var(--water)" stroke-width="5" stroke-linecap="round"/><path d="M120 78 H170 V30 H252" fill="none" stroke="var(--heat)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="130" y="32" text-anchor="middle">buhar</text></svg>
+<p>Kazan buhar sıcaklığında (~125 °C) durur. İçinden ince bir boru geçer. Demleme suyu bu borudan geçerken kazanın ısısını alır, ama kazanın suyuna karışmaz. Buhar ve kahve aynı anda yapılabilir.</p>
+<div class="pc"><div class="plus"><b>Artı</b>Güçlü buhar, aynı anda süt ve kahve</div><div class="minus"><b>Eksi</b>Su fazla ısınabilir, shot öncesi "soğutma akıtması" gerekir</div></div>
+<p class="where">Nerede: klasik E61 makinelerin büyük kısmı (Rocket Appartamento, Lelit Mara X, Profitec Pro 400). Kafe makinelerinde de yaygın.</p>
+</div>
+<div class="box">
+<h3>Çift kazan <span class="tag">tam kontrol</span></h3>
+<svg class="mini" viewBox="0 0 260 120" role="img" aria-label="Çift kazan: kahve ve buhar için iki ayrı kazan"><rect x="20" y="16" width="100" height="90" rx="20" fill="none" stroke="var(--metal)" stroke-width="3"/><rect x="26" y="36" width="88" height="64" rx="14" fill="color-mix(in srgb,var(--heat) 22%,var(--water) 30%)"/><rect x="140" y="16" width="100" height="90" rx="20" fill="none" stroke="var(--metal)" stroke-width="3"/><rect x="146" y="56" width="88" height="44" rx="12" fill="color-mix(in srgb,var(--heat) 40%,transparent)"/><text x="70" y="70" text-anchor="middle">kahve</text><text x="190" y="44" text-anchor="middle">buhar</text></svg>
+<p>Biri kahve (~93 °C), biri buhar (~125 °C) için iki ayrı kazan. Pompa kahve kazanının altına soğuk su basar, bu su üstteki sıcak suyu iterek gruba gönderir. Her kazanın sıcaklığı ayrı ayarlanır.</p>
+<div class="pc"><div class="plus"><b>Artı</b>En kararlı sıcaklık, derece derece ayar, aynı anda süt</div><div class="minus"><b>Eksi</b>Pahalı, büyük, ısınması uzun, enerji tüketimi yüksek</div></div>
+<p class="where">Nerede: Lelit Bianca, Profitec Pro 700, La Marzocco GS3 ve Micra. Kafe makinelerinin çoğu bu mantıkla çalışır.</p>
+</div>
+</div>
+<div class="two" style="margin-top:26px">
+<div class="box"><h3>Rezistanslar aynı, iş farklı</h3><p>Kazandaki rezistans suya batırılmış bir çubuktur. Litrelerce suyu ve metali önceden ısıtıp enerjiyi depolar. 1 litre suyu 20 °C'den 93 °C'ye çıkarmak yaklaşık 305 kJ ister. 1200 W'lık bir rezistans bunu en az 4 dakikada verir. Shot sırasında ise neredeyse hiç çalışmasına gerek kalmaz.</p><p>Termobloktaki rezistans metale gömülüdür ve enerjiyi <b>o anda</b> üretmek zorundadır. Saniyede 2 g suyu 70 °C ısıtmak yaklaşık 600 W'lık kesintisiz güç ister. Kazan önceden doldurulmuş bir pil gibi çalışır, termoblok ise anlık bir jeneratör gibi.</p></div>
+<div class="box"><h3>Neden iki termoblok?</h3><p>Kahve ~90 °C su, süt köpüğü ise 120 °C'nin üzerinde buhar ister. Tek termoblok bu iki sıcaklık arasında geçerken beklemek gerekir. İki termoblokta biri kahveye, biri süte ayrılır. Sütlü içecekler art arda daha hızlı hazırlanır. Espressonun tadını değiştirmez.</p><p>Bianca'yı yarım saat bekleten şey kazan değil, büyük ölçüde E61 grubun 4 kg'lık pirinci. Grubun kendi rezistansı yoktur, yalnızca termosifon dolaşımıyla yavaşça ısınır.</p></div>
+</div>
+<h3 style="margin-top:30px">Sıcaklığı kim kontrol ediyor?</h3>
+<div class="three" style="margin-top:12px">
+<div class="box"><h3>Termostat</h3><p>Belli bir sıcaklıkta açılıp kapanan basit bir anahtar. Sıcaklık 5–10 °C salınabilir. Ucuz tek kazanlı makinelerde bulunur.</p></div>
+<div class="box"><h3>Presostat</h3><p>Kazandaki buhar basıncını okuyup rezistansı açıp kapatır. Basınç ile sıcaklık bağlantılı olduğu için dolaylı bir kontrol. Klasik HX makinelerde kullanılır, belirgin salınım olur.</p></div>
+<div class="box"><h3>PID</h3><p>Sıcaklığı saniyede birçok kez ölçen ve rezistansı kademeli süren bir elektronik kontrolcü. Hedefe yaklaşınca gücü azaltır, kalıcı sapmayı zamanla düzeltir. Kazanı ±1 °C içinde tutabilir. Bugün orta ve üst segmentte standart.</p></div>
+</div>
+<p class="callout">Tam otomatiklerde de bir sensör ve elektronik kontrol var, ama algoritmayı ve hassasiyeti üreticiler açıklamıyor. Menüdeki "sıcaklık: düşük/orta/yüksek" ayarı yalnızca hedefi değiştiriyor. Bağımsız ölçümler önemli bir şeyi gösteriyor: <b>ısıtıcının türü tek başına belirleyici değil.</b> İyi kontrol edilen termoblok makineler hedefin 1 °C yakınında kalırken, kötü örneklerde sıcaklık 15 °C'ye kadar oynayabiliyor.</p>
+</div>
+</section>
+
+<section class="band alt" id="grup">
+<div class="wrap">
+<h2>Grup: suyun kahveyle buluştuğu yer</h2>
+<p>Isıtıcı ile grup birbirinden bağımsız iki seçimdir. "E61" bir ısıtıcı değil, bir grup kafası türüdür. Bir makine iki seçimle birlikte tarif edilir, örneğin "HX + E61" ya da "çift kazan + E61".</p>
+<div class="four">
+<div class="box">
+<h3>E61 grup <span class="tag">1961'den beri</span></h3>
+<svg class="mini" viewBox="0 0 260 120" role="img" aria-label="E61 termosifon: kazandan gruba sıcak su yükselir, soğuyan su geri iner"><rect x="10" y="20" width="100" height="84" rx="18" fill="color-mix(in srgb,var(--heat) 22%,transparent)" stroke="var(--metal)" stroke-width="3"/><rect x="170" y="30" width="70" height="60" rx="10" fill="color-mix(in srgb,var(--metal) 45%,transparent)" stroke="var(--metal)" stroke-width="3"/><path d="M110 36 H150 V44 H168" fill="none" stroke="var(--heat)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M168 78 H150 V88 H112" fill="none" stroke="var(--water)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="60" y="66" text-anchor="middle">kazan</text><text x="205" y="64" text-anchor="middle">grup</text></svg>
+<p>Faema'nın 1961'de tasarladığı, yaklaşık 4 kg ağırlığında pirinç bir grup kafası. Kendi rezistansı yoktur, kazana iki boruyla bağlıdır. Isınan su hafifleyip üst borudan gruba yükselir, pirince ısısını bırakır, soğuyup ağırlaşınca alt borudan kazana geri iner. Pompasız işleyen bu doğal dolaşıma <b>termosifon</b> denir. Kahveyi demlemez, yalnızca grubu sıcak tutar. İçinde ayrıca mekanik bir ön ıslatma odası vardır.</p>
+<div class="pc"><div class="plus"><b>Artı</b>Kanıtlanmış, tamiri kolay, büyük ısıl kütle</div><div class="minus"><b>Eksi</b>Isınması 25–40 dakika, grup sıcaklığı kazandan birkaç derece farklı</div></div>
+</div>
+<div class="box">
+<h3>Saturated grup</h3>
+<p>Grup doğrudan kahve kazanına bağlıdır, içi tamamen kazan suyuyla doludur. Grup ile kazan aynı sıcaklıktadır. La Marzocco'nun imza tasarımı.</p>
+<div class="pc"><div class="plus"><b>Artı</b>Grup sıcaklığı kazanla aynı, çok kararlı</div><div class="minus"><b>Eksi</b>Pahalı, ağır</div></div>
+<p class="where">Nerede: La Marzocco Linea, GS3, Micra. Lelit Elizabeth gibi bazı ev makinelerinde benzeri.</p>
+</div>
+<div class="box">
+<h3>Isıtmalı ya da hafif grup</h3>
+<p>Termoblok ve thick-film makinelerde grup genelde hafiftir. İyi tasarlanmışlarda gruba ayrı bir küçük rezistans konur. Bazı E61 makinelerde de hızlı ısınma için gruba elektrikli ısıtıcı ekleniyor.</p>
+<div class="pc"><div class="plus"><b>Artı</b>Hızlı ısınma, kompakt</div><div class="minus"><b>Eksi</b>Kütle az, kalite tasarıma çok bağlı</div></div>
+</div>
+<div class="box">
+<h3>Tam otomatik demleme ünitesi</h3>
+<p>Grup yerine çıkarılabilir bir silindir ve iki piston. Toz haznede sıkıştırılır, su geçer, kek posa kabına atılır. Hazne küçüktür, tipik olarak 7–14 g toz alır. Ünite ayrıca ısıtılmaz. Makinenin shot öncesi sıcak su akıtmasının bir sebebi de üniteyi ısıtmak.</p>
+<div class="pc"><div class="plus"><b>Artı</b>Tamamen otomatik, kolay temizlik</div><div class="minus"><b>Eksi</b>Küçük doz, dağıtma yok, sabit sıkıştırma</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="ust">
+<div class="wrap">
+<h2>Üst segment makineler ne ekliyor?</h2>
+<p>Slayer, Victoria Arduino Black Eagle ve Kees van der Westen gibi pahalı makinelerin farkı grubun şeklinde değil, grubun arkasındaki sistemde. Grubu sıcak tutmak için çoğu ya saturated mantığını ya da termosifonu kullanıyor. Üstüne aşağıdaki katmanları ekliyorlar.</p>
+<div class="three">
+<div class="box"><h3>Her gruba ayrı kazan</h3><p>Klasik çift kazanda bütün gruplar tek bir kahve kazanını paylaşır. Burada her grubun kendi kazanı vardır, her grup ayrı bir sıcaklığa ayarlanabilir.</p><p class="where">Örnek: Kees van der Westen Spirit'te her grup için 2,1 litrelik bir kazan ve buhar ile kahve için iki ayrı pompa var. Slayer'da ayrı demleme ve buhar tankları, 0,1 °C adımlı PID.</p></div>
+<div class="box"><h3>Gruba kendi ısıtıcısı</h3><p>Grubun içine ya da etrafına ayrı bir rezistans ve sensör konur. Grup, kazandan bağımsız olarak kontrol edilir.</p><p class="where">Örnek: Victoria Arduino'nun T3 teknolojisi grup, demleme suyu ve buhar için üç ayrı sıcaklık ayarı sunuyor. Sanremo F18'de grupların içinde rezistans var.</p></div>
+<div class="box"><h3>Ön ısıtma</h3><p>Şebekeden gelen soğuk su doğrudan kahve kazanına girmez. Önce buhar kazanından geçen bir serpantinde ısınır. Yoğun saatlerde kahve kazanının sıcaklığı düşmez.</p><p class="where">Örnek: Slayer, Sanremo, Kees van der Westen.</p></div>
+<div class="box"><h3>Grupta akış kontrolü</h3><p>Grubun içinde bir iğneli valf akışı kısar. Slayer'da kolun üç konumu var: kapalı, ön demleme ve tam demleme. Ön demlemede su çok yavaş akar (Slayer 30 saniyede 40–60 g öneriyor), sonra tam akışa geçilir. Böylece çok ince öğütülmüş kahve uzun bir ön ıslatma sonrası demlenir.</p><p class="where">Bianca'daki akış kolu da aynı iğneli valf mantığıyla çalışır, ama shot boyunca akışı elle istediğin gibi değiştirmene izin verir.</p></div>
+<div class="box"><h3>Kollu grup</h3><p>Pompa yerine yay. Kolu indirince yay gerilir ve su gruba dolar. Kol bırakılınca yay pistonu iterek basıncı oluşturur. Yay gevşedikçe basınç kendiliğinden düşer. Doğal bir "yüksekten başlayıp azalan" basınç profili çıkar.</p><p class="where">Örnek: Kees van der Westen'in kollu makineleri, Victoria Arduino Athena Leva, La Pavoni.</p></div>
+<div class="box"><h3>Terazi ve yazılım</h3><p>Her grubun altında bir terazi bulunur, shot hacme göre değil fincana akan ağırlığa göre kesilir. Tam otomatiklerin debimetreyle yaptığı ölçümün çok daha hassas karşılığı.</p><p class="where">Örnek: Victoria Arduino Black Eagle Gravitech.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="basinc">
+<div class="wrap">
+<h2>Pompa ve basınç</h2>
+<div class="two">
+<div class="box">
+<h3>Titreşimli pompa <span class="tag">çoğu makine</span></h3>
+<p>Bir elektromıknatıs küçük bir pistonu şebeke frekansıyla ileri geri iter. Küçük, ucuz ve sesli. Akış darbelidir. Ürettiği basınç karşısındaki dirence bağlıdır: akış azaldıkça basınç artar, en fazla 15 bar civarına çıkar.</p>
+<p class="where">Nerede: bütün ev tipi tam otomatikler ve çoğu giriş-orta portafiltre.</p>
+</div>
+<div class="box">
+<h3>Rotary pompa <span class="tag">üst segment</span></h3>
+<p>Bir motor, eksantrik bir hazne içinde kanatlı bir rotoru döndürür. Sessizdir, basıncı sabit tutar, şebeke suyuna doğrudan bağlanabilir. Daha pahalıdır. Hız kontrollü dişli pompalarla basınç ve akış profili çizmek de mümkün (Decent gibi).</p>
+<p class="where">Nerede: Lelit Bianca, Profitec Pro 700, kafe makineleri.</p>
+</div>
+</div>
+<div class="three" style="margin-top:22px">
+<div class="box"><h3>"15 bar" ne demek?</h3><p>Kutudaki değer pompanın kapalı devrede ulaşabildiği en yüksek basınç. Kekin gördüğü basınç değil. 15 ya da 19 bar'lık bir makine daha iyi espresso yapmaz.</p></div>
+<div class="box"><h3>OPV: basınç tavanı</h3><p>Portafiltreli makinelerde pompanın çıkışında yaylı bir aşırı basınç valfi (OPV) bulunur. Basınç ~9 bar'ı geçince açılır, fazla suyu tanka geri gönderir. Rotary pompada bu işi pompanın kendi bypass'ı yapar.</p></div>
+<div class="box"><h3>Krema valfi: basınç tabanı</h3><p>Tam otomatiklerde ayarlanabilir bir OPV yoktur. Demleme ünitesinin çıkışında yaylı bir valf vardır. Bu valf, haznede belli bir basınç birikmeden açılmaz. Gevşek bir kekte bile kremalı bir akış sağlar. Basınçlı sepetler de aynı mantıkla çalışır.</p></div>
+</div>
+<div class="press">
+<div>
+<h3>Öğütmeyi değiştir, basınca bak</h3>
+<p>Portafiltrede direnci yalnızca kek oluşturur. Tam otomatikte kekin önüne bir de valf eklenir.</p>
+<div class="slider">
+<label for="g">Öğütme inceliği</label>
+<input type="range" id="g" min="1" max="10" step="1" value="7">
+<div class="ends"><span>Kaba</span><span>İnce</span></div>
+</div>
+<p class="note" style="margin-top:12px">Basitleştirilmiş bir model, ölçüm değil. Portafiltrede 18 g doz ve 9 bar'a ayarlı OPV, tam otomatikte ~9 g doz ve yaklaşık 5 bar'da açılan bir krema valfi varsayıldı. Gerçek değerler modele göre değişir.</p>
+</div>
+<div class="bars">
+<div class="key"><span><i style="background:var(--crema)"></i>Kekin direnci</span><span><i style="background:var(--water)"></i>Valfin katkısı</span><span><i style="background:var(--ink);width:3px"></i>9 bar</span></div>
+<div class="bar"><h3>Portafiltre, basınçsız sepet <span id="pv"></span></h3><div class="track"><div class="seg-p" id="pp"></div><div class="mark"></div></div><small id="pt"></small></div>
+<div class="bar"><h3>Tam otomatik ünite <span id="av"></span></h3><div class="track"><div class="seg-v" id="ab"></div><div class="seg-p" id="ap"></div><div class="mark"></div></div><small id="at"></small></div>
+</div>
+</div>
+<h3 style="margin-top:30px">İki ailenin organları yan yana</h3>
+<div class="scroll" style="margin-top:10px"><table class="stack">
+<thead><tr><th></th><th>Tam otomatik</th><th>Portafiltreli (örnek: çift kazan + E61)</th></tr></thead>
+<tbody>
+<tr><th>Isıtıcı</th><td>Termoblok, bazılarında iki adet</td><td>Kazan: tek, HX ya da çift</td></tr>
+<tr><th>Sıcaklık kontrolü</th><td>Sensör + gizli yazılım, birkaç kademe</td><td>PID, dereceyle ayar</td></tr>
+<tr><th>Isınma</th><td>≈1 dakika</td><td>25–40 dakika</td></tr>
+<tr><th>Pompa</th><td>Titreşimli</td><td>Titreşimli ya da rotary</td></tr>
+<tr><th>Basınç</th><td>Kek + krema valfi, tavan yok, gösterge yok</td><td>Kek kurar, OPV ~9 bar'da keser, manometre var</td></tr>
+<tr><th>Doz</th><td>7–14 g, süreyle</td><td>14–20 g, terazide</td></tr>
+<tr><th>Kek hazırlığı</th><td>Sabit kuvvetle piston</td><td>Senin elinde: dağıtma ve tamp</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="fincan">
+<div class="wrap">
+<h2>Fincanda ne değişir?</h2>
+<p>Ölçümlerin ortak sonucu şu: tam otomatik espresso kahveden benzer oranda madde çözebiliyor, ama bunu daha çok suyla yaptığı için fincandaki kahve daha <b>seyreltik</b> oluyor. Tadı daha hafif ve gövdesi daha ince.</p>
+<div class="tds">
+<div>
+<h3>Fincandaki çözünmüş kahve (TDS)</h3>
+<div class="tdsrows" id="tdsrows"></div>
+<p class="note">Kaynaklar: Coffeeblog (birçok makinede tek tek ölçüm) ve Kaffeemacher (genel aralık).</p>
+</div>
+<div class="calc">
+<h3>Aynı ekstraksiyon, farklı yoğunluk</h3>
+<p class="note" style="margin:0">Ekstraksiyon (%) = fincandaki kahve (g) × TDS ÷ doz (g)</p>
+<div class="pre" id="pre"></div>
+<div class="inp">
+<label>Doz (g)<input id="cd" type="number" inputmode="decimal" step="0.5" value="18"></label>
+<label>Fincan (g)<input id="cy" type="number" inputmode="decimal" step="1" value="36"></label>
+<label>TDS (%)<input id="ct" type="number" inputmode="decimal" step="0.1" value="10"></label>
+</div>
+<div class="res"><span id="cey"></span><small>% ekstraksiyon</small><span id="cr" class="r"></span></div>
+<p id="cmsg" class="note" style="margin-top:8px"></p>
+</div>
+</div>
+<div class="three" style="margin-top:24px">
+<div class="box"><h3>Neden ince?</h3><p>Ünite küçük bir doz alıyor, fabrika ayarları ise çoğu zaman 35–40 g kahve veriyor. Portafiltrede aynı 8 g kahveden 16–20 g espresso çıkar.</p></div>
+<div class="box"><h3>Neden bazen hem acı hem ekşi?</h3><p>Kek dağıtılmadan ve sabit bir kuvvetle sıkıştırılıyor. Bir kısmı fazla, bir kısmı eksik ekstrakte olabiliyor.</p></div>
+<div class="box"><h3>Hangi kahve?</h3><p>Tam otomatikler biraz daha düşük sıcaklıkta demliyor. Orta ve orta-koyu kavrumlar iyi sonuç veriyor, çok açık kavrumlar ekşi çıkabiliyor.</p></div>
+</div>
+<div class="callout"><b>Kullanıcılar ve profesyoneller ne diyor?</b> Genel kanı şu yönde: tam otomatik pratik ve tutarlı, ama iyi bir portafiltrenin yoğunluğuna ulaşmıyor. Bazı yazarlar onu portafiltrenin potansiyelinin yaklaşık %70–75'i olarak tarif ediyor. Öte yandan deneyimsiz biri için portafiltreden daha iyi sonuç verebiliyor. Profesyonellerin olumlu yorumları ise genelde kafelerde kullanılan pahalı ticari tam otomatikler hakkında. Ev makineleri için yaygın tavsiye: tutarlılık ve kolaylık istiyorsan tam otomatik, en iyi espressoyu istiyorsan portafiltre.</div>
+</div>
+</section>
+
+<section class="band alt" id="otomatik">
+<div class="wrap">
+<h2>Tam otomatiği tanımak: nasıl karar verir, nasıl ayarlanır?</h2>
+<p>Tam otomatik kahvenin tadına bakamaz, TDS de ölçemez. Elinde iki veri var. Bu bölüm makinenin neye göre karar verdiğini, öne çıkan özelliklerin aslında ne yaptığını ve senin nasıl ayar yapabileceğini anlatıyor.</p>
+<div class="two">
+<div class="box"><h3>1. Akış hızı (debimetre)</h3><p>Debimetre suyun kaç mililitre aktığını sayar. Kahve çok yavaş akıyorsa De'Longhi "öğütme çok ince, değirmeni ayarlayın" uyarısı verir. Hiç akmıyorsa demlemeyi durdurur.</p></div>
+<div class="box"><h3>2. Kekin direnci (motor akımı)</h3><p>Piston keki sıkıştırırken motor ne kadar zorlanıyorsa o kadar çok akım çeker. Saeco/Philips'in servis kılavuzuna göre akım düşükse sonraki öğütme biraz uzatılıyor, yüksekse kısaltılıyor. Dozu zamanla kendiliğinden düzeltiyor. Bu yüzden Philips, ilk 100–150 fincan değirmen ayarına dokunmamayı öneriyor.</p></div>
+</div>
+<p class="callout"><b>Kör nokta:</b> Bu sistem yalnızca uç durumları yakalar: tıkanmayı ve dozun sapmasını. Kahve hızlı akıyorsa uyarı gelmez. Krema valfi basıncı tuttuğu için fincanda krema da görünür. Ekşi ve eksik ekstrakte olmuş bir espressoyu makine "iyi" sayar. Tadı ayarlamak sana kalır.</p>
+<h3 style="margin-top:26px">Öne çıkan özellikler aslında ne yapıyor?</h3>
+<div class="three" style="margin-top:12px">
+<div class="box"><h3>Çekirdeğe göre ayar</h3><p>De'Longhi'nin üst modeldeki Bean Adapt özelliği. Uygulamada çekirdeğin kavrum derecesini ve türünü girersin. Makine fabrikada hazırlanmış bir tablodan öğütme, doz ve sıcaklık ayarını seçer. Basıncı değiştirmez, çekirdeği de ölçmez. Bir başlangıç noktası, kalibrasyon değil.</p></div>
+<div class="box"><h3>İki öğütme (aromaDoubleShot)</h3><p>Ünite en fazla 12–14 g aldığı için büyük bir kahvede bütün su tek bir küçük kekten geçer ve kahve acılaşır. Siemens'te makine bunun yerine iki ayrı doz öğütüp demliyor.</p><ol id="dshot" style="margin:6px 0 0;padding-left:20px"></ol><p class="where">En az 35 ml'lik içeceklerde çalışır, tek shot espressoyu iyileştirmez. Posa kabı iki kat hızlı dolar. Bir porsiyon espresso + sıcak su (Americano) da aynı işi görür.</p></div>
+<div class="box"><h3>Soğuk içecekler</h3><p><b>Soğuk ekstraksiyon:</b> De'Longhi'de ~20 °C'lik su termobloku atlayan ayrı bir devreden geçer. Pompa damla demleme gibi kesik kesik çalışır, 5 dakikadan kısa sürede yaklaşık 120 ml cold brew çıkar. 12–24 saatlik gerçek cold brew'un yerini tutmaz.</p><p><b>Buzlu kahve tarifi:</b> Philips daha düşük sıcaklık ve daha yavaş akışla demler. Buz üstüne espressodan biraz farklı, ama yeni bir donanım değil.</p><p><b>Soğuk süt köpüğü:</b> Asıl donanım farkı burada. Buhar sütü ısıttığı için soğuk köpük, ısıtmadan çırpan ayrı bir süt sistemi ister.</p></div>
+</div>
+<h3 style="margin-top:26px">Tam otomatiği adım adım ayarlamak</h3>
+<div class="three" style="margin-top:12px" id="calsteps"></div>
+<p class="note" style="margin-top:14px">Siemens kılavuzları koyu kavrum için ince, açık kavrum için kaba öğütme öneriyor. Bu portafiltredeki alışkanlığın tersi. Muhtemel sebep, açık kavrumun sert çekirdeğinin küçük ünitede tıkanmaya yol açması. Karar verirken tadını esas al.</p>
+</div>
+</section>
+
+<section class="band" id="markalar">
+<div class="wrap">
+<h2>Üç büyük marka kısaca</h2>
+<p>De'Longhi, Philips ve Siemens'in tam otomatikleri aynı temel şemayı kullanıyor: termoblok, titreşimli pompa, çıkarılabilir demleme ünitesi, debimetre. Farkları ayrıntılarda.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>De'Longhi</th><th>Philips</th><th>Siemens</th></tr></thead>
+<tbody>
+<tr><th>Değirmen</th><td>Paslanmaz çelik konik</td><td>Seramik düz çark</td><td>Seramik</td></tr>
+<tr><th>Isıtma</th><td>Termoblok, üst modellerde iki adet</td><td>Termoblok, sıcaklığa göre akış ayarı</td><td>Akışlı ısıtıcı (sensoFlow), akışı sensörle düzeltir</td></tr>
+<tr><th>Öne çıkan özellik</th><td>Üst modelde çekirdeğe göre otomatik ayar</td><td>Ön ıslatma geleneği, kolay temizlenen süt sistemi</td><td>Güçlü fincan için iki kez öğütüp demleme</td></tr>
+<tr><th>Espresso hakkında genel yorum</th><td>Dengeli, giriş modeli üst modele çok yakın</td><td>Sıcak ve tutarlı, ama genelde en ince bulunan</td><td>Çoğu testte iyi espresso</td></tr>
+</tbody></table></div>
+<p class="callout"><b>Ucuz ve pahalı model arasındaki fark nereden geliyor?</b> Aynı markada değirmen ve demleme ünitesi en ucuzundan en pahalısına ya aynı ya da çok benzer. Türkiye'de ~20.500 TL'lik bir Magnifica S ile ~130.000 TL'lik bir Eletta Explore'un espresso parçaları aynı aileden. Fiyat farkını otomatik süt sistemi, ekran, uygulama, ikinci termoblok, soğuk içecekler ve kasa malzemesi oluşturuyor. Bir Alman testinde 259 €'luk Magnifica S ile 1.200 €'luk Eletta Ultra'nın tat notu neredeyse aynı çıktı. Sade espresso içiyorsan pahalı model sana daha iyi bir espresso vermez.</p>
+</div>
+</section>
+
+<section class="band alt" id="karar">
+<div class="wrap">
+<h2>Hangisi bana uygun?</h2>
+<p>Beş soruyu cevapla. Sonuç bir başlangıç önerisi, kesin bir hüküm değil.</p>
+<div class="chooser">
+<div id="qs"></div>
+<div class="verdict" aria-live="polite">
+<div class="k">Önerimiz</div>
+<h3 id="v-h"></h3>
+<div class="meterl"><span>Tam otomatik</span><span>Portafiltre</span></div>
+<div class="meter"><i id="v-a" style="background:var(--water)"></i><i id="v-p" style="background:var(--crema)"></i></div>
+<p id="v-p1"></p>
+<ul id="v-l"></ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2 style="font-size:24px">Kaynaklar</h2>
+<ul class="src">
+<li><a href="https://coffeeblog.co.uk/?p=20986">Coffeeblog: De'Longhi serilerinde ortak değirmen ve ünite</a> · <a href="https://coffeeblog.co.uk/?p=35619">Coffeeblog: tam otomatiklerde TDS ölçümleri</a></li>
+<li><a href="https://kaffeemacher.de/en/blogs/kaffeewissen/kaffeemacher-or-portafilter">Kaffeemacher: portafiltre ve tam otomatik karşılaştırması</a> · <a href="https://kaffeemacher.ch/en/blog/thermoblock-espressomaschinen-test">Kaffeemacher: termoblok makinelerin sıcaklık ölçümleri</a></li>
+<li><a href="https://www.seattlecoffeegear.com/blogs/scg-blog/espresso-machine-pressure-explained">Pompa basıncı ile demleme basıncı</a> · <a href="https://www.freepatentsonline.com/8991304.html">Krema valfi patenti (≈5 bar)</a> · <a href="https://www.ifixit.com/Guide/Brew+group+maintenance/181089">iFixit: krema valfi</a></li>
+<li><a href="https://victoriaarduino.com/en/technologies/">Victoria Arduino teknolojileri</a> · <a href="https://www.hospitalityhub.com.au/commercial-coffee-machine-eagle-one/p/229021">Eagle One NEO anlık ısıtma</a> · <a href="https://www.espressoparts.com/blogs/news/ascaso-thermoblock-t-technology-makes-it-a-more-sustainable-espresso-machine">Ascaso ticari termoblok</a></li>
+<li><a href="https://www.siemens-home.bsh-group.com/ae/inspiration/innovation/highlights/eq9">Siemens sensoFlow</a> · <a href="https://www.wayfair.ie/kitchenware-tableware/pdp/philips-2200-series-fully-automatic-espresso-machine-ocbg1838.html">Philips AromaExtract</a> · <a href="https://www.delonghi.com/en/technologies/bean-adapt-technology">De'Longhi Bean Adapt</a></li>
+<li><a href="https://www.netzwelt.de/news/260672-4-kaffeevollautomaten-vergleich-zahlt-mehr-schmeckt-kaffee-trotzdem-besser.html">Netzwelt: ucuz ve pahalı tam otomatik tadım karşılaştırması</a> · <a href="https://www.coffeeness.de/delonghi-vs-philips/">Coffeeness: De'Longhi ve Philips</a> · <a href="https://www.teknosa.com/delonghi-elektrikli-ev-aletleri-bc-117">Teknosa fiyatları</a></li>
+<li><a href="https://www.espressoparts.com/espresso/slayer-1-group-black">Slayer tek grup özellikleri</a> · <a href="https://desk.zoho.com/portal/slayer/en/kb/articles/prebrew-flowrate-calibration">Slayer iğneli valf kalibrasyonu</a> · <a href="https://procoffeegear.com/products/spirit">Kees van der Westen Spirit</a> · <a href="https://uae.ekuep.com/en/victoria-arduino-black-eagle-gravitech-3-group-espresso-machine">Black Eagle T3</a></li>
+<li><a href="https://www.manualslib.de/manual/61958/Siemens-Ct636Le-Serie.html?page=46">Siemens aromaDoubleShot kılavuzu</a> · <a href="https://www.bosch-home.com/qa/en/campaign_4">Bosch: iki aşamalı demleme</a> · <a href="https://coffeelounge.delonghi.com/aus/discover/how-to-make-cold-brew-fast-in-under-5-minutes/">De'Longhi soğuk ekstraksiyon</a> · <a href="https://www.philips.co.uk/c-f/XC000021905/what-is-the-difference-in-brewing-an-iced-coffee-with-my-philips-espresso-machine">Philips buzlu kahve</a></li>
+<li><a href="https://freshcup.com/espressoautomation">Fresh Cup: profesyonellerin otomasyon görüşleri</a> · <a href="https://www.tomsguide.com/home/coffee-makers/im-an-espresso-machine-reviewer-but-id-never-buy-a-superautomatic-machine-for-myself-heres-why">Tom's Guide: eski bir baristanın tam otomatik eleştirisi</a></li>
+</ul>
+</div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const S={
+auto:[
+{h:"Öğütme",on:["grind"],p:"Hazneden düşen çekirdekler dahili değirmende öğütülür. Makine tartı kullanmaz, değirmeni ayarlanmış süre kadar çalıştırır. Yani doz zamana göre belirlenir.",vs:"Portafiltrede ayrı bir değirmen kullanılır, doz terazide tartılır."},
+{h:"Dozlama",on:["grind","unit"],puck:"loose",p:"Toz, demleme ünitesinin silindir haznesine düşer. Hazne küçüktür: tipik olarak 7–14 g. Portafiltredeki 18 g'lık çift doz buraya sığmaz.",vs:"Portafiltrede sepetin boyunu sen seçersin, 18–20 g olağandır."},
+{h:"Sıkıştırma",on:["unit"],puck:"tamped",down:1,p:"Motorlu bir piston iner ve tozu fabrikada belirlenmiş bir kuvvetle sıkıştırır. Tozu dağıtma ya da düzleme adımı yoktur.",vs:"Portafiltrede dağıtma ve tamp senin elinde. Kanallanmanın çoğu bu adımda önlenir."},
+{h:"Ön ıslatma",on:["tank","pump","heat","unit"],puck:"tamped",down:1,flow:1,p:"Pompa kısa bir süre az miktarda su verir, sonra durur. Kek şişer ve suyu daha eşit alır.",vs:"E61 grubunda mekanik bir ön ıslatma odası vardır."},
+{h:"Demleme",on:["tank","flowm","pump","heat","unit","valve","cup"],puck:"tamped",down:1,flow:1,cup:1,p:"Titreşimli pompa suyu çeker, debimetre mililitreyi sayar. Su termoblokta akarken ısınır ve kekten geçer. Çıkıştaki yaylı krema valfi, haznede basınç birikene kadar kapalı kalır. Basınç yeterince yükselince açılır ve kahve kremalı akar.",vs:"Portafiltrede tek direnç kektir. Fazla basınç OPV üzerinden tanka döner."},
+{h:"Posa atma",on:["unit","waste"],waste:1,cup:1,p:"Pistonlar açılır, kek posa kabına itilir, ünite başlangıç konumuna döner. Bütün döngü bir dakikadan kısa sürer.",vs:"Portafiltrede keki sen atar, grubu sen durularsın."}
+],
+pro:[
+{h:"Öğütme",on:[],p:"Ayrı bir değirmen kullanılır. Daha büyük çark ve kademesiz ayar, öğütmeyi çok daha hassas ayarlamaya izin verir.",vs:"Tam otomatikte değirmen içeridedir ve dozu süreyle belirler."},
+{h:"Doz ve tamp",on:["unit"],p:"Terazide tartılan 18–20 g toz sepete dağıtılır ve tamp edilir. Kekin kalitesi doğrudan senin hazırlığına bağlıdır.",vs:"Tam otomatikte toz küçük bir haznede pistonla sıkıştırılır."},
+{h:"Ön ıslatma",on:["tank","pump","heat","unit"],flow:1,p:"E61 grubunun içindeki küçük oda, tam basınç gelmeden önce keki ıslatır.",vs:"Tam otomatikte pompa kısa bir süre çalışıp durur."},
+{h:"Demleme",on:["tank","pump","opv","heat","unit","cup"],flow:1,cup:1,p:"Pompa suyu kazana iter. Kazandan gelen sıcak su gruptan geçip basınçsız sepete ulaşır. Basıncı yalnızca kek kurar. Tavanı OPV belirler (~9 bar), fazla su tanka döner. Isı kararlılığı kazanın ve ağır pirinç grubun kütlesinden gelir.",vs:"Tam otomatikte kekin önündeki krema valfi bir taban basınç ekler."},
+{h:"Knock-out",on:["unit"],p:"Portafiltreyi çıkarır, keki atar, grubu durularsın. Akışı ve süreyi gözle ve terazide izlersin.",vs:"Tam otomatikte posa kendiliğinden kaba düşer."}
+]};
+let mode="auto",i=4,timer=null;
+const dia=$("dia"),stepsEl=$("steps");
+function render(){
+const list=S[mode],s=list[i];
+dia.querySelectorAll(".auto").forEach(g=>g.style.display=mode==="auto"?"":"none");
+dia.querySelectorAll(".pro").forEach(g=>g.style.display=mode==="pro"?"":"none");
+$("t-pump").textContent=mode==="auto"?"Titreşimli":"Rotary /";
+$("t-pump2").textContent=mode==="auto"?"pompa":"titreşimli pompa";
+$("t-flowm").style.display=mode==="auto"?"":"none";
+dia.parentElement.classList.toggle("flowing",!!s.flow);
+dia.classList.add("dim");
+dia.querySelectorAll(".part").forEach(g=>g.classList.toggle("on",s.on.includes(g.dataset.p)));
+$("piston").style.transform=s.down?"translateY(66px)":"translateY(0)";
+const pk=$("puck"),r=pk.querySelectorAll("rect");pk.style.opacity=s.puck?1:0;
+r[0].setAttribute("y",s.puck==="tamped"?"288":"262");r[0].setAttribute("height",s.puck==="tamped"?"40":"66");r[1].setAttribute("y",s.puck==="tamped"?"288":"262");
+$("waste-puck").setAttribute("opacity",s.waste?1:0);
+$("coffee-a").setAttribute("opacity",s.cup?1:0);$("coffee-p").setAttribute("opacity",s.cup?1:0);
+$("c-n").textContent=`Adım ${i+1} / ${list.length}`;
+$("c-h").textContent=s.h;$("c-p").textContent=s.p;
+$("c-vs").innerHTML="<b>Karşılaştır:</b> "+s.vs;
+stepsEl.innerHTML=list.map((x,k)=>`<button aria-current="${k===i}" data-k="${k}">${k+1}. ${x.h}</button>`).join("");
+$("m-auto").setAttribute("aria-pressed",mode==="auto");$("m-pro").setAttribute("aria-pressed",mode==="pro");
+}
+function stop(){if(timer){clearInterval(timer);timer=null;$("play").textContent="Otomatik oynat"}}
+stepsEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;stop();i=+b.dataset.k;render()});
+$("next").onclick=()=>{stop();i=(i+1)%S[mode].length;render()};
+$("prev").onclick=()=>{stop();i=(i-1+S[mode].length)%S[mode].length;render()};
+$("play").onclick=()=>{if(timer){stop();return}$("play").textContent="Durdur";i=0;render();timer=setInterval(()=>{i=(i+1)%S[mode].length;render()},2800)};
+$("m-auto").onclick=()=>{stop();mode="auto";i=Math.min(i,S.auto.length-1);render()};
+$("m-pro").onclick=()=>{stop();mode="pro";i=Math.min(i,S.pro.length-1);render()};
+render();
+
+const fmt=v=>v.toFixed(1).replace(".",",");
+const g=$("g"),MAX=15;
+document.querySelectorAll(".mark").forEach(m=>m.style.left=(9/MAX*100)+"%");
+function press(){
+const f=+g.value,r=(f/10)**2;
+const pro=Math.min(9,0.3+10.5*r),valve=5,auto=Math.min(12,valve+Math.min(7,10.5*r*0.55));
+$("pp").style.width=(pro/MAX*100)+"%";$("ab").style.width=(valve/MAX*100)+"%";$("ap").style.width=((auto-valve)/MAX*100)+"%";
+$("pv").textContent=fmt(pro)+" bar";$("av").textContent=fmt(auto)+" bar";
+$("pt").textContent=pro<4?"Kek direnç göstermiyor: shot birkaç saniyede akar, ekşi ve sulu olur.":pro<7.5?"Basınç tam oluşmuyor: hızlı akış, eksik ekstraksiyon.":"Kek basıncı taşıyor, OPV tavanı 9 bar'da tutuyor.";
+$("at").textContent=f<5?"Kek gevşek ama valf yine de basınç kuruyor. Fincanda krema görünür, tadı ise incelir.":f<8?"Valf ve kek birlikte çalışıyor: makinenin hedeflendiği aralık.":"Çok ince öğütme: akış yavaşlar, damla damla gelebilir. Kılavuzlar burada daha kaba ayar öneriyor.";
+}
+g.addEventListener("input",press);press();
+
+const T=[
+{n:"Portafiltre espresso",a:8,b:10,c:"var(--crema)",s:"Coffeeblog"},
+{n:"Portafiltre espresso",a:7,b:9,c:"var(--crema)",s:"Kaffeemacher"},
+{n:"Tam otomatik, tipik",a:5,b:6,c:"var(--water)",s:"Coffeeblog"},
+{n:"Tam otomatik, ev tipi",a:3,b:5,c:"var(--water)",s:"Kaffeemacher"}
+],TM=12;
+$("tdsrows").innerHTML=T.map(t=>`<div><div class="tr-l">${t.n}<span>${t.a}–${t.b}% · ${t.s}</span></div><div class="tr-t"><div class="tr-b" style="left:${t.a/TM*100}%;width:${(t.b-t.a)/TM*100}%;background:${t.c}"></div></div></div>`).join("")+`<div class="tr-t" style="height:0;border:0">${[0,3,6,9,12].map(v=>`<span class="tr-x" style="left:${v/TM*100}%">${v}%</span>`).join("")}</div>`;
+const P=[{l:"Portafiltre 18→36 g",d:18,y:36,t:10},{l:"Tam otomatik 9→30 g",d:9,y:30,t:6},{l:"Fabrika ayarı 8→38 g (örnek)",d:8,y:38,t:4}];
+const pre=$("pre");
+pre.innerHTML=P.map((p,k)=>`<button data-k="${k}" aria-pressed="${k===0}">${p.l}</button>`).join("");
+function calc(){
+const d=+$("cd").value,y=+$("cy").value,t=+$("ct").value;
+if(!(d>0&&y>0&&t>=0)){$("cey").textContent="–";$("cr").textContent="";$("cmsg").textContent="Doz ve fincan değeri sıfırdan büyük olmalı.";return}
+const ey=y*t/d;
+$("cey").textContent=fmt(ey);$("cr").textContent="1 : "+fmt(y/d);
+$("cmsg").textContent=(ey<18?"Eksik ekstraksiyon bölgesi (<%18). ":ey>22?"Aşırı ekstraksiyon bölgesi (>%22). ":"Genel kabul gören %18–22 aralığında. ")+(t<7?"TDS düşük: tadı daha hafif, gövdesi daha ince.":"TDS espresso aralığında: yoğun ve gövdeli.");
+}
+pre.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const p=P[+b.dataset.k];$("cd").value=p.d;$("cy").value=p.y;$("ct").value=p.t;pre.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));calc()});
+["cd","cy","ct"].forEach(id=>$(id).addEventListener("input",()=>{pre.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));calc()}));
+calc();
+
+$("dshot").innerHTML=["Birinci doz öğütülür ve sıkıştırılır","Hacmin yarısı fincana akar","Ünite açılır, birinci posa kaba atılır","İkinci doz öğütülür ve sıkıştırılır","Kalan yarı aynı fincana akar","İkinci posa atılır"].map(x=>`<li>${x}</li>`).join("");
+$("calsteps").innerHTML=[
+["Dozu en yükseğe çek","En güçlü aroma ayarını seç. Ünite en fazla tozu alır."],
+["Miktarı düşür","Fincanı teraziye koy. Espresso miktarını menüden 25–30 g civarına indir. Fabrika ayarları çoğu zaman 35–40 g verir."],
+["Süreyi ilk damladan say","Ön ıslatma da süreye dahil olduğu için tuşa bastığın andan saymak yanıltır."],
+["Tek klik, yalnızca öğütürken","Öğütme ayarını değirmen çalışırken bir klik değiştir. Değişiklik ancak 2–3 fincan sonra yerine oturur."],
+["Tadına göre karar ver","Ekşi ve hızlıysa incelt. Acı ve damla damla geliyorsa kabalaştır."],
+["Sıcaklığı yükselt","Açık kavrumlarda en yüksek sıcaklık ayarını seç."]
+].map((s,k)=>`<div class="box"><h3>${k+1}. ${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+
+const Q=[
+{q:"Kahveni çoğunlukla nasıl içiyorsun?",o:[["Sütlü (latte, cappuccino)",{a:1,milk:1}],["Sade espresso",{p:1}],["İkisi de",{milk:1}]],d:0},
+{q:"Sabah kahveye ne kadar zaman ayırabilirsin?",o:[["Bir dakika, tuşa basayım",{a:2}],["Birkaç dakika olur",{p:1}],["Keyifle uğraşırım",{p:2}]],d:0},
+{q:"Öğütme, tartım, ayar gibi şeyleri öğrenmeye istekli misin?",o:[["Hayır, uğraşmak istemem",{a:2}],["Biraz",{}],["Evet, işin keyfi bu",{p:2}]],d:1},
+{q:"Nasıl bir kahve kullanacaksın?",o:[["Market ya da orta-koyu kavrum",{a:1}],["Kavurucudan taze, açık kavrum",{p:2}]],d:0},
+{q:"Evde kaç kişi kullanacak?",o:[["Çok kişi, herkes farklı içecek",{a:1}],["Bir iki kişi",{}]],d:1}
+];
+const ans=Q.map(x=>x.d);
+function draw(){
+$("qs").innerHTML=Q.map((x,k)=>`<div class="q"><b>${x.q}</b><div class="opt">${x.o.map((o,j)=>`<button data-q="${k}" data-j="${j}" aria-pressed="${ans[k]===j}">${o[0]}</button>`).join("")}</div></div>`).join("");
+let a=0,p=0,milk=0;ans.forEach((j,k)=>{const v=Q[k].o[j][1];a+=v.a||0;p+=v.p||0;milk+=v.milk||0});
+const tot=Math.max(1,a+p);$("v-a").style.width=(a/tot*100)+"%";$("v-p").style.width=(p/tot*100)+"%";
+const diff=p-a;let h,txt,l;
+if(diff<=-2){h="Tam otomatik";txt="Önceliğin hız ve kolaylık. Tam otomatik, tuşa basınca tutarlı bir kahve verir. Espressosu portafiltre kadar yoğun olmaz, ama ayarlarıyla iyileştirilebilir.";l=[milk?"Sütlü içiyorsan otomatik süt sistemli bir model seç.":"Sade içiyorsan giriş modeli yeterli, pahalı model daha iyi espresso vermez.","En güçlü aroma ayarını seç, fincan miktarını 25–30 g'a indir.","Orta ve orta-koyu kavrum kullan."]}
+else if(diff<=2){h="Değirmenli yarı otomatik";txt="Biraz uğraşmaya açıksın ama işi tek cihazda tutmak istiyorsun. Değirmeni içinde olan bir portafiltreli makine sana gerçek espresso deneyimini öğretir.";l=["Sage/Breville Barista serisi ya da De'Longhi La Specialista bu gruptan.","Bir terazi al: doz ve fincan ağırlığını tartmak her şeyi değiştirir.","İleride ayrı bir değirmen ve daha iyi bir makineye geçmek kolaydır."]}
+else{h="Portafiltre + ayrı değirmen";txt="Kontrol ve en iyi fincan senin için öncelikli. Ayrı bir değirmen ve portafiltreli bir makine en geniş imkânı verir.";l=[milk?"Sütlü içecekler için HX ya da çift kazanlı bir makine seç.":"Sade espresso için PID'li tek kazan ya da iyi bir termoblok yeterli.","Bütçenin önemli bir kısmını değirmene ayır.","Terazi, iyi bir tamper ve dağıtma aleti başlangıç seti."]}
+$("v-h").textContent=h;$("v-p1").textContent=txt;$("v-l").innerHTML=l.map(x=>`<li>${x}</li>`).join("");
+}
+$("qs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ans[+b.dataset.q]=+b.dataset.j;draw()});
+draw();
+}
+</script>
+</body>
+</html>

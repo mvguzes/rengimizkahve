@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  html{color-scheme:light dark}
+  body{margin:0;font-family:system-ui,sans-serif}
+  img{max-width:100%}
+  [hidden]{display:none!important}
+</style>
+<title>Kahve Kirazının Katmanları</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+/* Layout: tek kolon, kesit diyagramı merkezde; katman ve yöntem seçimleri sayfanın iki interaktif ekseni */
+:root{
+  --bg:#FAF8F7; --surface:#FFFFFF; --surface-2:#F3EFEC;
+  --fg:#1A1512; --muted:#6B615B; --line:#E4DCD7;
+  --accent:#A82B27; --accent-soft:#F2DAD6; --accent-ink:#FFFFFF;
+  --surface-3:#EAE3DE; --good:#4F7A3F; --warn:#B4761C; --bad:#A3362B;
+  --bean:#687C37; --parch:#C2A478;
+  --c-exo:#B82E28; --c-pulp:#E08A80; --c-muc:#EBD9B8;
+  --c-parch:#D9C29A; --c-silver:#EFE9E2; --c-bean:#7E9442;
+  --f-display:"Newsreader",Georgia,"Times New Roman",serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#15110F; --surface:#1E1916; --surface-2:#262020;
+    --fg:#F2EDE9; --muted:#A1948C; --line:#322A26;
+    --accent:#E2605A; --accent-soft:#3B1E1C; --accent-ink:#1A1512;
+    --surface-3:#302827; --good:#8FB467; --warn:#D9A144; --bad:#E0756A;
+    --bean:#9CB157; --parch:#BE9F72;
+    --c-exo:#C2453E; --c-pulp:#C07870; --c-muc:#A9926C;
+    --c-parch:#9E8358; --c-silver:#C8BFB6; --c-bean:#8CA148;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15110F; --surface:#1E1916; --surface-2:#262020;
+  --fg:#F2EDE9; --muted:#A1948C; --line:#322A26;
+  --accent:#E2605A; --accent-soft:#3B1E1C; --accent-ink:#1A1512;
+    --surface-3:#302827; --good:#8FB467; --warn:#D9A144; --bad:#E0756A;
+  --bean:#9CB157; --parch:#BE9F72;
+  --c-exo:#C2453E; --c-pulp:#C07870; --c-muc:#A9926C;
+  --c-parch:#9E8358; --c-silver:#C8BFB6; --c-bean:#8CA148;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--fg);
+  font-family:var(--f-body); font-size:16px; line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{
+  max-width:860px; margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 72px;
+}
+h1,h2,h3{font-family:var(--f-display); font-weight:500; text-wrap:balance; margin:0}
+p{margin:0}
+a{color:var(--accent)}
+
+/* ---- başlık ---- */
+.mast{padding-block:56px 40px; border-bottom:1px solid var(--line)}
+.eyebrow{
+  font-family:var(--f-mono); font-size:.72rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--accent); margin-bottom:18px;
+}
+h1{font-size:clamp(2.3rem,8vw,3.6rem); line-height:1.04; letter-spacing:-.02em}
+h1 em{font-style:italic; color:var(--accent)}
+.lede{
+  margin-top:20px; font-size:1.08rem; color:var(--muted);
+  max-width:60ch;
+}
+.mast-meta{
+  margin-top:26px; display:flex; flex-wrap:wrap; gap:8px 22px;
+  font-family:var(--f-mono); font-size:.74rem; color:var(--muted);
+  letter-spacing:.04em;
+}
+
+/* ---- bölüm ---- */
+section{padding-block:48px; border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.sec-num{
+  font-family:var(--f-mono); font-size:.72rem; color:var(--accent);
+  letter-spacing:.16em; display:block; margin-bottom:10px;
+}
+h2{font-size:clamp(1.55rem,5vw,2.1rem); line-height:1.15; letter-spacing:-.015em}
+.sec-intro{margin-top:14px; color:var(--muted); max-width:62ch}
+h3{font-size:1.18rem; margin-top:32px; margin-bottom:10px; letter-spacing:-.01em}
+
+/* ---- anatomi ---- */
+.anat{display:grid; gap:26px; margin-top:32px}
+@media(min-width:720px){ .anat{grid-template-columns:300px 1fr; align-items:start} }
+.dia{
+  background:var(--surface); border:1px solid var(--line); border-radius:4px;
+  padding:14px; display:grid; gap:12px;
+}
+.dia svg{display:block; width:100%; height:auto; max-width:100%}
+.dia-cap{
+  font-family:var(--f-mono); font-size:.68rem; color:var(--muted);
+  text-align:center; letter-spacing:.06em;
+}
+.layer-list{display:flex; flex-direction:column; gap:0; border:1px solid var(--line); border-radius:4px; overflow:hidden}
+.layer-btn{
+  display:grid; grid-template-columns:34px 1fr 12px; align-items:center; gap:10px;
+  width:100%; text-align:left; background:var(--surface); color:var(--fg);
+  border:0; border-bottom:1px solid var(--line); padding:11px 13px;
+  font-family:var(--f-body); font-size:.94rem; cursor:pointer;
+  transition:background .15s;
+}
+.layer-btn:last-child{border-bottom:0}
+.layer-btn:hover{background:var(--surface-2)}
+.layer-btn[aria-pressed="true"]{background:var(--accent-soft)}
+.layer-btn .idx{font-family:var(--f-mono); font-size:.72rem; color:var(--muted)}
+.layer-btn[aria-pressed="true"] .idx{color:var(--accent)}
+.layer-btn .sw{width:12px; height:12px; border-radius:50%; border:1px solid rgba(128,110,100,.45)}
+.layer-btn:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
+
+.panel{
+  margin-top:26px; background:var(--surface); border:1px solid var(--line);
+  border-left:3px solid var(--accent); border-radius:3px; padding:22px 20px;
+}
+.panel-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px}
+.panel-head h3{margin:0; font-size:1.42rem}
+.panel-sci{font-family:var(--f-mono); font-size:.76rem; color:var(--muted); font-style:italic}
+.panel-fa{margin-left:auto; font-size:1rem; color:var(--muted); direction:rtl}
+.panel-body{margin-top:12px; color:var(--fg)}
+.kv{margin-top:18px; display:grid; gap:0; border-top:1px solid var(--line)}
+.kv div{
+  display:grid; grid-template-columns:minmax(110px,34%) 1fr; gap:14px;
+  padding:9px 0; border-bottom:1px solid var(--line); align-items:baseline;
+}
+.kv dt{
+  font-family:var(--f-mono); font-size:.7rem; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--muted);
+}
+.kv dd{margin:0; font-size:.94rem}
+
+/* ---- yöntem seçici ---- */
+.tabs{display:flex; flex-wrap:wrap; gap:7px; margin-top:28px}
+.tab{
+  background:var(--surface); color:var(--fg); border:1px solid var(--line);
+  border-radius:100px; padding:7px 14px; cursor:pointer;
+  font-family:var(--f-body); font-size:.86rem; transition:.15s;
+}
+.tab:hover{border-color:var(--accent)}
+.tab[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff}
+:root[data-theme="dark"] .tab[aria-pressed="true"],
+@media (prefers-color-scheme:dark){}
+.tab:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+.method{margin-top:24px}
+.method-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 12px}
+.method-head h3{margin:0; font-size:1.4rem}
+.method-alt{font-family:var(--f-mono); font-size:.76rem; color:var(--muted)}
+.method-note{margin-top:10px; color:var(--muted); max-width:62ch}
+.muc-flag{
+  margin-top:16px; display:inline-flex; align-items:center; gap:9px;
+  background:var(--accent-soft); border-radius:3px; padding:7px 12px;
+  font-size:.86rem;
+}
+.muc-flag b{font-weight:600}
+.muc-flag .dot{width:9px; height:9px; border-radius:50%; background:var(--accent); flex:none}
+
+/* ---- tablolar ---- */
+.scroll{overflow-x:auto; margin-top:18px; border:1px solid var(--line); border-radius:3px}
+table{border-collapse:collapse; width:100%; font-size:.9rem; min-width:420px}
+thead th{
+  background:var(--surface-2); text-align:left; font-family:var(--f-mono);
+  font-size:.68rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted); font-weight:500; padding:10px 13px; white-space:nowrap;
+  border-bottom:1px solid var(--line);
+}
+tbody td{padding:10px 13px; border-bottom:1px solid var(--line); vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(odd) td{background:var(--surface)}
+tbody tr:nth-child(even) td{background:var(--bg)}
+td.stage{font-weight:500; white-space:nowrap}
+td.gone{color:var(--accent)}
+.dash{color:var(--muted)}
+.matrix td:first-child{font-weight:500; white-space:nowrap}
+.matrix .hl{color:var(--accent); font-weight:600}
+.matrix th:first-child{position:sticky; left:0; background:var(--surface-2)}
+.matrix td:first-child{position:sticky; left:0}
+
+/* ---- sözlük ---- */
+.gloss{margin-top:26px; display:grid; gap:0; border-top:1px solid var(--line)}
+.gloss > div{padding:15px 0; border-bottom:1px solid var(--line)}
+.gloss dt{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px}
+.gloss .term{font-family:var(--f-mono); font-size:.95rem; font-weight:600; color:var(--accent)}
+.gloss .tr{font-size:.82rem; color:var(--muted)}
+.gloss dd{margin:6px 0 0; font-size:.95rem}
+.gloss .layer-tag{
+  display:inline-block; margin-top:7px; font-family:var(--f-mono);
+  font-size:.68rem; letter-spacing:.06em; color:var(--muted);
+  border:1px solid var(--line); border-radius:2px; padding:2px 7px;
+}
+
+/* ---- karışanlar ---- */
+.confuse{display:grid; gap:14px; margin-top:22px}
+@media(min-width:640px){ .confuse{grid-template-columns:repeat(3,1fr)} }
+.confuse div{
+  background:var(--surface); border:1px solid var(--line); border-radius:3px;
+  padding:16px 15px;
+}
+.confuse b{display:block; font-family:var(--f-mono); font-size:.84rem; color:var(--accent); margin-bottom:7px}
+.confuse p{font-size:.9rem}
+
+/* ---- zincir ---- */
+.chains{margin-top:24px; display:grid; gap:16px}
+.chain{background:var(--surface); border:1px solid var(--line); border-radius:3px; padding:15px}
+.chain b{font-size:.92rem}
+.chain .flow{
+  margin-top:9px; font-family:var(--f-mono); font-size:.78rem;
+  color:var(--muted); line-height:1.9;
+}
+.chain .flow i{font-style:normal; color:var(--accent)}
+
+/* ---- notlar / liste ---- */
+ul.plain{margin:14px 0 0; padding-left:20px; display:grid; gap:7px}
+ul.plain li{font-size:.97rem}
+ul.plain li::marker{color:var(--accent)}
+.callout{
+  margin-top:24px; background:var(--surface-2); border-radius:3px;
+  padding:18px 18px; border-left:3px solid var(--bean);
+}
+.callout b{font-family:var(--f-mono); font-size:.76rem; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--bean); display:block; margin-bottom:8px}
+.callout p{font-size:.95rem}
+.callout p + p{margin-top:10px}
+
+.foot{
+  padding-block:34px 0; font-family:var(--f-mono); font-size:.72rem;
+  color:var(--muted); line-height:1.8;
+}
+
+
+/* görünüm geçişi */
+.playcard{
+  margin-top:30px; display:grid; gap:16px; align-items:center;
+  background:var(--surface); border:1px solid var(--accent);
+  border-radius:4px; padding:22px 20px;
+}
+@media(min-width:620px){ .playcard{grid-template-columns:1fr auto} }
+.playcard .pc-eyebrow{
+  font-family:var(--f-mono); font-size:.66rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--accent); margin-bottom:8px;
+}
+.playcard h3{margin:0; font-size:1.3rem; letter-spacing:-.01em}
+.playcard p{margin-top:8px; color:var(--muted); font-size:.93rem; max-width:52ch}
+.playlink{
+  display:inline-block; white-space:nowrap; text-decoration:none;
+  background:var(--accent); color:var(--accent-ink); border-radius:3px;
+  padding:11px 22px; font-size:.95rem; font-weight:500;
+}
+.playlink:hover{opacity:.9}
+.playlink:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+.mast-link{
+  display:inline-block; text-decoration:none; white-space:nowrap;
+  background:var(--accent); color:var(--accent-ink); border-radius:100px;
+  padding:8px 17px; font-size:.84rem; font-weight:500;
+}
+.mast-link:hover{opacity:.9}
+.gmast{padding-block:30px 22px; border-bottom:1px solid var(--line); margin-bottom:22px}
+.backlink{
+  display:inline-block; text-decoration:none; color:var(--muted);
+  font-family:var(--f-mono); font-size:.74rem; letter-spacing:.05em; margin-bottom:14px;
+}
+.backlink:hover{color:var(--accent)}
+.gmast h1{font-size:clamp(1.9rem,6vw,2.6rem); letter-spacing:-.02em; line-height:1}
+.gmast .gsub{margin-top:10px; color:var(--muted); font-size:.96rem; max-width:56ch}
+
+/* ======== OYUN ======== */
+#game h2, #game h3{margin:0}
+#game .tools{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:16px}
+#game .minibtn{
+  background:var(--surface); color:var(--fg); border:1px solid var(--line);
+  border-radius:100px; padding:6px 13px; font-size:.8rem; cursor:pointer;
+}#game .minibtn:hover{border-color:var(--accent)}#game .minibtn[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}#game .minibtn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}#game .hud{
+  display:grid; gap:1px; background:var(--line);
+  border:1px solid var(--line); border-radius:4px; overflow:hidden; margin-top:6px;
+  grid-template-columns:repeat(2,1fr);
+}@media(min-width:620px){#game .hud{grid-template-columns:repeat(4,1fr)} }#game .hud .cell{background:var(--surface); padding:10px 13px; min-width:0}#game .hud .lab{font-family:var(--f-mono); font-size:.62rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}#game .hud .val{font-family:var(--f-mono); font-size:1.15rem; font-variant-numeric:tabular-nums; margin-top:2px}#game .hud .cell.ferm{grid-column:span 2}@media(min-width:620px){#game .hud .cell.ferm{grid-column:span 1} }#game .bar{height:6px; background:var(--surface-3); border-radius:3px; overflow:hidden; margin-top:7px}#game .bar i{display:block; height:100%; background:var(--accent); width:0%; transition:width .45s ease}#game .fchar{font-family:var(--f-mono); font-size:.66rem; color:var(--muted); margin-top:5px; letter-spacing:.03em}#game .board{display:grid; gap:18px; margin-top:18px}@media(min-width:760px){#game .board{grid-template-columns:310px 1fr; align-items:start} }#game .stage{display:grid; gap:12px}#game .dia{background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:14px}#game .dia svg{display:block; width:100%; height:auto; max-width:100%}#game .dia-cap{font-family:var(--f-mono); font-size:.65rem; color:var(--muted); text-align:center; margin-top:8px; letter-spacing:.05em}#game .lyr{transition:opacity .5s ease, transform .5s ease; transform-origin:160px 160px}#game .lyr.gone{opacity:0; transform:scale(1.35); pointer-events:none}#game .tray{background:var(--surface-2); border:1px solid var(--line); border-radius:4px; padding:12px 13px}#game .tray h3{font-family:var(--f-mono); font-size:.62rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:500}#game .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; min-height:26px}#game .chip{
+  background:var(--surface); border:1px solid var(--line); border-radius:100px;
+  padding:3px 10px; font-size:.78rem; display:inline-flex; align-items:center; gap:6px;
+}#game .chip .d{width:8px; height:8px; border-radius:50%; flex:none}#game .tray .empty{font-size:.8rem; color:var(--muted); font-style:italic}#game .axes{background:var(--surface); border:1px solid var(--line); border-radius:4px; overflow:hidden}#game .axes h3{font-family:var(--f-mono); font-size:.62rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:500; padding:11px 13px 0}#game .axes .row{display:grid; grid-template-columns:86px 1fr; gap:10px; padding:7px 13px; align-items:baseline; border-bottom:1px solid var(--line)}#game .axes .row:first-of-type{padding-top:9px}#game .axes .row:last-child{border-bottom:0; padding-bottom:12px}#game .axes .k{font-family:var(--f-mono); font-size:.66rem; letter-spacing:.07em; text-transform:uppercase; color:var(--muted)}#game .axes .v{font-size:.85rem}#game .axes .v.pending{color:var(--muted); opacity:.6; font-family:var(--f-mono); font-size:.76rem}#game .card{background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:3px; padding:20px 18px}#game .card .step{font-family:var(--f-mono); font-size:.64rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin-bottom:8px}#game .card h2{font-size:1.4rem; letter-spacing:-.01em}#game .card .sub{margin-top:8px; color:var(--muted); font-size:.92rem}#game .opts{display:grid; gap:9px; margin-top:18px}#game .opt{
+  display:grid; gap:4px; width:100%; text-align:left; cursor:pointer;
+  background:var(--surface-2); color:var(--fg); border:1px solid var(--line);
+  border-radius:3px; padding:12px 14px; transition:.15s;
+}#game .opt:hover:not(:disabled){border-color:var(--accent); background:var(--accent-soft)}#game .opt:focus-visible{outline:2px solid var(--accent); outline-offset:2px}#game .opt .t{font-weight:500; font-size:.98rem}#game .opt .h{font-size:.84rem; color:var(--muted); line-height:1.5}#game .opt:disabled{opacity:.5; cursor:not-allowed}#game .opt .lock{font-family:var(--f-mono); font-size:.68rem; color:var(--warn)}#game .opt.risky .t::after{content:" ⚠"; color:var(--warn); font-size:.85em}#game .flash{margin-top:14px; border-radius:3px; padding:11px 13px; font-size:.88rem; border:1px solid}#game .flash.info{background:var(--surface-2); border-color:var(--line)}#game .flash.bad{background:var(--accent-soft); border-color:var(--accent)}#game .log{margin-top:16px; background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:13px}#game .log h3{font-family:var(--f-mono); font-size:.62rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:500}#game .log ol{margin:9px 0 0; padding-left:20px; display:grid; gap:5px; font-size:.84rem; color:var(--muted)}#game .log li::marker{color:var(--accent); font-family:var(--f-mono); font-size:.78rem}#game .log li b{color:var(--fg); font-weight:500}#game .log .none{font-size:.82rem; color:var(--muted); font-style:italic; margin-top:8px}#game .term{border-bottom:1px dotted currentColor; cursor:help}#game #termpop{
+  position:fixed; left:50%; bottom:16px; transform:translateX(-50%);
+  width:min(420px,calc(100vw - 32px)); z-index:40;
+  background:var(--surface); border:1px solid var(--accent); border-radius:4px;
+  padding:15px 16px; box-shadow:0 8px 30px rgba(0,0,0,.18);
+}#game #termpop .tt{font-family:var(--f-mono); font-weight:600; color:var(--accent); font-size:.95rem}#game #termpop .td{margin-top:7px; font-size:.89rem}#game #termpop .tl{margin-top:9px; font-family:var(--f-mono); font-size:.68rem; color:var(--muted); letter-spacing:.05em}#game #termpop .tx{position:absolute; top:7px; right:9px; background:none; border:0; color:var(--muted); font-size:1.1rem; cursor:pointer; line-height:1; padding:4px}#game .result{background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:22px 20px}#game .result .won{font-family:var(--f-mono); font-size:.64rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent)}#game .result h2{font-size:clamp(1.6rem,5vw,2.2rem); margin-top:7px; letter-spacing:-.015em}#game .result .meth-note{margin-top:10px; color:var(--muted); font-size:.93rem}#game .rsec{margin-top:24px}#game .rsec h3{font-family:var(--f-mono); font-size:.64rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:500; margin-bottom:10px}#game .timeline{display:grid; gap:0; border-top:1px solid var(--line)}#game .timeline div{display:grid; grid-template-columns:52px 1fr; gap:12px; padding:7px 0; border-bottom:1px solid var(--line); font-size:.87rem; align-items:baseline}#game .timeline .dd{font-family:var(--f-mono); font-size:.72rem; color:var(--muted); font-variant-numeric:tabular-nums}#game .bars{display:grid; gap:8px}#game .brow{display:grid; grid-template-columns:76px 1fr 26px; gap:10px; align-items:center; font-size:.85rem}#game .brow .bt{height:8px; background:var(--surface-3); border-radius:4px; overflow:hidden}#game .brow .bt i{display:block; height:100%; background:var(--accent)}#game .brow .bn{font-family:var(--f-mono); font-size:.76rem; color:var(--muted); text-align:right; font-variant-numeric:tabular-nums}#game .specs{display:grid; gap:0; border-top:1px solid var(--line)}#game .specs div{display:grid; grid-template-columns:minmax(100px,38%) 1fr; gap:12px; padding:8px 0; border-bottom:1px solid var(--line); font-size:.88rem}#game .specs dt{font-family:var(--f-mono); font-size:.68rem; letter-spacing:.07em; text-transform:uppercase; color:var(--muted)}#game .specs dd{margin:0}#game .verdict{margin-top:14px; border-left:3px solid var(--muted); background:var(--surface-2); border-radius:2px; padding:12px 14px; font-size:.92rem}
+#game .verdict.good{border-left-color:var(--good)}
+#game .verdict.warn{border-left-color:var(--warn)}
+#game .verdict.bad{border-left-color:var(--bad)}
+#game .toolnote{font-family:var(--f-mono); font-size:.68rem; color:var(--muted); align-self:center; letter-spacing:.03em}
+#game .defects{display:grid; gap:8px}#game .defect{background:var(--accent-soft); border-left:3px solid var(--accent); border-radius:2px; padding:10px 12px; font-size:.87rem}#game .defect b{display:block; font-family:var(--f-mono); font-size:.78rem; color:var(--accent); margin-bottom:3px}#game .naming{background:var(--surface-2); border-radius:3px; padding:15px 15px; font-size:.88rem; color:var(--muted)}#game .naming .alt{color:var(--fg); font-family:var(--f-mono); font-size:.85rem; margin-bottom:8px}#game .again{display:flex; flex-wrap:wrap; gap:9px; margin-top:26px}#game .bigbtn{
+  background:var(--accent); color:var(--accent-ink); border:1px solid var(--accent);
+  border-radius:3px; padding:11px 20px; font-size:.95rem; font-weight:500; cursor:pointer;
+}#game .bigbtn.ghost{background:var(--surface); color:var(--fg); border-color:var(--line)}#game .bigbtn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}#game .coll{margin-top:22px; background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:16px}#game .coll h3{font-family:var(--f-mono); font-size:.64rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:500}#game .coll .count{font-family:var(--f-mono); font-size:.9rem; color:var(--accent); margin-top:5px}#game .grid{display:grid; gap:6px; margin-top:12px; grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}#game .mcard{border:1px solid var(--line); border-radius:3px; padding:9px 11px; font-size:.82rem; background:var(--surface-2)}#game .mcard.found{border-color:var(--accent); background:var(--accent-soft)}#game .mcard .mn{font-weight:500}#game .mcard .mx{font-family:var(--f-mono); font-size:.66rem; color:var(--muted); margin-top:2px}#game .mcard.hidden-m .mn{color:var(--muted); font-style:italic}#game .footnote{margin-top:26px; font-family:var(--f-mono); font-size:.7rem; color:var(--muted); line-height:1.8}
+
+@media (prefers-reduced-motion:reduce){ *{transition:none!important; animation:none!important} }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<div id="view-ref">
+
+<header class="mast">
+  <div class="eyebrow">Kahve İşleme · Anatomi Rehberi</div>
+  <h1>Kahve kirazının <em>katmanları</em></h1>
+  <p class="lede">Bir kahve kirazında altı katman var. Bunlardan hangisinin nerede ayrıldığı, işleme yönteminin kendisini tanımlıyor. Bu sayfa her katmanı, her yöntemi ve aradaki ilişkiyi tek yerde topluyor.</p>
+  <div class="mast-meta">
+    <a class="mast-link" href="#oyun">Oyunu aç</a>
+    <span>6 katman</span><span>7 yöntem</span><span>4 eksen</span><span>14 terim</span>
+  </div>
+</header>
+
+<!-- ============ 01 ANATOMİ ============ -->
+<section>
+  <span class="sec-num">01 — ANATOMİ</span>
+  <h2>Dıştan içe doğru</h2>
+  <p class="sec-intro">Kesit görünümü. Bir katmana dokunun; diyagramda işaretlenir ve ayrıntısı aşağıda açılır.</p>
+
+  <div class="anat">
+    <div class="dia">
+      <svg viewBox="0 0 320 320" role="img" aria-label="Kahve kirazının kesit diyagramı">
+        <circle id="r-exo"    cx="160" cy="160" r="150" fill="var(--c-exo)"/>
+        <circle id="r-pulp"   cx="160" cy="160" r="140" fill="var(--c-pulp)"/>
+        <circle id="r-muc"    cx="160" cy="160" r="109" fill="var(--c-muc)"/>
+        <circle id="r-parch"  cx="160" cy="160" r="99"  fill="var(--c-parch)"/>
+        <circle id="r-silver" cx="160" cy="160" r="90"  fill="var(--c-silver)"/>
+        <g id="r-bean">
+          <path d="M156,78 A82,82 0 0,0 156,242 Z" fill="var(--c-bean)"/>
+          <path d="M164,78 A82,82 0 0,1 164,242 Z" fill="var(--c-bean)"/>
+          <path d="M156,86 C150,122 150,198 156,234" fill="none" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+          <path d="M164,86 C170,122 170,198 164,234" fill="none" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+        </g>
+        <rect id="ring-hl" x="0" y="0" width="0" height="0" fill="none"/>
+      </svg>
+      <div class="dia-cap">Kesit · iki çekirdek karşılıklı</div>
+    </div>
+
+    <div class="layer-list" id="layerList"></div>
+  </div>
+
+  <div class="panel" id="layerPanel"></div>
+
+  <div class="callout">
+    <b>Dikkat</b>
+    <p>Müsilaj ile pulpa botanik olarak aynı dokunun — mezokarpın — iki bölgesi. Ayrı ele alınmalarının sebebi işleme açısından tamamen farklı davranmaları: pulpa mekanik olarak sıyrılıyor, müsilaj fermantasyon ya da sürtünme gerektiriyor.</p>
+    <p>Çekirdeğe kadar ulaşan tek fiziksel katman silverskin. Hangi yöntem kullanılırsa kullanılsın, müsilaj kavurma aşamasına gelmiyor.</p>
+  </div>
+</section>
+
+<!-- ============ 02 FERMANTASYON ============ -->
+<section>
+  <span class="sec-num">02 — FERMANTASYON</span>
+  <h2>Aslında neyi tüketiyor?</h2>
+  <p class="sec-intro">Fermantasyonun besin kaynağı müsilaj ve pulpadaki şekerler — çekirdeğin kendisi değil. Müsilaj kuru ağırlıkça büyük oranda pektin, ayrıca serbest şekerler ve az miktarda protein içerir.</p>
+
+  <p style="margin-top:16px">Aşağıdaki tablo ve demucilager karşılaştırması esas olarak washed'daki tank fermantasyonunu anlatıyor, çünkü orada fermantasyon ayrı bir aşama olarak duruyor ve doğrudan yönetiliyor. Ama fermantasyon washed'a özgü değil: her yöntemde oluyor. Natural'de kirazın içinde, honey'de kurutma yatağında, ikisinde de kurutmayla eşzamanlı; mekanik demucilage'da ise yönetilen bir aşama olmaksızın, artık müsilaj üzerinde ve kurutmanın ilk saatlerinde. Hangi yöntemde nerede durduğu ve eksen eksen nasıl okunduğu <b>04 — EKSENLER</b> bölümünde.</p>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Mikroorganizma</th><th>Ürettiği</th><th>Fincandaki karşılığı</th></tr></thead>
+      <tbody>
+        <tr><td class="stage">Mayalar</td><td>Etanol, ester, yüksek alkoller</td><td>Meyvemsi, çiçeksi aroma öncüleri</td></tr>
+        <tr><td class="stage">Laktik asit bakterileri</td><td>Laktik asit</td><td>Yumuşak, kremsi asidite; yoğurt–tereyağ karakteri</td></tr>
+        <tr><td class="stage">Asetik asit bakterileri</td><td>Asetik asit</td><td>Aşırısında sirke / tuşe kusuru</td></tr>
+        <tr><td class="stage">Pektinaz enzimleri</td><td>—</td><td>Pektin ağını çözer, müsilajı yıkanabilir hale getirir</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Metabolitler çekirdeğe nasıl geçiyor?</h3>
+  <p>Bir kısmı parşömen üzerinden difüzyonla. Parşömen hem bariyer hem geçirgen bir membran gibi davranıyor — etkisi var ama sınırlı. Asıl büyük fark kurutma sırasında oluşuyor.</p>
+
+  <h3>Mekanik alternatif: demucilager</h3>
+  <p>Tank fermantasyonunun işlevsel görevi müsilajı ayrılabilir hale getirmek. Demucilager aynı sonucu biyolojiyi beklemeden alıyor: yüksek devirli sürtünme silindiri, az suyla müsilajı fiziksel olarak kazıyor. Ama fermantasyon iki iş birden yapıyordu — pektini çözmek <em>ve</em> aroma öncüsü üretmek. Mekanik yol esas olarak birincisini yapıyor.</p>
+  <ul class="plain">
+    <li><b>Lehine:</b> su tüketimi çok düşük, süre saatlerden dakikalara iner, aşırı fermantasyon riski büyük ölçüde ortadan kalkar, tutarlılık yüksek.</li>
+    <li><b>Aleyhine:</b> laktik/kremsi doku ve meyveli üst notalar zayıflar; daha nötr, daha düz bir profil.</li>
+  </ul>
+
+  <p style="margin-top:16px"><b>Ama bu "fermantasyon yok" demek değil.</b> Makine müsilajı alıyor, mikropları almıyor — mikroflora zaten meyvenin üzerinde, pulper'ın içinde ve suda. Ortadan kalkan şey <em>yönetilen bir işlem aşaması</em>: tank yok, bitiş noktası kararı yok. Mikrobiyal metabolizma üç pencerede sürüyor: hasattan pulping'e kadarki bekleme, kazımadan artakalan müsilaj, ve kurutmanın ilk saatleri. Üçünün ayrıntısı <b>04 — EKSENLER</b> bölümünde.</p>
+
+  <p style="margin-top:12px">Terminoloji çatallanması tam burada: Kolombiya işleme mühendisliği geleneği (Cenicafé) demucilage'ın "fermantasyon aşamasını elediğini" söylüyor. Bu, "fermantasyon" bir birim operasyon anlamında kullanıldığı sürece savunulabilir; mikrobiyal metabolizma anlamında kullanıldığında savunulamaz. İki taraf aynı kelimeyle iki farklı şeyi kastediyor, biri yanlış olduğu için değil.</p>
+
+  <div class="callout">
+    <b>Beklenmedik tersine çevrilme</b>
+    <p>Cenicafé'nin Fermaestro çalışması (Avance Técnico 431) üreticilerin fiilen kullandığı geleneksel bitiş yöntemlerini ölçtü: kütlede delik açma yöntemi tankı müsilaj ancak <b>%58</b> parçalanmışken bitmiş sayıyor, dokunma testi <b>%74</b>'te.</p>
+    <p>İyi ayarlanmış vidalı tip bir demucilager (DESLIM / BECOLSUB) ise müsilajın <b>%98'inden fazlasını</b> alıyor (Avance Técnico 388, 2009). Yani klasik tankta fermente edilmiş bir "fully washed" lot, kurutmaya düzgün kazınmış bir demucilaged lottan <em>daha fazla</em> fermente olabilir substratla girebiliyor. Semi-washed bir süreklilik ölçeğinin alt ucu, ölçeğin dışında bir şey değil.</p>
+    <p>Rotorlu tip makineler ancak %80 civarına çıkıyor ve çıktıları kurutmadan önce birkaç saat tank ile iki durulama gerektiriyor — tartışmasız bir fermantasyon aşaması. Kötü ayar müsilajı çekirdeğin üzerinde gözle görülür bırakıyor; Cenicafé fincandaki "fermente" tadını doğrudan eksik demucilage'a bağlıyor. Bu yüzdeler Kolombiya ekipmanına özgü: Pinhalense veya Penagos hatları için yayınlanmış eşdeğer bir sayı bulunamadı.</p>
+  </div>
+
+  <p style="margin-top:20px">Sektör burada ikiye ayrılmış durumda: büyük hacimli işletmeler fermantasyonu bir <em>risk</em> olarak görüp elemeye çalışıyor; kalite odaklı küçük üreticiler bir <em>araç</em> olarak görüp anaerobik tank, seçili maya ve sıcaklık kontrolüyle maksimize ediyor.</p>
+</section>
+
+<!-- ============ 03 YÖNTEMLER ============ -->
+<section>
+  <span class="sec-num">03 — YÖNTEMLER</span>
+  <h2>Aşama aşama, hangi katman gidiyor</h2>
+  <p class="sec-intro">Bir yöntem seçin; o yöntemin her aşamasında neyin ayrıldığını ve neyin kaldığını gösterir.</p>
+
+  <div class="tabs" id="methodTabs"></div>
+  <div class="method" id="methodPanel"></div>
+
+  <div class="playcard">
+    <div>
+      <div class="pc-eyebrow">İnteraktif</div>
+      <h3>Bu kararları kendin ver</h3>
+      <p>Değirmenci, bu tabloların oyun hali. Elinde bir kiraz var; yöntem seçmiyorsun, kararları veriyorsun ve yöntem sonunda ortaya çıkıyor. Katmanlar ayrıldıkça kesit güncelleniyor, fermantasyon göstergesi her yolda çalışıyor.</p>
+    </div>
+    <a class="playlink" href="#oyun">Değirmenci'yi aç</a>
+  </div>
+
+</section>
+
+<!-- ============ 04 EKSENLER ============ -->
+<section>
+  <span class="sec-num">04 — EKSENLER</span>
+  <h2>Yöntem adları nasıl okunur</h2>
+  <p class="sec-intro">washed, natural, honey bir soruya cevap veriyor; anaerobik, laktik, karbonik başka bir soruya. İkisini aynı listenin maddeleri gibi yan yana koymak karışıklığın asıl kaynağı — çünkü aynı listede değiller.</p>
+
+  <ul class="plain">
+    <li><b>washed · natural · honey</b> — kurutmaya girerken çekirdeğin üzerinde ne vardı? Yani katmanların kaderi.</li>
+    <li><b>anaerobik · laktik · karbonik · aşılanmış</b> — fermantasyon hangi koşullarda, hangi mikroplarla gerçekleşti? Bunlar katmanlara dokunmuyor.</li>
+  </ul>
+
+  <h3>Yıkanmış kahvenin fermantasyonu anaerobik değil</h3>
+  <p>Klasik washed fermantasyon açık tankta oluyor: yüzey havayla temasta, oksijen mevcut, asetik asit bakterileri aktif. Su altında yapılan (submerged) fermantasyon bile sektörün anaerobik dediği şey değil, çünkü tank atmosfere açık. <b>Anaerobik</b> demek sızdırmaz kap ve tek yönlü valf demek: fermantasyonun ürettiği CO₂ oksijeni yerinden atıyor ve kapta tutuluyor.</p>
+
+  <h3>Her kahve fermente olur</h3>
+  <p>Natural kirazın içinde, honey kurutma yatağında, washed tankta. Mekanik demucilage bunun istisnası değil, ölçeğin alt ucu: makine müsilajı alıyor, mikropları almıyor. Orada da fermantasyon üç pencerede sürüyor.</p>
+  <ul class="plain">
+    <li><b>Hasat ile pulping arasında</b> — çuvalda, haznede, kamyonda bekleyen kiraz. Hawaii CTAHR rehberliği: 24 saati geçerse pulpa bozunması, müsilaj parçalanması ve ekşi çekirdek. Brezilya'nın büyük mekanize işletmelerinde genelde en geniş pencere bu.</li>
+    <li><b>Artık müsilaj</b> — kazıma hiçbir zaman tam değil. İyi ayarlanmış vidalı tip bir makine %98'in üzerine çıkıyor; rotorlu tip ancak %80 civarına, ve çıktısı kurutmadan önce birkaç saat tank ile iki durulama gerektiriyor (Cenicafé, Avance Técnico 388).</li>
+    <li><b>Kurutmanın ilk saatleri</b> — mikroplar artık müsilaj ve yüzey nemi üzerinde, su aktivitesi kabaca 0.70–0.80'e düşene kadar çalışmaya devam ediyor.</li>
+  </ul>
+  <p style="margin-top:16px">Fark ölçülmüş durumda. Zhang ve ark. (2019, De Vuyst laboratuvarı) üç kolu karşılaştırdı: pulping + tank fermantasyonu, mekanik demucilage, ve demucilage sonrası hemen kurutma kontrolü. Laktik asit bakterileri <b>demucilaged lotlarda da log 8–9 CFU/g</b> seviyesine çıktı. İşleme suyundaki hedef metabolitlerin kümülatif miktarı tank fermantasyonunda yaklaşık <b>10 kat</b> yüksekti. Hemen kurutulan kontrolün yeşil çekirdeklerinde laktik asit, mannitol ve süksinik asit daha az, artık glikoz ve fruktoz daha fazla çıktı — <em>daha az</em> fermantasyonun imzası, hiç fermantasyon olmamasının değil.</p>
+  <p style="margin-top:14px">Dolayısıyla "fermente kahve" anlamlı bir kategori değil; üreticilerin bununla kastettiği şey fermantasyonun <em>kasıtlı olarak uzatıldığı, yönlendirildiği veya kontrol edildiği</em>. Doğru ayrım kasıtlı ve izlenen ile tesadüfi ve izlenmeyen arasında — ve kasıtlı olmak daha fazla demek değil: dokunma testiyle bitirilen bir tank fermantasyonu kasıtlı ama kaba, mekanik kurutucuya giren demucilaged bir lotun fermantasyonu ise daha kısa ve daha tutarlı olabiliyor. Doğru çerçeve <b>asgari ve yönetilmeyen fermantasyon</b>, fermantasyonun yokluğu değil.</p>
+
+  <h3>Dört eksen</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Eksen</th><th>Soru</th><th>Değerler</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="stage">1 · Meyve</td>
+          <td>Kurutmaya girerken çekirdeğin üzerinde ne var?</td>
+          <td>Natural (hepsi) · Honey (müsilaj) · Washed (hiçbiri) · Wet-hulled (parşömen bile ıslakken gitti)</td>
+        </tr>
+        <tr>
+          <td class="stage">2 · Ortam</td>
+          <td>Fermantasyon nerede, hangi gaz ortamında, ne kadar?</td>
+          <td>Açık tank (aerobik) · Sızdırmaz / hermetic (anaerobik) · Karbonik maserasyon · Termal şok · Uzatılmış / soğuk · Yok (mekanik)</td>
+        </tr>
+        <tr>
+          <td class="stage">3 · Mikroflora</td>
+          <td>Şekeri kim yedi?</td>
+          <td>Yabani (spontane) · Aşılanmış maya · Laktik baskın · Asetik baskın</td>
+        </tr>
+        <tr>
+          <td class="stage">4 · Katkı</td>
+          <td>Dışarıdan bir şey eklendi mi?</td>
+          <td>Yok · Co-fermente (meyve, şıra, baharat) · İnfüze (aroma emdirme)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin-top:18px">Beşinci bir faktör var ki isimlerde neredeyse hiç görünmüyor: <b>kurutma rejimi</b> — güneş mi gölge mi, hızlı mı yavaş mı, yüksek yatak mı patio mu mekanik kurutucu mu. Sonuç üzerindeki etkisi bakımından en büyükler arasında, ama etikete yazılmıyor.</p>
+
+  <div class="callout">
+    <b>Okuma kuralı</b>
+    <p>Bir ismi gördüğünde: <b>son kelime neredeyse her zaman 1. ekseni söyler — yani katmanların kaderini. Önündeki her şey fermantasyonu tarif eder.</b></p>
+  </div>
+
+  <p style="margin-top:20px">Kuralın adını anmaya değer istisnaları:</p>
+  <ul class="plain">
+    <li><b>wet-hulled / giling basah</b> — son kelime katmanın kaderini değil, parşömenin soyulduğu anı söylüyor.</li>
+    <li><b>tek başına "anaerobic"</b> — eksik bir ad; 1. eksen hakkında hiçbir şey yazmıyor. Çoğu zaman anaerobik natural kastediliyor.</li>
+    <li><b>"experimental"</b> — hiçbir şey söylemiyor.</li>
+  </ul>
+
+  <h3>İki örnek, eksen eksen</h3>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h3>Hermetic Sealed Natural</h3>
+      <span class="panel-sci">katman dizilimi: düz natural</span>
+    </div>
+    <p class="panel-body">Katman açısından sade natural ile birebir aynı: ekzokarp, pulpa ve müsilaj birlikte kuruyor, hulling'de husk olarak tek parça kalkıyor. Değişen tek şey fermantasyon ortamı.</p>
+    <dl class="kv">
+      <div><dt>Meyve</dt><dd>Natural — hiçbir katman alınmadı</dd></div>
+      <div><dt>Ortam</dt><dd>Sızdırmaz kap, CO₂ birikiyor</dd></div>
+      <div><dt>Mikroflora</dt><dd>Genelde yabani</dd></div>
+      <div><dt>Katkı</dt><dd>Yok</dd></div>
+    </dl>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h3>Lactic Honey Process</h3>
+      <span class="panel-sci">katman dizilimi: düz honey</span>
+    </div>
+    <p class="panel-body">Katman açısından sade honey. "Lactic" müsilajı kimin yediğini söylüyor, hangi katmanın kalktığını değil. Fincanda beklenen: honey'in gövdesi üzerine laktik asidin yumuşak, kremsi, yoğurda yakın dokusu; asetik keskinlik yok.</p>
+    <dl class="kv">
+      <div><dt>Meyve</dt><dd>Honey — pulping yapıldı, müsilaj parşömende bırakıldı</dd></div>
+      <div><dt>Ortam</dt><dd>Düşük oksijen, asetik bakterileri baskılamak için</dd></div>
+      <div><dt>Mikroflora</dt><dd>Laktik baskın, bazen aşılama</dd></div>
+      <div><dt>Katkı</dt><dd>Yok</dd></div>
+    </dl>
+  </div>
+
+  <h3>Adlandırma üzerine</h3>
+  <p>Benzer uygulamalar farklı adlarla karşına çıkabilir: sealed tank natural, hermetic natural, anaerobic natural.</p>
+  <p style="margin-top:12px">Bu adları tanımlayan bir standart kurum yok. Üreticiler kendi uygulamalarını kendileri adlandırıyor, ithalatçılar bazen yeniden adlandırıyor. Aynı etiketi taşıyan iki kahve belirgin biçimde farklı olabilir; farklı etiket taşıyan ikisi neredeyse aynı. Etikete değil, üreticinin anlattığı ayrıntıya bakmak gerekiyor: hangi kap, kaç saat, sıcaklık kontrollü mü.</p>
+
+  <h3>Fermantasyon her yöntemde nerede duruyor</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Yöntem</th><th>Fermantasyonun yeri</th><th>Kontrol</th></tr></thead>
+      <tbody>
+        <tr><td class="stage">Washed</td><td>Kurutmadan önce, kendi kabında — ayrı ve kasıtlı bir aşama</td><td>Doğrudan: süre, sıcaklık, nerede durdurulacağı</td></tr>
+        <tr><td class="stage">Honey</td><td>Kurutma yatağında, kurutmayla eşzamanlı</td><td>Dolaylı: gölge, yatak kalınlığı, çevirme sıklığı</td></tr>
+        <tr><td class="stage">Natural</td><td>Kirazın içinde, kurutmayla eşzamanlı</td><td>Dolaylı: kurutma hızı</td></tr>
+        <tr><td class="stage">Anaerobik</td><td>İkisi birden — önce tankta, sonra kurutma boyunca devam eder</td><td>Tankta doğrudan, kurutmada dolaylı</td></tr>
+        <tr><td class="stage">Semi-washed</td><td>Artık müsilajda ve kurutmanın ilk saatlerinde — kısa ve kontrolsüz</td><td>Yönlendirilmiyor; makine ayarı, bekleme süresi ve kurutma hızının yan etkisi</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin-top:18px">Fermantasyon su aktivitesi kabaca 0.80'in altına indiğinde kendiliğinden duruyor. Natural ve honey'de fermantasyon süresini fiilen belirleyen şey bu yüzden kurutma rejimi: tankta tutulan bir saat yok, nem eğrisi var.</p>
+</section>
+
+<!-- ============ 05 MATRİS ============ -->
+<section>
+  <span class="sec-num">05 — ÖZET MATRİS</span>
+  <h2>Katman nerede gidiyor?</h2>
+  <p class="sec-intro">Yedi yöntem, altı katman, tek tabloda. Ayırt edici satır müsilaj: yöntemi tanımlayan şey onun nerede ayrıldığı.</p>
+
+  <div class="scroll">
+    <table class="matrix">
+      <thead>
+        <tr>
+          <th>Katman</th><th>Washed</th><th>Natural</th><th>Honey</th>
+          <th>Anaerobik nat.</th><th>Anaerobik wash.</th><th>Wet-hulling</th><th>Semi-washed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Ekzokarp</td><td>pulping</td><td>hulling</td><td>pulping</td><td>hulling</td><td>pulping</td><td>pulping</td><td>pulping</td></tr>
+        <tr><td>Pulpa</td><td>pulping</td><td>hulling</td><td>pulping</td><td>hulling</td><td>pulping</td><td>pulping</td><td>pulping</td></tr>
+        <tr><td>Müsilaj</td><td class="hl">yıkama</td><td class="hl">hulling</td><td class="hl">hulling</td><td class="hl">hulling</td><td class="hl">yıkama</td><td class="hl">yıkama</td><td class="hl">demucilager</td></tr>
+        <tr><td>Parşömen</td><td>hulling</td><td>hulling</td><td>hulling</td><td>hulling</td><td>hulling</td><td class="hl">wet-hulling (%30 nem)</td><td>hulling</td></tr>
+        <tr><td>Silverskin</td><td>kavurma</td><td>kavurma</td><td>kavurma</td><td>kavurma</td><td>kavurma</td><td class="hl">çoğu dry-mill'de</td><td>kavurma</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <b>Co-fermente ve infused neden tabloda yok?</b>
+    <p>Çünkü bunlar bir katman ayırma yöntemi değil, mevcut yöntemlerin üzerine binen bir müdahale. Taşıyıcı hangi yöntemse (natural, washed, honey) katman dizilimi de o yöntemin dizilimi oluyor.</p>
+    <p><b>Co-fermentation:</b> dışarıdan eklenen meyve pulpası, şıra, baharat veya seçili maya suşu fermantasyona katılıyor — ek substrat ve farklı bir mikroflora getiriyor. <b>Infusion:</b> fermantasyon değil, doğrudan emdirme; basınç, vakum veya termal şokla aroma konsantresi veriliyor, müsilaj ve parşömen sünger görevi görüyor. İkisinin fincandaki farkını ayırmak çoğu zaman mümkün değil; tek güvenilir filtre üreticinin ne eklediğini açıkça yazıp yazmadığı.</p>
+  </div>
+</section>
+
+<!-- ============ 06 SÖZLÜK ============ -->
+<section>
+  <span class="sec-num">06 — SÖZLÜK</span>
+  <h2>İşleme fiilleri</h2>
+  <p class="sec-intro">Her terim bir eylem ve çoğu bir katmana dokunuyor.</p>
+
+  <dl class="gloss" id="glossary"></dl>
+
+  <h3>En çok karışan üç ayrım</h3>
+  <div class="confuse">
+    <div>
+      <b>Pulping ≠ Hulling</b>
+      <p>Pulping ıslak aşamada <em>meyveyi</em> alır. Hulling kuru aşamada <em>parşömeni</em> alır. İkisi arasında haftalar var.</p>
+    </div>
+    <div>
+      <b>Fermentation ≠ Washing</b>
+      <p>Fermantasyon müsilajı çözer ama yerinde bırakır. Onu fiilen uzaklaştıran yıkamadır. Fermente edilip yıkanmamış kahve honey olur.</p>
+    </div>
+    <div>
+      <b>Pulp ≠ Husk</b>
+      <p>Pulp, pulping'den çıkan taze ıslak atık. Husk, naturalde çekirdeğin üzerinde kuruyup sertleşmiş kabuk bütünü.</p>
+    </div>
+  </div>
+
+  <h3>Zincir halinde</h3>
+  <div class="chains">
+    <div class="chain">
+      <b>Washed</b>
+      <div class="flow">hasat → <i>pulping</i> → <i>fermentation</i> → <i>washing</i> → drying → reposo → <i>hulling</i> → sorting</div>
+    </div>
+    <div class="chain">
+      <b>Natural</b>
+      <div class="flow">hasat → drying <span style="opacity:.7">(fermantasyon içinde)</span> → resting → <i>dehusking</i> → sorting</div>
+    </div>
+    <div class="chain">
+      <b>Honey</b>
+      <div class="flow">hasat → <i>pulping</i> → drying <span style="opacity:.7">(müsilajla)</span> → reposo → <i>hulling</i> → sorting</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 DRY MILL ============ -->
+<section>
+  <span class="sec-num">07 — DRY MILL</span>
+  <h2>İhracat öncesi son durak</h2>
+  <p class="sec-intro">Kahvenin kurutulduktan <em>sonra</em> ihracata hazırlandığı tesis. "Kuru" olmasının sebebi su kullanılmaması — buradaki bütün işlemler mekanik.</p>
+
+  <p style="margin-top:18px">Karşıtı <b>wet mill</b> (beneficio húmedo): hasat sonrası pulping, fermantasyon, yıkama ve kurutmanın yapıldığı yer. Genelde çiftlikte veya yakın bir yıkama istasyonunda, çünkü kiraz bekleyemez. Dry mill ise çoğunlukla merkezi ve ayrı bir tesis — ihracatçıya ait, birçok çiftliğin parşömen kahvesini işleyen büyük bir işletme. Küçük üreticinin kendi dry mill'i olmaz.</p>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>#</th><th>Aşama</th><th>Ne yapar</th></tr></thead>
+      <tbody>
+        <tr><td class="stage">1</td><td class="stage">Ön temizleme</td><td>Taş, metal, ip, yaprak ayıklaması</td></tr>
+        <tr><td class="stage">2</td><td class="stage">Hulling</td><td>Parşömen soyulur (naturalde husk)</td></tr>
+        <tr><td class="stage">3</td><td class="stage">Polishing</td><td>Opsiyonel; silverskin'in bir kısmı alınır</td></tr>
+        <tr><td class="stage">4</td><td class="stage">Densimetric sorting</td><td>Hava akımı ve titreşimli masayla yoğunluk ayrımı</td></tr>
+        <tr><td class="stage">5</td><td class="stage">Screen sizing</td><td>Delikli eleklerle boy ayrımı — AA/AB, Screen 15–18</td></tr>
+        <tr><td class="stage">6</td><td class="stage">Color sorting</td><td>Optik makineyle renk kusurluları eleme</td></tr>
+        <tr><td class="stage">7</td><td class="stage">Hand picking</td><td>Son elde ayıklama; kaliteli lotlarda hâlâ yapılıyor</td></tr>
+        <tr><td class="stage">8</td><td class="stage">Grading + bagging</td><td>Defo sayımı, sınıflandırma, jüt / GrainPro çuval</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin-top:20px">Yeşil kahvenin fiziksel görünümü — eşit boy, temiz yüzey, düşük defo sayısı — büyük ölçüde dry mill'in işi; işleme yönteminden çok buradaki titizlikle ilgili. Kavurmadaki chaff miktarı da burada belirleniyor: aynı menşeden iki lot arasında belirgin chaff farkı görülüyorsa sebebi genelde polisaj derecesidir.</p>
+
+  <p style="margin-top:14px"><b>Reposo'nun yeri de burası.</b> Kahve dry mill'e parşömenli gelir, hulling'e girmeden önce depoda 30–60 gün bekletilir. Parşömen nem tamponu görevi görür. Reposo'suz hullanan kahvelerde otsu bir baskı ve daha hızlı yaşlanma görülür.</p>
+</section>
+
+<!-- ============ 08 KAVURMA ============ -->
+<section>
+  <span class="sec-num">08 — KAVURMA</span>
+  <h2>Bunun kavurmadaki karşılığı</h2>
+  <p class="sec-intro">Yeşil çekirdeğe ulaşan tek fiziksel katman silverskin ve işleme yöntemi bunu değiştirmez. Fermantasyonun kavurmaya yansıması kimyasal.</p>
+
+  <p style="margin-top:18px">Müsilajdan geçen serbest amino asitler ve indirgen şeker profili Maillard'ın hammaddesini oluşturuyor. Naturaller ve honey'ler tipik olarak daha yüksek şeker kalıntısı ve daha düşük yoğunlukla geliyor, bu yüzden aynı charge sıcaklığında daha hızlı renk alıyorlar.</p>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Lot tipi</th><th>Davranış</th><th>Profil notu</th></tr></thead>
+      <tbody>
+        <tr><td class="stage">Natural</td><td>Düşük yoğunluk + yüksek şeker; hızlı renk alır</td><td>Development'ta RoR'u fazla düşürmeyin — kolayca bake/roasty tarafına kayar</td></tr>
+        <tr><td class="stage">Washed</td><td>Yüksek yoğunluk, temiz asidite</td><td>DTR'yi biraz uzun tutun; aksi halde asidite yapısal olarak sivri kalır</td></tr>
+        <tr><td class="stage">Honey (red/black)</td><td>Natural'e yakın şeker yükü</td><td>Maillard hızlı ilerler; RoR kontrolü kritik</td></tr>
+        <tr><td class="stage">Anaerobik</td><td>Yoğun ester profili, kırılgan</td><td>Düşük charge + uzun Maillard; agresif profilde fermente notalar hızla kaybolur</td></tr>
+        <tr><td class="stage">Wet-hulled</td><td>Silverskin zaten dry-mill'de gitmiş</td><td>Chaff belirgin biçimde az çıkar</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Chaff hakkında</h3>
+  <p>Chaff'ın neredeyse tamamı silverskin; yanında birkaç parşömen kırıntısı olabilir. Müsilaj chaff'a karışmaz — kavurma aşamasına kadar gelmez. Tek istisna sayılabilecek şey naturallerde ve honey'lerde center cut'ta kalan kurumuş şeker/pektin kalıntısı: natural lotların center cut'ı çoğu zaman sarımsı-kahverengi lekeli, yıkanmışlarda ise daha temizdir. Bu kalıntı dökülmez, çekirdeğin üzerinde kalır ve kavrulurken karamelize olur.</p>
+  <p style="margin-top:12px">Chaff miktarındaki farkı müsilaja değil, varyete ve rakıma bağlı silverskin kalınlığına ve dry-mill'in polisaj derecesine bakarak açıklamak daha doğru.</p>
+</section>
+
+<!-- ============ 09 CASCARA ============ -->
+<section>
+  <span class="sec-num">09 — CASCARA</span>
+  <h2>Meyvesi yenir mi?</h2>
+  <p class="sec-intro">Evet, yenir — ve üretim bölgelerinde yenir de. Olgun kiraz tatlıdır ama et kısmı çok ince; çekirdek meyvenin neredeyse tamamını kaplar.</p>
+
+  <p style="margin-top:18px"><b>Cascara = ekzokarp + pulpa + kurumuş müsilaj.</b> Yani husk'ın bütünü, sadece dış zar değil. Zaten sadece kabuk olsa anlamı kalmazdı: tatlılık, şeker ve asitlerin neredeyse tamamı pulpada. Kuruyunca üçü tek parça sertleşiyor ve hulling'de birlikte kalkıyor.</p>
+
+  <ul class="plain">
+    <li><b>Demlenir.</b> Sıcak veya soğuk, çay gibi. Kuşburnu, hibiskus, kuru kayısı arası bir profil. Kafein içerir ama kahveden belirgin düşük.</li>
+    <li><b>Cascara şurubu / kombucha.</b> Bar tarafında yaygınlaşıyor.</li>
+    <li><b>Coffee flour.</b> Kurutulmuş pulpanın öğütülmüş hali, unlu mamullerde.</li>
+    <li><b>Kompost.</b> Üretim bölgelerinde en yaygın son, çünkü hacim çok büyük.</li>
+  </ul>
+
+  <h3>İki ince nokta</h3>
+  <p>Ticari cascara'da genelde bir miktar parşömen kırıntısı bulunur, çünkü naturalde dehusking'de parşömen aynı anda kalkıyor. Az miktarda normal; fazlası odunsu bir tat verir ve kalite göstergesi olarak okunabilir.</p>
+  <p style="margin-top:12px">Kaynak farkı da var: naturalden çıkan <b>kuru husk</b> ile yıkanmış işlemede pulping'den çıkan <b>taze pulp'ın kurutulmuş hali</b> aynı ürün değil. İkincisinde müsilaj yok ve doku farklı — daha az aromatik, daha çabuk bozulan bir malzeme. İkisi de piyasada "cascara" diye satılabiliyor. Yemen/Etiyopya geleneğindeki <b>qishr</b> ise klasik olarak natural husk.</p>
+
+  <div class="callout">
+    <b>Novel food</b>
+    <p>AB'nin gıda mevzuatında bir kategori: 15 Mayıs 1997'den önce AB içinde kayda değer ölçüde tüketilmemiş her gıda "yeni gıda" sayılıyor ve piyasaya sürülmeden önce ayrı bir izin sürecinden geçiyor. Dayanak Regulation (EU) 2015/2283. Başvuru Komisyon'a yapılır, EFSA güvenlik değerlendirmesi yapar, onaylanırsa Birlik listesine eklenir.</p>
+    <p>Üçüncü ülkelerde en az 25 yıllık güvenli tüketim geçmişi kanıtlanabiliyorsa hızlandırılmış bildirim yolu var — cascara bu yoldan geçti ve 2022'de otorize edildi, ama kullanım koşulları ve kafein etiketleme yükümlülükleriyle birlikte. Bu yüzden AB pazarında arz hâlâ düzensiz.</p>
+    <p>Mantık ters ispat yükü üzerine kurulu: güvenlik ispatı tamamen başvurucuda, otoritede zarar ispatı aranmıyor — ihtiyat ilkesinin somut bir uygulaması. Türk Gıda Kodeksi'nde ayrı bir "yeni gıda" rejimi bulunmuyor; ürünler mevcut tebliğler ve genel gıda güvenliği hükümleri altında değerlendiriliyor.</p>
+  </div>
+</section>
+
+<!-- ============ 10 KAYNAKLAR ============ -->
+<section>
+  <span class="sec-num">10 — İZLEMEK İÇİN</span>
+  <h2>Katmanları gerçekten görmek</h2>
+  <p class="sec-intro">Tabloda soyut kalan şey — müsilajın neye benzediği, pulper'dan çıkan kahvenin ne kadar yapışkan olduğu, hulling makinesinden parşömenin nasıl döküldüğü — görünce oturuyor.</p>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Kaynak</th><th>Ne var</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="stage">Cafe Imports<br><span style="font-weight:400;color:var(--muted);font-size:.84rem">Coffee Processing serisi</span></td>
+          <td>Dört bölüm, her biri ~6 dakika. Peru'da (Cajamarca) yıkanmış, Etiyopya'da (Gedeb, Halo Fafate) natural, Kosta Rika'da Las Lajas'ta honey, Sumatra'da (Gayo, Bergandal Mill) wet-hulling. Bergandal bölümü kirazdan yeşil kahveye her aşamayı gösteriyor.</td>
+        </tr>
+        <tr>
+          <td class="stage">Sweet Maria's</td>
+          <td>Macro serisi çekirdeğe çok yakından bakıyor — silverskin, center cut, parşömen kalıntısı görsel olarak en iyi burada. Ayrıca çiftlik ziyareti videoları.</td>
+        </tr>
+        <tr>
+          <td class="stage">Perfect Daily Grind</td>
+          <td>Pulping, washed processing gibi başlıklarda küratörlü video rehberleri. Kendi çekimleri değil, sahadan derleme.</td>
+        </tr>
+        <tr>
+          <td class="stage">Mill City Roasters</td>
+          <td>İşleme değil kavurma tarafı; uzun ve teknik. Profil mantığına dolaylı katkı.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin-top:18px"><b>Öneri:</b> Cafe Imports'un dördünü sırayla izleyin — washed → honey → natural → wet-hulled. Anaerobik ve co-fermente için kapsamlı bir seri yok; o taraf çoğunlukla üreticilerin kendi içeriklerinde dağınık halde.</p>
+</section>
+
+<p class="foot">
+  Kaynaklar: Cafe Imports eğitim serisi · Perfect Daily Grind · Sweet Maria's · Blue Bottle Coffee Lab · Sustainable Harvest · Regulation (EU) 2015/2283<br>
+  Demucilage ve fermantasyon rakamları: Cenicafé, Avance Técnico 388 (2009) ve Avance Técnico 431 (Fermaestro) · Zhang ve ark. 2019, Frontiers in Microbiology 10:2621 · Hawaii CTAHR işleme rehberliği<br>
+  Kasım 2026
+</p>
+</div><!-- /view-ref -->
+
+<div id="view-game" hidden>
+  <header class="gmast">
+    <a class="backlink" href="#">&larr; Referans sayfasına dön</a>
+    <h1>Değirmenci</h1>
+    <p class="gsub">Elinde bir kiraz var. Yöntem seçmiyorsun — kararları veriyorsun ve yöntem sonunda ortaya çıkıyor. Katmanlar ayrıldıkça kesit güncelleniyor, ayrılanlar doğru adlarıyla tepsiye düşüyor, eksen paneli doluyor. Noktalı çizgiyle işaretli terimlere dokunarak tanımlarını açabilirsin.</p>
+  </header>
+<div id="game">
+  <div class="tools">
+    <button class="minibtn" id="btnLearn" aria-pressed="true">Öğrenme modu</button>
+    <button class="minibtn" id="btnReset">Yeniden başla</button>
+    <span class="toolnote">Mod değiştirince tur sıfırdan başlar</span>
+  </div>
+<div class="hud">
+  <div class="cell"><div class="lab">Gün</div><div class="val" id="hDay">0</div></div>
+  <div class="cell"><div class="lab">Nem</div><div class="val" id="hMoist">%60</div></div>
+  <div class="cell"><div class="lab">Su aktivitesi</div><div class="val" id="hAw">0.98</div></div>
+  <div class="cell ferm">
+    <div class="lab">Fermantasyon</div>
+    <div class="val" id="hFerm">0</div>
+    <div class="bar"><i id="hFermBar"></i></div>
+    <div class="fchar" id="hFermChar">henüz başlamadı</div>
+  </div>
+</div>
+
+<div class="board">
+  <div class="stage">
+    <div class="dia">
+      <svg viewBox="0 0 320 320" role="img" aria-label="Kirazın güncel kesiti">
+        <g class="lyr" id="L-exo"><circle cx="160" cy="160" r="150" fill="var(--c-exo)"/></g>
+        <g class="lyr" id="L-pulp"><circle cx="160" cy="160" r="140" fill="var(--c-pulp)"/></g>
+        <g class="lyr" id="L-muc"><circle id="mucC" cx="160" cy="160" r="109" fill="var(--c-muc)"/></g>
+        <g class="lyr" id="L-parch"><circle cx="160" cy="160" r="99" fill="var(--c-parch)"/></g>
+        <g class="lyr" id="L-silver"><circle cx="160" cy="160" r="90" fill="var(--c-silver)"/></g>
+        <g class="lyr" id="L-bean">
+          <path d="M156,78 A82,82 0 0,0 156,242 Z" fill="var(--c-bean)"/>
+          <path d="M164,78 A82,82 0 0,1 164,242 Z" fill="var(--c-bean)"/>
+          <path d="M156,86 C150,122 150,198 156,234" fill="none" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+          <path d="M164,86 C170,122 170,198 164,234" fill="none" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+        </g>
+      </svg>
+      <div class="dia-cap" id="diaCap">6 katman · hepsi yerinde</div>
+    </div>
+
+    <div class="tray">
+      <h3>Ayrılanlar</h3>
+      <div class="chips" id="trayChips"><span class="empty">Henüz hiçbir şey ayrılmadı</span></div>
+    </div>
+
+    <div class="axes">
+      <h3>Eksenler</h3>
+      <div class="row"><span class="k">Meyve</span><span class="v pending" id="axFruit">belli değil</span></div>
+      <div class="row"><span class="k">Ortam</span><span class="v pending" id="axEnv">belli değil</span></div>
+      <div class="row"><span class="k">Mikroflora</span><span class="v pending" id="axMicro">belli değil</span></div>
+      <div class="row"><span class="k">Katkı</span><span class="v pending" id="axAdd">belli değil</span></div>
+    </div>
+  </div>
+
+  <div>
+    <div id="main"></div>
+    <div class="log">
+      <h3>Kayıt</h3>
+      <ol id="logList"></ol>
+      <div class="none" id="logNone">Henüz karar vermedin.</div>
+    </div>
+  </div>
+</div>
+
+<div class="coll">
+  <h3>Bulduğun yöntemler</h3>
+  <div class="count" id="collCount">0 / 13</div>
+  <div class="grid" id="collGrid"></div>
+</div>
+
+<p class="footnote">
+  Fermantasyon göstergesi gerçek bir simülasyon değil, karar sonuçlarını okunur kılan bir model.<br>
+  Yöntem adlarını tanımlayan bir standart kurum yok; adlandırmalar üreticiden üreticiye değişir.
+</p>
+<div id="termpop" hidden>
+  <button class="tx" id="termClose" aria-label="Kapat">×</button>
+  <div class="tt" id="termT"></div>
+  <div class="td" id="termD"></div>
+  <div class="tl" id="termL"></div>
+</div>
+  </div>
+</div><!-- /view-game -->
+
+
+</div>
+
+<script>
+const LAYERS = [
+  {
+    id:"r-exo", idx:"01", name:"Ekzokarp", sci:"exocarp / epicarp", fa:"گیلاس قهوه",
+    tr:"Dış kabuk", color:"var(--c-exo)",
+    body:"Kirazın en dış, renkli kabuğu. Olgunlukta kırmızı, sarı veya turuncu — varyeteye göre. Çok ince bir doku; tatlılığın neredeyse tamamı altındaki pulpada. Naturalde kurutma boyunca yerinde kalır ve mikroorganizmalar için bir bariyer görevi görür; anaerobik natural'de bile metabolitlerin çekirdeğe ulaşması için bu katmanı geçmesi gerektiğinden fermantasyon süresi uzun tutulur.",
+    kv:[["Nerede ayrılır","Pulping (washed, honey) · Hulling (natural)"],["Kuruduğunda","Husk'ın bir parçası olur"],["Sonraki hayatı","Cascara, coffee flour, kompost"]]
+  },
+  {
+    id:"r-pulp", idx:"02", name:"Pulpa", sci:"mesocarp, dış bölge", fa:"گوشت میوه",
+    tr:"Meyve eti", color:"var(--c-pulp)",
+    body:"Kabuğun altındaki etli, sulu, şekerli doku. Şekerin ve organik asitlerin bulunduğu yer, dolayısıyla natural işlemede fermantasyonun asıl substratı. Pulping'de ekzokarpla birlikte mekanik olarak sıyrılır; çıkan taze ıslak atığa pulp denir.",
+    kv:[["Nerede ayrılır","Pulping (washed, honey) · Hulling (natural)"],["Fermantasyondaki rolü","Natural'de ana şeker kaynağı"],["Atık adı","Pulp (taze) / husk (kurumuş)"]]
+  },
+  {
+    id:"r-muc", idx:"03", name:"Müsilaj", sci:"mesocarp, iç bölge", fa:"موسیلاژ",
+    tr:"Jelatinimsi tabaka", color:"var(--c-muc)",
+    body:"Parşömene yapışık, şeffaf, pektin ağırlıklı jel. Teknik olarak mezokarpın en iç katmanı ama işleme açısından ayrı bir varlık: yapışkan pektin ağı suyla doğrudan sökülemez, önce fermantasyonla ya da sürtünmeyle çözülmesi gerekir. Yöntemi tanımlayan katman budur — nerede ayrıldığı washed, honey ve natural ayrımını belirler.",
+    kv:[["Washed'da","Fermantasyon + yıkama ile gider"],["Honey'de","Parşömende kurur, hulling'de kalkar"],["Natural'de","Hiç ayrılmadan husk içinde kurur"],["Mekanik yol","Demucilager ile kazınır"]]
+  },
+  {
+    id:"r-parch", idx:"04", name:"Parşömen", sci:"endocarp · pergamino", fa:"پوسته کاغذی",
+    tr:"Kâğıt kabuk", color:"var(--c-parch)",
+    body:"Çekirdeği saran sert, kâğıtsı kılıf. Hem bariyer hem geçirgen bir membran gibi davranır: fermantasyon metabolitlerinin bir kısmı buradan difüzyonla çekirdeğe geçer. Kurutma sonrası nem tamponu görevi görür — bu yüzden hulling'den önce parşömen içinde 30–60 gün dinlendirme (reposo) uygulanır.",
+    kv:[["Nerede ayrılır","Hulling, dry mill'de"],["Nem seviyesi","Tipik olarak %10–12"],["İstisna","Wet-hulling: ~%30 nemde ıslakken soyulur"],["İspanyolcası","Pergamino"]]
+  },
+  {
+    id:"r-silver", idx:"05", name:"Silverskin", sci:"spermoderm / tegmen", fa:"پوسته نقره‌ای",
+    tr:"Gümüş kabuk", color:"var(--c-silver)",
+    body:"Çekirdeğin üzerindeki ince gümüşi zar. Kavurma aşamasına kadar ulaşan tek fiziksel katman — hangi yöntem kullanılırsa kullanılsın. Kavurmada dökülüp chaff'ı oluşturur. Center cut'ta kalan kalıntısı kavrulmuş çekirdekte de görünür. Polishing opsiyonel olarak bir kısmını dry mill'de alır.",
+    kv:[["Nerede ayrılır","Kavurma (chaff olarak)"],["Kısmen","Polishing · wet-hulling'de büyük kısmı"],["Kalınlığı neye bağlı","Varyete ve rakım"]]
+  },
+  {
+    id:"r-bean", idx:"06", name:"Yeşil çekirdek", sci:"endosperm", fa:"دانه سبز قهوه",
+    tr:"Tohum", color:"var(--c-bean)",
+    body:"Meyvenin tohumu. Normal anatomide iki çekirdek düz yüzleri karşılıklı duracak şekilde gelişir; aralarındaki yarık center cut'tır. Tek çekirdek geliştiğinde peaberry oluşur. Fermantasyon çekirdeğin kendisini tüketmez — besin kaynağı her zaman dışarıdaki şekerlerdir.",
+    kv:[["Center cut rengi","Washed'da temiz beyaz · natural'de sarımsı lekeli"],["Tek çekirdek","Peaberry"],["Kavurmadaki rolü","Maillard'ın hammaddesi"]]
+  }
+];
+
+const METHODS = [
+  {
+    key:"washed", label:"Washed", name:"Yıkanmış", alt:"Washed · Lavado",
+    muc:"Yıkama ile gider — fermantasyon sonrası",
+    note:"Fermantasyon burada esasen temizleyici bir rol oynuyor: pektini parçalayıp müsilajı sıyrılabilir hale getiriyor. Şeker katkısı çekirdeğe geçmiyor çünkü yıkanıp atılıyor. Sonuç: asidite belirgin, gövde ince, varyete ve terroir açıkça okunur. Kenya'da çift fermantasyon + soaking uygulaması laktik profili öne çıkarıyor.",
+    rows:[
+      ["Pulping","Ekzokarp + pulpa","Müsilaj, parşömen, silverskin"],
+      ["Fermantasyon (12–36 sa)","— (müsilaj kimyasal olarak parçalanır)","Müsilaj (çözülmüş), parşömen, silverskin"],
+      ["Yıkama","Müsilaj","Parşömen, silverskin"],
+      ["Kurutma","—","Parşömen, silverskin"],
+      ["Reposo","—","Parşömen, silverskin"],
+      ["Hulling","Parşömen","Silverskin"],
+      ["Polishing (ops.)","Silverskin'in bir kısmı","Silverskin (kalan)"],
+      ["Kavurma","Silverskin → chaff","Çıplak çekirdek"]
+    ]
+  },
+  {
+    key:"natural", label:"Natural", name:"Natural", alt:"Dry · Kuru işleme",
+    muc:"Hiç ayrılmaz — husk içinde kurur, hulling'de kalkar",
+    note:"Fermantasyon kurutma ile eşzamanlı ilerliyor ve kontrolü zor: kirazın içinde oksijen sınırlı, şeker bol, su aktivitesi düşerken mikrobiyal popülasyon değişiyor. Su aktivitesi ~0.80'in altına inince fermantasyon fiilen duruyor. Kalite büyük ölçüde kurutma hızının yönetimine bağlı — çok yavaş kurutma aşırı fermantasyon ve küf, çok hızlı kurutma case hardening demek.",
+    rows:[
+      ["Kurutma (bütün kiraz, 15–30 gün)","— (fermantasyon eşzamanlı)","Husk (ekzokarp+pulpa+müsilaj), parşömen, silverskin"],
+      ["Dinlendirme","—","Husk, parşömen, silverskin"],
+      ["Hulling / dehusking","Husk + parşömen aynı anda","Silverskin"],
+      ["Kavurma","Silverskin → chaff","Çıplak çekirdek"]
+    ]
+  },
+  {
+    key:"honey", label:"Honey", name:"Honey / pulped natural", alt:"White · Yellow · Red · Black",
+    muc:"Parşömende kurur, hulling'de parşömenle birlikte kalkar",
+    note:"Fermantasyon ayrı bir aşama olarak yok — tank yok, süre yok. Kurutma yatağında, nem düşerken kendiliğinden ilerliyor. Natural'e göre avantajı ekzokarpın kalkması sayesinde nem kaybının daha öngörülebilir olması. Ama honey ne natural'in ekzokarp bariyerine ne washed'ın müsilajsızlığına sahip — bu yüzden riskli sayılıyor.",
+    rows:[
+      ["Pulping","Ekzokarp + pulpa","Müsilaj (%20–100), parşömen, silverskin"],
+      ["Kurutma","— (müsilaj parşömende kurur, fermantasyon eşzamanlı)","Kurumuş müsilaj, parşömen, silverskin"],
+      ["Reposo","—","Kurumuş müsilaj, parşömen, silverskin"],
+      ["Hulling","Kurumuş müsilaj + parşömen birlikte","Silverskin"],
+      ["Kavurma","Silverskin → chaff","Çıplak çekirdek"]
+    ],
+    extra:{
+      title:"Bırakılan müsilaj oranı",
+      head:["Tip","Kalan müsilaj","Kurutma","Karakter"],
+      rows:[
+        ["White","~%20","Güneşte, hızlı (7–10 gün)","Washed'a yakın, temiz, hafif tatlılık"],
+        ["Yellow","~%50","Güneşte, orta","Dengeli, gövde artar"],
+        ["Red","~%75","Kısmi gölge, yavaş (12–18 gün)","Belirgin meyve, düşük asidite"],
+        ["Black","~%100","Tam gölge, çok yavaş (20–30 gün)","Yoğun, natural'e yakın, şurupsu"]
+      ],
+      foot:"Müsilaj yapışkan kuruduğu için çekirdekler birbirine yapışır. Yatak düzenli çevrilmezse temas noktalarında lokal aşırı fermantasyon ve küf oluşur — black honey'de ilk günlerde saatlik karıştırma gerekir."
+    }
+  },
+  {
+    key:"anaer-nat", label:"Anaerobik natural", name:"Anaerobik natural", alt:"Bütün kiraz · CO₂ tankı",
+    muc:"Hiç ayrılmaz — husk içinde, hulling'de kalkar",
+    note:"Katman dizilimi klasik natural ile aynı; fark fermantasyonun kurutmadan önce, kontrollü ve oksijensiz yapılması. Oksijensiz ortam asetik asit bakterilerini baskılıyor, laktik ve maya yollarını öne çıkarıyor. Bütün kirazda ayrıca meyve hücresi içi enzimatik metabolizma devreye giriyor — karakteristik olarak yoğun, bazen sentetik bulunan ester profilleri bundan.",
+    rows:[
+      ["Hasat + flotasyon","Yüzen defolular","Tüm katmanlar"],
+      ["Tank fermantasyonu (CO₂, 36–120 sa)","—","Tüm katmanlar; müsilaj + pulpa substrat"],
+      ["Kurutma (bütün kiraz)","—","Husk, parşömen, silverskin"],
+      ["Reposo","—","Husk, parşömen, silverskin"],
+      ["Hulling","Husk + parşömen birlikte","Silverskin"],
+      ["Kavurma","Silverskin → chaff","Çıplak çekirdek"]
+    ]
+  },
+  {
+    key:"anaer-wash", label:"Anaerobik washed", name:"Anaerobik washed", alt:"Pulped · CO₂ tankı",
+    muc:"Yıkama ile gider — tank fermantasyonu sonrası",
+    note:"Ekzokarp önceden kalktığı için mikroorganizmalar doğrudan müsilaja erişiyor — fermantasyon çok daha hızlı ve agresif ilerliyor, sıcaklık kontrolü kritik. Sonuç washed'ın netliği üzerine binen ester katkısı.",
+    rows:[
+      ["Pulping","Ekzokarp + pulpa","Müsilaj, parşömen, silverskin"],
+      ["Tank fermantasyonu (CO₂, 24–72 sa)","—","Müsilaj (substrat), parşömen, silverskin"],
+      ["Yıkama","Müsilaj","Parşömen, silverskin"],
+      ["Kurutma → reposo → hulling","Parşömen","Silverskin"],
+      ["Kavurma","Silverskin → chaff","Çıplak çekirdek"]
+    ]
+  },
+  {
+    key:"wet-hull", label:"Wet-hulling", name:"Wet-hulling", alt:"Giling basah · Endonezya",
+    muc:"Yıkama ile gider — ama parşömen ıslakken soyulur",
+    note:"Katman mantığını en çok bozan yöntem: parşömen kuruyken değil, ıslakken soyuluyor. Sonuç koyu mavi-yeşil, şişkin, kenarları hasarlı çekirdekler; düşük asidite, ağır gövde, toprağımsı karakter. Chaff belirgin biçimde az — silverskin zaten dry-mill'de gitmiş oluyor.",
+    rows:[
+      ["Pulping","Ekzokarp + pulpa","Müsilaj, parşömen, silverskin"],
+      ["Kısa fermantasyon (6–12 sa) + yıkama","Müsilaj","Parşömen, silverskin"],
+      ["Ön kurutma (~%30–35 nem)","—","Parşömen, silverskin"],
+      ["Wet-hulling","Parşömen (yumuşakken soyulur)","Silverskin'in bir kısmı; çoğu zedelenir"],
+      ["Çıplak çekirdek kurutması (%12'ye)","Silverskin kalıntısının bir kısmı","Çekirdek"],
+      ["Kavurma","Az miktarda silverskin → chaff","Çıplak çekirdek"]
+    ]
+  },
+  {
+    key:"semi", label:"Semi-washed", name:"Semi-washed / demucilaged", alt:"Brezilya · Orta Amerika",
+    muc:"Demucilager ile mekanik olarak kazınır",
+    note:"Aslında white honey ile washed arasında bir yerde. Yönetilen bir fermantasyon aşaması yok — tank yok, bitiş kararı yok — ama fermantasyonun kendisi yok değil: hasat ile pulping arasındaki beklemede, kazımadan artakalan müsilajda ve kurutmanın ilk saatlerinde kısa ve kontrolsüz biçimde sürüyor. Aroma öncüsü metabolit katkısı belirgin biçimde düşük; sonuç daha temiz, daha nötr, varyeteyi daha çıplak gösteren bir profil. Terim karışıklığının kaynağı: aynı isim Endonezya'daki wet-hulling için de kullanılıyor.",
+    rows:[
+      ["Pulping","Ekzokarp + pulpa","Müsilaj, parşömen, silverskin"],
+      ["Demucilager (mekanik)","Müsilajın büyük kısmı","Müsilaj kalıntısı, parşömen, silverskin"],
+      ["Kurutma → reposo → hulling","Parşömen (+ müsilaj kalıntısı)","Silverskin"],
+      ["Kavurma","Silverskin → chaff","Çıplak çekirdek"]
+    ]
+  }
+];
+
+const GLOSS = [
+  ["Pulping","depulping · kabuk soyma","Kirazın dış kabuğunu ve etini mekanik olarak sıyırır. Pulper makinesi çekirdeği parşömen içinde bırakır. Müsilajı almaz — parşömenin üzerinde yapışkan jel olarak kalır.","Ekzokarp + pulpa"],
+  ["Fermentation","fermantasyon","Mikroorganizmalar müsilajdaki şekeri tüketir, pektinaz enzimleri pektin ağını çözer. Yönetilen bir aşama olarak washed'da pulping sonrası 12–120 saat sürer; yönetilmeyen biçimde her yöntemde bir ölçüde gerçekleşir.","Müsilaj (kimyasal olarak)"],
+  ["Demucilaging","müsilaj kazıma","Müsilajı sürtünmeyle kazır — tank fermantasyonunun mekanik alternatifi. Pulping'in hemen ardından, dakikalar içinde biter. Fermantasyonu bitirmez: artık müsilaj üzerinde ve kurutmanın ilk saatlerinde mikrobiyal etkinlik sürer.","Müsilaj"],
+  ["Washing","yıkama","Çözülmüş müsilajı suyla uzaklaştırır. Fermantasyonu takip eder.","Müsilaj"],
+  ["Drying","kurutma","Nemi ~%10–12'ye indirir. 7–30 gün, yönteme göre. Katman almaz.","—"],
+  ["Reposo","resting · dinlendirme","Hulling'den önce parşömen içinde 30–60 gün bekletme. Parşömen nem tamponu görevi görür.","—"],
+  ["Hulling","dry milling","Kuru parşömeni çekirdekten ayırır. Dry mill'de, ihracat öncesi.","Parşömen"],
+  ["Dehusking","kabuk ayırma","Naturallerde kurumuş kabuk bütününü ayırır. Hulling ile aynı anda.","Husk (ekzokarp+pulpa+müsilaj)"],
+  ["Wet-hulling","giling basah","Parşömeni ıslakken (~%30 nem) soyar. Kurutma tamamlanmadan.","Parşömen + silverskin'in çoğu"],
+  ["Polishing","parlatma","Silverskin'in bir kısmını sürtünmeyle alır. Görsel kaliteyi artırır ama çekirdek sıcaklığını yükseltir; aşırısı ömrü kısaltır.","Silverskin (kısmen)"],
+  ["Sorting / grading","ayıklama · sınıflandırma","Boy, yoğunluk, renk ve defo ayıklaması. Hulling sonrası.","—"],
+  ["Pulp","taze atık","Pulping'den çıkan taze ıslak meyve atığı. Husk ile karıştırılmamalı.","—"],
+  ["Husk","kuru kabuk","Naturalde kuruyup tek parça sertleşmiş ekzokarp + pulpa + müsilaj bütünü. Demlenen haline cascara denir.","—"],
+  ["Chaff","kavurma kepeği","Kavurma sırasında çekirdekten ayrılıp dökülen silverskin parçacıkları.","Silverskin"]
+];
+
+/* ---------- katmanlar ---------- */
+const list = document.getElementById("layerList");
+const panel = document.getElementById("layerPanel");
+let activeLayer = 0;
+
+LAYERS.forEach((L,i)=>{
+  const b = document.createElement("button");
+  b.className = "layer-btn";
+  b.type = "button";
+  b.setAttribute("aria-pressed", i===0 ? "true" : "false");
+  b.innerHTML = `<span class="idx">${L.idx}</span><span>${L.name} <span style="color:var(--muted);font-size:.82rem">· ${L.tr}</span></span><span class="sw" style="background:${L.color}"></span>`;
+  b.addEventListener("click", ()=>selectLayer(i));
+  list.appendChild(b);
+});
+
+function selectLayer(i){
+  activeLayer = i;
+  [...list.children].forEach((b,j)=>b.setAttribute("aria-pressed", j===i ? "true":"false"));
+  LAYERS.forEach(L=>{
+    const el = document.getElementById(L.id);
+    if(!el) return;
+    const targets = L.id==="r-bean" ? el.querySelectorAll("path") : [el];
+    targets.forEach(t=>{ t.setAttribute("stroke","none"); t.setAttribute("stroke-width","0"); });
+  });
+  const L = LAYERS[i];
+  const el = document.getElementById(L.id);
+  if(el){
+    const targets = L.id==="r-bean" ? [el.querySelectorAll("path")[0], el.querySelectorAll("path")[1]] : [el];
+    targets.forEach(t=>{ t.setAttribute("stroke","var(--fg)"); t.setAttribute("stroke-width","3"); });
+  }
+  const kv = L.kv.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+  panel.innerHTML = `
+    <div class="panel-head">
+      <h3>${L.name}</h3>
+      <span class="panel-sci">${L.sci}</span>
+      <span class="panel-fa">${L.fa}</span>
+    </div>
+    <p class="panel-body">${L.body}</p>
+    <dl class="kv">${kv}</dl>`;
+}
+
+/* ---------- yöntemler ---------- */
+const tabs = document.getElementById("methodTabs");
+const mPanel = document.getElementById("methodPanel");
+
+METHODS.forEach((M,i)=>{
+  const b = document.createElement("button");
+  b.className="tab"; b.type="button";
+  b.textContent = M.label;
+  b.setAttribute("aria-pressed", i===0?"true":"false");
+  b.addEventListener("click",()=>selectMethod(i));
+  tabs.appendChild(b);
+});
+
+function selectMethod(i){
+  [...tabs.children].forEach((b,j)=>b.setAttribute("aria-pressed", j===i?"true":"false"));
+  const M = METHODS[i];
+  const rows = M.rows.map(r=>`<tr><td class="stage">${r[0]}</td><td class="gone">${r[1]==="—"?'<span class="dash">—</span>':r[1]}</td><td>${r[2]}</td></tr>`).join("");
+  let extra = "";
+  if(M.extra){
+    extra = `
+      <h3>${M.extra.title}</h3>
+      <div class="scroll"><table>
+        <thead><tr>${M.extra.head.map(h=>`<th>${h}</th>`).join("")}</tr></thead>
+        <tbody>${M.extra.rows.map(r=>`<tr>${r.map((c,k)=>k===0?`<td class="stage">${c}</td>`:`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
+      </table></div>
+      <p style="margin-top:14px;color:var(--muted);font-size:.94rem">${M.extra.foot}</p>`;
+  }
+  mPanel.innerHTML = `
+    <div class="method-head"><h3>${M.name}</h3><span class="method-alt">${M.alt}</span></div>
+    <p class="method-note">${M.note}</p>
+    <div class="muc-flag"><span class="dot"></span><span>Müsilaj: <b>${M.muc}</b></span></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Aşama</th><th>Ayrılan</th><th>Kalan</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+    ${extra}`;
+}
+
+/* ---------- sözlük ---------- */
+const gl = document.getElementById("glossary");
+GLOSS.forEach(([term,tr,def,layer])=>{
+  const d = document.createElement("div");
+  d.innerHTML = `
+    <dt><span class="term">${term}</span><span class="tr">${tr}</span></dt>
+    <dd>${def}${layer!=="—"?`<br><span class="layer-tag">dokunduğu katman: ${layer}</span>`:""}</dd>`;
+  gl.appendChild(d);
+});
+
+selectLayer(0);
+selectMethod(0);
+</script>
+
+<script>
+(function(){
+/* ===================== TERİM SÖZLÜĞÜ ===================== */
+const TERMS = {
+  pulping:["Pulping","Kirazın dış kabuğunu ve etini mekanik olarak sıyıran işlem. Pulper makinesi çekirdeği parşömen içinde bırakır. Müsilajı almaz — parşömenin üzerinde yapışkan jel olarak kalır.","Dokunduğu katman: ekzokarp + pulpa"],
+  musilaj:["Müsilaj","Parşömene yapışık, pektin ağırlıklı şeffaf jel. Mezokarpın en iç bölgesi. Yapışkan pektin ağı suyla doğrudan sökülemez — önce fermantasyonla veya sürtünmeyle çözülmesi gerekir.","Yöntemi tanımlayan katman budur"],
+  pektin:["Pektin","Müsilajın yapısını veren polisakkarit ağı. Mikroorganizmaların ürettiği pektinaz enzimleri bu ağı parçalayınca müsilaj yıkanabilir hale gelir.","—"],
+  demucilager:["Demucilager","Müsilajı yüksek devirli sürtünme silindiriyle kazıyan makine. İyi ayarlı bir cihaz müsilajın %98'inden fazlasını saniyeler içinde alır. Fermantasyonu <i>bir işlem adımı olarak</i> ortadan kaldırır — mikroorganizmaları değil.","Dokunduğu katman: müsilaj"],
+  artik:["Artık müsilaj","Mekanik kazımadan sonra çekirdekte kalan eser müsilaj. İyi ayarlı makinede %2'nin altında kalır; rotorlu tiplerde %20'ye kadar kalabildiği için o kahveler kurutmadan önce tankta bekletilip yıkanmak zorunda. Kurutmanın ilk saatlerinde mikroorganizmalar bu artık üzerinde çalışmaya devam eder.","Fermantasyonun sıfır olmamasının sebebi"],
+  fermantasyon:["Fermantasyon","Mikroorganizmaların müsilaj ve pulpadaki şekeri tüketmesi. Besin kaynağı hiçbir zaman çekirdeğin kendisi değildir. Her yöntemde olur — değişen tek şey nerede olduğu.","Washed'da ayrı adım · natural ve honey'de kurutmayla eşzamanlı"],
+  suaktivitesi:["Su aktivitesi","Serbest suyun ölçüsü (a<sub>w</sub>). Mikroorganizmaların kullanabileceği su miktarını gösterir. 0.80'in altına indiğinde fermantasyon fiilen durur — natural ve honey'de fermantasyon süresini belirleyen şey budur.","—"],
+  parsomen:["Parşömen","Çekirdeği saran sert kâğıtsı kılıf (endocarp, pergamino). Hem bariyer hem geçirgen membran: fermantasyon metabolitlerinin bir kısmı buradan difüzyonla çekirdeğe geçer.","Hulling'de ayrılır"],
+  reposo:["Reposo","Hulling'den önce parşömen içinde 30–60 gün dinlendirme. Parşömen nem tamponu görevi görür, çekirdekteki serbest su dengelenir.","Katman almaz"],
+  hulling:["Hulling","Kuru parşömeni çekirdekten ayırma. Dry mill'de, ihracat öncesi. Naturalde kurumuş husk ile birlikte kalkar.","Dokunduğu katman: parşömen"],
+  wethulling:["Wet-hulling","Parşömeni ıslakken (~%30 nem) soyma. Endonezya'da giling basah. Silverskin de büyük ölçüde zedelenir, çekirdek koyu mavi-yeşil ve şişkin çıkar.","Dokunduğu katman: parşömen + silverskin"],
+  polishing:["Polishing","Hulling sonrası silverskin'in bir kısmını sürtünmeyle alma. Görsel kaliteyi artırır ve chaff'ı azaltır, ama çekirdek sıcaklığını yükselttiği için aşırısı ömrü kısaltır.","Dokunduğu katman: silverskin"],
+  silverskin:["Silverskin","Çekirdeğin üzerindeki ince gümüşi zar. Kavurma aşamasına kadar ulaşan tek fiziksel katman — hangi yöntem olursa olsun.","Kavurmada chaff olarak dökülür"],
+  chaff:["Chaff","Kavurma sırasında dökülen silverskin parçacıkları. Miktarı varyete, rakım ve dry mill'in polisaj derecesiyle ilgilidir; müsilajla değil.","—"],
+  centercut:["Center cut","İki çekirdeğin arasındaki yarık. Washed'da temiz beyaz, naturalde kurumuş şeker kalıntısı yüzünden sarımsı-kahverengi lekeli olur.","—"],
+  casehardening:["Case hardening","Çok hızlı kurutmada dışın sertleşip içeride nemin hapsolması. Depoda nem göç eder, kahve dengesiz ve kısa ömürlü olur.","Kusur"],
+  husk:["Husk","Naturalde kuruyup tek parça sertleşmiş ekzokarp + pulpa + müsilaj bütünü. Demlenen haline cascara denir.","Hulling'de parşömenle birlikte kalkar"],
+  flotasyon:["Flotasyon","Kirazları suya atarak yüzenleri ayıklama. Olgunlaşmamış, böcek yemiş ve boş kirazlar yüzer. Katman almaz; başlangıç mikrobiyal yükünü ve defo oranını düşürür.","Katman almaz"],
+  anaerobik:["Anaerobik","Tek yönlü valfli sızdırmaz kapta fermantasyon. Fermantasyonun ürettiği CO₂ oksijeni dışarı iter ve içeride kalır. Açık tankta yapılan klasik washed fermantasyonu anaerobik değildir.","Ortam ekseni"],
+  laktik:["Laktik baskın","Laktik asit bakterilerinin öne çıktığı fermantasyon. Düşük oksijen bu yolu destekler. Yumuşak, kremsi, yoğurdumsu bir asidite verir.","Mikroflora ekseni"],
+  asetik:["Asetik baskın","Asetik asit bakterilerinin öne çıktığı fermantasyon. Oksijen varlığında hızlanır. Ölçülü miktarda canlılık verir, aşırısında sirke tuşesi ve kusur.","Mikroflora ekseni"],
+  ekzokarp:["Ekzokarp","Kirazın en dış renkli kabuğu. Çok ince bir doku; tatlılığın tamamı altındaki pulpadadır. Bütün kirazda fermantasyon için bir bariyer görevi görür.","Dış katman"],
+  pulpa:["Pulpa","Kabuğun altındaki etli, şekerli doku. Natural fermantasyonun ana substratı. Pulping'de çıkan taze atığa pulp denir.","2. katman"],
+  soaking:["Soaking","Kenya usulünde fermantasyon ve yıkama sonrası temiz suda 12–24 saat bekletme. Kalan çözünür maddeleri alır, laktik profili öne çıkarır.","Katman almaz"]
+};
+
+/* ===================== YÖNTEM KATALOĞU ===================== */
+const METHODS = {
+  washed:        {n:"Washed", x:"Yıkanmış · Lavado", hidden:false,
+    alt:["fully washed","wet process","lavado"],
+    note:"Pulping, fermantasyon, yıkama. Müsilaj suyla gitti, şeker katkısı çekirdeğe geçmedi.",
+    cup:{asidite:5,govde:2,meyve:2,temizlik:5}, cut:"Temiz beyaz", chaff:"Normal"},
+  natural:       {n:"Natural", x:"Kuru işleme · Dry", hidden:false,
+    alt:["dry process","unwashed","natural sun-dried"],
+    note:"Hiçbir katman alınmadan bütün kiraz kurutuldu. Fermantasyon kurutmayla eşzamanlı ilerledi.",
+    cup:{asidite:2,govde:5,meyve:5,temizlik:2}, cut:"Sarımsı lekeli", chaff:"Normal"},
+  washednatural: {n:"Washed Natural", x:"Flotasyonlu natural", hidden:false,
+    alt:["floated natural","clean natural","washed-then-dried"],
+    note:"Kurutmadan önce flotasyonla ayıklandı. Katman açısından naturalden farkı yok; fermantasyon daha temiz ve öngörülebilir başladı.",
+    cup:{asidite:3,govde:4,meyve:4,temizlik:4}, cut:"Hafif lekeli", chaff:"Normal"},
+  white:         {n:"White Honey", x:"~%20 müsilaj", hidden:false,
+    alt:["white honey","light honey"],
+    note:"Müsilajın büyük kısmı alındı, güneşte hızlı kurutuldu. Washed'a en yakın honey.",
+    cup:{asidite:4,govde:3,meyve:2,temizlik:4}, cut:"Hemen hemen temiz", chaff:"Normal"},
+  yellow:        {n:"Yellow Honey", x:"~%50 müsilaj", hidden:false,
+    alt:["yellow honey","golden honey"],
+    note:"Yarı yarıya. Dengeli bir orta nokta; gövde artarken temizlik korunur.",
+    cup:{asidite:4,govde:3,meyve:3,temizlik:4}, cut:"Hafif sarımsı", chaff:"Normal"},
+  red:           {n:"Red Honey", x:"~%75 müsilaj", hidden:false,
+    alt:["red honey"],
+    note:"Çoğu müsilaj bırakıldı, kısmi gölgede yavaş kurutuldu. Meyve belirginleşir, asidite düşer.",
+    cup:{asidite:3,govde:4,meyve:4,temizlik:3}, cut:"Sarımsı", chaff:"Normal"},
+  black:         {n:"Black Honey", x:"~%100 müsilaj", hidden:false,
+    alt:["black honey","full honey"],
+    note:"Müsilajın tamamı bırakıldı, tam gölgede çok yavaş kurutuldu. En riskli, en yoğun honey.",
+    cup:{asidite:2,govde:5,meyve:4,temizlik:2}, cut:"Koyu sarımsı", chaff:"Normal"},
+  semiwashed:    {n:"Semi-washed", x:"Demucilaged · Brezilya", hidden:false,
+    alt:["mechanically demucilaged","cereja descascado","pulped natural (Brezilya usulü)","eco-pulped"],
+    note:"Müsilaj mekanik olarak kazındı. Yönlendirilmiş bir fermantasyon adımı yok — ama fermantasyon sıfır değil. Artık müsilaj, hasat ile pulping arasındaki süre ve kurutmanın ilk saatleri kısa ve kontrolsüz bir fermantasyon bırakıyor. Ölçümler tank fermantasyonuna kıyasla yaklaşık on kat daha az metabolit gösteriyor: az, ama yok değil.",
+    cup:{asidite:3,govde:3,meyve:2,temizlik:5}, cut:"Temiz", chaff:"Normal"},
+  anaernatural:  {n:"Anaerobik Natural", x:"Sızdırmaz tank · bütün kiraz", hidden:false,
+    alt:["hermetic sealed natural","sealed tank natural","anaerobic natural"],
+    note:"Bütün kiraz sızdırmaz tankta fermente edildi, sonra natural olarak kurutuldu. Katman dizilimi düz naturalle aynı; değişen tek şey ortam ekseni.",
+    cup:{asidite:3,govde:5,meyve:5,temizlik:3}, cut:"Koyu lekeli", chaff:"Normal"},
+  anaerwashed:   {n:"Anaerobik Washed", x:"Sızdırmaz tank · pulped", hidden:false,
+    alt:["anaerobic washed","sealed fermentation washed"],
+    note:"Ekzokarp önceden kalktığı için mikroorganizmalar doğrudan müsilaja erişti — fermantasyon hızlı ve agresif ilerledi. Washed'ın netliği üzerine ester katkısı.",
+    cup:{asidite:5,govde:3,meyve:4,temizlik:4}, cut:"Temiz beyaz", chaff:"Normal"},
+  wethulled:     {n:"Wet-hulled", x:"Giling basah · Endonezya", hidden:false,
+    alt:["giling basah","wet-hulled","semi-washed (Endonezya anlamında)"],
+    note:"Parşömen %30 nemdeyken soyuldu. Silverskin de zedelendi, çekirdek koyu mavi-yeşil ve şişkin çıktı.",
+    cup:{asidite:1,govde:5,meyve:1,temizlik:2}, cut:"Koyu, düzensiz", chaff:"Belirgin az"},
+  fermentedhoney:{n:"Fermente Honey", x:"Gizli yol", hidden:true,
+    alt:["fermented honey","tank-fermented honey"],
+    note:"Fermantasyon tankından çıkarıp yıkamadan kurutmaya serdin. Resmî bir adı yok ama Kosta Rika'da yapılıyor: tankın metabolit birikimi üstüne honey'in şeker yükü biniyor.",
+    cup:{asidite:3,govde:5,meyve:5,temizlik:2}, cut:"Koyu sarımsı", chaff:"Normal"},
+  kenya:         {n:"Çift Fermantasyonlu Washed", x:"Gizli yol · Kenya usulü", hidden:true,
+    alt:["double fermentation","Kenya process","double washed + soaked"],
+    note:"Fermantasyon, yıkama, ikinci fermantasyon, temiz suda bekletme. Kenya'nın karakteristik keskin ve yapılı asiditesi bu döngüden geliyor.",
+    cup:{asidite:5,govde:3,meyve:3,temizlik:5}, cut:"Temiz beyaz", chaff:"Normal"}
+};
+const METHOD_ORDER = ["washed","natural","washednatural","white","yellow","red","black","semiwashed","anaernatural","anaerwashed","wethulled","fermentedhoney","kenya"];
+
+/* ===================== DURUM ===================== */
+let S, learn = true;
+
+function fresh(){
+  return {
+    node:"start",
+    layers:{exo:true,pulp:true,muc:true,parch:true,silver:true},
+    mucAmount:100,
+    moisture:60, aw:.98, day:0,
+    ferm:{level:0,lactic:0,acetic:0,yeast:0,env:"—",running:false,stopped:false},
+    axes:{fruit:"",env:"",micro:"",add:"Yok — katkısız"},
+    tray:[], log:[], defects:[], flags:{}, flash:null, done:false,
+    decisions:0, wasted:0, examRun:!learn
+  };
+}
+function wasted(){ S.wasted++; }
+
+/* kalıcı: tamamlanan tur sayısı ve bulunan yöntemler */
+function loadStore(){
+  try{
+    const r = JSON.parse(localStorage.getItem("degirmenci")||"{}");
+    return {runs:r.runs||0, found:Array.isArray(r.found)?r.found:[]};
+  }catch(e){ return {runs:0,found:[]}; }
+}
+function saveStore(st){ try{ localStorage.setItem("degirmenci",JSON.stringify(st)); }catch(e){} }
+let STORE = loadStore();
+const unlocked = () => STORE.runs >= 2;
+
+/* ===================== YARDIMCILAR ===================== */
+const T = {exo:["Ekzokarp","var(--c-exo)"],pulp:["Pulpa","var(--c-pulp)"],muc:["Müsilaj","var(--c-muc)"],
+            parch:["Parşömen","var(--c-parch)"],silver:["Silverskin","var(--c-silver)"]};
+
+function strip(key,label){
+  if(!S.layers[key]) return;
+  S.layers[key]=false;
+  S.tray.push({label:label||T[key][0], color:T[key][1]});
+}
+function days(n){ S.day += n; }
+function dry(toMoist,toAw){ S.moisture=toMoist; S.aw=toAw; }
+function note(txt){ S.log.push({day:S.day, txt}); }
+function ferment(env,amount,mix){
+  S.ferm.env=env; S.ferm.running=true;
+  S.ferm.level=Math.min(100,S.ferm.level+amount);
+  S.ferm.lactic+=mix[0]; S.ferm.acetic+=mix[1]; S.ferm.yeast+=mix[2];
+}
+function fermStop(reason){ S.ferm.running=false; S.ferm.stopped=true; S.ferm.stopReason=reason; }
+function defect(title,body){ S.defects.push({title,body}); }
+function fermChar(){
+  const f=S.ferm;
+  if(f.level===0) return "henüz başlamadı";
+  const m=Math.max(f.lactic,f.acetic,f.yeast);
+  let c = m===0 ? "karışık" : (f.lactic===m?"laktik baskın":(f.acetic===m?"asetik baskın":"maya / ester baskın"));
+  return c + (f.running ? " · sürüyor" : (f.stopped ? " · durdu" : ""));
+}
+
+/* ===================== KARAR AĞACI ===================== */
+const NODES = {
+
+start:{
+  step:"Adım 1", h:"Olgun kiraz elinde", s:"Hasat yeni bitti. Altı katman da yerinde, nem %60. İlk hamleni yap.",
+  o:[
+    {t:"<span class='term' data-k='pulping'>Pulper</span>'a ver",
+     h:"Ekzokarp ve pulpa mekanik olarak sıyrılır. <span class='term' data-k='musilaj'>Müsilaj</span> parşömende kalır — pulping onu almaz.",
+     f(){ strip("exo"); strip("pulp"); S.tray.pop(); S.tray.pop();
+          S.tray.push({label:"Pulp (taze atık)",color:"var(--c-pulp)"});
+          S.layers.exo=false; S.layers.pulp=false;
+          S.axes.fruit="Pulping yapıldı — müsilaj duruyor";
+          note("<b>Pulping.</b> Ekzokarp ve pulpa gitti, müsilaj parşömende kaldı.");
+          return "afterPulp"; }},
+    {t:"Doğrudan kurutma yatağına ser",
+     h:"Hiçbir katman alınmaz. <span class='term' data-k='fermantasyon'>Fermantasyon</span> kirazın içinde, kurutmayla eşzamanlı başlar.",
+     f(){ S.axes.fruit="Natural — hiçbir katman alınmadı"; S.flags.natural=true;
+          ferment("kirazın içi",5,[1,1,1]);
+          note("<b>Kurutma yatağı.</b> Bütün kiraz serildi; fermantasyon kurutmayla birlikte başladı.");
+          return "dryNatural"; }},
+    {t:"<span class='term' data-k='flotasyon'>Flotasyon</span> havuzuna at",
+     h:"Yüzen defolu kirazlar ayıklanır. Katman almaz; başlangıç mikrobiyal yükünü düşürür.",
+     f(){ S.flags.flotation=true; days(1);
+          note("<b>Flotasyon.</b> Yüzen defolular ayıklandı. Katman değişmedi.");
+          return "afterFloat"; }},
+    {t:"Sızdırmaz tanka koy, CO₂ ver", lock:true,
+     h:"Bütün kiraz <span class='term' data-k='anaerobik'>anaerobik</span> ortamda fermente olur. Oksijen yok, asetik bakteriler baskılanır.",
+     f(){ S.axes.env="Anaerobik — sızdırmaz kap"; S.axes.fruit="Natural — hiçbir katman alınmadı";
+          S.flags.natural=true; S.flags.anaerobic=true;
+          note("<b>Sızdırmaz tank.</b> Bütün kiraz mühürlendi, CO₂ verildi.");
+          return "anaerNat"; }}
+  ]},
+
+afterFloat:{
+  step:"Adım 2", h:"Defolular ayıklandı", s:"Havuzda yüzenler alındı. Katmanlar hâlâ yerinde ama başlangıç mikrobiyal yükü düştü.",
+  o:[
+    {t:"<span class='term' data-k='pulping'>Pulper</span>'a ver", h:"Ekzokarp ve pulpa sıyrılır, müsilaj kalır.",
+     f(){ S.layers.exo=false; S.layers.pulp=false;
+          S.tray.push({label:"Pulp (taze atık)",color:"var(--c-pulp)"});
+          S.axes.fruit="Pulping yapıldı — müsilaj duruyor";
+          note("<b>Pulping.</b> Ekzokarp ve pulpa gitti.");
+          return "afterPulp"; }},
+    {t:"Kurutma yatağına ser", h:"Flotasyondan geçmiş bütün kiraz kurutmaya gider. Daha temiz, daha öngörülebilir bir fermantasyon.",
+     f(){ S.axes.fruit="Natural — flotasyonlu"; S.flags.natural=true;
+          ferment("kirazın içi",5,[1,0,1]);
+          note("<b>Kurutma yatağı.</b> Ayıklanmış kirazlar serildi.");
+          return "dryNatural"; }},
+    {t:"Sızdırmaz tanka koy, CO₂ ver", lock:true, h:"Flotasyon + anaerobik: en kontrollü natural yolu.",
+     f(){ S.axes.env="Anaerobik — sızdırmaz kap"; S.axes.fruit="Natural — hiçbir katman alınmadı";
+          S.flags.natural=true; S.flags.anaerobic=true;
+          note("<b>Sızdırmaz tank.</b> Ayıklanmış kirazlar mühürlendi.");
+          return "anaerNat"; }}
+  ]},
+
+afterPulp:{
+  step:"Adım 2", h:"Müsilaj parşömende", s:"Ekzokarp ve pulpa gitti. Elinde yapışkan müsilajla kaplı parşömenli kahve var. Müsilajı ne yapacaksın?",
+  o:[
+    {t:"Açık fermantasyon tankına koy (12–36 saat)",
+     h:"Mikroorganizmalar <span class='term' data-k='pektin'>pektin</span> ağını çözer. Tank havaya açık, oksijen var — <span class='term' data-k='asetik'>asetik</span> bakteriler de aktif.",
+     f(){ ferment("açık tank",50,[2,2,1]); days(2);
+          S.axes.env="Aerobik — açık tank"; S.axes.micro="Yabani — karışık";
+          note("<b>Fermantasyon tankı.</b> 24 saat açık tank. Pektin ağı çözüldü.");
+          return "afterFerm"; }},
+    {t:"<span class='term' data-k='demucilager'>Demucilager</span>'dan geçir",
+     h:"Sürtünmeyle saniyeler içinde kazınır. İyi ayarlı bir makine müsilajın %98'inden fazlasını alır — ama <span class='term' data-k='artik'>bir miktarı hep kalır</span>.",
+     f(){ S.layers.muc=false; S.mucAmount=2;
+          S.tray.push({label:"Müsilaj (kazınmış)",color:"var(--c-muc)"});
+          S.axes.fruit="Semi-washed — müsilaj mekanik alındı";
+          S.axes.micro="Yönlendirilmemiş — kısa ve kontrolsüz";
+          S.axes.env="Ayrı fermantasyon adımı yok";
+          S.flags.semiwashed=true;
+          ferment("artık müsilaj",6,[1,1,0]);
+          S.flash={k:"info",m:"Fermantasyon göstergesi sıfırda kalmadı. Makine müsilajı alır ama mikroorganizmaları almaz: <span class='term' data-k='artik'>artık müsilaj</span>, hasat ile pulping arasında geçen süre ve kurutmanın ilk saatleri kısa ve kontrolsüz bir fermantasyon bırakır."};
+          note("<b>Demucilager.</b> Müsilajın %98'i saniyeler içinde kazındı; eser miktar kaldı.");
+          return "dryParch"; }},
+    {t:"Doğrudan kurutmaya ser",
+     h:"Müsilaj parşömende kalır ve kurutma yatağında fermente olur. Honey yolu.",
+     f(){ S.flags.honey=true; return "honeyAmount"; }},
+    {t:"Sızdırmaz tanka koy, CO₂ ver", lock:true,
+     h:"Ekzokarp yok, mikroorganizmalar müsilaja doğrudan erişiyor — fermantasyon hızlı ve agresif.",
+     f(){ S.axes.env="Anaerobik — sızdırmaz kap"; S.flags.anaerobic=true;
+          note("<b>Sızdırmaz tank.</b> Pulped kahve mühürlendi.");
+          return "anaerWashFerm"; }},
+    {t:"Hemen yıka", risky:true,
+     h:"Fermantasyon olmadan müsilaj suyla sökülmez — pektin ağı sağlam.",
+     f(){ days(1); wasted();
+          S.flash={k:"bad",m:"Hiçbir şey olmadı. <span class='term' data-k='pektin'>Pektin</span> ağı sağlam olduğu için su müsilajı sökemedi. Bir gün kaybettin. Önce fermantasyon ya da demucilager gerekiyor."};
+          note("<b>Erken yıkama denemesi.</b> Müsilaj sökülmedi — pektin hâlâ sağlam.");
+          return "afterPulp"; }}
+  ]},
+
+afterFerm:{
+  step:"Adım 3", h:"Fermantasyon bitti", s:"Pektin ağı çözüldü, müsilaj artık sökülebilir durumda. Şimdi ne olacak?",
+  o:[
+    {t:"Yıka",
+     h:"Çözülmüş müsilaj suyla uzaklaştırılır. Fermantasyonun ürettiği şekerler de gider.",
+     f(){ S.layers.muc=false; S.tray.push({label:"Müsilaj (yıkandı)",color:"var(--c-muc)"});
+          S.axes.fruit="Washed — kurutmaya çıplak parşömen girecek";
+          S.flags.washed=true; fermStop("yıkama");
+          note("<b>Yıkama.</b> Müsilaj gitti. Fermantasyon durdu.");
+          return "postWash"; }},
+    {t:"Yıkamadan kurutmaya ser",
+     h:"Tankın metabolit birikimi müsilajla birlikte parşömende kalır. Alışılmadık ama yapılan bir yol.",
+     f(){ S.flags.honey=true; S.flags.fermentedHoney=true; S.mucAmount=100;
+          note("<b>Yıkamadan kurutma.</b> Fermente müsilaj parşömende bırakıldı.");
+          return "honeyDrying"; }},
+    {t:"Fermantasyonu 72 saate uzat", risky:true,
+     h:"Daha fazla metabolit birikir — ama açık tankta oksijen var ve <span class='term' data-k='asetik'>asetik</span> yol hızlanır.",
+     f(){ ferment("açık tank",35,[1,4,1]); days(2);
+          S.axes.micro="Asetik baskın — uzatılmış";
+          if(S.ferm.acetic>=5) defect("Sirke tuşesi","Fermantasyonu sıcaklık kontrolü olmadan 72 saate uzattın. Asetik asit bakterileri baskın hale geldi.");
+          note("<b>Uzatılmış fermantasyon.</b> 72 saat. Asetik pay belirgin arttı.");
+          return "afterFerm"; }}
+  ]},
+
+postWash:{
+  step:"Adım 4", h:"Müsilaj gitti", s:"Elinde çıplak parşömenli kahve var. Doğrudan kurutabilir, ya da döngüyü tekrarlayabilirsin.",
+  o:[
+    {t:"Kurutmaya ser", h:"Standart yol: %12 neme kadar kurutma.",
+     f(){ note("<b>Kurutmaya serildi.</b>"); return "dryParch"; }},
+    {t:"İkinci fermantasyon, sonra <span class='term' data-k='soaking'>temiz suda bekletme</span>",
+     h:"Kenya usulü. Yıkanmış parşömen tekrar fermente edilir, sonra 12–24 saat temiz suda bekletilir.",
+     f(){ ferment("açık tank + soaking",20,[3,0,0]); days(2);
+          S.flags.kenya=true; S.axes.micro="Laktik baskın — çift fermantasyon";
+          fermStop("soaking");
+          note("<b>Çift fermantasyon + soaking.</b> Kenya döngüsü uygulandı.");
+          return "dryParch"; }}
+  ]},
+
+honeyAmount:{
+  step:"Adım 3", h:"Ne kadar müsilaj bırakacaksın?", s:"Pulper'ın sıkılığı ya da demucilager ayarı bunu belirler. Bırakılan oran hem adı hem riski değiştirir.",
+  o:[
+    {t:"~%20 — büyük kısmı al", h:"Washed'a en yakın honey. Hızlı kurur, yapışma riski düşük.",
+     f(){ S.mucAmount=20; S.axes.fruit="Honey — müsilajın ~%20'si kaldı"; note("<b>Müsilaj %20'ye düşürüldü.</b>"); return "honeyDrying"; }},
+    {t:"~%50 — yarısını bırak", h:"Dengeli orta nokta. Gövde artar, temizlik korunur.",
+     f(){ S.mucAmount=50; S.axes.fruit="Honey — müsilajın ~%50'si kaldı"; note("<b>Müsilaj %50'de bırakıldı.</b>"); return "honeyDrying"; }},
+    {t:"~%75 — çoğunu bırak", h:"Meyve belirginleşir, asidite düşer. Karıştırma ihmal edilemez.",
+     f(){ S.mucAmount=75; S.axes.fruit="Honey — müsilajın ~%75'i kaldı"; note("<b>Müsilaj %75'te bırakıldı.</b>"); return "honeyDrying"; }},
+    {t:"~%100 — hiç alma", risky:true, h:"En yoğun, en riskli honey. Çekirdekler birbirine yapışır.",
+     f(){ S.mucAmount=100; S.axes.fruit="Honey — müsilajın tamamı kaldı"; note("<b>Müsilajın tamamı bırakıldı.</b>"); return "honeyDrying"; }}
+  ]},
+
+honeyDrying:{
+  step:"Adım 4", h:"Kurutma rejimi", s:"Honey'de fermantasyon ayrı bir adım değil — kurutma yatağında, kurutmayla aynı anda ilerliyor. Hızı sen belirliyorsun.",
+  o:[
+    {t:"Güneşte, ince yatak — hızlı (7–10 gün)",
+     h:"<span class='term' data-k='suaktivitesi'>Su aktivitesi</span> çabuk düşer, fermantasyon erken durur.",
+     f(){ ferment("kurutma yatağı",15+S.mucAmount*0.12,[1,2,1]); days(9); dry(11,.58);
+          fermStop("su aktivitesi 0.80'in altına indi");
+          S.flags.dryFast=true;
+          note("<b>Hızlı kurutma.</b> 9 gün güneşte. Fermantasyon erken durdu.");
+          return "honeyTurn"; }},
+    {t:"Kısmi gölge — orta (12–18 gün)",
+     h:"Dengeli. Fermantasyon için makul bir pencere açılır.",
+     f(){ ferment("kurutma yatağı",25+S.mucAmount*0.2,[2,1,2]); days(15); dry(11,.56);
+          fermStop("su aktivitesi 0.80'in altına indi");
+          note("<b>Orta hızda kurutma.</b> 15 gün kısmi gölgede.");
+          return "honeyTurn"; }},
+    {t:"Tam gölge, kalın yatak — çok yavaş (20–30 gün)", risky:S_mucHigh,
+     h:"Fermantasyon uzun sürer, metabolit birikir. Küf penceresi de o kadar uzar.",
+     f(){ ferment("kurutma yatağı",40+S.mucAmount*0.25,[2,2,3]); days(25); dry(11,.55);
+          fermStop("su aktivitesi 0.80'in altına indi");
+          S.flags.drySlow=true;
+          note("<b>Çok yavaş kurutma.</b> 25 gün tam gölgede.");
+          return "honeyTurn"; }}
+  ]},
+
+honeyTurn:{
+  step:"Adım 5", h:"Yatağı çevirecek misin?", s:"Müsilaj yapışkan kuruyor. Çekirdekler temas noktalarında birbirine yapışıyor.",
+  o:[
+    {t:"Evet, düzenli çevir", h:"İlk günlerde sık, sonra seyrelterek. İşçilik ister ama tek güvenli yol.",
+     f(){ note("<b>Yatak düzenli çevrildi.</b>"); return "postDry"; }},
+    {t:"Hayır, kendi halinde kurusun", risky:true, h:"Temas noktalarında lokal aşırı fermantasyon ve küf oluşur.",
+     f(){ if(S.mucAmount>=70){
+            defect("Küf ve yapışma","Yüksek müsilajlı bir yatağı çevirmedin. Temas noktalarında lokal aşırı fermantasyon ve küf oluştu.");
+          } else {
+            S.flash={k:"info",m:"Müsilaj oranı düşük olduğu için ucuz atlattın. %70'in üzerinde bu karar küfle sonuçlanırdı."};
+          }
+          note("<b>Yatak çevrilmedi.</b>");
+          return "postDry"; }}
+  ]},
+
+dryNatural:{
+  step:"Adım 3", h:"Kurutma rejimi", s:"Naturalde fermantasyon kirazın içinde, kurutmayla eşzamanlı ilerliyor. Hızı seçmek, fermantasyon süresini seçmek demek.",
+  o:[
+    {t:"Doğrudan güneş, ince yatak — hızlı", risky:true,
+     h:"Dışı çabuk sertleşir, içerideki nem hapsolur: <span class='term' data-k='casehardening'>case hardening</span>.",
+     f(){ ferment("kirazın içi",25,[1,1,1]); days(12); dry(11,.58);
+          fermStop("su aktivitesi 0.80'in altına indi");
+          defect("Case hardening","Çok hızlı kuruttun. Kabuğun dışı sertleşti, içeride nem hapsoldu. Depoda nem göç edecek, kahve dengesiz ve kısa ömürlü olacak.");
+          note("<b>Hızlı kurutma.</b> 12 gün doğrudan güneşte.");
+          return "naturalTurn"; }},
+    {t:"Patio, düzenli çevirme — orta (18–22 gün)",
+     h:"Klasik yol. Nem kaybı kontrollü, fermantasyon penceresi makul.",
+     f(){ ferment("kirazın içi",45,[2,2,2]); days(20); dry(11,.56);
+          fermStop("su aktivitesi 0.80'in altına indi");
+          note("<b>Orta hızda kurutma.</b> 20 gün patioda, düzenli çevirmeyle.");
+          return "naturalTurn"; }},
+    {t:"Gölge, kalın yatak — yavaş (28–35 gün)", risky:true,
+     h:"Metabolit birikimi maksimum. Küf ve aşırı fermantasyon riski de öyle.",
+     f(){ ferment("kirazın içi",70,[2,3,3]); days(31); dry(11,.55);
+          fermStop("su aktivitesi 0.80'in altına indi");
+          S.flags.drySlow=true;
+          note("<b>Yavaş kurutma.</b> 31 gün gölgede, kalın yatakta.");
+          return "naturalTurn"; }}
+  ]},
+
+naturalTurn:{
+  step:"Adım 4", h:"Yatağı çevirecek misin?", s:"Bütün kirazda nem kaybı yavaş ve eşitsiz. Alt kat hep daha nemli kalıyor.",
+  o:[
+    {t:"Evet, günde birkaç kez", h:"Eşit kuruma, küf riski düşük.",
+     f(){ note("<b>Yatak düzenli çevrildi.</b>"); return "postDry"; }},
+    {t:"Hayır, kendi halinde kurusun", risky:true, h:"Alt katta nem birikir.",
+     f(){ if(S.flags.drySlow){
+            defect("Aşırı fermantasyon","Yavaş kurutmada yatağı çevirmedin. Alt katta nem birikti, fermantasyon kontrolden çıktı.");
+          } else {
+            S.flash={k:"info",m:"Kurutma yeterince hızlıydı, ucuz atlattın. Gölgede kalın yatakta bu karar aşırı fermantasyonla sonuçlanırdı."};
+          }
+          note("<b>Yatak çevrilmedi.</b>");
+          return "postDry"; }}
+  ]},
+
+anaerNat:{
+  step:"Adım 2", h:"Tankta ne kadar kalacak?", s:"Bütün kiraz mühürlü. Ekzokarp bir bariyer: metabolitlerin çekirdeğe ulaşması için pulpa, müsilaj ve parşömeni geçmesi gerekiyor.",
+  o:[
+    {t:"36 saat", h:"Kısa. Temkinli bir anaerobik; natural karakterin üzerine hafif bir katman.",
+     f(){ ferment("sızdırmaz kap",35,[3,0,2]); days(2);
+          S.axes.micro="Laktik ve maya baskın";
+          note("<b>36 saat anaerobik.</b> Oksijensiz ortamda laktik ve maya yolları öne çıktı.");
+          return "dryNatural"; }},
+    {t:"72 saat", h:"Tipik aralık. Ester profili belirginleşir.",
+     f(){ ferment("sızdırmaz kap",55,[4,0,4]); days(3);
+          S.axes.micro="Laktik ve maya baskın";
+          note("<b>72 saat anaerobik.</b> Ester profili belirginleşti.");
+          return "dryNatural"; }},
+    {t:"120 saat", risky:true, h:"Sınırda. Sıcaklık kontrolü yoksa profil tek düze ve keskin olur.",
+     f(){ ferment("sızdırmaz kap",80,[4,2,5]); days(5);
+          S.axes.micro="Maya / ester baskın — uzatılmış";
+          defect("Aşırı ester","120 saati sıcaklık kontrolü olmadan götürdün. Ester profili varyeteyi örttü — fincan menşeden çok işlemeyi anlatıyor.");
+          note("<b>120 saat anaerobik.</b> Çok uzun; ester yükü aşırı.");
+          return "dryNatural"; }}
+  ]},
+
+anaerWashFerm:{
+  step:"Adım 3", h:"Tankta ne kadar kalacak?", s:"Ekzokarp yok. Mikroorganizmalar müsilaja doğrudan erişiyor — süreç bütün kiraza göre çok daha hızlı ilerliyor.",
+  o:[
+    {t:"24 saat", h:"Hızlı erişim yüzünden bu bile kayda değer bir fermantasyon.",
+     f(){ ferment("sızdırmaz kap",45,[3,0,2]); days(1);
+          S.axes.micro="Laktik baskın";
+          note("<b>24 saat anaerobik.</b> Müsilaja doğrudan erişim, hızlı ilerleme.");
+          return "anaerWashOut"; }},
+    {t:"48 saat", h:"Belirgin ester ve laktik katkı.",
+     f(){ ferment("sızdırmaz kap",65,[4,1,3]); days(2);
+          S.axes.micro="Laktik ve maya baskın";
+          note("<b>48 saat anaerobik.</b>");
+          return "anaerWashOut"; }},
+    {t:"72 saat", risky:true, h:"Pulped kahvede 72 saat uzun. Sıcaklık kaçarsa kusur.",
+     f(){ ferment("sızdırmaz kap",85,[4,3,4]); days(3);
+          defect("Fermente kusur","Pulped kahvede 72 saat çok uzun. Sıcaklık kontrolü olmadığı için profil keskinleşti ve çözücüyü andıran notalar çıktı.");
+          note("<b>72 saat anaerobik.</b> Pulped kahve için uzun.");
+          return "anaerWashOut"; }}
+  ]},
+
+anaerWashOut:{
+  step:"Adım 4", h:"Tanktan çıktı", s:"Müsilaj çözüldü. Yıkarsan anaerobik washed, yıkamazsan farklı bir şey olur.",
+  o:[
+    {t:"Yıka", h:"Müsilaj suyla gider; tankta biriken metabolitlerin bir kısmı parşömende kalır.",
+     f(){ S.layers.muc=false; S.tray.push({label:"Müsilaj (yıkandı)",color:"var(--c-muc)"});
+          S.axes.fruit="Washed — kurutmaya çıplak parşömen girecek";
+          S.flags.washed=true; fermStop("yıkama");
+          note("<b>Yıkama.</b> Müsilaj gitti.");
+          return "dryParch"; }},
+    {t:"Yıkamadan kurutmaya ser", h:"Anaerobik fermente müsilaj parşömende kalır. Bir honey varyantı.",
+     f(){ S.flags.honey=true; S.flags.fermentedHoney=true; S.mucAmount=100;
+          note("<b>Yıkamadan kurutma.</b> Anaerobik fermente müsilaj bırakıldı.");
+          return "honeyDrying"; }}
+  ]},
+
+dryParch:{
+  step:"Adım 5", h:"Parşömenli kurutma", s:"Müsilaj gitti, elinde parşömenli kahve var. Nerede duracaksın?",
+  o:[
+    {t:"%12 neme kadar kurut", h:"Standart. Parşömen sertleşir, depolanmaya hazır hale gelir.",
+     f(){ days(10);
+          if(S.flags.semiwashed) ferment("kurutma yatağı",8,[1,1,0]);
+          dry(11,.56); fermStop("su aktivitesi 0.80'in altına indi");
+          note("<b>Kurutma tamamlandı.</b> Nem %11."+(S.flags.semiwashed?" Artık müsilaj üzerinde kısa bir fermantasyon oldu.":""));
+          return "postDry"; }},
+    {t:"%30 nemde durdur", h:"Parşömen hâlâ yumuşak. Burada bir ayrım noktası var.",
+     f(){ days(3); dry(32,.88);
+          note("<b>Kurutma %32'de durduruldu.</b> Parşömen hâlâ yumuşak.");
+          return "wetHullChoice"; }}
+  ]},
+
+wetHullChoice:{
+  step:"Adım 6", h:"Parşömen yumuşakken", s:"Nem %32. Parşömen bu haldeyken soyulabilir — ama bedeli var.",
+  o:[
+    {t:"Şimdi soy — <span class='term' data-k='wethulling'>wet-hulling</span>", risky:true,
+     h:"Endonezya'nın giling basah'ı. Silverskin de büyük ölçüde zedelenir.",
+     f(){ S.layers.parch=false; S.layers.silver=false;
+          S.tray.push({label:"Parşömen (ıslak)",color:"var(--c-parch)"});
+          S.tray.push({label:"Silverskin (zedelenmiş)",color:"var(--c-silver)"});
+          S.flags.wetHulled=true; S.axes.fruit="Wet-hulled — parşömen ıslakken soyuldu";
+          days(4); dry(12,.6);
+          note("<b>Wet-hulling.</b> Parşömen %32 nemde soyuldu, silverskin zedelendi.");
+          return "roast"; }},
+    {t:"Devam et, %12'ye kurut", h:"Normal yola dön.",
+     f(){ days(7); dry(11,.56);
+          note("<b>Kurutma tamamlandı.</b> Nem %11.");
+          return "postDry"; }}
+  ]},
+
+postDry:{
+  step:"Adım 6", h:"Kurutma bitti", s:"Nem %11. Kahve depolanabilir durumda. Hemen hulling'e verebilir ya da dinlendirebilirsin.",
+  o:[
+    {t:"Hemen <span class='term' data-k='hulling'>hulling</span>'e ver", risky:true,
+     h:"<span class='term' data-k='reposo'>Reposo</span> atlanır. Çekirdekteki serbest su dengelenmemiş olur.",
+     f(){ defect("Otsu baskı","Reposo'yu atladın. Çekirdekteki serbest su dengelenmediği için otsu bir baskı var ve kahve normalden hızlı yaşlanacak.");
+          note("<b>Reposo atlandı.</b> Doğrudan hulling'e verildi.");
+          return "hulling"; }},
+    {t:"30–60 gün <span class='term' data-k='reposo'>reposo</span>", h:"Parşömen nem tamponu görevi görür, serbest su dengelenir.",
+     f(){ days(45); S.flags.reposo=true;
+          note("<b>Reposo.</b> 45 gün parşömen içinde dinlendirildi.");
+          return "hulling"; }}
+  ]},
+
+hulling:{
+  step:"Adım 7", h:"Dry mill", s:"Parşömen soyuldu. Naturalde kurumuş husk da aynı anda kalktı. Geriye silverskinli yeşil çekirdek kaldı.",
+  pre(){
+    if(S.layers.exo || S.layers.pulp){
+      S.layers.exo=false; S.layers.pulp=false; S.layers.muc=false;
+      S.tray.push({label:"Husk (kuru kabuk)",color:"var(--c-exo)"});
+    } else if(S.layers.muc){
+      S.layers.muc=false;
+      S.tray.push({label:"Kurumuş müsilaj",color:"var(--c-muc)"});
+    }
+    if(S.layers.parch){ S.layers.parch=false; S.tray.push({label:"Parşömen",color:"var(--c-parch)"}); }
+  },
+  o:[
+    {t:"<span class='term' data-k='polishing'>Polishing</span> yapma", h:"Silverskin olduğu gibi kalır. Kavurmada normal miktarda chaff çıkar.",
+     f(){ note("<b>Polishing yapılmadı.</b>"); return "roast"; }},
+    {t:"<span class='term' data-k='polishing'>Polishing</span> yap", risky:true,
+     h:"Görsel kalite artar, <span class='term' data-k='chaff'>chaff</span> azalır — ama sürtünme çekirdeği ısıtır.",
+     f(){ S.flags.polished=true;
+          defect("Isı hasarı","Polisaj sürtünmeyi ve çekirdek sıcaklığını artırdı. Görünüm düzeldi ama kahve daha kısa ömürlü olacak.");
+          note("<b>Polishing yapıldı.</b> Silverskin'in bir kısmı alındı.");
+          return "roast"; }}
+  ]},
+
+roast:{
+  step:"Son adım", h:"Kavurmaya ver", s:"Yeşil çekirdek hazır. Kavurmada silverskin dökülecek ve geriye çıplak çekirdek kalacak.",
+  o:[
+    {t:"Kavur", h:"Silverskin chaff olarak dökülür. Sonucu gör.",
+     f(){ if(S.layers.silver){ S.layers.silver=false; S.tray.push({label:"Chaff",color:"var(--c-silver)"}); }
+          S.done=true;
+          note("<b>Kavuruldu.</b> Silverskin chaff olarak döküldü.");
+          return "end"; }}
+  ]}
+};
+function S_mucHigh(){ return true; }
+
+/* ===================== SONUÇ ===================== */
+function resolveMethod(){
+  const f=S.flags;
+  if(f.wetHulled) return "wethulled";
+  if(f.semiwashed) return "semiwashed";
+  if(f.honey){
+    if(f.fermentedHoney) return "fermentedhoney";
+    if(S.mucAmount>=90) return "black";
+    if(S.mucAmount>=70) return "red";
+    if(S.mucAmount>=40) return "yellow";
+    return "white";
+  }
+  if(f.washed){
+    if(f.anaerobic) return "anaerwashed";
+    if(f.kenya) return "kenya";
+    return "washed";
+  }
+  if(f.natural){
+    if(f.anaerobic) return "anaernatural";
+    if(f.flotation) return "washednatural";
+    return "natural";
+  }
+  return "natural";
+}
+
+function adjustCup(base){
+  const c={...base};
+  S.defects.forEach(d=>{
+    if(d.title.includes("Sirke")||d.title.includes("Aşırı fermantasyon")){ c.temizlik=Math.max(1,c.temizlik-2); c.asidite=Math.min(5,c.asidite+1); }
+    if(d.title.includes("Küf")){ c.temizlik=Math.max(1,c.temizlik-2); c.meyve=Math.max(1,c.meyve-1); }
+    if(d.title.includes("Case hardening")){ c.temizlik=Math.max(1,c.temizlik-1); c.govde=Math.max(1,c.govde-1); }
+    if(d.title.includes("Otsu")){ c.temizlik=Math.max(1,c.temizlik-1); }
+    if(d.title.includes("ester")){ c.temizlik=Math.max(1,c.temizlik-1); c.meyve=Math.min(5,c.meyve+1); }
+  });
+  return c;
+}
+
+/* ===================== ÇİZİM ===================== */
+const $ = id => document.getElementById(id);
+
+function drawDiagram(){
+  ["exo","pulp","muc","parch","silver"].forEach(k=>{
+    const el=$("L-"+k.replace("exo","exo"));
+    const node=document.getElementById("L-"+k);
+    if(node) node.classList.toggle("gone", !S.layers[k]);
+  });
+  const mc=$("mucC");
+  if(mc){ const r = 99 + (S.mucAmount/100)*10; mc.setAttribute("r", r.toFixed(1)); }
+  const n=Object.values(S.layers).filter(Boolean).length;
+  $("diaCap").textContent = S.done ? "Çıplak yeşil çekirdek" : (n+1)+" katman · "+(n===5?"hepsi yerinde":"iş sürüyor");
+}
+
+function drawHud(){
+  $("hDay").textContent=S.day;
+  $("hMoist").textContent="%"+Math.round(S.moisture);
+  $("hAw").textContent=S.aw.toFixed(2);
+  $("hFerm").textContent=Math.round(S.ferm.level);
+  $("hFermBar").style.width=Math.min(100,S.ferm.level)+"%";
+  let ch=fermChar();
+  if(S.ferm.stopped && S.ferm.stopReason) ch += " ("+S.ferm.stopReason+")";
+  $("hFermChar").textContent=ch;
+}
+
+function drawAxes(){
+  const map={axFruit:S.axes.fruit,axEnv:S.axes.env,axMicro:S.axes.micro,axAdd:S.axes.add};
+  for(const k in map){
+    const el=$(k); const v=map[k];
+    if(v){ el.textContent=v; el.classList.remove("pending"); }
+    else { el.textContent="belli değil"; el.classList.add("pending"); }
+  }
+}
+
+function drawTray(){
+  const c=$("trayChips");
+  if(!S.tray.length){ c.innerHTML='<span class="empty">Henüz hiçbir şey ayrılmadı</span>'; return; }
+  c.innerHTML=S.tray.map(t=>`<span class="chip"><span class="d" style="background:${t.color}"></span>${t.label}</span>`).join("");
+}
+
+function drawLog(){
+  const ol=$("logList"), none=$("logNone");
+  if(!S.log.length){ ol.innerHTML=""; none.hidden=false; return; }
+  none.hidden=true;
+  ol.innerHTML=S.log.map(l=>`<li>${l.txt} <span style="opacity:.7">· gün ${l.day}</span></li>`).join("");
+}
+
+function drawMain(){
+  const m=$("main");
+  if(S.node==="end"){ drawResult(); return; }
+  const N=NODES[S.node];
+  if(N.pre) N.pre();
+  const opts=N.o.map((o,i)=>{
+    const locked = o.lock && !unlocked();
+    return `<button class="opt${(o.risky && learn)?" risky":""}" data-i="${i}"${locked?" disabled":""}>
+      <span class="t">${o.t}</span>
+      ${locked?'<span class="lock">2 tur tamamlayınca açılır</span>':""}
+      ${learn && !locked ? `<span class="h">${o.h}</span>`:""}
+    </button>`;
+  }).join("");
+  const flash = S.flash ? `<div class="flash ${S.flash.k}">${S.flash.m}</div>` : "";
+  m.innerHTML=`<div class="card">
+    <div class="step">${N.step}</div>
+    <h2>${N.h}</h2>
+    <p class="sub">${N.s}</p>
+    <div class="opts">${opts}</div>
+    ${flash}
+  </div>`;
+  S.flash=null;
+  m.querySelectorAll(".opt").forEach(b=>{
+    b.addEventListener("click",e=>{
+      if(e.target.closest(".term")) return;
+      const o=NODES[S.node].o[+b.dataset.i];
+      S.decisions++;
+      S.node=o.f();
+      render();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
+  bindTerms(m);
+}
+
+function bar(v){ return `<div class="bt"><i style="width:${v*20}%"></i></div>`; }
+
+function drawResult(){
+  const key=resolveMethod();
+  const M=METHODS[key];
+  const cup=adjustCup(M.cup);
+
+  if(!STORE.found.includes(key)) STORE.found.push(key);
+  STORE.runs++;
+  saveStore(STORE);
+
+  const tl=S.log.map(l=>`<div><span class="dd">gün ${l.day}</span><span>${l.txt.replace(/<\/?b>/g,"")}</span></div>`).join("");
+  const bars=[["Asidite",cup.asidite],["Gövde",cup.govde],["Meyve",cup.meyve],["Temizlik",cup.temizlik]]
+    .map(([k,v])=>`<div class="brow"><span>${k}</span>${bar(v)}<span class="bn">${v}/5</span></div>`).join("");
+  const defs=S.defects.length
+    ? `<div class="defects">${S.defects.map(d=>`<div class="defect"><b>${d.title}</b>${d.body}</div>`).join("")}</div>`
+    : `<p style="font-size:.9rem;color:var(--muted)">Kusur yok. Kararların tutarlıydı.</p>`;
+
+  const axr = [["Meyve",S.axes.fruit],["Ortam",S.axes.env||"Belirtilmedi"],["Mikroflora",S.axes.micro||"Belirtilmedi"],["Katkı",S.axes.add]]
+    .map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+
+  let exam = "";
+  if(S.examRun){
+    const d = S.defects.length, w = S.wasted;
+    let verdict, tone;
+    if(d===0 && w===0){ verdict="Kusursuz tur. Her kavşakta tutarlı karar verdin."; tone="good"; }
+    else if(d===0){ verdict="Kusursuz ama dolambaçlı. Birkaç hamle boşa gitti."; tone="good"; }
+    else if(d===1){ verdict="Neredeyse. Tek bir kusur var, aşağıda yazıyor."; tone="warn"; }
+    else if(d===2){ verdict="İki kusur. Kurutma ve dinlendirme kararlarına tekrar bak."; tone="warn"; }
+    else { verdict="Çok kusur birikti. Öğrenme moduyla bir tur at, sonra geri dön."; tone="bad"; }
+    exam = `<div class="rsec"><h3>Sınav sonucu</h3>
+      <dl class="specs">
+        <div><dt>Karar</dt><dd>${S.decisions}</dd></div>
+        <div><dt>Kusur</dt><dd>${d}</dd></div>
+        <div><dt>Boşa giden hamle</dt><dd>${w}</dd></div>
+        <div><dt>Süre</dt><dd>${S.day} gün</dd></div>
+      </dl>
+      <div class="verdict ${tone}">${verdict}</div>
+    </div>`;
+  }
+
+  $("main").innerHTML=`<div class="result">
+    <div class="won">Tur bitti</div>
+    <h2>${M.n}</h2>
+    <p class="meth-note">${M.note}</p>
+
+    <div class="rsec"><h3>Eksen okuması</h3><dl class="specs">${axr}</dl></div>
+
+    ${exam}
+
+    <div class="rsec"><h3>Fincan profili</h3><div class="bars">${bars}</div></div>
+
+    <div class="rsec"><h3>Çekirdek</h3>
+      <dl class="specs">
+        <div><dt>Center cut</dt><dd>${M.cut}</dd></div>
+        <div><dt>Chaff</dt><dd>${S.flags.polished?"Azaltılmış (polisaj)":M.chaff}</dd></div>
+        <div><dt>Toplam süre</dt><dd>${S.day} gün</dd></div>
+        <div><dt>Fermantasyon</dt><dd>${Math.round(S.ferm.level)} · ${fermChar()}</dd></div>
+      </dl>
+    </div>
+
+    <div class="rsec"><h3>Kusurlar</h3>${defs}</div>
+
+    <div class="rsec"><h3>Adlandırma</h3>
+      <div class="naming">
+        <div class="alt">Benzer uygulamalar şu adlarla da karşına çıkabilir: ${M.alt.join(" · ")}</div>
+        Bu adları tanımlayan bir standart kurum yok. Üreticiler kendi uygulamalarını kendileri adlandırıyor, ithalatçılar bazen yeniden adlandırıyor. Aynı etiketi taşıyan iki kahve belirgin farklı olabilir; farklı etiket taşıyan ikisi neredeyse aynı. Etikete değil, üreticinin anlattığı ayrıntıya bakmak gerekiyor: hangi kap, kaç saat, sıcaklık kontrollü mü.
+      </div>
+    </div>
+
+    <div class="rsec"><h3>Katman zaman çizelgesi</h3><div class="timeline">${tl}</div></div>
+
+    <div class="again">
+      <button class="bigbtn" id="btnAgain">Yeni kiraz al</button>
+      ${!unlocked()?`<span style="font-size:.84rem;color:var(--muted);align-self:center">Sızdırmaz tank ${Math.max(0,2-STORE.runs)} tur sonra açılır</span>`:""}
+    </div>
+  </div>`;
+  $("btnAgain").addEventListener("click",restart);
+  drawCollection();
+}
+
+function drawCollection(){
+  const found=STORE.found;
+  $("collCount").textContent=found.length+" / "+METHOD_ORDER.length;
+  $("collGrid").innerHTML=METHOD_ORDER.map(k=>{
+    const M=METHODS[k], f=found.includes(k);
+    const name = f ? M.n : (M.hidden ? "Gizli yol" : M.n);
+    return `<div class="mcard${f?" found":""}${(!f&&M.hidden)?" hidden-m":""}">
+      <div class="mn">${name}</div>
+      <div class="mx">${f?M.x:"bulunmadı"}</div>
+    </div>`;
+  }).join("");
+}
+
+/* ===================== TERİM BALONU ===================== */
+function bindTerms(root){
+  root.querySelectorAll(".term").forEach(t=>{
+    t.addEventListener("click",e=>{
+      e.stopPropagation();
+      const k=t.dataset.k, d=TERMS[k];
+      if(!d) return;
+      $("termT").textContent=d[0];
+      $("termD").innerHTML=d[1];
+      $("termL").textContent=d[2]==="—"?"":d[2];
+      $("termpop").hidden=false;
+    });
+  });
+}
+$("termClose").addEventListener("click",()=>{ $("termpop").hidden=true; });
+document.addEventListener("click",e=>{
+  if(!e.target.closest("#termpop") && !e.target.closest(".term")) $("termpop").hidden=true;
+});
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") $("termpop").hidden=true; });
+
+/* ===================== KONTROLLER ===================== */
+function restart(){
+  S=fresh(); render();
+  const g=document.getElementById("game");
+  if(g) g.scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("btnLearn").addEventListener("click",()=>{
+  learn=!learn;
+  $("btnLearn").setAttribute("aria-pressed",learn?"true":"false");
+  $("btnLearn").textContent=learn?"Öğrenme modu":"Sınav modu";
+  restart();
+});
+$("btnReset").addEventListener("click",restart);
+
+/* ===================== ÇALIŞTIR ===================== */
+function render(){ drawDiagram(); drawHud(); drawAxes(); drawTray(); drawLog(); drawMain(); }
+S=fresh();
+drawCollection();
+render();
+})();
+</script>
+
+<script>
+(function(){
+  var ref = document.getElementById("view-ref"),
+      game = document.getElementById("view-game");
+  function route(){
+    var onGame = location.hash.replace("#","").toLowerCase() === "oyun";
+    ref.hidden = onGame;
+    game.hidden = !onGame;
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+
+</body>
+</html>

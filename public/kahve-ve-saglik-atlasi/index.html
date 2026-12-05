@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kahve ve Sağlık Atlası</title>
+<meta name="description" content="Kahve ve sağlık ilişkisine dair şemsiye derlemeler, meta-analizler, kohortlar, denemeler, rehberler ve kitapların etkileşimli Türkçe atlası.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Figtree:wght@400;500;650&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sakin, kanıta dayalı Türkçe; abartı yok, her rakamın yanında kaynağı
+   IDEA: kahveyi bedenin haritası üzerinden okumak; her organ bir kanıt dosyası
+   PICTURE: tıklanabilir beden haritası, orman grafiği, doz–yanıt eğrisi, vücuttaki kafein eğrisi
+   COLOUR: kâğıt beyazı ve koyu kahve; fayda mavi ▼, risk kırmızı ▲, karışık amber ◆, nötr gri ●; renk hep simge ve etiketle
+   TYPE: Fraunces başlık ve büyük rakamlar, Figtree metin; tablolarda eşit genişlikli rakamlar
+   LAYOUT: 1180px bantlar; geniş ekranda yapışkan gezinti ve iki sütun; 400px'te tek sütun, yana kaydırma yok */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#17110e);
+  --soft:light-dark(#f8f5f2,#1e1713);
+  --card:light-dark(#ffffff,#1b1411);
+  --ink:light-dark(#1f1612,#f2e9e2);
+  --mute:light-dark(#6d5d54,#b3a397);
+  --line:light-dark(#ebe3dd,#33271f);
+  --line2:light-dark(#d8ccc3,#4a3a30);
+  --fayda:light-dark(#2370cd,#519ced);
+  --risk:light-dark(#b81d2e,#ef6f86);
+  --kar:light-dark(#b37800,#b08a1a);
+  --notr:light-dark(#7a7470,#9c938d);
+  --s1:light-dark(#6a4bc4,#8f74e0);
+  --s2:light-dark(#d9561a,#e76624);
+  --brown:light-dark(#7b4a2c,#d8a27a);
+  --shadow:light-dark(rgb(31 22 18 / .12),rgb(0 0 0 / .5));
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-emoji:text;overflow-wrap:break-word}
+svg{display:block}
+h1,h2,h3{font-family:Fraunces,Georgia,"Times New Roman",serif;font-optical-sizing:auto;font-weight:650}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.04;letter-spacing:-.02em;margin:0 0 18px}
+h2{font-size:clamp(28px,4.2vw,40px);line-height:1.1;letter-spacing:-.015em;margin:0 0 12px}
+h3{font-size:21px;line-height:1.25;margin:0 0 8px}
+h4{font-size:16.5px;font-weight:650;line-height:1.3;margin:0 0 6px}
+p{margin:0 0 12px}
+ul,ol{margin:0;padding-left:20px}
+li{margin:0 0 6px}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+b,strong{font-weight:650}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+@media(max-width:520px){.wrap{padding:0 16px}}
+.band{padding:64px 0;border-top:1px solid var(--line)}
+.band.soft{background:var(--soft)}
+section[id]{scroll-margin-top:72px}
+.head{max-width:780px;margin-bottom:26px}
+.lead{font-size:clamp(17px,2vw,20px);line-height:1.55;max-width:64ch}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.tab{font-variant-numeric:tabular-nums}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* hero */
+.hero{padding:56px 0 30px}
+.hero .intro{max-width:68ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+.stat b{display:block;font:650 clamp(28px,3.6vw,36px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.01em}
+.stat>span{display:block;font-size:14px;line-height:1.45;color:var(--mute);margin-top:8px}
+
+/* nav */
+nav.scroll{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);z-index:30}
+@media(min-width:900px){nav.scroll{position:sticky;top:0}}
+nav.scroll .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}
+nav.scroll .wrap::-webkit-scrollbar{display:none}
+nav.scroll a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 11px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;color:var(--mute)}
+nav.scroll a:hover{color:var(--ink);background:var(--soft)}
+nav.scroll a[aria-current=true]{background:var(--ink);color:var(--bg)}
+
+/* chips & controls */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:500 15px/1.2 Figtree,system-ui,sans-serif;cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:10px;min-height:44px;padding:8px 10px;width:100%}
+select{padding-right:28px}
+input:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+label.f,.f{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--mute);border:0;margin:0;padding:0}
+.flabel{font-size:14px;font-weight:500;color:var(--mute);padding:0}
+
+/* evidence marks */
+.ic{display:inline-block;min-width:1.1em;text-align:center;font-style:normal;line-height:1}
+.v-f{color:var(--fayda)}.v-r{color:var(--risk)}.v-k{color:var(--kar)}.v-n{color:var(--notr)}
+.verdict{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 9px;border-radius:999px;border:1.5px solid currentColor;font-weight:650;font-size:14px;line-height:1.2}
+.verdict .t{color:var(--ink)}
+.str{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);white-space:nowrap}
+.str>span{display:inline-flex;gap:2px}
+.str i{display:inline-block;width:5px;height:12px;border-radius:2px;background:var(--line2)}
+.str i.on{background:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);align-items:center;margin-top:14px}
+.legend>span{display:inline-flex;align-items:center;gap:6px}
+.legend .lg-str{gap:10px;flex-wrap:wrap}
+.refs{font-size:13.5px;color:var(--mute);line-height:1.5}
+.refs a{color:var(--mute)}
+.refs a:hover{color:var(--ink)}
+
+/* atlas */
+.atlas{display:grid;gap:24px;align-items:start}
+@media(min-width:1000px){.atlas{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.atlas .bodyfig{position:sticky;top:84px}}
+.bodyfig{position:relative;height:640px}
+.bodyfig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bodyfig .labels{position:absolute;inset:0;pointer-events:none}
+.olab{pointer-events:auto;position:absolute;display:inline-flex;align-items:center;gap:6px;min-height:44px;max-width:164px;padding:6px 12px 6px 9px;border-radius:22px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:500 14px/1.2 Figtree,system-ui,sans-serif;text-align:left;cursor:pointer;transform:translateY(-50%);white-space:normal}
+.olab.L{transform:translate(-100%,-50%)}
+.olab:hover{border-color:var(--ink)}
+.olab[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.olab[aria-pressed=true] .ic{color:inherit}
+.bodyfig.narrow{height:auto}
+.bodyfig.narrow>svg{position:relative;inset:auto;height:460px}
+.bodyfig.narrow .labels{position:static;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;pointer-events:auto}
+.bodyfig.narrow .olab{position:static;transform:none;max-width:none}
+.sil-o{fill:var(--soft);stroke:var(--line2);stroke-width:2.4;vector-effect:non-scaling-stroke;cursor:pointer}
+.sil-f{fill:var(--soft);stroke:none;cursor:pointer}
+.silg.on .sil-o{stroke:var(--fayda);stroke-width:4.4}
+.lung{fill:var(--line);opacity:.7;pointer-events:none}
+.org{fill:color-mix(in srgb,currentColor 24%,transparent);stroke:currentColor;stroke-width:1.4;cursor:pointer}
+.org:not(.tube){vector-effect:non-scaling-stroke}
+.org.tube{fill:none;stroke:color-mix(in srgb,currentColor 50%,transparent);stroke-linecap:round;stroke-linejoin:round}
+.org:hover{fill:color-mix(in srgb,currentColor 38%,transparent)}
+.org.tube:hover{fill:none;stroke:currentColor}
+.org.on{fill:color-mix(in srgb,currentColor 50%,transparent);stroke-width:2.6}
+.org.tube.on{fill:none;stroke:currentColor}
+.lead{fill:none;stroke:var(--line2);stroke-width:1;cursor:pointer}
+.lead.on{stroke:var(--ink);stroke-width:1.6}
+.anc{fill:var(--card);stroke:var(--mute);stroke-width:1.2;pointer-events:none}
+.orgp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;scroll-margin-top:84px}
+.orgp .ph{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px}
+.orgp h3{font-size:clamp(24px,3vw,30px);margin:0;line-height:1.15}
+.orgp .sum{font-size:17px}
+.orgp .cnt{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.fnd{border-top:1px solid var(--line);padding:16px 0 8px}
+.fnd .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:2px 0 6px}
+.dirtag{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:650}
+.fnd .num{font:650 20px/1.25 Fraunces,Georgia,serif;margin:0 0 6px}
+.fnd p{margin:0 0 8px}
+@media (prefers-reduced-motion:no-preference){
+  .orgp.swap{animation:fadeup .24s ease-out}
+  @keyframes fadeup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+
+/* takeaways */
+.takeaways{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));list-style:none;padding:0;margin:0}
+.takeaways li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0}
+.takeaways h3{font-size:19px}
+.takeaways p{margin-bottom:8px}
+
+/* cards */
+.chart-card,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr))}
+.card h4{display:flex;gap:6px;align-items:baseline}
+.card ul{padding-left:18px;margin-bottom:8px}
+.card p{margin-bottom:8px}
+.two{display:grid;gap:32px}
+@media(min-width:900px){.two{grid-template-columns:1fr 1fr;gap:44px}}
+.plain{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.plain li{margin:0}
+
+/* forest */
+.forest{display:grid}
+.frow,.faxis{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr) 190px;gap:4px 16px;align-items:center}
+.frow{padding:8px 6px;border-top:1px solid var(--line);border-radius:8px}
+.frow:hover{background:var(--soft)}
+.faxis{padding:0 6px}
+.fgrp{font:650 15px/1.3 Fraunces,Georgia,serif;padding:18px 6px 6px}
+.fl b{display:block;font-weight:650;font-size:15px;line-height:1.3}
+.fl>span{display:block;font-size:13px;color:var(--mute);line-height:1.4}
+.fl a{color:var(--mute)}
+.ftrack{position:relative;height:30px}
+.ftrack .gl{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.ftrack .gl.one{background:var(--mute)}
+.ftrack .ci{position:absolute;top:50%;height:2px;margin-top:-1px;background:currentColor;border-radius:2px}
+.ftrack .pt{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:currentColor;box-shadow:0 0 0 2px var(--card)}
+.frow:hover .ftrack .pt{box-shadow:0 0 0 2px var(--soft)}
+.ftrack .clip{position:absolute;top:50%;width:0;height:0;margin-top:-5px;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.ftrack .clip.l{left:0;border-right:7px solid currentColor}
+.ftrack .clip.r{right:0;border-left:7px solid currentColor}
+.fv{font-size:14px;text-align:right;white-space:nowrap}
+.ticks{position:relative;height:22px;font-size:12px;color:var(--mute)}
+.ticks>span{position:absolute;top:3px;transform:translateX(-50%)}
+.ticks .cl,.ticks .cr{transform:none;white-space:nowrap}
+.ticks .cl{padding-right:8px}
+.ticks .cr{padding-left:8px}
+@media(max-width:720px){
+  .frow,.faxis{grid-template-columns:minmax(0,1fr) auto}
+  .frow .ftrack{grid-column:1/-1;grid-row:2}
+  .faxis .ticks{grid-column:1/-1}
+  .faxis .sp{display:none}
+}
+
+/* charts */
+.fig{position:relative}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#dfig{height:360px}
+#cfig{height:300px}
+@media(max-width:520px){#dfig{height:320px}#cfig{height:270px}}
+.ax text{font:12px Figtree,system-ui,sans-serif;fill:var(--mute)}
+.ax line{stroke:var(--line);stroke-width:1}
+.ax line.zero{stroke:var(--mute)}
+.ax .ttl{font-size:12.5px}
+.ser-1{color:var(--s1)}.ser-2{color:var(--s2)}.ser-b{color:var(--brown)}
+.ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ar{fill:currentColor;fill-opacity:.1;stroke:none}
+.dot{fill:currentColor;stroke:var(--card);stroke-width:2}
+.dlab{font:650 13px Figtree,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.xh{stroke:var(--mute);stroke-width:1}
+.zone{fill:var(--soft)}
+.zl{font:12px Figtree,system-ui,sans-serif;fill:var(--mute)}
+.bedl{stroke:var(--ink);stroke-width:1.5}
+.ov{fill:transparent;cursor:crosshair;touch-action:pan-y}
+.tip{position:absolute;z-index:6;left:0;top:0;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.45;box-shadow:0 8px 24px var(--shadow);min-width:140px;max-width:260px;opacity:0}
+.tip.on{opacity:1}
+.tip .sw{display:inline-block;width:12px;height:3px;border-radius:2px;background:currentColor;margin-right:6px;vertical-align:middle}
+.slegend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:2px 0 8px;min-height:6px}
+.slegend>span{display:inline-flex;align-items:center;gap:8px}
+.slegend i{display:inline-block;width:20px;height:3px;border-radius:2px;background:currentColor}
+
+/* calculator */
+.calc{display:grid;gap:24px;align-items:start}
+@media(min-width:980px){.calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.form{display:grid;gap:20px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.drinks{display:grid;gap:10px}
+.drow,.dhead{display:grid;grid-template-columns:132px minmax(0,1fr) 62px 76px 44px;gap:8px;align-items:center}
+.dhead{font-size:13px;color:var(--mute);font-weight:500}
+.drow label{display:block}
+.drow .ml{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.drow .x{width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;font-size:20px;line-height:1}
+.drow .x:hover{border-color:var(--ink)}
+@media(max-width:620px){
+  .dhead{display:none}
+  .drow{grid-template-columns:1fr 1fr;grid-template-areas:"s s" "t q" "m x";border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card)}
+  .drow .s{grid-area:s}.drow .t{grid-area:t}.drow .q{grid-area:q}.drow .m{grid-area:m}.drow .x{grid-area:x;justify-self:end;align-self:end}
+  .drow .ml{position:static;width:auto;height:auto;clip-path:none;display:block;font-size:12.5px;color:var(--mute);margin-bottom:3px}
+}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:2px 16px;margin-top:4px}
+.checks label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:15px;color:var(--ink);font-weight:400}
+.checks input{width:20px;height:20px;min-height:0;margin:0;flex:none;accent-color:var(--ink)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.tile .k{font-size:14px;color:var(--mute)}
+.tile .v{font:650 28px/1.15 Fraunces,Georgia,serif;margin:4px 0 2px}
+.tile .d{font-size:13px;color:var(--mute);line-height:1.4}
+.status{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:650;margin-top:8px}
+.status .t{color:var(--ink)}
+.meter{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;border-radius:99px;background:currentColor}
+.notes{display:grid;gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.notes li{border-left:3px solid currentColor;padding:6px 0 6px 12px;margin:0}
+.notes li .t{color:var(--ink)}
+.notes li .refs{display:block}
+details.model{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:0 16px;background:var(--card)}
+details.model summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:650}
+details.model p{font-size:14.5px}
+
+/* brew */
+.spot{display:grid;gap:20px;align-items:start}
+@media(min-width:900px){.spot{grid-template-columns:1fr 1fr}}
+.cafrow,.cafaxis{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 104px;gap:4px 14px;align-items:center}
+.cafrow{padding:8px 0;border-top:1px solid var(--line)}
+.cafrow b{font-weight:500;font-size:15px}
+.ctrack{position:relative;height:26px}
+.ctrack .gl{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.ctrack .rng{position:absolute;top:50%;height:8px;margin-top:-4px;border-radius:4px;background:color-mix(in srgb,var(--brown) 24%,transparent)}
+.ctrack .pt{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--brown);box-shadow:0 0 0 2px var(--card)}
+.cafrow .val{font-size:14px;text-align:right;white-space:nowrap}
+@media(max-width:560px){.cafrow,.cafaxis{grid-template-columns:minmax(0,1fr) auto}.cafrow .ctrack,.cafaxis .ticks{grid-column:1/-1}.cafaxis .sp{display:none}}
+.card .facts,.facts{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:10px}
+.facts li{margin:0}
+.callout{border-left:3px solid var(--brown);padding:8px 0 8px 14px;margin:14px 0 0}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+th{font-weight:650;font-size:13px;color:var(--mute);background:var(--soft)}
+td.n,th.n{font-variant-numeric:tabular-nums}
+td.n{white-space:nowrap}
+@media(max-width:600px){
+  .tw.stackw{border:0;background:none;overflow:visible;border-radius:0}
+  table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+  table.stack tr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px;margin-bottom:10px}
+  table.stack td{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+  table.stack tbody tr td:last-child{border-bottom:0}
+  table.stack td::before{content:attr(data-l);font-size:12.5px;font-weight:650;color:var(--mute)}
+  table.stack td.n{white-space:normal}
+}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:136px minmax(0,1fr);gap:6px 24px;padding:16px 0;border-top:1px solid var(--line);margin:0}
+.tl .yr{font:650 30px/1 Fraunces,Georgia,serif;letter-spacing:-.01em}
+.tl .kind{font-size:13px;color:var(--mute);margin-top:8px}
+.tl h3{font-size:19px;margin:0 0 4px}
+.tl p{margin:0 0 6px;max-width:72ch}
+@media(max-width:620px){.tl li{grid-template-columns:1fr}.tl .yr{font-size:26px}.tl .kind{margin-top:4px}}
+
+/* myths */
+.myths{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.myth{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.myth .q{font:600 19px/1.3 Fraunces,Georgia,serif;margin:0}
+.myth p{margin:0}
+.mv{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:3px 11px;border-radius:999px;font-size:13px;font-weight:650;border:1px solid var(--line2)}
+.mv.yanlis{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mv.kismen{background:var(--soft)}
+
+/* library */
+.libbar{display:grid;gap:12px;margin-bottom:12px}
+.search{max-width:560px}
+.lib{list-style:none;margin:0;padding:0}
+@media(min-width:980px){.lib{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px}}
+.lib li.lgrp{display:block;grid-column:1/-1;border-top:0;padding:26px 10px 4px;font:650 19px/1.3 Fraunces,Georgia,serif}
+.lib li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 18px;padding:14px 10px;border-top:1px solid var(--line);border-radius:10px;margin:0;scroll-margin-top:84px}
+.lib li:target{background:var(--card);box-shadow:inset 0 0 0 2px var(--ink)}
+.lib .y{font:650 18px/1.3 Fraunces,Georgia,serif}
+.lib .kd{display:block;font:500 12px/1.35 Figtree,system-ui,sans-serif;color:var(--mute);margin-top:4px}
+.lib .ti{font-weight:650;line-height:1.4}
+.lib .ci{font-size:14px;color:var(--mute);margin-top:2px}
+.lib .no{font-size:14.5px;margin:6px 0 4px}
+.lib a.go{font-size:14px;display:inline-flex;min-height:32px;align-items:center}
+.lib li.empty{display:block;color:var(--mute)}
+@media(max-width:560px){.lib li{grid-template-columns:1fr}.lib .y{display:flex;gap:10px;align-items:baseline}.lib .kd{margin:0}}
+.count{font-size:14px;color:var(--mute);margin:0}
+
+/* method */
+.ladder{display:grid}
+.ladder>div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}
+@media(max-width:600px){.ladder>div{grid-template-columns:1fr}}
+.disclaimer{border-left:4px solid var(--ink)}
+.disclaimer p{margin:0}
+
+footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color:var(--mute)}
+footer p{margin:0 0 6px}
+@media print{nav.scroll{display:none}.band{padding:24px 0}.tip{display:none}}
+@media (forced-colors:active){.org,.lead,.sil-o{stroke:CanvasText}.ftrack .pt,.ctrack .pt{forced-color-adjust:none}}
+
+/* okuma rehberi, terimler, sözlük */
+.howto{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--fayda);border-radius:14px;padding:18px 20px;margin:0 0 20px;max-width:860px}
+.howto h3{font-size:19px;margin-bottom:8px}
+.howto ul{padding-left:18px;margin:0 0 10px}
+.howto-s{max-width:80ch;margin:-8px 0 18px}
+.fv .mm{font-size:12.5px;color:var(--mute);font-weight:650}
+a.term{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:var(--mute);cursor:help}
+a.term:hover{text-decoration-color:var(--ink)}
+.gpop{position:absolute;z-index:50;background:var(--card);color:var(--ink);border:1px solid var(--line2);border-radius:12px;padding:14px 40px 12px 16px;box-shadow:0 10px 30px var(--shadow);font-size:15px;line-height:1.5}
+.gpop p{margin:4px 0 8px}
+.gpop .gall{font-size:14px}
+.gpop .gx{position:absolute;top:4px;right:4px;width:36px;height:36px;border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer;border-radius:8px}
+.gloss{display:grid;gap:8px 40px}
+@media(min-width:900px){.gloss{grid-template-columns:1fr 1fr}}
+.ggrp h3{margin:18px 0 6px}
+.gloss dl{margin:0}
+.gloss dl>div{padding:10px 8px;border-top:1px solid var(--line);border-radius:8px;scroll-margin-top:84px}
+.gloss dl>div:target{background:var(--soft);box-shadow:inset 0 0 0 2px var(--ink)}
+.gloss dt{font-weight:650}
+.gloss dd{margin:2px 0 0;color:var(--ink)}
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Kahve ve Sağlık Atlası</h1>
+    <p class="lead">Kırk yılı aşkın araştırma aynı yöne işaret ediyor: sağlıklı yetişkinlerin çoğunda düzenli kahve, zarardan çok yararla ilişkili. En güçlü sinyaller karaciğerde, tip 2 diyabette, Parkinson hastalığında ve genel ölüm riskinde. Ama bulguların çoğu gözlemsel; gebelik, uyku, kaygı, ağır hipertansiyon ve Türk kahvesi gibi filtresiz demlemeler ayrı kurallar istiyor.</p>
+    <p class="mute intro">Bu atlas şemsiye derlemeleri, meta-analizleri, büyük kohortları, randomize denemeleri, resmî rehberleri, kimya çalışmalarını, kitapları ve tarih kaynaklarını tek yerde topluyor. Her bulgunun yanında kanıtın yönü, gücü ve kaynağı var.</p>
+    <div class="stats">
+      <div class="stat"><b>218</b><span>meta-analiz tek bir şemsiye derlemede: 201 gözlemsel, 17 girişimsel <span class="refs"><a class="ref" href="#ref-poole2017">Poole 2017</a></span></span></div>
+      <div class="stat"><b>3–4 fincan</b><span>ölüm riskinde en büyük göreli düşüşün görüldüğü günlük aralık <span class="refs"><a class="ref" href="#ref-poole2017">Poole 2017</a> · <a class="ref" href="#ref-kim2019">Kim 2019</a></span></span></div>
+      <div class="stat"><b>400 mg</b><span>sağlıklı yetişkin için günlük kafein sınırı: EFSA, FDA ve TÜBER <span class="refs"><a class="ref" href="#ref-efsa2015">EFSA 2015</a> · <a class="ref" href="#ref-fda2024">FDA</a> · <a class="ref" href="#ref-tuber2022">TÜBER 2022</a></span></span></div>
+      <div class="stat"><b>200 mg</b><span>gebelikte günlük kafein sınırı: EFSA ve ACOG; TÜBER 200–300 mg <span class="refs"><a class="ref" href="#ref-efsa2015">EFSA 2015</a> · <a class="ref" href="#ref-acog2010">ACOG 2010</a></span></span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Bölümler"><div class="wrap">
+  <a href="#harita">Harita</a><a href="#ozet">Bir bakışta</a><a href="#orman">Orman grafiği</a><a href="#doz">Doz–yanıt</a><a href="#hesap">Kafein hesabı</a><a href="#demleme">Demleme</a><a href="#dikkat">Dikkat</a><a href="#tarih">Tarih</a><a href="#mitler">İnanışlar</a><a href="#kutuphane">Kütüphane</a><a href="#sozluk">Sözlük</a><a href="#yontem">Yöntem</a>
+</div></nav>
+
+<main>
+<section class="band" id="harita" aria-labelledby="h-harita">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-harita">Beden haritası</h2>
+      <p>Bir organa ya da etiketine dokunun: o bölgedeki bulgular, kanıtın yönü ve gücüyle birlikte açılır. Renkler ve simgeler sayfanın her yerinde aynı anlamı taşır.</p>
+      <div class="legend">
+        <span><span class="ic v-f" aria-hidden="true">▼</span> Ağırlıkla fayda</span><span><span class="ic v-r" aria-hidden="true">▲</span> Risk sinyali</span><span><span class="ic v-k" aria-hidden="true">◆</span> Karışık tablo</span><span><span class="ic v-n" aria-hidden="true">●</span> Nötr / belirsiz</span>
+        <span class="lg-str">Kanıt gücü: <span class="str"><span aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Güçlü</span><span class="str"><span aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Orta</span><span class="str"><span aria-hidden="true"><i class="on"></i><i></i><i></i></span>Sınırlı</span></span>
+      </div>
+    </div>
+    <div class="atlas">
+      <div class="bodyfig" id="bodyfig">
+        <svg id="bodysvg" role="img" aria-label="Organları kanıt yönüne göre renklendirilmiş insan silueti"></svg>
+        <div class="labels" id="olabs" role="group" aria-label="Bölge seçin"></div>
+      </div>
+      <div class="orgp" id="orgp"></div>
+    </div>
+    <p class="sr" aria-live="polite" id="orgLive"></p>
+  </div>
+</section>
+
+<section class="band soft" id="ozet" aria-labelledby="h-ozet">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-ozet">Bir bakışta</h2>
+      <p>Literatürün sağlıklı yetişkinler için pratik özeti. Kişisel kararlar için hekiminize danışın.</p>
+    </div>
+    <ul class="takeaways">
+      <li><h3>Günde 3–4 fincana kadar</h3><p>Sağlıklı yetişkinde günde 3–4 fincan (400 mg kafeine kadar), büyük çalışmalarda en düşük ölüm ve kalp-damar riskiyle ilişkili. Bulgular gözlemsel olduğu için içmeyenlere “sağlık için başlayın” demeye yetmez.</p><span class="refs"><a class="ref" href="#ref-poole2017">Poole 2017</a> · <a class="ref" href="#ref-kim2019">Kim 2019</a> · <a class="ref" href="#ref-efsa2015">EFSA 2015</a></span></li>
+      <li><h3>Kâğıt filtre kolesterolü korur</h3><p>Türk kahvesi, French press ve kaynatma kahve LDL’yi yükselten kafestolü fincana taşır; kâğıt filtre onu tutar. Kolesterolünüz yüksekse filtresizi sınırlı tutun.</p><span class="refs"><a class="ref" href="#ref-urgert1995">Urgert 1995</a> · <a class="ref" href="#ref-svatun2022">Svatun 2022</a> · <a class="ref" href="#ref-eren2019">Eren 2019</a></span></li>
+      <li><h3>Sade içmek faydayı korur</h3><p>Şekersiz ya da az şekerli kahve daha düşük ölümle ilişkili; çok şekerli ve yağlı katkılarda ilişki kayboluyor. Her çay kaşığı şeker kilo alımına ekleniyor.</p><span class="refs"><a class="ref" href="#ref-liu2022">Liu 2022</a> · <a class="ref" href="#ref-zhou2025">Zhou 2025</a> · <a class="ref" href="#ref-henn2023">Henn 2023</a></span></li>
+      <li><h3>Son kahve yatıştan 9 saat önce</h3><p>Kafein toplam uykuyu ortalama 45 dakika kısaltıyor. 107 mg’lık bir kahve için yatıştan en az 8,8 saat önce bitirmek öneriliyor; uyku kaybı fark edilmeden de oluşabiliyor.</p><span class="refs"><a class="ref" href="#ref-gardiner2023">Gardiner 2023</a> · <a class="ref" href="#ref-drake2013">Drake 2013</a></span></li>
+      <li><h3>Gebelikte 200 mg’ı aşmayın</h3><p>Kurumlar günde 200 mg’da birleşiyor (TÜBER 200–300). Risk dozla artıyor ve yeni çalışmalar daha düşük dozlarda da bebek büyüklüğüyle ilişki gösteriyor.</p><span class="refs"><a class="ref" href="#ref-efsa2015">EFSA 2015</a> · <a class="ref" href="#ref-acog2010">ACOG 2010</a> · <a class="ref" href="#ref-tuber2022">TÜBER 2022</a> · <a class="ref" href="#ref-gleason2021">Gleason 2021</a></span></li>
+      <li><h3>Ilıyınca için</h3><p>65 °C üzerindeki içecekler yemek borusu kanseri için “muhtemel kanserojen”. Risk kahvede ya da çayda değil, sıcaklıkta.</p><span class="refs"><a class="ref" href="#ref-loomis2016">IARC 2016</a></span></li>
+      <li><h3>İlaçla arasına zaman koyun</h3><p>Levotiroksini aç karnına alıp kahve için en az 60 dakika bekleyin; demir emilimi için kahveyi yemekten önce için, sonra değil. Fluvoksamin kafeinin etkisini saatlerce uzatır.</p><span class="refs"><a class="ref" href="#ref-benvenga2008">Benvenga 2008</a> · <a class="ref" href="#ref-morck1983">Morck 1983</a> · <a class="ref" href="#ref-jeppesen1996">Jeppesen 1996</a></span></li>
+      <li><h3>Bazı durumlarda hekime danışın</h3><p>Panik bozukluğu, ağır hipertansiyon (160/100 ve üzeri), sık ekstra atım ve glokom yatkınlığında kafein miktarını hekiminizle konuşun.</p><span class="refs"><a class="ref" href="#ref-klevebrant2022">Klevebrant 2022</a> · <a class="ref" href="#ref-teramoto2022">Teramoto 2022</a> · <a class="ref" href="#ref-marcus2023">Marcus 2023 (CRAVE)</a> · <a class="ref" href="#ref-kimj2021">Kim J 2021</a></span></li>
+    </ul>
+    <p class="small mute" style="margin-top:16px;max-width:80ch">Çalışmalardaki “fincan” çoğunlukla bir kupa demleme kahvedir: EFSA’ya göre 200 mL filtre kahvede yaklaşık 90 mg, FDA’ya göre 240 mL’de yaklaşık 95 mg kafein var. 65 mL’lik bir Türk kahvesi fincanı bununla aynı değildir. <span class="refs"><a class="ref" href="#ref-efsa2015">EFSA 2015</a> · <a class="ref" href="#ref-fda2024">FDA</a></span></p>
+  </div>
+</section>
+
+<section class="band" id="orman" aria-labelledby="h-orman">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-orman">Orman grafiği: tek eksende <span id="fcount">28</span> sonuç</h2>
+      <p>Her satır bir meta-analizden, kohorttan ya da denemeden alınmış göreli risktir (RR, HR ya da OR). Nokta tahmini, çizgi %95 güven aralığını gösterir. 1’in solu daha düşük, sağı daha yüksek risk demektir; ölçek logaritmiktir. Güven aralığı 1’i kesen sonuçlar istatistiksel olarak belirsizdir.</p>
+    </div>
+    <div class="howto">
+      <h3>Bu sayılar nasıl okunur?</h3>
+      <ul>
+        <li><b>1 = fark yok.</b> 1’in altı daha düşük, üstü daha yüksek risk demek. Örneğin 0,85 riskin %15 daha düşük, 1,46 ise %46 daha yüksek olduğunu gösterir.</li>
+        <li><b>Parantez içindeki aralık</b> (ör. 0,82–0,89) <a class="term" href="#t-ga" data-t="ga">%95 güven aralığı</a>dır: gerçek değer büyük olasılıkla bu aralıktadır. Aralık 1’i kesiyorsa fark olup olmadığı belli değildir (gri ●).</li>
+        <li><b>RR, HR ve OR</b> aynı soruya üç farklı hesap yoluyla verilen cevaplardır ve hepsi aynı şekilde okunur. <a class="term" href="#t-rr" data-t="rr">RR</a>: hastalanma olasılıklarının oranı. <a class="term" href="#t-hr" data-t="hr">HR</a>: yıllarca izlenen gruplarda hastalığın görülme hızının oranı. <a class="term" href="#t-or" data-t="or">OR</a>: hastaları hasta olmayanlarla karşılaştıran çalışmalarda “olma şansının” oranı. Hastalık nadirse üçü birbirine çok yakındır.</li>
+        <li><b>Bunlar göreli değişimlerdir.</b> Zaten nadir görülen bir hastalıkta %15’lik düşüş, gerçekte az sayıda kişi demektir.</li>
+      </ul>
+      <p class="small mute" style="margin:0">Altı noktalı çizgiyle çizili kelimelere dokunarak açıklamalarını görebilirsiniz. Tüm terimler <a href="#sozluk">Sözlük</a> bölümünde.</p>
+    </div>
+    <div class="toolbar">
+      <div class="chips" id="fsys" role="group" aria-label="Sisteme göre süz"></div>
+      <div class="chips" role="group" aria-label="Görünüm">
+        <button type="button" class="chip" id="fsort" aria-pressed="false">Etkiye göre sırala</button>
+        <button type="button" class="chip" id="ftab" aria-pressed="false">Tablo görünümü</button>
+      </div>
+    </div>
+    <div class="chart-card"><div id="forest"></div></div>
+    <p class="small mute" style="margin-top:12px;max-width:80ch">Karşılaştırmalar çalışmadan çalışmaya değişir (en yüksek ve en düşük tüketim, fincan başına artış ya da belirli bir doz); satırlar birbirine doğrudan kıyaslanmamalıdır. <span class="ic v-f" aria-hidden="true">▼</span> anlamlı düşüş, <span class="ic v-r" aria-hidden="true">▲</span> anlamlı artış, <span class="ic v-n" aria-hidden="true">●</span> belirsiz.</p>
+  </div>
+</section>
+
+<section class="band soft" id="doz" aria-labelledby="h-doz">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-doz">Doz–yanıt: kaç fincan?</h2>
+      <p>İlişki çoğu zaman düz bir çizgi değildir. Bir sonuç seçin: eğri, hiç içmeyenlere ya da en düşük tüketim grubuna göre göreli riski, gölge %95 güven aralığını gösterir. Noktaların üzerine gelin ya da dokunun.</p>
+    </div>
+    <p class="howto-s small">Eğrideki her nokta, o tüketim düzeyindeki riskin karşılaştırma grubuna oranıdır: 1 fark yok, 1’in altı daha düşük, üstü daha yüksek risk. Gölgeli alan <a class="term" href="#t-ga" data-t="ga">%95 güven aralığı</a>; gölge 1’i kesiyorsa o noktadaki fark belirsizdir. Ayrıntı için <a href="#orman">orman grafiğindeki açıklamaya</a> bakın.</p>
+    <div class="toolbar">
+      <div class="chips" id="dsel" role="group" aria-label="Sonuç seçin"></div>
+      <div class="chips"><button type="button" class="chip" id="dtab" aria-pressed="false">Tablo görünümü</button></div>
+    </div>
+    <div class="chart-card">
+      <h3 id="dtitle"></h3>
+      <div class="slegend" id="dleg"></div>
+      <div class="fig" id="dfig"><svg id="dsvg" role="img"></svg><div class="tip" id="dtip"></div></div>
+      <div id="dtable" hidden></div>
+      <p class="small" id="dnote" style="margin:12px 0 4px"></p>
+      <div id="dsrc"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="hesap" aria-labelledby="h-hesap">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-hesap">Kafein hesaplayıcı</h2>
+      <p>Gününüzü girin. Hesaplayıcı toplam kafeini kurumların sınırlarıyla karşılaştırır, vücudunuzda saat saat ne kadar kafein kaldığını çizer ve yatış saatinde kalan miktarı gösterir. Değerler ortalamadır; fincanınızın kafeinini biliyorsanız mg kutusunu değiştirin.</p>
+    </div>
+    <div class="calc">
+      <form class="form" id="cform" novalidate>
+        <div class="row2">
+          <label class="f">Kilo (kg)<input type="number" id="cw" min="20" max="250" step="1" value="75" inputmode="numeric"></label>
+          <label class="f">Yatış saati<input type="time" id="cbed" value="23:00"></label>
+        </div>
+        <div class="f" role="group" aria-labelledby="cprof-l">
+          <span id="cprof-l" class="flabel">Profil</span>
+          <div class="chips" id="cprof"></div>
+          <p class="small mute" id="cproftxt" style="margin:0"></p>
+        </div>
+        <div class="row2">
+          <label class="f">Kafein yarılanma ömrü<select id="chls"></select></label>
+          <label class="f">Saat (değiştirebilirsiniz)<input type="number" id="chl" min="1" max="48" step="0.1" value="5" inputmode="decimal"></label>
+        </div>
+        <div class="f">
+          <span class="flabel">Bugün içtikleriniz</span>
+          <div class="dhead" aria-hidden="true"><span>Saat</span><span>İçecek</span><span>Adet</span><span>mg / adet</span><span></span></div>
+          <div class="drinks" id="cdrinks"></div>
+          <div class="chips" style="margin-top:6px">
+            <button type="button" class="chip" id="cadd">+ İçecek ekle</button>
+            <button type="button" class="chip" id="cdemo">Örnek gün</button>
+            <button type="button" class="chip" id="cclear">Temizle</button>
+          </div>
+        </div>
+        <fieldset class="f">
+          <legend class="flabel">Sizi ilgilendiren durumlar (isteğe bağlı)</legend>
+          <div class="checks" id="cpers"></div>
+        </fieldset>
+      </form>
+      <div class="out" id="cout">
+        <div class="tiles" id="ctiles" aria-live="polite"></div>
+        <div class="chart-card" style="margin-top:14px">
+          <h3>Vücuttaki kafein</h3>
+          <p class="small mute" style="margin:0 0 8px">Aynı gün her gün tekrarlanırsa, sabah vücutta kalan kafein dahil. Gölgeli alan yatıştan önceki 8,8 saati gösterir.</p>
+          <div class="fig" id="cfig"><svg id="csvg" role="img"></svg><div class="tip" id="ctip"></div></div>
+          <div class="chips" style="margin-top:12px"><button type="button" class="chip" id="ctab" aria-pressed="false">Saatlik tablo</button></div>
+          <div id="ctable" hidden style="margin-top:12px"></div>
+        </div>
+        <ul class="notes" id="cnotes"></ul>
+        <details class="model">
+          <summary>Model nasıl çalışıyor?</summary>
+          <p>Tek bölmeli farmakokinetik model kullanılıyor: kafein yaklaşık 15 dakikalık emilim yarılanmasıyla kana geçer (tepe yaklaşık 1 saatte; ölçülen aralık 15–120 dakika) ve seçtiğiniz yarılanma ömrüyle atılır. Biyoyararlanım yaklaşık %100 kabul edilir. Eğri, aynı içecek düzeninin önceki altı günde de tekrarlandığını varsayar. Kan düzeyi kilogram başına yaklaşık 0,7 litrelik dağılım hacmiyle hesaplanır. Yarılanma ömrü kişiden kişiye 1,5–9,5 saat arasında değişir; sonuçlar yalnızca fikir verir. <span class="refs"><a class="ref" href="#ref-iom2001">IOM 2001</a> · <a class="ref" href="#ref-parsons1978">Parsons 1978</a></span></p>
+          <p>Kafestol tahmini Urgert’in ölçeğine dayanır: günde her 10 mg kafestol total kolesterolü yaklaşık 5 mg/dL yükseltir. Çift espresso ve moka için kafestol değerleri tahminidir. <span class="refs"><a class="ref" href="#ref-urgert1995">Urgert 1995</a> · <a class="ref" href="#ref-urgert1997">Urgert 1997</a></span></p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="demleme" aria-labelledby="h-demleme">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-demleme">Demleme, kavurma ve fincandaki kimya</h2>
+      <p>Aynı çekirdek farklı demlemelerde farklı bir içeceğe dönüşür: kafein, kolesterolü yükselten diterpenler (kafestol ve kahveol) ve akrilamid fincana farklı oranlarda geçer.</p>
+    </div>
+    <div class="spot">
+      <div class="chart-card">
+        <h3>Fincan başına kafestol</h3>
+        <p class="small mute">Ortalama ± standart sapma, mg. Günde her 10 mg kafestol total kolesterolü yaklaşık 5 mg/dL (0,13 mmol/L) yükseltir. <span class="refs"><a class="ref" href="#ref-urgert1995">Urgert 1995</a></span></p>
+        <div id="cafchart"></div>
+        <p class="small mute" style="margin:12px 0 0">Espresso ve moka “orta”, filtre, hazır ve perkolatör kahvesi “ihmal edilebilir” düzeyde. Başka bir ölçümde İskandinav kaynatma kahvede 7,2 mg, Türk kahvesinde 5,3 mg kafestol bulundu. <span class="refs"><a class="ref" href="#ref-urgert1997">Urgert 1997</a> · <a class="ref" href="#ref-gross1997">Gross 1997</a></span></p>
+      </div>
+      <div class="card">
+        <h3>Türk kahvesi mercek altında</h3>
+        <ul class="facts">
+          <li><b>Kafein.</b> Bir fincan (65 mL) yaklaşık 56 mg kafein içerir; litre başına yoğunluk (858 mg/L) ise ölçülen içeceklerin en yükseği. <span class="refs"><a class="ref" href="#ref-hanci2013">Hancı 2013</a></span></li>
+          <li><b>Diterpenler.</b> Filtresiz pişirildiği için kafestol ve kahveol fincana geçer. Kuzey Kıbrıs’ta satılan 16 Türk kahvesinde fincan başına 1,4–6,9 mg kafestol ölçüldü; kavurma derecesi bunu anlamlı değiştirmedi. <span class="refs"><a class="ref" href="#ref-eren2022">Eren 2022</a></span></li>
+          <li><b>Deneme.</b> Günde en az 3 fincan içen 28 kişide 4 hafta sonra homosistein ve kan yağları arttı; total kolesterol artışı yalnız koyu kavrumda anlamlıydı. Tansiyon, glukoz ve nabız değişmedi. <span class="refs"><a class="ref" href="#ref-eren2019">Eren 2019</a></span></li>
+          <li><b>Sıcaklık.</b> IARC’nin “çok sıcak içecek” değerlendirmesi Türkiye’den çalışmaları da kapsıyor; kahveyi ocaktan alır almaz değil, biraz ılıyınca için. <span class="refs"><a class="ref" href="#ref-loomis2016">IARC 2016</a></span></li>
+          <li><b>Kültür.</b> Türk kahvesi kültürü ve geleneği 2013’te UNESCO’nun somut olmayan kültürel miras listesine girdi. <span class="refs"><a class="ref" href="#ref-unesco2013">UNESCO 2013</a></span></li>
+        </ul>
+        <p class="callout">Kolesterolünüz yüksekse en basit adım filtresiz kahveyi azaltıp kâğıt filtreli demlemeye yönelmek. Urgert’in hesabıyla günde 5 fincan filtresiz kahve kolesterolü 8–10 mg/dL yükseltebilir. <span class="refs"><a class="ref" href="#ref-urgert1995">Urgert 1995</a></span></p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:40px">Demleme yöntemleri</h3>
+    <div class="tw stackw"><table class="stack">
+      <thead><tr><th>Yöntem</th><th>Porsiyon</th><th class="n">Kafein</th><th class="n">Kafestol / fincan</th><th>Kolesterol etkisi</th><th>Kaynak</th></tr></thead>
+      <tbody>
+        <tr><td>Türk kahvesi</td><td>65 mL</td><td class="n">≈56 mg</td><td class="n">3,9 ± 3,2 mg</td><td>Var: 4 haftada kan yağları arttı</td><td><span class="refs"><a class="ref" href="#ref-hanci2013">Hancı 2013</a> · <a class="ref" href="#ref-urgert1995">Urgert 1995</a> · <a class="ref" href="#ref-eren2019">Eren 2019</a></span></td></tr>
+        <tr><td>French press</td><td>120 mL</td><td class="n">62 mg</td><td class="n">3,5 ± 1,2 mg</td><td>Var</td><td><span class="refs"><a class="ref" href="#ref-beckett2022">Beckett 2022</a> · <a class="ref" href="#ref-urgert1995">Urgert 1995</a></span></td></tr>
+        <tr><td>İskandinav kaynatma</td><td>150 mL</td><td class="n">ölçüm yok</td><td class="n">3,0 ± 2,8 mg</td><td>Belirgin: günde 6+ fincan +0,23–0,30 mmol/L</td><td><span class="refs"><a class="ref" href="#ref-urgert1995">Urgert 1995</a> · <a class="ref" href="#ref-svatun2022">Svatun 2022</a></span></td></tr>
+        <tr><td>Espresso</td><td>18–60 mL</td><td class="n">48–317 mg (EFSA ort. 80)</td><td class="n">1,5 ± 1,0 mg</td><td>Hafif: günde 3–5 fincan +0,09–0,16 mmol/L</td><td><span class="refs"><a class="ref" href="#ref-ludwig2014">Ludwig 2014</a> · <a class="ref" href="#ref-efsa2015">EFSA 2015</a> · <a class="ref" href="#ref-svatun2022">Svatun 2022</a></span></td></tr>
+        <tr><td>Moka</td><td>40 mL</td><td class="n">51 mg</td><td class="n">orta</td><td>Muhtemelen hafif</td><td><span class="refs"><a class="ref" href="#ref-beckett2022">Beckett 2022</a> · <a class="ref" href="#ref-urgert1997">Urgert 1997</a></span></td></tr>
+        <tr><td>Kâğıt filtre (V60, Aeropress)</td><td>120 mL</td><td class="n">89–93 mg</td><td class="n">ihmal edilebilir</td><td>Çok az: günde 6+ fincanda yalnız kadınlarda +0,11 mmol/L</td><td><span class="refs"><a class="ref" href="#ref-beckett2022">Beckett 2022</a> · <a class="ref" href="#ref-urgert1995">Urgert 1995</a> · <a class="ref" href="#ref-svatun2022">Svatun 2022</a></span></td></tr>
+        <tr><td>Filtre kahve (EFSA ortalaması)</td><td>200 mL</td><td class="n">90 mg</td><td class="n">ihmal edilebilir</td><td>Çok az</td><td><span class="refs"><a class="ref" href="#ref-efsa2015">EFSA 2015</a></span></td></tr>
+        <tr><td>Soğuk demleme</td><td>120 mL</td><td class="n">149 mg</td><td class="n">ölçüm yok</td><td>Bilinmiyor</td><td><span class="refs"><a class="ref" href="#ref-beckett2022">Beckett 2022</a></span></td></tr>
+        <tr><td>Hazır kahve</td><td>150 mL</td><td class="n">≈76 mg (509 mg/L)</td><td class="n">ihmal edilebilir</td><td>Yok</td><td><span class="refs"><a class="ref" href="#ref-hanci2013">Hancı 2013</a> · <a class="ref" href="#ref-urgert1995">Urgert 1995</a></span></td></tr>
+        <tr><td>Kafeinsiz</td><td>240 mL</td><td class="n">2–15 mg</td><td class="n">demlemeye göre</td><td>Demlemeye göre</td><td><span class="refs"><a class="ref" href="#ref-fda2024">FDA</a></span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small mute" style="margin-top:12px;max-width:80ch">Kafeini asıl belirleyen kullanılan kahvenin gramıdır: çoğu yöntem gram başına 9,7–10,5 mg kafein çıkarır, French press 6,9 mg. Bu hesapla 18 g’lık bir çift espresso kabaca 190 mg kafein demektir. <span class="refs"><a class="ref" href="#ref-beckett2022">Beckett 2022</a></span></p>
+
+    <h3 style="margin-top:40px">Kavurma ve çekirdek</h3>
+    <div class="cards">
+      <div class="card"><h4>Kafein kavurmayla pek değişmez</h4><p>Kavurma derecesi kafeini anlamlı değiştirmiyor; “koyu kavrum daha sert” algısı acılık ve gövdeden gelir. Klorojenik asitteki farkın ise %46’sını kavurma derecesi açıklıyor: açık kavrum daha çok klorojenik asit taşır.</p><span class="refs"><a class="ref" href="#ref-cwikova2022">Cwiková 2022</a></span></div>
+      <div class="card"><h4>Akrilamid açık kavrumda yüksek</h4><p>Akrilamid kavurmanın başında oluşur ve kavurma ilerledikçe azalır; asparajini daha fazla olan robusta daha çok akrilamid üretir. AB referans düzeyi kavrulmuş kahvede 400 µg/kg, hazır kahvede 850 µg/kg.</p><span class="refs"><a class="ref" href="#ref-livs2022">Livsmedelsverket 2022</a> · <a class="ref" href="#ref-eu2017">AB 2017/2158</a></span></div>
+      <div class="card"><h4>Arabika mı, robusta mı?</h4><p>Arabikada kafein ağırlıkça %0,8–1,4 (ortalama 1,2), robustada %1,7–4,0 (ortalama 2,0). Aynı dozda robusta yaklaşık 1,7 kat kafein demektir.</p><span class="refs"><a class="ref" href="#ref-iarc1991">IARC 1991</a></span></div>
+      <div class="card"><h4>Çay da hesaba girer</h4><p>EFSA’ya göre 220 mL çayda yaklaşık 50 mg kafein var; demi koyu çayda çok daha fazlası olabilir. Hancı ve arkadaşları dökme çayda litrede 840 mg ölçtü.</p><span class="refs"><a class="ref" href="#ref-efsa2015">EFSA 2015</a> · <a class="ref" href="#ref-hanci2013">Hancı 2013</a></span></div>
+    </div>
+
+    <h3 style="margin-top:40px">Şeker, saat ve kafeinsiz</h3>
+    <div class="cards">
+      <div class="card"><h4>Şeker faydayı törpüler</h4><p>Sade ya da az katkılı kahve daha düşük ölümle ilişkili; çok şekerli ve yağlı katkılarda ilişki kayboluyor. Yaklaşık bir çay kaşığı şekerle ilişki sürüyor, tatlandırıcılarda sonuç belirsiz.</p><span class="refs"><a class="ref" href="#ref-zhou2025">Zhou 2025</a> · <a class="ref" href="#ref-liu2022">Liu 2022</a></span></div>
+      <div class="card"><h4>Kilo için asıl soru katkı</h4><p>Şekersiz kahve tüketimindeki artış daha az kilo alımıyla ilişkili; her çay kaşığı şeker 4 yılda 0,09 kg ekliyor, krema ise etkisiz görünüyor.</p><span class="refs"><a class="ref" href="#ref-henn2023">Henn 2023</a></span></div>
+      <div class="card"><h4>Sabah içmek</h4><p>40.725 kişide kahveyi sabah içenlerde ölüm riski daha düşüktü; gün boyu yayarak içenlerde bu fark görülmedi. Uyku açısından da sabah daha mantıklı.</p><span class="refs"><a class="ref" href="#ref-wang2025">Wang 2025</a> · <a class="ref" href="#ref-gardiner2023">Gardiner 2023</a></span></div>
+      <div class="card"><h4>Kafeinsiz kahve</h4><p>Diyabet, karaciğer ve genel ölümle ilişkinin bir kısmı kafeinsizde de görülüyor; Parkinson ve demans ilişkisi görülmüyor. ABD’de kafeinsizleştirmede kullanılan metilen klorürün kalıntısı 10 ppm ile sınırlı; FDA’nın yasak dilekçesiyle ilgili kararı Kasım 2026 itibarıyla hâlâ bekliyor. Su ya da CO₂ ile yapılan yöntemler de var.</p><span class="refs"><a class="ref" href="#ref-ding2014dc">Ding 2014a</a> · <a class="ref" href="#ref-loftfield2018">Loftfield 2018</a> · <a class="ref" href="#ref-zhao2024">Zhao 2024</a> · <a class="ref" href="#ref-fdaMC2026">Daily Coffee News 2026</a></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="dikkat" aria-labelledby="h-dikkat">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-dikkat">Kimler dikkat etmeli?</h2>
+      <p>Ortalama sonuç herkes için geçerli değil. Gebelik, yaş, uyku, kaygı, tansiyon, kalp ritmi, genetik ve ilaçlar tabloyu değiştirir.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><h4><span class="ic v-r" aria-hidden="true">▲</span> Gebelik ve emzirme</h4><ul>
+        <li>EFSA ve ACOG günde 200 mg; TÜBER 200–300 mg; Health Canada 300 mg. Emzirmede EFSA 200 mg.</li>
+        <li>Her 100 mg/gün gebelik kaybı riskini %7 artırıyor; düşük doğum ağırlığı riski de dozla artıyor.</li>
+        <li>Günde 50 mg’ın üzerindeki alım bile daha küçük bebekle ilişkiliydi.</li>
+        <li>Kafeinin yarılanma ömrü gebeliğin son haftalarında 3 saatten 10,5 saate çıkıyor; 15 saate kadar uzayabiliyor.</li></ul>
+        <span class="refs"><a class="ref" href="#ref-efsa2015">EFSA 2015</a> · <a class="ref" href="#ref-acog2010">ACOG 2010</a> · <a class="ref" href="#ref-tuber2022">TÜBER 2022</a> · <a class="ref" href="#ref-healthcanada">Health Canada</a> · <a class="ref" href="#ref-chen2016loss">Chen 2016</a> · <a class="ref" href="#ref-chen2014lbw">Chen 2014</a> · <a class="ref" href="#ref-gleason2021">Gleason 2021</a> · <a class="ref" href="#ref-knutti1982">Knutti 1982</a> · <a class="ref" href="#ref-pj2022">Pharm J 2022</a></span></div>
+      <div class="card"><h4><span class="ic v-k" aria-hidden="true">◆</span> Çocuk ve ergen</h4><ul>
+        <li>EFSA 3 mg/kg/gün; TÜBER ve Health Canada 2,5 mg/kg/gün.</li>
+        <li>Health Canada: 4–6 yaş 45 mg, 7–9 yaş 62,5 mg, 10–12 yaş 85 mg.</li>
+        <li>250 mL’lik bir enerji içeceği 80 mg kafein içerir; bu, 4–6 yaş sınırının neredeyse iki katı.</li></ul>
+        <span class="refs"><a class="ref" href="#ref-efsa2015">EFSA 2015</a> · <a class="ref" href="#ref-tuber2022">TÜBER 2022</a> · <a class="ref" href="#ref-healthcanada">Health Canada</a></span></div>
+      <div class="card"><h4><span class="ic v-r" aria-hidden="true">▲</span> Uyku</h4><ul>
+        <li>Kafein toplam uykuyu ortalama 45 dakika, uyku verimini %7 azaltıyor.</li>
+        <li>107 mg’lık bir kahve yatıştan en az 8,8 saat, 217,5 mg’lık antrenman öncesi ürün en az 13,2 saat önce alınmalı.</li>
+        <li>400 mg kafein yatıştan 6 saat önce bile uykuyu 1 saatten fazla kısalttı; katılımcılar bunu fark etmedi.</li></ul>
+        <span class="refs"><a class="ref" href="#ref-gardiner2023">Gardiner 2023</a> · <a class="ref" href="#ref-drake2013">Drake 2013</a></span></div>
+      <div class="card"><h4><span class="ic v-r" aria-hidden="true">▲</span> Kaygı ve panik</h4><ul>
+        <li>Panik bozukluğunda yüksek doz kafein hastaların %51’inde atak tetikledi; sağlıklı kontrollerde bu oran %1,7.</li>
+        <li>Kaygı özellikle 400 mg’ın üzerinde artıyor.</li></ul>
+        <span class="refs"><a class="ref" href="#ref-klevebrant2022">Klevebrant 2022</a> · <a class="ref" href="#ref-liu2024anx">Liu 2024</a></span></div>
+      <div class="card"><h4><span class="ic v-k" aria-hidden="true">◆</span> Tansiyon ve kalp ritmi</h4><ul>
+        <li>Tansiyonu 160/100 ve üzeri olanlarda günde 2+ fincan kahve kalp-damar ölümünü iki katına çıkardı.</li>
+        <li>Kahve içilen günlerde erken ventrikül atımları %54 arttı.</li>
+        <li>Buna karşılık AF hastalarında kahve nüksü azalttı; genel nüfusta aritmi riski fincan başına %3 düşük.</li></ul>
+        <span class="refs"><a class="ref" href="#ref-teramoto2022">Teramoto 2022</a> · <a class="ref" href="#ref-marcus2023">Marcus 2023 (CRAVE)</a> · <a class="ref" href="#ref-wong2025">Wong 2025 (DECAF)</a> · <a class="ref" href="#ref-kimej2021">Kim EJ 2021</a></span></div>
+      <div class="card"><h4><span class="ic v-k" aria-hidden="true">◆</span> Genetik</h4><ul>
+        <li>Kafeini yavaş yıkan CYP1A2 *1F taşıyıcılarında günde 4+ fincan kalp kriziyle ilişkiliydi (OR 1,64).</li>
+        <li>UK Biobank’in ölüm analizinde genetik metabolizma hızı sonucu değiştirmedi.</li>
+        <li>Glokom genetik riski yüksek olanlarda günde 321 mg ve üzeri kafeinde glokom sıklığı 3,9 kat.</li></ul>
+        <span class="refs"><a class="ref" href="#ref-cornelis2006">Cornelis 2006</a> · <a class="ref" href="#ref-loftfield2018">Loftfield 2018</a> · <a class="ref" href="#ref-kimj2021">Kim J 2021</a></span></div>
+      <div class="card"><h4><span class="ic v-k" aria-hidden="true">◆</span> Kemik</h4><ul>
+        <li>Meta-analizde kadınlarda yüksek tüketim kırık riskinde hafif artışla ilişkili (1,14).</li>
+        <li>61 bin İsveçli kadında kırık riski artmadı; günde 4+ fincanda kemik yoğunluğu %2–4 düşüktü.</li></ul>
+        <span class="refs"><a class="ref" href="#ref-poole2017">Poole 2017</a> · <a class="ref" href="#ref-hallstrom2013">Hallström 2013</a></span></div>
+      <div class="card"><h4><span class="ic v-k" aria-hidden="true">◆</span> Migren ve yoksunluk</h4><ul>
+        <li>Migrenlilerde günde 3+ kafeinli içecek atak olasılığını artırabiliyor; 1–2 içecek artırmıyor.</li>
+        <li>Ani bırakma düzenli içenlerin yaklaşık yarısında baş ağrısı yapar; belirtiler 2–9 gün sürer.</li>
+        <li>Ağrı kesiciye eklenen en az 100 mg kafein etkiyi artırır.</li></ul>
+        <span class="refs"><a class="ref" href="#ref-mostofsky2019">Mostofsky 2019</a> · <a class="ref" href="#ref-juliano2004">Juliano 2004</a> · <a class="ref" href="#ref-derry2014">Derry 2014</a></span></div>
+      <div class="card"><h4><span class="ic v-f" aria-hidden="true">▼</span> Ameliyat sonrası</h4><ul>
+        <li>Karın ameliyatından sonra kahve bağırsakların çalışmasını yaklaşık 10 saat öne çekti; yan etki bildirilmedi.</li></ul>
+        <span class="refs"><a class="ref" href="#ref-eamudomkarn2018">Eamudomkarn 2018</a></span></div>
+    </div>
+
+    <h3 style="margin-top:40px">İlaç ve besin etkileşimleri</h3>
+    <div class="tw stackw"><table class="stack">
+      <thead><tr><th>İlaç ya da madde</th><th>Ne oluyor?</th><th>Pratik öneri</th><th>Kaynak</th></tr></thead>
+      <tbody>
+        <tr><td>Levotiroksin (tiroid hormonu)</td><td>Kahveyle birlikte alınınca emilim yaklaşık %27–36 azalabilir.</td><td>İlacı suyla aç karnına alın; kahve için en az 60 dakika bekleyin.</td><td><span class="refs"><a class="ref" href="#ref-benvenga2008">Benvenga 2008</a></span></td></tr>
+        <tr><td>Demir (besin ve takviye)</td><td>Yemekle içilen kahve demir emilimini %39 azaltır (çay %64).</td><td>Kahveyi yemekten en az 1 saat önce için; yemekten sonra değil.</td><td><span class="refs"><a class="ref" href="#ref-morck1983">Morck 1983</a></span></td></tr>
+        <tr><td>Fluvoksamin (antidepresan)</td><td>Kafeinin yarılanma ömrü yaklaşık 5 saatten 31 saate çıkar.</td><td>Kafeini belirgin azaltın; hekiminize danışın.</td><td><span class="refs"><a class="ref" href="#ref-jeppesen1996">Jeppesen 1996</a></span></td></tr>
+        <tr><td>Klozapin (antipsikotik)</td><td>Kafein klozapin maruziyetini %19 artırdı, klerensini %14 azalttı.</td><td>Kafein alımını sabit tutun; ani artışı ya da bırakmayı hekiminize bildirin.</td><td><span class="refs"><a class="ref" href="#ref-hagg2000">Hägg 2000</a></span></td></tr>
+        <tr><td>Kafeinli ağrı kesiciler</td><td>En az 100 mg kafein ağrı kesici etkiyi artırır, ama günlük toplama eklenir.</td><td>İlaçtaki kafeini günlük hesabınıza katın.</td><td><span class="refs"><a class="ref" href="#ref-derry2014">Derry 2014</a> · <a class="ref" href="#ref-healthcanada">Health Canada</a></span></td></tr>
+        <tr><td>Oral kontraseptifler</td><td>Kafeinin yarılanma ömrü yaklaşık 6,2 saatten 10,7 saate uzar.</td><td>Akşam kahvesinin etkisi daha uzun sürer; son kahveyi öne çekin.</td><td><span class="refs"><a class="ref" href="#ref-patwardhan1980">Patwardhan 1980</a></span></td></tr>
+        <tr><td>Sigara</td><td>Kafein daha hızlı yıkılır: yarılanma ömrü 6,0 yerine 3,5 saat.</td><td>Sigarayı bırakınca aynı kahve daha uzun etki eder; miktarı gözden geçirin.</td><td><span class="refs"><a class="ref" href="#ref-parsons1978">Parsons 1978</a></span></td></tr>
+        <tr><td>Alkol</td><td>EFSA’ya göre kilogram başına 0,65 g’a kadar alkol, 200 mg tek doz kafeinin güvenliğini değiştirmiyor.</td><td>Enerji içeceği karışımlarında toplam kafeini takip edin.</td><td><span class="refs"><a class="ref" href="#ref-efsa2015">EFSA 2015</a></span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small mute" style="margin-top:12px">Bu tablo bilgi amaçlıdır; ilaçlarınızla ilgili kararlar için hekiminize ya da eczacınıza danışın.</p>
+  </div>
+</section>
+
+<section class="band soft" id="tarih" aria-labelledby="h-tarih">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-tarih">Beş yüzyıllık bir sağlık tartışması</h2>
+      <p>Kahve, 1511’deki Mekke yasağından 2026’daki JAMA analizine kadar hep bir sağlık tartışmasının içinde oldu: önce fıkıh ve tıp, sonra kimya, sonra epidemiyoloji.</p>
+    </div>
+    <div class="chips" id="tlsel" role="group" aria-label="Türe göre süz" style="margin-bottom:14px"></div>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</section>
+
+<section class="band" id="mitler" aria-labelledby="h-mitler">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-mitler">Yaygın inanışlar ve kanıt</h2>
+      <p>Kahveyle ilgili en sık duyulan iddialar ve literatürün bunlar hakkında söyledikleri.</p>
+    </div>
+    <div class="myths" id="myths"></div>
+  </div>
+</section>
+
+<section class="band soft" id="kutuphane" aria-labelledby="h-kutuphane">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-kutuphane">Kütüphane</h2>
+      <p>Sayfadaki her bulgunun dayandığı kaynaklar: şemsiye derlemeler, meta-analizler, kohortlar, denemeler, Mendel randomizasyonu çalışmaları, resmî rehberler, kimya çalışmaları, kitaplar ve tarih kaynakları. Bağlantılar özgün yayına, DOI kaydına ya da PubMed’e gider.</p>
+    </div>
+    <div class="libbar">
+      <label class="f search">Kaynaklarda ara<input type="search" id="libq" placeholder="Yazar, konu ya da dergi: karaciğer, Poole, EFSA…" autocomplete="off"></label>
+      <div class="chips" id="libk" role="group" aria-label="Türe göre süz"></div>
+      <p class="count" id="libc" aria-live="polite"></p>
+    </div>
+    <ol class="lib" id="lib"></ol>
+    <div class="chips" style="margin-top:14px"><button type="button" class="chip" id="libmore" hidden></button></div>
+  </div>
+</section>
+
+<section class="band" id="sozluk" aria-labelledby="h-sozluk">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-sozluk">Sözlük</h2>
+      <p>Sayfada geçen tıbbi ve istatistik terimlerin sade açıklamaları. Metinde noktalı çizgiyle işaretli bir kelimeye dokunduğunuzda da bu açıklamalar açılır.</p>
+    </div>
+    <div class="gloss" id="gloss"></div>
+  </div>
+</section>
+
+<section class="band soft" id="yontem" aria-labelledby="h-yontem">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-yontem">Yöntem ve sınırlılıklar</h2>
+      <p>Bulgular öncelikle şemsiye derlemelerden ve doz–yanıt meta-analizlerinden alındı; büyük kohortlar, randomize denemeler ve Mendel randomizasyonu çalışmalarıyla tamamlandı. Sayılar yayınlardaki değerlerdir. Kaynak taraması Kasım 2026’da yapıldı.</p>
+    </div>
+    <div class="two">
+      <div>
+        <h3>Kanıt türleri</h3>
+        <div class="ladder">
+          <div><b>Randomize deneme</b><span>Nedenselliği en iyi gösterir; ama kahve denemeleri küçük ve kısa sürelidir (DECAF’ta 200 hasta).</span></div>
+          <div><b>Mendel randomizasyonu</b><span>Kafein metabolizmasını belirleyen genleri doğal bir deney gibi kullanır; karıştırıcılara dayanıklıdır, ama kendi varsayımları vardır.</span></div>
+          <div><b>Prospektif kohort</b><span>Yüz binlerce kişiyi yıllarca izler; ilişkiyi gösterir, nedenselliği tek başına kanıtlamaz.</span></div>
+          <div><b>Vaka-kontrol ve kesitsel</b><span>Hatırlama ve seçim yanlılığına açıktır; 1981’deki pankreas kanseri alarmı böyle bir çalışmadan çıktı.</span></div>
+          <div><b>Meta-analiz ve şemsiye derleme</b><span>Çalışmaları birleştirir; gücü içindeki çalışmaların kalitesiyle sınırlıdır.</span></div>
+        </div>
+      </div>
+      <div>
+        <h3>Kanıt gücü nasıl derecelendirildi?</h3>
+        <ul class="plain">
+          <li><span class="str"><span aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Güçlü</span> Sonuç tutarlı ve nedensellik randomize deneme, Mendel randomizasyonu ya da WCRF’nin “muhtemel” düzeyiyle destekleniyor.</li>
+          <li><span class="str"><span aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Orta</span> Birden çok büyük gözlemsel çalışmada ya da tek bir randomize denemede tutarlı.</li>
+          <li><span class="str"><span aria-hidden="true"><i class="on"></i><i></i><i></i></span>Sınırlı</span> Tek çalışma, küçük örneklem ya da çelişkili sonuçlar.</li>
+        </ul>
+        <p class="small mute" style="margin-top:10px">Bu, sayfaya özgü editoryal bir derecelendirmedir; GRADE değerlendirmesi değildir.</p>
+        <h3 style="margin-top:26px">Sınırlılıklar</h3>
+        <ul class="plain">
+          <li><b>Karıştırıcılar.</b> Kahve içenler geçmişte daha çok sigara içiyordu; Poole’un derlemesinde zararlı görünen ilişkilerin çoğu sigara için düzeltilince kayboldu. <span class="refs"><a class="ref" href="#ref-poole2017">Poole 2017</a></span></li>
+          <li><b>Ters nedensellik.</b> Hastalanan kişiler kahveyi bırakabilir; bu, içmeyenleri olduğundan daha hasta gösterebilir.</li>
+          <li><b>Ölçüm.</b> “Fincan” çalışmadan çalışmaya değişir; espressolarda fincan başına 48–317 mg kafein ölçüldü. <span class="refs"><a class="ref" href="#ref-ludwig2014">Ludwig 2014</a></span></li>
+          <li><b>Göreli ve mutlak risk.</b> HR 0,82 riskin %18 düştüğü anlamına gelir, ama mutlak fark başlangıç riskine bağlıdır: demans çalışmasında en yüksek ve en düşük tüketim çeyreğinde 100.000 kişi-yılda 141’e karşı 330 vaka. <span class="refs"><a class="ref" href="#ref-zhang2026">Zhang 2026</a></span></li>
+          <li><b>Bireysel fark.</b> Genetik, gebelik, ilaçlar ve sigara kafeinin yarılanma ömrünü 1,5 saatten 30 saatin üzerine kadar değiştirebilir. <span class="refs"><a class="ref" href="#ref-iom2001">IOM 2001</a> · <a class="ref" href="#ref-jeppesen1996">Jeppesen 1996</a></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card disclaimer" style="margin-top:30px"><p><b>Tıbbi tavsiye değildir.</b> Bu sayfa bilimsel literatürün eğitsel bir derlemesidir. Tanı, tedavi, gebelik ve ilaç etkileşimleriyle ilgili kararlar için hekiminize ya da eczacınıza danışın.</p></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p>Kahve ve Sağlık Atlası · Son güncelleme 30 Kasım 2026 · Tıbbi tavsiye değildir.</p>
+  <p>Kaynakların tamamı bağlantılarıyla <a href="#kutuphane">Kütüphane</a> bölümünde.</p>
+</div></footer>
+
+<script>
+{
+const LIB=[
+// Şemsiye derlemeler ve meta-analizler
+{id:'poole2017',y:2017,k:'semsiye',c:'Poole 2017',t:'Kahve tüketimi ve sağlık: çok sayıda sağlık sonucuna ilişkin meta-analizlerin şemsiye derlemesi',a:'Poole R ve ark.',s:'BMJ 2017;359:j5024',u:'https://doi.org/10.1136/bmj.j5024',n:'201 gözlemsel ve 17 girişimsel meta-analiz. En büyük göreli risk düşüşü günde 3–4 fincanda; zararlı görünen ilişkiler gebelik dışında sigara düzeltmesiyle büyük ölçüde kayboluyor.'},
+{id:'papadimitriou2021',y:2021,k:'semsiye',c:'Papadimitriou 2021',t:'Beslenme ile 11 anatomik bölgede kanser riski arasındaki kanıtların şemsiye derlemesi',a:'Papadimitriou N ve ark.',s:'Nat Commun 2021;12',u:'https://doi.org/10.1038/s41467-021-24861-8',n:'Günde en az 1 fincan kahve karaciğer kanseri ve bazal hücreli karsinomda daha düşük riskle ilişkili.'},
+{id:'kim2019',y:2019,k:'meta',c:'Kim 2019',t:'Kahve tüketimi ile tüm ve nedene özgü ölüm: olası değiştiricilere göre meta-analiz',a:'Kim Y, Je Y, Giovannucci E',s:'Eur J Epidemiol 2019;34:731–752',u:'https://doi.org/10.1007/s10654-019-00524-3',n:'40 çalışma, 3.852.651 kişi. En düşük risk tüm ölümde 3,5 fincanda (RR 0,85), kalp-damar ölümünde 2,5 fincanda (0,83), kanser ölümünde 2 fincanda (0,96).'},
+{id:'crippa2014',y:2014,k:'meta',c:'Crippa 2014',t:'Kahve tüketimi ile tüm nedenlere, kalp-damar hastalığına ve kansere bağlı ölüm: doz-yanıt meta-analizi',a:'Crippa A ve ark.',s:'Am J Epidemiol 2014;180:763–775',u:'https://pubmed.ncbi.nlm.nih.gov/25156996/',n:'En büyük düşüş tüm ölümde günde 4 fincanda (%16), kalp-damar ölümünde 3 fincanda (%21).'},
+{id:'ding2014dc',y:2014,k:'meta',c:'Ding 2014a',t:'Kafeinli ve kafeinsiz kahve ile tip 2 diyabet riski: sistematik derleme ve doz-yanıt meta-analizi',a:'Ding M ve ark.',s:'Diabetes Care 2014;37:569–586',u:'https://doi.org/10.2337/dc13-1203',n:'28 çalışma, 1.109.272 kişi, 45.335 vaka. 1 fincanda RR 0,92, 6 fincanda 0,67; kafeinsizde de fincan başına 0,94.'},
+{id:'ding2014circ',y:2014,k:'meta',c:'Ding 2014b',t:'Uzun süreli kahve tüketimi ve kalp-damar hastalığı riski: prospektif kohortların doz-yanıt meta-analizi',a:'Ding M ve ark.',s:'Circulation 2014;129:643–659',u:'https://doi.org/10.1161/CIRCULATIONAHA.113.005925',n:'En düşük risk günde 3–5 fincanda (3,5 fincanda RR 0,85); çok yüksek tüketim riski artırmadı.'},
+{id:'kennedy2017',y:2017,k:'meta',c:'Kennedy 2017',t:'Kafeinli ve kafeinsiz kahve ile hepatoselüler karsinom riski: doz-yanıt meta-analizi',a:'Kennedy OJ ve ark.',s:'BMJ Open 2017;7:e013739',u:'https://doi.org/10.1136/bmjopen-2016-013739',n:'18 kohort (2.272.642 kişi) ve 8 vaka-kontrol çalışması. Günde +2 fincan RR 0,65; kafeinsizde 0,86 (0,74–1,00).'},
+{id:'grosso2017htn',y:2017,k:'meta',c:'Grosso 2017',t:'Uzun süreli kahve tüketimi ve yeni başlayan hipertansiyon: doz-yanıt meta-analizi',a:'Grosso G ve ark.',s:'Nutrients 2017;9:890',u:'https://pubmed.ncbi.nlm.nih.gov/?term=Grosso+coffee+hypertension+dose-response+Nutrients+2017',n:'Fincan başına yaklaşık %1, günde 7 fincanda %9 daha düşük hipertansiyon riski.'},
+{id:'delia2019',y:2019,k:'meta',c:'D’Elia 2019',t:'Kahve tüketimi ve hipertansiyon riski: prospektif çalışmaların doz-yanıt meta-analizi',a:'D’Elia L ve ark.',s:'Eur J Nutr 2019;58:271–280',u:'https://doi.org/10.1007/s00394-017-1591-z',n:'1–2 fincanda ilişki yok; yaklaşık 3 fincandan itibaren hafif korunma (RR 0,97).'},
+{id:'wang2016dep',y:2016,k:'meta',c:'Wang 2016',t:'Kahve ve kafein tüketimi ile depresyon: gözlemsel çalışmaların meta-analizi',a:'Wang L, Shen X, Wu Y, Zhang D',s:'Aust N Z J Psychiatry 2016;50:228–242',u:'https://doi.org/10.1177/0004867415603131',n:'Doğrusal doz-yanıt: her fincan depresyon riskinde yaklaşık %8 düşüş (RR 0,92).'},
+{id:'grosso2016dep',y:2016,k:'meta',c:'Grosso 2016',t:'Kahve, çay, kafein ve depresyon riski: doz-yanıt meta-analizi',a:'Grosso G, Micek A, Castellano S, Pajak A, Galvano F',s:'Mol Nutr Food Res 2016;60:223–234',u:'https://doi.org/10.1002/mnfr.201500620',n:'J biçimli ilişki; en büyük koruyucu etki günde yaklaşık 400 mL kahvede.'},
+{id:'torabynasab2023',y:2023,k:'meta',c:'Torabynasab 2023',t:'Kafein, kahve ve çay tüketimi ile yetişkinlerde depresif belirtiler: doz-yanıt meta-analizi',a:'Torabynasab K, Shahinfar H, Payandeh N, Jazayeri S',s:'Front Nutr 2023;10:1051444',u:'https://doi.org/10.3389/fnut.2023.1051444',n:'29 çalışma, 422.586 kişi. Günde her 240 mL kahve RR 0,96 (0,95–0,98); çayla ilişki yok.'},
+{id:'chen2016loss',y:2016,k:'meta',c:'Chen 2016',t:'Gebelikte anne kafein alımı ve gebelik kaybı riski: prospektif çalışmaların doz-yanıt meta-analizi',a:'Chen LW ve ark.',s:'Public Health Nutr 2016;19:1233–1244',u:'https://pubmed.ncbi.nlm.nih.gov/26329421/',n:'Her 100 mg/gün kafein gebelik kaybı riskinde %7 artış; 350–699 mg’da RR 1,40, 700 mg ve üzerinde 1,72.'},
+{id:'chen2014lbw',y:2014,k:'meta',c:'Chen 2014',t:'Gebelikte anne kafein alımı ve düşük doğum ağırlığı: doz-yanıt meta-analizi',a:'Chen LW ve ark.',s:'BMC Med 2014;12:174',u:'https://doi.org/10.1186/s12916-014-0174-6',n:'50–149 mg’da RR 1,13; 150–349 mg’da 1,38; 350 mg ve üzerinde 1,60.'},
+{id:'gardiner2023',y:2023,k:'meta',c:'Gardiner 2023',t:'Kafeinin sonraki uykuya etkisi: sistematik derleme ve meta-analiz',a:'Gardiner C ve ark.',s:'Sleep Med Rev 2023;69:101764',u:'https://doi.org/10.1016/j.smrv.2023.101764',n:'Toplam uyku −45 dk, uyku verimi −%7. 107 mg’lık kahve yatıştan en az 8,8 saat, 217,5 mg’lık antrenman öncesi ürün en az 13,2 saat önce alınmalı.'},
+{id:'klevebrant2022',y:2022,k:'meta',c:'Klevebrant 2022',t:'Panik bozukluğu olan hastalarda kafeinin kaygı ve panik atağına etkisi: meta-analiz',a:'Klevebrant L, Frick A',s:'Gen Hosp Psychiatry 2022;74:22–31',u:'https://pubmed.ncbi.nlm.nih.gov/34871964/',n:'Kafein sonrası panik atağı hastaların %51,1’inde, sağlıklı kontrollerin %1,7’sinde (dozlar 400–750 mg).'},
+{id:'liu2024anx',y:2024,k:'meta',c:'Liu 2024',t:'Kafein alımı ve kaygı: meta-analiz',a:'Liu C ve ark.',s:'Front Psychol 2024;15:1270246',u:'https://doi.org/10.3389/fpsyg.2024.1270246',n:'Kaygı özellikle 400 mg üzerindeki dozlarda artıyor.'},
+{id:'kim2014gerd',y:2014,k:'meta',c:'Kim 2014',t:'Kahve tüketimi ve gastroözofageal reflü hastalığı: meta-analiz',a:'Kim J ve ark.',s:'Dis Esophagus 2014;27:311–317',u:'https://pubmed.ncbi.nlm.nih.gov/23795898/',n:'15 vaka-kontrol çalışması; anlamlı ilişki yok (OR 1,06; 0,94–1,19).'},
+{id:'muftah2026',y:2026,k:'meta',c:'Muftah 2026',t:'Kahve tüketimi ile reflü hastalığı ve komplikasyonları: sistematik derleme ve meta-analiz',a:'Muftah M, McCarty TR, Hartnett D, Flanagan R, Hiramoto B, Chan WW',s:'Clin Transl Gastroenterol 2026',u:'https://pubmed.ncbi.nlm.nih.gov/?term=Muftah+coffee+gastroesophageal+reflux+meta-analysis',n:'40 çalışma, 122.074 kişi. Reflüde küçük artış (OR 1,18; 1,03–1,36), klinik önemi belirsiz; Barrett özofagusuyla ilişki yok.'},
+{id:'eamudomkarn2018',y:2018,k:'meta',c:'Eamudomkarn 2018',t:'Karın ameliyatı sonrası kahvenin bağırsak işlevine etkisi: randomize denemelerin meta-analizi',a:'Eamudomkarn N ve ark.',s:'Sci Rep 2018;8',u:'https://doi.org/10.1038/s41598-018-35752-2',n:'İlk dışkılama yaklaşık 10 saat, ilk gaz çıkışı 7 saat erken; yan etki bildirilmedi.'},
+{id:'chen2021prostate',y:2021,k:'meta',c:'Chen 2021',t:'Kahve tüketimi ve prostat kanseri riski: sistematik derleme ve meta-analiz',a:'Chen X ve ark.',s:'BMJ Open 2021;11:e038902',u:'https://doi.org/10.1136/bmjopen-2020-038902',n:'16 kohort; en yüksek tüketimde RR 0,91, fincan başına yaklaşık %1 düşüş.'},
+{id:'derry2014',y:2014,k:'meta',c:'Derry 2014',t:'Yetişkinlerde akut ağrıda kafeinin ağrı kesiciye yardımcı olarak kullanımı (Cochrane derlemesi)',a:'Derry CJ, Derry S, Moore RA',s:'Cochrane Database Syst Rev 2014;CD009281',u:'https://doi.org/10.1002/14651858.CD009281.pub3',n:'Ağrı kesiciye en az 100 mg kafein eklemek %5–10 daha fazla kişide iyi ağrı kesilmesi sağlıyor (yüksek kaliteli kanıt).'},
+{id:'kanbay2021',y:2021,k:'meta',c:'Kanbay 2021',t:'Kahve tüketiminin böbrek sonuçlarına etkisi: sistematik derleme ve meta-analiz',a:'Kanbay M ve ark.',s:'J Ren Nutr 2021;31:5–20',u:'https://pubmed.ncbi.nlm.nih.gov/32958376/',n:'12 çalışma, 505.841 kişi; kahve yeni kronik böbrek hastalığında daha düşük riskle ilişkili.'},
+{id:'juliano2004',y:2004,k:'meta',c:'Juliano 2004',t:'Kafein yoksunluğunun eleştirel derlemesi: belirti ve bulguların doğrulanması, sıklığı ve şiddeti',a:'Juliano LM, Griffiths RR',s:'Psychopharmacology 2004;176:1–29',u:'https://doi.org/10.1007/s00213-004-2000-x',n:'Baş ağrısı %50, belirgin sıkıntı %13; belirtiler 12–24 saatte başlar, 20–51 saatte zirve yapar, 2–9 gün sürer.'},
+// Kohort ve gözlemsel çalışmalar
+{id:'freedman2012',y:2012,k:'kohort',c:'Freedman 2012',t:'Kahve içimi ile tüm ve nedene özgü ölüm (NIH-AARP)',a:'Freedman ND ve ark.',s:'N Engl J Med 2012;366:1891–1904',u:'https://doi.org/10.1056/NEJMoa1112010',n:'229.119 erkek ve 173.141 kadın. Günde 4–5 fincanda HR erkekte 0,88, kadında 0,84.'},
+{id:'loftfield2018',y:2018,k:'kohort',c:'Loftfield 2018',t:'Kafein metabolizmasındaki genetik farklılığa göre kahve ve ölüm (UK Biobank)',a:'Loftfield E ve ark.',s:'JAMA Intern Med 2018',u:'https://doi.org/10.1001/jamainternmed.2018.2425',n:'498.134 kişi. Ters ilişki günde 8+ fincana kadar ve genetik metabolizma hızından bağımsız; çekirdek, hazır ve kafeinsiz kahvede de.'},
+{id:'chieng2022',y:2022,k:'kohort',c:'Chieng 2022',t:'Kahve türlerinin kalp-damar hastalığı, aritmi ve ölüme etkisi (UK Biobank)',a:'Chieng D ve ark.',s:'Eur J Prev Cardiol 2022;29:2240–2249',u:'https://pubmed.ncbi.nlm.nih.gov/36162818/',n:'449.563 kişi, 12,5 yıl. En düşük aritmi riski 4–5 fincan çekirdek kahvede (HR 0,83); kafeinsiz aritmiyi azaltmadı.'},
+{id:'kimej2021',y:2021,k:'kohort',c:'Kim EJ 2021',t:'Kahve tüketimi ve yeni taşiaritmiler: bildirilen davranış ve Mendel randomizasyonu',a:'Kim EJ ve ark.',s:'JAMA Intern Med 2021;181:1185–1193',u:'https://doi.org/10.1001/jamainternmed.2021.3616',n:'386.258 kişi. Her ek fincan aritmi riskinde %3 düşüş (HR 0,97); genetik analiz zarar göstermedi.'},
+{id:'liu2022',y:2022,k:'kohort',c:'Liu 2022',t:'Şekerli, tatlandırıcılı ve şekersiz kahve ile ölüm (UK Biobank)',a:'Liu D ve ark.',s:'Ann Intern Med 2022;175',u:'https://doi.org/10.7326/M21-2977',n:'171.616 kişi. Şekersiz kahvede %16–21, yaklaşık 1 çay kaşığı şekerli 1,5–3,5 fincanda %29–31 daha düşük ölüm; tatlandırıcıda belirsiz.'},
+{id:'wang2025',y:2025,k:'kohort',c:'Wang 2025',t:'Kahve içme zamanı ve ABD’li yetişkinlerde ölüm',a:'Wang X ve ark.',s:'Eur Heart J 2025;46:749–759',u:'https://doi.org/10.1093/eurheartj/ehae871',n:'40.725 kişi (NHANES). Sabah içenlerde tüm ölüm %16, kalp-damar ölümü %31 daha düşük; gün boyu içenlerde düşüş yok.'},
+{id:'zhou2025',y:2025,k:'kohort',c:'Zhou 2025',t:'Kahve tüketimi, katkılar ve ölüm (NHANES)',a:'Zhou B ve ark.',s:'J Nutr 2025',u:'https://doi.org/10.1016/j.tjnut.2025.05.004',n:'46.222 kişi. Sade kahve HR 0,86; az şekerli ve az doymuş yağlı kahve 0,86; çok katkılı kahvede ilişki yok.'},
+{id:'tverdal2020',y:2020,k:'kohort',c:'Tverdal 2020',t:'Kahve tüketimi ve kalp-damar ile tüm ölüm: demleme yöntemi önemli mi?',a:'Tverdal A ve ark.',s:'Eur J Prev Cardiol 2020;27:1986–1993',u:'https://pubmed.ncbi.nlm.nih.gov/32320635/',n:'508.747 Norveçli. Filtre kahve HR 0,85; filtresizde erkeklerde 0,96 (anlamsız), kadınlarda 0,91.'},
+{id:'svatun2022',y:2022,k:'kohort',c:'Svatun 2022',t:'Espresso ve serum total kolesterol: Tromsø Çalışması 2015–2016',a:'Svatun ÅL ve ark.',s:'Open Heart 2022;9:e001946',u:'https://doi.org/10.1136/openhrt-2021-001946',n:'21.083 kişi. Günde 3–5 espresso kolesterolü kadında 0,09, erkekte 0,16 mmol/L; 6+ fincan kaynatma ya da pres kahve 0,30 ve 0,23 mmol/L artırdı.'},
+{id:'kennedy2021',y:2021,k:'kohort',c:'Kennedy 2021',t:'Tüm kahve türleri kronik karaciğer hastalığında olumsuz sonuçları azaltıyor (UK Biobank)',a:'Kennedy OJ ve ark.',s:'BMC Public Health 2021;21:970',u:'https://doi.org/10.1186/s12889-021-10991-7',n:'494.585 kişi. Kronik karaciğer hastalığı %21, buna bağlı ölüm %49 daha düşük; en fazla 3–4 fincanda.'},
+{id:'zhao2024',y:2024,k:'kohort',c:'Zhao 2024',t:'Kahve tüketimi, tanı öncesi kafein metabolitleri ve Parkinson hastalığı (EPIC4PD)',a:'Zhao Y ve ark.',s:'Neurology 2024;102:e209201',u:'https://doi.org/10.1212/WNL.0000000000209201',n:'184.024 kişi. En yüksek tüketim HR 0,63; kanda kafein, paraksantin ve teofilin ters ilişkili.'},
+{id:'zhang2026',y:2026,k:'kohort',c:'Zhang 2026',t:'Kahve ve çay tüketimi, demans riski ve bilişsel işlev',a:'Zhang Y ve ark.',s:'JAMA 2026 (çevrimiçi 9 Şubat)',u:'https://doi.org/10.1001/jama.2025.27259',n:'131.821 kişi, 43 yıla kadar izlem, 11.033 demans vakası. Kafeinli kahvede HR 0,82; en belirgin 2–3 fincan kahve ya da 1–2 fincan çayda; kafeinsizde ilişki yok.'},
+{id:'stevens2021',y:2021,k:'kohort',c:'Stevens 2021',t:'Kahve tüketimi ve kalp yetmezliği riski: üç kohortun makine öğrenmesiyle analizi',a:'Stevens LM ve ark.',s:'Circ Heart Fail 2021;14',u:'https://pubmed.ncbi.nlm.nih.gov/33557575/',n:'Her fincan kalp yetmezliği riskinde %5–12 düşüşle ilişkili; Framingham’da kafeinsiz kahve daha yüksek riskle ilişkili.'},
+{id:'teramoto2022',y:2022,k:'kohort',c:'Teramoto 2022',t:'Hipertansiyonu olan ve olmayanlarda kahve, yeşil çay ve kalp-damar ölümü',a:'Teramoto M ve ark.',s:'J Am Heart Assoc 2022',u:'https://doi.org/10.1161/JAHA.122.026477',n:'Yaklaşık 18.600 Japon yetişkin. Tansiyonu 160/100 ve üzeri olanlarda günde 2+ fincan kahve kalp-damar ölümünü iki katına çıkardı; yeşil çayda bu ilişki yok.'},
+{id:'cornelis2006',y:2006,k:'kohort',c:'Cornelis 2006',t:'Kahve, CYP1A2 genotipi ve miyokard enfarktüsü riski',a:'Cornelis MC ve ark.',s:'JAMA 2006;295:1135–1141',u:'https://pubmed.ncbi.nlm.nih.gov/16522833/',n:'Yavaş metabolize edenlerde 2–3 fincan OR 1,36, 4+ fincan 1,64; 59 yaş altı hızlılarda 1 fincanda %52 düşük risk.'},
+{id:'hallstrom2013',y:2013,k:'kohort',c:'Hallström 2013',t:'Kadınlarda uzun süreli kahve tüketimi, kırık riski ve kemik mineral yoğunluğu',a:'Hallström H ve ark.',s:'Am J Epidemiol 2013;178:898–909',u:'https://doi.org/10.1093/aje/kwt062',n:'61.433 kadın. Kırık riski artmadı; günde 4+ fincanda kemik yoğunluğu %2–4 daha düşük.'},
+{id:'kimj2021',y:2021,k:'kohort',c:'Kim J 2021',t:'Göz içi basıncı, glokom ve kafein: UK Biobank’te gen–diyet etkileşimi',a:'Kim J ve ark.',s:'Ophthalmology 2021;128:866–876',u:'https://pubmed.ncbi.nlm.nih.gov/33333105/',n:'Genel nüfusta etki önemsiz; glokom genetik riski en yüksek çeyrekte günde 321 mg ve üzeri kafeinde glokom sıklığı 3,9 kat.'},
+{id:'li2018',y:2018,k:'kohort',c:'Li 2018',t:'Kadınlarda kafein ve kafeinli kahve tüketimi ile rozasea riski',a:'Li S ve ark.',s:'JAMA Dermatol 2018;154',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC6583325/',n:'82.737 kadın. En yüksek kafein beşte biri HR 0,76; kafeinsizde ilişki yok.'},
+{id:'choi2007',y:2007,k:'kohort',c:'Choi 2007',t:'Erkeklerde kahve tüketimi ve gut riski: prospektif çalışma',a:'Choi HK, Willett W, Curhan G',s:'Arthritis Rheum 2007;56:2049–2055',u:'https://pubmed.ncbi.nlm.nih.gov/17530645/',n:'45.869 erkek. Günde 4–5 fincanda RR 0,60, 6+ fincanda 0,41.'},
+{id:'ferraro2014',y:2014,k:'kohort',c:'Ferraro 2014',t:'Kafein alımı ve böbrek taşı riski',a:'Ferraro PM ve ark.',s:'Am J Clin Nutr 2014;100:1596–1603',u:'https://pubmed.ncbi.nlm.nih.gov/25411295/',n:'217.883 kişi, üç kohort. En yüksek kafein beşte birinde erkeklerde HR 0,74; NHS I kadınlarında %29 düşük risk.'},
+{id:'mackintosh2020',y:2020,k:'kohort',c:'Mackintosh 2020',t:'İleri evre ya da metastatik kolorektal kanserde kahve ve sağkalım',a:'Mackintosh C ve ark.',s:'JAMA Oncol 2020;6:1713–1721',u:'https://doi.org/10.1001/jamaoncol.2020.3938',n:'1.171 hasta. Daha fazla kahve, kafeinli ya da kafeinsiz, daha az ilerleme ve ölümle ilişkili.'},
+{id:'henn2023',y:2023,k:'kohort',c:'Henn 2023',t:'Kahve tüketimindeki değişim, eklenen şeker ve uzun dönem kilo alımı',a:'Henn M ve ark.',s:'Am J Clin Nutr 2023',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC10739774/',n:'Şekersiz kahve artışı daha az kilo alımıyla ilişkili; her çay kaşığı şeker 4 yılda +0,09 kg; krema etkisiz.'},
+{id:'gleason2021',y:2021,k:'kohort',c:'Gleason 2021',t:'Anne kafein tüketimi ve metabolizması ile yenidoğanın vücut ölçüleri',a:'Gleason JL ve ark.',s:'JAMA Netw Open 2021;4:e213238',u:'https://doi.org/10.1001/jamanetworkopen.2021.3238',n:'Plazma kafeini en yüksek çeyrekte bebekler 84,3 g daha hafif ve 0,44 cm daha kısa; günde 50 mg üzeri bile daha küçük bebekle ilişkili.'},
+{id:'gleason2022',y:2022,k:'kohort',c:'Gleason 2022',t:'Gebelikte anne kafein tüketimi ve çocuğun büyümesi',a:'Gleason JL ve ark.',s:'JAMA Netw Open 2022',u:'https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2797983',n:'Gebelikte kafein alan annelerin çocukları çocuklukta daha kısa kaldı.'},
+{id:'mostofsky2019',y:2019,k:'kohort',c:'Mostofsky 2019',t:'Migrenlilerde kafeinli içecekler ve baş ağrısı tetiklenmesi: prospektif kohort',a:'Mostofsky E, Mittleman MA, Buettner C, Li W, Bertisch SM',s:'Am J Med 2019;132:984–991',u:'https://doi.org/10.1016/j.amjmed.2019.02.015',n:'98 migrenli yetişkin. 1–2 servis migrenle ilişkili değil; 3+ servis o gün ya da ertesi gün olasılığı artırabilir.'},
+{id:'manghi2024',y:2024,k:'kohort',c:'Manghi 2024',t:'Kahve tüketimi, bağırsakta Lawsonibacter asaccharolyticus bolluğu ve yaygınlığı',a:'Manghi P ve ark.',s:'Nat Microbiol 2024;9:3120–3134',u:'https://doi.org/10.1038/s41564-024-01858-9',n:'211 kohortta 54.198 kişi; bakteri kahve içenlerde 4,5–8 kat daha bol.'},
+{id:'shimamoto2013',y:2013,k:'kohort',c:'Shimamoto 2013',t:'Kahve ile mide ve onikiparmak ülseri ya da reflü arasında ilişki yok: 8.013 kişilik kesitsel çalışma',a:'Shimamoto T ve ark.',s:'PLoS One 2013;8:e65996',u:'https://doi.org/10.1371/journal.pone.0065996',n:'Japonya’da 8.013 sağlıklı yetişkin; ülser ve reflüyle ilişki bulunmadı.'},
+{id:'macmahon1981',y:1981,k:'kohort',c:'MacMahon 1981',t:'Kahve ve pankreas kanseri (vaka-kontrol çalışması)',a:'MacMahon B ve ark.',s:'N Engl J Med 1981;304:630–633',u:'https://pubmed.ncbi.nlm.nih.gov/?term=MacMahon+coffee+cancer+pancreas+1981',n:'Kahveyi pankreas kanseriyle ilişkilendirdi; sonraki çalışmalar doğrulamadı.'},
+{id:'hsieh1986',y:1986,k:'kohort',c:'Hsieh 1986',t:'Kahve ve pankreas kanseri: yeni verilerle ikinci değerlendirme',a:'Hsieh CC ve ark.',s:'N Engl J Med 1986',u:'https://pubmed.ncbi.nlm.nih.gov/?term=Hsieh+MacMahon+coffee+pancreatic+cancer+1986',n:'Aynı araştırma grubu 1981 bulgusunu yeni verilerle doğrulayamadı.'},
+// Randomize denemeler ve farmakokinetik
+{id:'wong2025',y:2025,k:'rct',c:'Wong 2025 (DECAF)',t:'Atriyal fibrilasyon nüksünü azaltmak için kafeinli kahve ya da kahveden uzak durma: DECAF randomize klinik denemesi',a:'Wong CX ve ark.',s:'JAMA 2026;335(4):317–325 (çevrimiçi 9 Kasım 2025)',u:'https://doi.org/10.1001/jama.2025.21056',n:'Kardiyoversiyon sonrası 200 hasta. Kahve grubunda AF nüksü %47, uzak duranlarda %64 (HR 0,61).'},
+{id:'marcus2023',y:2023,k:'rct',c:'Marcus 2023 (CRAVE)',t:'Ayaktan yetişkinlerde kahvenin akut sağlık etkileri (CRAVE)',a:'Marcus GM ve ark.',s:'N Engl J Med 2023;388:1092–1100',u:'https://doi.org/10.1056/NEJMoa2204737',n:'Kahve günlerinde erken ventrikül atımı RR 1,54, +1.058 adım, −36 dk uyku; erken atriyal atım ve glukozda değişiklik yok.'},
+{id:'killer2014',y:2014,k:'rct',c:'Killer 2014',t:'Ilımlı günlük kahvenin susuzluk yaptığına dair kanıt yok: çapraz deneme',a:'Killer SC, Blannin AK, Jeukendrup AE',s:'PLoS One 2014;9:e84154',u:'https://doi.org/10.1371/journal.pone.0084154',n:'50 erkek; günde 4 × 200 mL kahve (4 mg/kg kafein) suyla aynı hidrasyonu sağladı.'},
+{id:'drake2013',y:2013,k:'rct',c:'Drake 2013',t:'Yatıştan 0, 3 ya da 6 saat önce alınan kafeinin uykuya etkisi',a:'Drake C, Roehrs T, Shambroom J, Roth T',s:'J Clin Sleep Med 2013;9:1195–1200',u:'https://doi.org/10.5664/jcsm.3170',n:'400 mg kafein yatıştan 6 saat önce bile uykuyu 1 saatten fazla kısalttı; katılımcılar fark etmedi.'},
+{id:'eren2019',y:2019,k:'rct',c:'Eren 2019',t:'Açık ve koyu kavrulmuş Türk kahvesinin kalp-damar risk göstergelerine etkisi',a:'Eren FH, Besler HT',s:'Prog Nutr 2019;21(1):164–173',u:'https://doi.org/10.23751/pn.v21i1.7662',n:'28 kişi, 4 hafta, günde en az 3 fincan. Homosistein ve kan yağları arttı; total kolesterol artışı yalnız koyu kavrumda anlamlı; tansiyon, glukoz ve nabız değişmedi.'},
+{id:'benvenga2008',y:2008,k:'rct',c:'Benvenga 2008',t:'Kahvenin L-tiroksin emilimini bozması',a:'Benvenga S ve ark.',s:'Thyroid 2008;18:293–301',u:'https://pubmed.ncbi.nlm.nih.gov/18341376/',n:'Levotiroksin kahveyle birlikte alınınca emilim yaklaşık %27–36 azaldı; espresso 60 dk sonra içildiğinde anlamlı etki yok.'},
+{id:'morck1983',y:1983,k:'rct',c:'Morck 1983',t:'Kahvenin besinlerdeki demirin emilimini baskılaması',a:'Morck TA, Lynch SR, Cook JD',s:'Am J Clin Nutr 1983;37:416–420',u:'https://pubmed.ncbi.nlm.nih.gov/6402915/',n:'Kahve demir emilimini %39 azalttı (çay %64). Yemekten 1 saat önce içilince düşüş yok, 1 saat sonra içilince aynı düşüş.'},
+{id:'jeppesen1996',y:1996,k:'rct',c:'Jeppesen 1996',t:'Fluvoksamin–kafein etkileşim çalışması',a:'Jeppesen U ve ark.',s:'Pharmacogenetics 1996',u:'https://portal.findresearcher.sdu.dk/en/publications/a-fluvoxamine-caffeine-interaction-study/',n:'Fluvoksamin kafeinin yarılanma ömrünü yaklaşık 5 saatten 31 saate uzattı.'},
+{id:'hagg2000',y:2000,k:'rct',c:'Hägg 2000',t:'Kafeinin sağlıklı gönüllülerde klozapin farmakokinetiğine etkisi',a:'Hägg S ve ark.',s:'Br J Clin Pharmacol 2000',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC2014893/',n:'Kafein klozapin maruziyetini %19 artırdı, klerensini %14 azalttı.'},
+{id:'parsons1978',y:1978,k:'rct',c:'Parsons 1978',t:'Sigaranın kafein klerensine etkisi',a:'Parsons WD, Neims AH',s:'Clin Pharmacol Ther 1978;24:40–45',u:'https://pubmed.ncbi.nlm.nih.gov/657717/',n:'Kafeinin yarılanma ömrü sigara içenlerde 3,5 saat, içmeyenlerde 6,0 saat; dağılım hacmi kilogram başına 0,61–0,72 L.'},
+{id:'patwardhan1980',y:1980,k:'rct',c:'Patwardhan 1980',t:'Oral kontraseptiflerin kafein atılımını yavaşlatması',a:'Patwardhan RV, Desmond PV, Johnson RF, Schenker S',s:'J Lab Clin Med 1980;95:603–608',u:'https://pubmed.ncbi.nlm.nih.gov/7359014/',n:'Oral kontraseptif kullanan kadınlarda kafeinin yarılanma ömrü 10,7 saat, kullanmayanlarda 6,2 saat.'},
+{id:'knutti1982',y:1982,k:'rct',c:'Knutti 1982',t:'Gebeliğin kafein farmakokinetiğine etkisi',a:'Knutti R, Rothweiler H, Schlatter C',s:'Arch Toxicol Suppl 1982;5:187–192',u:'https://pubmed.ncbi.nlm.nih.gov/6954898/',n:'Kafeinin yarılanma ömrü gebe olmayan kadınlarda ortalama 3 saat, gebeliğin son 4 haftasında 10,5 saat.'},
+// Mendel randomizasyonu
+{id:'larsson2023',y:2023,k:'mr',c:'Larsson 2023',t:'Plazma kafeininin yağlanma, tip 2 diyabet ve kalp-damar hastalığına nedensel etkisi: Mendel randomizasyonu',a:'Larsson SC, Woolf B, Gill D',s:'BMJ Med 2023;2:e000335',u:'https://doi.org/10.1136/bmjmed-2022-000335',n:'Genetik olarak yüksek kafein: daha düşük beden kitle indeksi ve tip 2 diyabet; diyabet etkisinin %43’ü kilo üzerinden; kalp-damarla güçlü ilişki yok.'},
+{id:'nordestgaard2020',y:2020,k:'mr',c:'Nordestgaard 2020',t:'Kahve genel nüfusta semptomatik safra taşına karşı koruyor: Mendel randomizasyonu',a:'Nordestgaard AT ve ark.',s:'J Intern Med 2020;287:42–53',u:'https://doi.org/10.1111/joim.12970',n:'Günde 6’dan fazla fincan HR 0,77; genetik yatkınlıkla HR 0,81; fincan başına yaklaşık %3.'},
+// Rehberler ve kurumlar
+{id:'efsa2015',y:2015,k:'rehber',c:'EFSA 2015',t:'Kafeinin güvenliği hakkında bilimsel görüş',a:'EFSA Diyet Ürünleri, Beslenme ve Alerji Paneli',s:'EFSA Journal 2015;13(5):4102',u:'https://doi.org/10.2903/j.efsa.2015.4102',n:'Yetişkin günde 400 mg, tek seferde 200 mg; gebelik ve emzirmede 200 mg; çocuk ve ergende 3 mg/kg/gün. Porsiyon değerleri: filtre 200 mL 90 mg, espresso 60 mL 80 mg, çay 220 mL 50 mg.'},
+{id:'efsa2011',y:2011,k:'rehber',c:'EFSA 2011',t:'Kafeinle ilgili sağlık beyanlarının doğrulanması hakkında bilimsel görüş',a:'EFSA Diyet Ürünleri, Beslenme ve Alerji Paneli',s:'EFSA Journal 2011;9(4):2053',u:'https://doi.org/10.2903/j.efsa.2011.2053',n:'En az 75 mg kafein dikkat ve uyanıklığı artırır; egzersizden 1 saat önce 3 mg/kg dayanıklılığı artırır.'},
+{id:'acog2010',y:2010,k:'rehber',c:'ACOG 2010',t:'Gebelikte ılımlı kafein tüketimi (Komite Görüşü 462)',a:'Amerikan Kadın Hastalıkları ve Doğum Uzmanları Koleji',s:'Obstet Gynecol 2010',u:'https://pubmed.ncbi.nlm.nih.gov/20664420/',n:'Günde 200 mg’ın altı düşük ya da erken doğumda önemli bir etken görünmüyor; büyüme geriliğiyle ilişki belirsiz.'},
+{id:'tuber2022',y:2022,k:'rehber',c:'TÜBER 2022',lang:'tr',t:'Türkiye Beslenme Rehberi (TÜBER) 2022',a:'T.C. Sağlık Bakanlığı',s:'Yayın No: 1031, Ankara 2022',u:'https://hsgm.saglik.gov.tr/media/attachments/2025/05/12/turkiye-beslenme-rehberi-2022.pdf',n:'Yetişkinde günde 400 mg’a kadar; gebelikte 200–300 mg; çocuk ve ergende 2,5 mg/kg.'},
+{id:'healthcanada',y:2025,yl:'güncel',k:'rehber',c:'Health Canada',t:'Besinlerde kafein ve önerilen azami günlük alım',a:'Health Canada',s:'Kanada Hükümeti',u:'https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-additives/caffeine-foods.html',n:'Yetişkin 400 mg; gebe ve emziren 300 mg; 4–6 yaş 45 mg, 7–9 yaş 62,5 mg, 10–12 yaş 85 mg; ergen 2,5 mg/kg. Soğuk algınlığı ve baş ağrısı ilaçlarındaki kafein de toplama eklenmeli.'},
+{id:'fda2024',y:2024,yl:'güncel',k:'rehber',c:'FDA',t:'Ne kadar kafein fazladır? (Spilling the Beans)',a:'ABD Gıda ve İlaç Dairesi',s:'FDA tüketici bilgilendirmesi',u:'https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much',n:'Sağlıklı yetişkin için günde 400 mg; zehirli etkiler yaklaşık 1.200 mg’da; 1 çay kaşığı saf toz kafein yaklaşık 3.200 mg; kafeinsiz kahvede 240 mL’de 2–15 mg.'},
+{id:'loomis2016',y:2016,k:'rehber',c:'IARC 2016',t:'Kahve, mate ve çok sıcak içeceklerin kanserojenliği (IARC Monografi 116 özeti)',a:'Loomis D ve ark.',s:'Lancet Oncol 2016;17:877–878',u:'https://doi.org/10.1016/S1470-2045(16)30239-X',n:'1.000’den fazla çalışma incelendi; kahve Grup 3’e (sınıflandırılamaz) alındı. 65 °C üzerindeki çok sıcak içecekler yemek borusu kanseri için Grup 2A.'},
+{id:'iarc1991',y:1991,k:'rehber',c:'IARC 1991',t:'IARC Monografileri Cilt 51: kahve, çay, mate, metilksantinler ve metilglioksal',a:'Uluslararası Kanser Araştırma Ajansı',s:'IARC, Lyon 1991',u:'',n:'Kahve mesane kanseri bulguları nedeniyle Grup 2B’ye alındı. Kafein arabikada ağırlıkça %0,8–1,4, robustada %1,7–4,0.'},
+{id:'wcrf2018',y:2018,k:'rehber',c:'WCRF/AICR 2018',t:'Beslenme, fiziksel aktivite ve kanser: küresel bir bakış (Üçüncü Uzman Raporu)',a:'Dünya Kanser Araştırma Fonu ve Amerikan Kanser Araştırma Enstitüsü',s:'Continuous Update Project 2018',u:'https://www.aicr.org/cancer-prevention/food-facts/coffee/',n:'Kahve karaciğer ve endometrium kanseri riskini muhtemelen azaltır; ağız, yutak, gırtlak ve deri kanserleri için kanıt sınırlı.'},
+{id:'oehha2019',y:2019,k:'rehber',c:'OEHHA 2019',t:'Kahvedeki listelenmiş kimyasallara maruziyetin önemli risk oluşturmadığına dair düzenleme',a:'Kaliforniya Çevre Sağlığı Tehlike Değerlendirme Ofisi',s:'27 CCR §25704',u:'https://oehha.ca.gov/proposition-65/crnr/notice-adoption-section-25704-exposures-listed-chemicals-coffee-posing-no',n:'3 Haziran 2019’da onaylandı, 1 Ekim 2019’da yürürlüğe girdi: kavurma ve demlemeden doğan kimyasallar için kanser uyarısı gerekmiyor.'},
+{id:'eu2017',y:2017,k:'rehber',c:'AB 2017/2158',t:'Gıdalarda akrilamid düzeyini azaltma önlemleri ve referans düzeyleri',a:'Avrupa Komisyonu',s:'Tüzük (AB) 2017/2158',u:'https://eur-lex.europa.eu/eli/reg/2017/2158/oj',n:'Referans düzey: kavrulmuş kahvede 400 µg/kg, hazır kahvede 850 µg/kg.'},
+{id:'unesco2013',y:2013,k:'rehber',c:'UNESCO 2013',t:'Türk kahvesi kültürü ve geleneği',a:'UNESCO Somut Olmayan Kültürel Mirası Koruma Hükümetlerarası Komitesi',s:'8. oturum, Bakü, 5 Aralık 2013',u:'https://ich.unesco.org/en/RL/turkish-coffee-culture-and-tradition-00645',n:'Türk kahvesi kültürü ve geleneği İnsanlığın Somut Olmayan Kültürel Mirası Temsilî Listesi’ne alındı.'},
+{id:'dga2025',y:2026,k:'rehber',c:'DGA 2025–2030',t:'Amerikalılar için Beslenme Rehberi 2025–2030',a:'ABD Tarım ile Sağlık ve İnsan Hizmetleri bakanlıkları',s:'7 Ocak 2026',u:'https://www.dietaryguidelines.gov/',n:'Danışma komitesi kafein için yeni bir öneri getirmedi.'},
+{id:'issn2021',y:2021,k:'rehber',c:'ISSN 2021',t:'Uluslararası Spor Beslenmesi Derneği tutum bildirisi: kafein ve egzersiz performansı',a:'Guest NS ve ark.',s:'J Int Soc Sports Nutr 2021;18:1',u:'https://doi.org/10.1186/s12970-020-00383-4',n:'Egzersizden yaklaşık 60 dk önce 3–6 mg/kg; 2 mg/kg bile etkili olabilir; 9 mg/kg yan etki getirir.'},
+{id:'iom2001',y:2001,k:'rehber',c:'IOM 2001',t:'Zihinsel performansı sürdürmek için kafein: askerî operasyonlar için formülasyonlar',a:'ABD Tıp Enstitüsü',s:'National Academies Press, 2001',u:'https://www.ncbi.nlm.nih.gov/books/NBK223808/',n:'Kafeinin yarılanma ömrü ortalama 5 saat, aralığı 1,5–9,5 saat; tepe kan düzeyi alımdan 15–120 dakika sonra. Gebelik, obezite, oral kontraseptif ve sigara metabolizmayı değiştirir.'},
+{id:'pj2022',y:2022,k:'rehber',c:'Pharm J 2022',t:'Kafein: eczacılar için bilgi grafiği',a:'The Pharmaceutical Journal',s:'Nisan 2022',u:'https://pharmaceutical-journal.com/wp-content/uploads/2022/04/pj-caffeine-infographic-full-download.pdf',n:'Gebelik özellikle üçüncü trimesterde kafein metabolizmasını yavaşlatır; yarılanma ömrü 15 saate kadar çıkabilir.'},
+{id:'fdaMC2026',y:2026,k:'rehber',c:'Daily Coffee News 2026',t:'FDA bazı metilen klorür kullanımlarını kaldırıyor, kafeinsiz kahve kararı bekliyor',a:'Daily Coffee News',s:'18 Kasım 2026',u:'https://dailycoffeenews.com/2026/11/18/fda-revokes-some-methylene-chloride-use-but-decaf-decision-still-pending/',n:'Kafeinsizleştirmede metilen klorür hâlâ serbest (kalıntı sınırı 10 ppm); 2023 sonunda verilen yasak dilekçesi incelemede.'},
+// Kimya ve demleme
+{id:'urgert1995',y:1995,k:'kimya',c:'Urgert 1995',t:'Çeşitli kahve demlemelerinde kolesterolü yükselten diterpenler kafestol ve kahveol',a:'Urgert R, van der Weg G, Kosmeijer-Schuil TG, van de Bovenkamp P, Hovenier R, Katan MB',s:'J Agric Food Chem 1995;43:2167–2172',u:'https://doi.org/10.1021/jf00056a039',n:'Fincan başına kafestol: Türk ve Yunan kahvesi 3,9, French press 3,5, İskandinav kaynatma 3,0, espresso 1,5 mg; filtre, hazır ve perkolatörde ihmal edilebilir. Günde her 10 mg kafestol kolesterolü yaklaşık 5 mg/dL artırır.'},
+{id:'urgert1997',y:1997,k:'kimya',c:'Urgert 1997',t:'Filtresiz kahvenin sağlık etkileri: kahvedeki diterpenler ve insanda kan yağları ile karaciğer enzimlerine etkileri (doktora tezi)',a:'Urgert R',s:'Wageningen Tarım Üniversitesi, 1997',u:'https://edepot.wur.nl/210630',n:'Kaynatma, French press ve Türk kahvesi diterpence zengin; espresso ve mokada orta; perkolatör, hazır ve filtre kahvede ihmal edilebilir.'},
+{id:'gross1997',y:1997,k:'kimya',c:'Gross 1997',t:'Kahve demlemelerinde kafestol ve kahveol içeriğinin analizi',a:'Gross G ve ark.',s:'Food Chem Toxicol 1997;35:547–554',u:'https://pubmed.ncbi.nlm.nih.gov/9225012/',n:'Fincan başına kafestol: İskandinav kaynatma 7,2, Türk kahvesi 5,3 (kahveol 5,4), espresso yaklaşık 1 mg; filtre ve hazırda ihmal edilebilir.'},
+{id:'eren2022',y:2022,k:'kimya',c:'Eren 2022',t:'Türk kahvelerinde biyoaktif diterpenler (kafestol ve kahveol): kavurmanın etkisi',a:'Eren FH, Besler HT',s:'Int Food Res J 2022;29(2):328–337',u:'https://hdl.handle.net/20.500.12713/2855',n:'Kuzey Kıbrıs’ta satılan 16 Türk kahvesi: fincan başına kafestol 1,4–6,9 mg, kahveol 1,28–6,68 mg; kavurma derecesi diterpen içeriğini anlamlı değiştirmedi.'},
+{id:'hanci2013',y:2013,k:'kimya',c:'Hancı 2013',lang:'tr',t:'Türk Kahvesi ve Türkiye’de Satılan Bazı İçeceklerdeki Kafein Miktarları',a:'Hancı M, Bayram S, Karahan S, Kaya E, Bakırcı S',s:'Düzce Tıp Fakültesi Dergisi 2013;15(3):34–38',u:'https://dergipark.org.tr/tr/pub/dtfd/article/611370',n:'Türk kahvesi 858 mg/L ile en yüksek; dökme çay 840, hazır kahve 509, poşet çay 218, enerji içecekleri 169, kola 148 mg/L.'},
+{id:'crozier2012',y:2012,k:'kimya',c:'Crozier 2012',t:'Espresso kahveleri, kafein ve klorojenik asit alımı: olası sağlık sonuçları',a:'Crozier TWM ve ark.',s:'Food Funct 2012;3:30–33',u:'https://doi.org/10.1039/C1FO10240K',n:'20 ticari espressoda fincan başına 51–322 mg kafein (fincanlar 23–70 mL).'},
+{id:'ludwig2014',y:2014,k:'kimya',c:'Ludwig 2014',t:'Kahvelerde kafein ve klorojenik asit içeriğindeki değişkenlik: ne içiyoruz?',a:'Ludwig IA ve ark.',s:'Food Funct 2014;5',u:'https://doi.org/10.1039/c4fo00290c',n:'104 espressoda fincan başına 48–317 mg kafein.'},
+{id:'beckett2022',y:2022,k:'kimya',c:'Beckett 2022',t:'Pres, espresso, filtre: acı kahve “daha sert” demek değil',a:'Beckett E',s:'The Conversation, Ağustos 2022 (Daily Coffee News yeniden yayını)',u:'https://dailycoffeenews.com/2022/08/31/plunger-espresso-filter-just-because-your-coffee-is-bitter-doesnt-mean-its-stronger',n:'Espresso 4,2 mg/mL’ye kadar; moka ve soğuk demleme yaklaşık 1,25 mg/mL. Gram kahve başına çoğu yöntem 9,7–10,5 mg, French press 6,9 mg. Porsiyon: moka 51 mg/40 mL, V60 89 mg/120 mL, soğuk demleme 149 mg/120 mL.'},
+{id:'cwikova2022',y:2022,k:'kimya',c:'Cwiková 2022',t:'Arabika kahvede işleme yöntemlerinin renk, akrilamid, kafein, klorojenik asit ve polifenollere etkisi',a:'Cwiková O ve ark.',s:'Foods 2022;11:3295',u:'https://pubmed.ncbi.nlm.nih.gov/?term=Cwikova+coffee+acrylamide+caffeine+chlorogenic+acid',n:'Kafein kavurmadan etkilenmedi; klorojenik asitteki farkın %46’sını kavurma derecesi açıkladı.'},
+{id:'livs2022',y:2022,k:'kimya',c:'Livsmedelsverket 2022',t:'Kahvede akrilamid: İsveç Gıda Ajansı ölçümleri',a:'Livsmedelsverket (İsveç Gıda Ajansı)',s:'PM 2022',u:'',n:'Akrilamid kavurma derecesi arttıkça azalıyor; robusta, asparajin içeriği nedeniyle daha fazla akrilamid üretiyor.'},
+// Kitaplar
+{id:'preedy2015',y:2015,k:'kitap',c:'Preedy 2015',t:'Coffee in Health and Disease Prevention',a:'Preedy VR (ed.)',s:'Academic Press, 2015',u:'',n:'1.080 sayfalık kapsamlı başvuru kitabı: kahvenin kimyası, metabolizması ve hastalıklarla ilişkisi.'},
+{id:'chu2012',y:2012,k:'kitap',c:'Chu 2012',t:'Coffee: Emerging Health Effects and Disease Prevention',a:'Chu YF (ed.)',s:'Wiley-Blackwell, 2012',u:'',n:'Kahvenin biyoaktif bileşenleri ve hastalıklarla ilişkisine dair akademik derleme.'},
+{id:'nehlig2004',y:2004,k:'kitap',c:'Nehlig 2004',t:'Coffee, Tea, Chocolate, and the Brain',a:'Nehlig A (ed.)',s:'CRC Press, 2004',u:'',n:'Kafein ve diğer bileşenlerin beyin, uyku ve davranış üzerindeki etkileri.'},
+{id:'smith2006',y:2006,k:'kitap',c:'Smith 2006',t:'Caffeine and Activation Theory: Effects on Health and Behavior',a:'Smith BD, Gupta U, Gupta BS (eds.)',s:'CRC Press, 2006',u:'',n:'Kafeinin uyarılma kuramı çerçevesinde davranış ve sağlık etkileri.'},
+{id:'spiller1998',y:1998,k:'kitap',c:'Spiller 1998',t:'Caffeine',a:'Spiller GA (ed.)',s:'CRC Press, 1998',u:'',n:'Kafeinin kaynakları, metabolizması ve sağlık etkileri üzerine klasik derleme.'},
+{id:'garattini1993',y:1993,k:'kitap',c:'Garattini 1993',t:'Caffeine, Coffee, and Health',a:'Garattini S (ed.)',s:'Raven Press, 1993',u:'',n:'1990’ların başındaki kahve ve sağlık tartışmasının bilimsel özeti.'},
+{id:'farah2019',y:2019,k:'kitap',c:'Farah 2019',t:'Coffee: Production, Quality and Chemistry',a:'Farah A (ed.)',s:'Royal Society of Chemistry, 2019',u:'',n:'Çiğ çekirdekten fincana kahve kimyası: klorojenik asitler, kafein, diterpenler.'},
+{id:'folmer2017',y:2017,k:'kitap',c:'Folmer 2017',t:'The Craft and Science of Coffee',a:'Folmer B (ed.)',s:'Academic Press, 2017',u:'',n:'Tarımdan demlemeye kahve bilimi; sağlık ve tüketici bölümleriyle.'},
+{id:'weinberg2001',y:2001,k:'kitap',c:'Weinberg ve Bealer 2001',t:'The World of Caffeine: The Science and Culture of the World’s Most Popular Drug',a:'Weinberg BA, Bealer BK',s:'Routledge, 2001',u:'',n:'Kafeinin kültür tarihi ve bilimi bir arada.'},
+{id:'carpenter2014',y:2014,k:'kitap',c:'Carpenter 2014',t:'Caffeinated: How Our Daily Habit Helps, Hurts, and Hooks Us',a:'Carpenter M',s:'Hudson Street Press, 2014',u:'',n:'Kafein endüstrisi, düzenlemeler ve bağımlılık üzerine araştırmacı gazetecilik.'},
+{id:'pollan2021',y:2021,k:'kitap',c:'Pollan 2021',t:'This Is Your Mind on Plants',a:'Pollan M',s:'Penguin Press, 2021',u:'',n:'Kafein bölümünde yazarın kahveyi bırakma deneyimi ve kafeinin uykuyla ilişkisi.'},
+{id:'braun1996',y:1996,k:'kitap',c:'Braun 1996',t:'Buzz: The Science and Lore of Alcohol and Caffeine',a:'Braun S',s:'Oxford University Press, 1996',u:'',n:'Alkol ve kafeinin beyindeki etkilerinin popüler bilim anlatısı.'},
+{id:'cherniske1998',y:1998,k:'kitap',c:'Cherniske 1998',t:'Caffeine Blues',a:'Cherniske S',s:'Warner Books, 1998',u:'',n:'Kafeine eleştirel bakan popüler kitap; bilimsel uzlaşmanın dışında kalan iddialar da içerir.'},
+{id:'pendergrast1999',y:1999,k:'kitap',c:'Pendergrast 1999',t:'Uncommon Grounds: The History of Coffee and How It Transformed Our World',a:'Pendergrast M',s:'Basic Books, 1999',u:'',n:'Kahvenin dünya tarihi; sağlık tartışmalarının ve reklamların tarihçesiyle.'},
+{id:'standage2005',y:2005,k:'kitap',c:'Standage 2005',t:'A History of the World in 6 Glasses',a:'Standage T',s:'Walker & Company, 2005',u:'',n:'Kahvehanelerin Aydınlanma’daki rolü dahil, altı içecek üzerinden dünya tarihi.'},
+{id:'morris2019',y:2019,k:'kitap',c:'Morris 2019',t:'Coffee: A Global History',a:'Morris J',s:'Reaktion Books, 2019',u:'',n:'Kahvenin küresel tarihine kısa bir giriş.'},
+{id:'hattox1985',y:1985,k:'kitap',c:'Hattox 1985',lang:'tr',t:'Coffee and Coffeehouses: The Origins of a Social Beverage in the Medieval Near East (Türkçesi: Kahve ve Kahvehaneler)',a:'Hattox RS',s:'University of Washington Press, 1985 · Türkçesi: çev. Nurettin Elhüseyni, Tarih Vakfı Yurt Yayınları',u:'',n:'Yemen Sufilerinden Mekke yasağına ve Osmanlı kahvehanelerine, kahvenin ilk yüzyılının temel kaynağı.'},
+{id:'desmet1999',y:1999,k:'kitap',c:'Desmet-Grégoire ve Georgeon 1999',lang:'tr',t:'Doğu’da Kahve ve Kahvehaneler',a:'Desmet-Grégoire H, Georgeon F (der.)',s:'İstanbul, 1999',u:'',n:'Osmanlı ve Orta Doğu’da kahve kültürü üzerine makaleler.'},
+// Tarih kaynakları
+{id:'katip1656',y:1656,k:'tarih',c:'Kâtip Çelebi 1656',lang:'tr',t:'Mîzânü’l-Hakk fî İhtiyâri’l-Ehakk',a:'Kâtip Çelebi',s:'Haz. Orhan Şaik Gökyay, Tercüman 1001 Temel Eser, 1980',u:'',n:'Kahve ve tütün dahil dönemin tartışmalarını ele alan, yasakların toplumda karşılık bulmadığını savunan risale.'},
+{id:'tdv',y:2001,yl:'TDV',k:'tarih',c:'TDV İA, “Kahve”',lang:'tr',t:'“Kahve” maddesi',a:'TDV İslâm Ansiklopedisi',s:'Türkiye Diyanet Vakfı',u:'https://islamansiklopedisi.org.tr/kahve',n:'Kahvenin Osmanlı’ya gelişi, fetvalar, Tahtakale’deki ilk kahvehaneler ve yasaklar.'},
+{id:'nairon1671',y:1671,k:'tarih',c:'Nairon 1671',t:'De saluberrima potione cahue seu cafe nuncupata discursus',a:'Nairon AF',s:'Roma, 1671',u:'',n:'Batı’da kahve üzerine ilk müstakil inceleme; keçi çobanı efsanesinin bilinen ilk yazılı hâli.'},
+{id:'petition1674',y:1674,k:'tarih',c:'Kadınların Dilekçesi 1674',t:'The Women’s Petition Against Coffee',a:'Anonim',s:'Londra, 1674',u:'',n:'Kahvenin erkekleri iktidarsız kıldığını iddia eden hiciv; aynı yıl erkeklerden yanıt geldi.'},
+{id:'dufour1685',y:1685,k:'tarih',c:'Dufour 1685',t:'Traitez nouveaux et curieux du café, du thé et du chocolate',a:'Dufour PS',s:'Lyon, 1685',u:'',n:'Kahve, çay ve çikolatanın sağlık etkileri üzerine erken dönem Avrupa incelemesi.'},
+{id:'runge1820',y:1820,k:'tarih',c:'Runge 1820',t:'Neueste phytochemische Entdeckungen zur Begründung einer wissenschaftlichen Phytochemie',a:'Runge FF',s:'Berlin, 1820 (s. 144–159)',u:'',n:'Goethe’nin verdiği kahve çekirdeklerinden 1819’da yalıtılan kafeinin ilk tanımı.'},
+{id:'balzac1838',y:1838,k:'tarih',c:'Balzac 1838',t:'Traité des excitants modernes',a:'Balzac H de',s:'Paris, 1838',u:'',n:'Yazarın kahveyle çalışma alışkanlığını anlatan ünlü deneme.'},
+{id:'hollingworth1912',y:1912,k:'tarih',c:'Hollingworth 1912',t:'The Influence of Caffein on Mental and Motor Efficiency',a:'Hollingworth HL',s:'Archives of Psychology, 1912',u:'',n:'Coca-Cola davası sırasında yapılan, kafein üzerine ilk çift kör ve kontrollü deneyler.'}
+];
+
+const ORG={
+genel:{n:'Tüm beden: yaşam süresi ve kanser',sl:'Yaşam süresi',v:'f',sd:'R',a:[172,118],sum:'Kahve içenlerde tüm nedenlere bağlı ölüm riski içmeyenlere göre yaklaşık %10–17 daha düşük; en büyük fark günde 3–4 fincanda. Bulgular gözlemsel, ama yarım milyonluk kohortlarda, kafein metabolizması genetiğinden bağımsız olarak ve kafeinsiz kahvede de tekrarlanıyor.'},
+kalp:{n:'Kalp ve damarlar',sl:'Kalp ve damar',v:'f',sd:'R',a:[142,150],sum:'Uzun vadede düzenli kahve kalp-damar hastalığı ve ölümünde daha düşük riskle ilişkili; en düşük risk günde 3–5 fincan civarında. Ritimle ilgili eski korku yersiz görünüyor: randomize DECAF denemesinde kahve AF nüksünü azalttı. İstisnalar ağır hipertansiyon, ekstra atımlar ve filtresiz kahvenin kolesterol etkisi.'},
+beyin:{n:'Beyin, ruh hali ve uyku',sl:'Beyin ve uyku',v:'k',sd:'L',a:[100,40],sum:'Kahvenin en parlak ve en gölgeli yanı burada. Parkinson, demans ve depresyonda daha düşük risk görülürken uyku, kaygı ve panik üzerinde açık olumsuz etkiler var. Parkinson ve demans ilişkisinin kafeinsizde görülmemesi etkenin büyük olasılıkla kafein olduğunu düşündürüyor.'},
+karaciger:{n:'Karaciğer',sl:'Karaciğer',v:'f',sd:'L',a:[84,204],sum:'Literatürün en tutarlı bulgusu: siroz, fibrozis, kronik karaciğer hastalığı ve karaciğer kanserinde doz bağımlı düşüş. Kafeinsizde de daha zayıf biçimde görülüyor; WCRF kahvenin karaciğer kanseri riskini “muhtemelen” azalttığını kabul ediyor.'},
+pankreas:{n:'Pankreas ve tip 2 diyabet',sl:'Tip 2 diyabet',v:'f',sd:'R',a:[153,243],sum:'Tip 2 diyabet riski her fincanla düzenli olarak azalıyor; günde 6 fincanda üçte bire varan düşüş. Genetik analizler etkinin bir kısmının kafeinin vücut ağırlığına etkisinden geçtiğini düşündürüyor. 1981’deki “kahve pankreas kanseri yapar” alarmı doğrulanmadı.'},
+safra:{n:'Safra kesesi',sl:'Safra kesesi',v:'f',sd:'L',a:[99,229],sum:'Kahve semptomatik safra taşında daha düşük riskle ilişkili ve bu ilişki genetik analizle (Mendel randomizasyonu) de destekleniyor.'},
+bobrek:{n:'Böbrek ve idrar yolları',sl:'Böbrek',v:'f',sd:'R',a:[151,254],sum:'Kahve böbrek taşı ve kronik böbrek hastalığında daha düşük riskle ilişkili; ılımlı miktarda su dengesini de bozmuyor. 1991’de mesane kanseri şüphesiyle “olası kanserojen” sayılan kahve 2016’da bu gruptan çıkarıldı.'},
+bagirsak:{n:'Bağırsak ve mikrobiyota',sl:'Bağırsak',v:'f',sd:'L',a:[100,292],sum:'Kahve bağırsak hareketlerini uyarır ve ameliyat sonrası bağırsakların çalışmasını hızlandırıyor. 2024’te kahve içenlerin bağırsağında belirgin biçimde çoğalan bir bakteri tanımlandı. Kolorektal kanser verileri umut verici ama sınırlı.'},
+yemek:{n:'Mide ve yemek borusu',sl:'Mide ve yemek borusu',v:'k',sd:'R',a:[161,210],sum:'Kahve ülserle ilişkili değil; reflüyle ilişkisi küçük ve tutarsız. Asıl risk sıcaklıkta: 65 °C üzerindeki içecekler yemek borusu kanseri için “muhtemel kanserojen”.'},
+kas:{n:'Kas, egzersiz ve kilo',sl:'Kas ve egzersiz',v:'f',sd:'L',a:[48,190],sum:'Kafein en iyi belgelenmiş performans artırıcılardan biri. Sade kahve kilo alımıyla değil, daha az kilo alımıyla ilişkili; şeker eklendikçe tablo değişiyor.'},
+kemik:{n:'Kemik ve eklemler',sl:'Kemik ve eklem',v:'k',sd:'R',a:[152.5,456],sum:'Kemikte tablo karışık: meta-analizlerde kadınlarda kırık riskinde hafif artış, erkeklerde azalma var; İsveç’te 61 bin kadında kırık riski artmadı ama yüksek tüketimde kemik yoğunluğu biraz düşüktü. Gutta ise belirgin bir düşüş görülüyor.'},
+deri:{n:'Deri',sl:'Deri',v:'f',sd:'L',a:[33,300],sum:'Kahve bazı deri kanserleri ve rozasea ile daha düşük riskle ilişkili; kanıtın tamamı gözlemsel.'},
+goz:{n:'Göz',sl:'Göz',v:'k',sd:'R',a:[134.6,62],sum:'Genel nüfusta kahve göz içi basıncını anlamlı etkilemiyor; ama glokoma genetik yatkınlığı yüksek olanlarda yüksek kafein riskli görünüyor.'},
+ureme:{n:'Gebelik ve üreme',sl:'Gebelik ve üreme',v:'r',sd:'L',a:[112,327],sum:'Gebelik, zararlı ilişkilerin sigara düzeltmesinden sonra da sürdüğü tek alan. Gebeliğin son haftalarında kafeinin yarılanma ömrü belirgin uzar. Kurumlar günde 200 mg’da birleşiyor; yeni veriler daha düşük dozlarda da bebek büyüklüğüyle ilişki gösteriyor. Endometrium kanserinde ise kahve koruyucu görünüyor.'}
+};
+
+const F=[
+{org:'genel',dir:'f',g:2,ttl:'Tüm nedenlere bağlı ölüm',num:'RR 0,85 · günde 3,5 fincan',txt:'40 çalışmada 3,85 milyon kişiyi birleştiren meta-analizde en düşük risk günde 3,5 fincanda (0,82–0,89). Poole’un şemsiye derlemesinde 3–4 fincanda RR 0,83; Crippa 2014’te en büyük düşüş günde 4 fincanda (%16).',src:['kim2019','poole2017','crippa2014']},
+{org:'genel',dir:'f',g:2,ttl:'NIH-AARP: 400 bini aşkın kişi',num:'HR 0,84–0,88 · günde 4–5 fincan',txt:'Günde 4–5 fincan içen kadınlarda ölüm riski %16, erkeklerde %12 daha düşüktü; 6 ve üzeri fincanda risk yeniden yükselmedi.',src:['freedman2012']},
+{org:'genel',dir:'f',g:2,ttl:'Genetik fark etmiyor',num:'Günde 8+ fincana kadar',txt:'UK Biobank’te 498 bin kişide ters ilişki günde 8 ve üzeri fincana kadar sürdü ve kafeini hızlı ya da yavaş yıkan genetik yapıdan bağımsızdı. Çekirdek, hazır ve kafeinsiz kahvede de görüldü.',src:['loftfield2018']},
+{org:'genel',dir:'f',g:2,ttl:'Kanser (tüm türler)',num:'RR 0,82 · yüksek ve düşük tüketim',txt:'Yüksek tüketimde kanser sıklığı %18 daha düşük (0,74–0,89). IARC 1.000’den fazla çalışmayı inceledikten sonra 2016’da kahveyi “sınıflandırılamaz” gruba (Grup 3) aldı.',src:['poole2017','loomis2016']},
+{org:'genel',dir:'f',g:2,ttl:'Demleme yöntemi',num:'Filtre kahve HR 0,85',txt:'Norveç’te 508.747 kişide filtre kahve hem erkeklerde hem kadınlarda daha düşük ölümle ilişkiliydi; en düşük ölüm günde 1–4 fincanda. Filtresiz kahvede ilişki erkeklerde anlamlı değildi (0,96), kadınlarda daha zayıftı (0,91).',src:['tverdal2020']},
+{org:'genel',dir:'k',g:1,ttl:'Şeker ve katkılar',num:'Sade kahve HR 0,86',txt:'Sade ya da az şekerli, az yağlı kahve daha düşük ölümle ilişkiliydi; çok katkılı kahvede ilişki kayboldu. UK Biobank’te şekersiz kahvede %16–21, yaklaşık bir çay kaşığı şekerli 1,5–3,5 fincanda %29–31 daha düşük ölüm; tatlandırıcılı kahvede sonuç belirsiz.',src:['zhou2025','liu2022']},
+{org:'genel',dir:'f',g:1,ttl:'Ne zaman içtiğiniz',num:'Sabah içenlerde ölüm %16 düşük',txt:'NHANES’te 40.725 kişide kahveyi sabah içenlerde tüm ölüm %16, kalp-damar ölümü %31 daha düşüktü; gün boyu yayarak içenlerde düşüş görülmedi. Tek bir gözlemsel çalışma; doğrulanması gerekiyor.',src:['wang2025']},
+
+{org:'kalp',dir:'f',g:2,ttl:'Kalp-damar hastalığı',num:'RR 0,85 · günde 3,5 fincan',txt:'Prospektif kohortların doz-yanıt analizinde en düşük risk günde 3–5 fincanda. Günde 5 fincanda fark kayboluyor (0,95; 0,87–1,03) ama risk artmıyor.',src:['ding2014circ']},
+{org:'kalp',dir:'f',g:2,ttl:'Kalp-damar ölümü',num:'RR 0,83 · günde 2,5 fincan',txt:'En düşük kalp-damar ölümü günde 2,5 fincanda; Crippa 2014’te 3 fincanda %21 daha düşük.',src:['kim2019','crippa2014']},
+{org:'kalp',dir:'f',g:2,ttl:'AF nüksü: randomize deneme',num:'HR 0,61',txt:'DECAF denemesinde kardiyoversiyon sonrası 200 hasta: günde yaklaşık 1 fincan kafeinli kahve içmeye devam edenlerde AF ya da flutter nüksü %47, kahveden uzak duranlarda %64 oldu (0,42–0,89). Tek ama randomize bir deneme.',src:['wong2025']},
+{org:'kalp',dir:'f',g:2,ttl:'Ritim bozuklukları',num:'Fincan başına HR 0,97',txt:'386 bin kişide her ek fincan aritmi riskinde %3 düşüşle ilişkiliydi; Mendel randomizasyonu zarar göstermedi. Başka bir UK Biobank analizinde en düşük aritmi riski 4–5 fincan çekirdek kahvede (0,83) ve 2–3 fincan hazır kahvede (0,88) görüldü; kafeinsiz aritmiyi azaltmadı.',src:['kimej2021','chieng2022']},
+{org:'kalp',dir:'r',g:2,ttl:'Ekstra atımlar',num:'Erken ventrikül atımı RR 1,54',txt:'CRAVE denemesinde aynı kişiler kahve içtikleri ve içmedikleri günlerde izlendi: kahve günlerinde erken ventrikül atımları %54 arttı (1,19–2,00), erken atriyal atımlar değişmedi (1,09). Aynı günlerde 1.058 adım fazla atıldı, uyku 36 dakika kısaldı.',src:['marcus2023']},
+{org:'kalp',dir:'f',g:1,ttl:'Hipertansiyon riski',num:'Fincan başına yaklaşık %1 düşük',txt:'Meta-analizler düzenli tüketimde yeni hipertansiyon riskinin hafifçe düştüğünü gösteriyor (günde 7 fincanda %9). Bir başka analizde 1–2 fincanda ilişki yok, 3 fincandan itibaren hafif korunma var (0,97).',src:['grosso2017htn','delia2019']},
+{org:'kalp',dir:'r',g:1,ttl:'Ağır hipertansiyonda dikkat',num:'160/100 ve üzeri: ölüm 2 kat',txt:'Japonya’da yaklaşık 18.600 yetişkinde tansiyonu 160/100 ve üzeri olanlarda günde 2 ve üzeri fincan kahve kalp-damar ölümünü iki katına çıkardı; yeşil çayda böyle bir ilişki görülmedi.',src:['teramoto2022']},
+{org:'kalp',dir:'k',g:1,ttl:'Genetik: yavaş metabolize edenler',num:'4+ fincan: kalp krizi OR 1,64',txt:'Kosta Rika’da kafeini yavaş yıkan CYP1A2 *1F taşıyıcılarında günde 2–3 fincan (1,36) ve 4 ve üzeri fincan (1,64) kalp kriziyle ilişkiliydi; 59 yaş altı hızlı yıkayanlarda 1 fincanda risk %52 düşüktü. UK Biobank’in ölüm analizinde genetik fark bulunmadı.',src:['cornelis2006','loftfield2018']},
+{org:'kalp',dir:'f',g:1,ttl:'Kalp yetmezliği',num:'Fincan başına %5–12 düşük',txt:'Framingham ve CHS verilerinin makine öğrenmesiyle incelenmesinde her fincan kalp yetmezliği riskinde %5–12 düşüşle ilişkiliydi; Framingham’da kafeinsiz kahve daha yüksek riskle ilişkiliydi.',src:['stevens2021']},
+{org:'kalp',dir:'r',g:3,ttl:'Kolesterol: filtresiz kahve',num:'Günde 10 mg kafestol ≈ +5 mg/dL',txt:'Filtresiz kahvedeki kafestol LDL kolesterolü yükseltir; kâğıt filtre onu tutar. Tromsø’da günde 3–5 espresso total kolesterolü kadınlarda 0,09, erkeklerde 0,16 mmol/L; 6 ve üzeri fincan kaynatma ya da pres kahve 0,30 ve 0,23 mmol/L artırdı.',src:['urgert1995','svatun2022']},
+
+{org:'beyin',dir:'f',g:2,ttl:'Parkinson hastalığı',num:'HR 0,63',txt:'EPIC4PD’de 184.024 kişide en yüksek tüketim, içmeyenlere göre %37 daha düşük riskle ilişkiliydi; kanda kafein ve metabolitleri (paraksantin, teofilin) de ters ilişkiliydi. Kafeinsiz kahvede ilişki görülmemesi kafeini işaret ediyor.',src:['zhao2024']},
+{org:'beyin',dir:'f',g:2,ttl:'Demans',num:'HR 0,82',txt:'131.821 kişi 43 yıla kadar izlendi: kafeinli kahvede en yüksek çeyrek %18 daha düşük demans riski taşıdı (100.000 kişi-yılda 141’e karşı 330 vaka); öznel bilişsel gerileme %7,8’e karşı %9,5. En belirgin ilişki günde 2–3 fincan kahve ya da 1–2 fincan çayda; kafeinsizde yok. Poole’un derlemesinde Alzheimer için RR 0,73.',src:['zhang2026','poole2017']},
+{org:'beyin',dir:'f',g:2,ttl:'Depresyon',num:'Fincan başına RR 0,92',txt:'Meta-analizlerde her fincan depresyon riskinde yaklaşık %8 düşüşle ilişkili; ilişki J biçimli ve en büyük korunma günde yaklaşık 400 mL kahvede. 2023 analizinde her 240 mL’de %4 düşüş.',src:['wang2016dep','grosso2016dep','torabynasab2023']},
+{org:'beyin',dir:'f',g:3,ttl:'Uyanıklık ve dikkat',num:'En az 75 mg',txt:'EFSA, en az 75 mg kafeinin dikkat ve uyanıklığı artırdığını onaylı bir sağlık beyanı olarak kabul ediyor.',src:['efsa2011']},
+{org:'beyin',dir:'r',g:3,ttl:'Uyku',num:'Toplam uyku −45 dakika',txt:'Meta-analizde kafein toplam uykuyu 45 dakika, uyku verimini %7 azalttı; 107 mg’lık bir kahve yatıştan en az 8,8 saat önce içilmeli. 400 mg kafein yatıştan 6 saat önce bile uykuyu 1 saatten fazla kısalttı ve katılımcılar bunu fark etmedi.',src:['gardiner2023','drake2013']},
+{org:'beyin',dir:'r',g:2,ttl:'Kaygı ve panik',num:'Panik bozukluğunda %51 atak',txt:'Panik bozukluğu olanların %51,1’i yüksek doz kafein (400–750 mg) sonrası panik atağı yaşadı; sağlıklı kontrollerde %1,7. Genel nüfusta kaygı özellikle 400 mg’ın üzerinde artıyor.',src:['klevebrant2022','liu2024anx']},
+{org:'beyin',dir:'k',g:1,ttl:'Migren ve ağrı',num:'3+ servis tetikleyebilir',txt:'98 migrenli yetişkinde günde 1–2 kafeinli içecek migrenle ilişkili değildi; 3 ve üzeri o gün ya da ertesi gün migren olasılığını artırabiliyordu. Öte yandan ağrı kesiciye en az 100 mg kafein eklemek %5–10 daha fazla kişide iyi ağrı kesilmesi sağlıyor.',src:['mostofsky2019','derry2014']},
+{org:'beyin',dir:'r',g:2,ttl:'Yoksunluk',num:'Bırakanların yarısında baş ağrısı',txt:'Düzenli içenlerde ani bırakma kişilerin yaklaşık yarısında baş ağrısına, %13’ünde belirgin sıkıntıya yol açar; belirtiler 12–24 saatte başlar, 20–51 saatte zirve yapar ve 2–9 gün sürer.',src:['juliano2004']},
+
+{org:'karaciger',dir:'f',g:2,ttl:'Siroz',num:'Fincan başına RR 0,83',txt:'Herhangi bir kahve tüketimi sirozda 0,61 (0,45–0,84); her ek fincan RR 0,83. Siroz ölümünde fincan başına 0,74.',src:['poole2017']},
+{org:'karaciger',dir:'f',g:3,ttl:'Karaciğer kanseri',num:'Günde +2 fincan: RR 0,65',txt:'2,27 milyon kişiyi kapsayan 18 kohortta günde 2 fincan artış karaciğer kanseri riskinde %35 düşüşle ilişkiliydi; günde 5 fincana kadar risk yarıya iniyor. Kafeinsizde +2 fincan 0,86 (0,74–1,00). WCRF: kahve karaciğer kanseri riskini “muhtemelen” azaltır.',src:['kennedy2017','wcrf2018','papadimitriou2021']},
+{org:'karaciger',dir:'f',g:2,ttl:'Kronik karaciğer hastalığı',num:'Fincan başına RR 0,74',txt:'Poole’un derlemesinde her ek fincan 0,74, herhangi bir tüketim 0,62 (ölçü türü belirtilmemiş). UK Biobank’te 494.585 kişide kahve içenlerde kronik karaciğer hastalığı %21, buna bağlı ölüm %49 daha düşüktü; çekirdek, hazır ve kafeinsiz tüm türlerde, en fazla 3–4 fincanda.',src:['poole2017','kennedy2021']},
+{org:'karaciger',dir:'f',g:1,ttl:'Fibrozis',num:'OR 0,73',txt:'Kahve içenlerde karaciğer fibrozisi olasılığı daha düşük (0,56–0,94).',src:['poole2017']},
+
+{org:'pankreas',dir:'f',g:3,ttl:'Tip 2 diyabet',num:'Fincan başına RR 0,94',txt:'28 prospektif çalışmada 1,1 milyon kişi ve 45.335 vaka: 1 fincanda 0,92, 3 fincanda 0,79, 6 fincanda 0,67. Kafeinli (fincan başına 0,91) ve kafeinsiz (0,94) kahvede benzer eğilim.',src:['ding2014dc','poole2017']},
+{org:'pankreas',dir:'f',g:2,ttl:'Genetik kanıt',num:'Mendel randomizasyonu',txt:'Genetik olarak yüksek plazma kafeini daha düşük beden kitle indeksi ve daha düşük tip 2 diyabet riskiyle ilişkili; diyabet etkisinin yaklaşık %43’ü kilo üzerinden. Kalp-damar hastalığıyla güçlü bir ilişki bulunmadı.',src:['larsson2023']},
+{org:'pankreas',dir:'n',g:2,ttl:'Pankreas kanseri alarmı',num:'1981 → doğrulanmadı',txt:'NEJM’deki 1981 vaka-kontrol çalışması kahveyi pankreas kanseriyle ilişkilendirdi ve büyük yankı uyandırdı; aynı grup 1986’da yeni verilerle bulguyu doğrulayamadı, sonraki çalışmalar da desteklemedi. Kahve ve sağlık literatürünün klasik yöntem dersi.',src:['macmahon1981','hsieh1986']},
+
+{org:'safra',dir:'f',g:3,ttl:'Semptomatik safra taşı',num:'Günde 6+ fincan: HR 0,77',txt:'Danimarka’da genel nüfusta günde 6’dan fazla fincan içenlerde semptomatik safra taşı riski %23 düşüktü; her fincan yaklaşık %3. Genetik olarak daha çok kahve içmeye yatkın olanlarda da risk düşük (0,81; 0,69–0,96); bu, ilişkinin nedensel olabileceğini düşündürüyor.',src:['nordestgaard2020']},
+
+{org:'bobrek',dir:'f',g:2,ttl:'Böbrek taşı',num:'En yüksek kafein: HR 0,74',txt:'Üç büyük ABD kohortunda (217.883 kişi) kafein arttıkça taş riski azaldı: erkeklerde en yüksek beşte birde 0,74 (0,62–0,88), NHS I kadınlarında %29 daha düşük.',src:['ferraro2014']},
+{org:'bobrek',dir:'f',g:1,ttl:'Kronik böbrek hastalığı',num:'Risk daha düşük',txt:'12 çalışma ve 505.841 kişiyi kapsayan 2021 meta-analizinde kahve yeni kronik böbrek hastalığında daha düşük riskle ilişkiliydi; daha az çalışmayla yapılan önceki analizler kesin değildi.',src:['kanbay2021']},
+{org:'bobrek',dir:'n',g:2,ttl:'Su dengesi',num:'4 fincan ≈ su',txt:'50 erkekte günde 4 × 200 mL kahve (4 mg/kg kafein), aynı miktar suyla aynı hidrasyonu sağladı. Ilımlı kahve günlük sıvı alımına sayılabilir.',src:['killer2014']},
+{org:'bobrek',dir:'n',g:2,ttl:'Mesane kanseri ve IARC',num:'Grup 2B → Grup 3',txt:'IARC 1991’de mesane kanseri bulguları nedeniyle kahveyi “olası kanserojen” (2B) saymıştı; 2016’daki yeniden değerlendirmede kahve Grup 3’e indi. Poole’un derlemesinde de zararlı görünen ilişkilerin çoğu sigara için düzeltilince kayboldu.',src:['iarc1991','loomis2016','poole2017']},
+
+{org:'bagirsak',dir:'f',g:3,ttl:'Ameliyat sonrası bağırsak',num:'İlk dışkılama ≈10 saat erken',txt:'Randomize denemelerin meta-analizinde karın ameliyatı sonrası kahve ilk dışkılamayı yaklaşık 10 saat, ilk gaz çıkışını 7 saat öne çekti; yan etki bildirilmedi.',src:['eamudomkarn2018']},
+{org:'bagirsak',dir:'f',g:1,ttl:'Mikrobiyota',num:'Lawsonibacter 4,5–8 kat',txt:'211 kohorttan 54.198 kişinin verisinde Lawsonibacter asaccharolyticus kahve içenlerde 4,5–8 kat daha boldu; kahve laboratuvarda bu bakterinin büyümesini artırdı ve kinik asit rol oynuyor gibi görünüyor. Sağlığa etkisi henüz bilinmiyor.',src:['manghi2024']},
+{org:'bagirsak',dir:'f',g:1,ttl:'İleri evre kolorektal kanser',num:'Daha uzun sağkalım',txt:'1.171 metastatik kolorektal kanser hastasında daha fazla kahve, kafeinli ya da kafeinsiz, daha az hastalık ilerlemesi ve ölümle ilişkiliydi.',src:['mackintosh2020']},
+
+{org:'yemek',dir:'r',g:2,ttl:'Çok sıcak içecekler',num:'65 °C üzeri: Grup 2A',txt:'IARC 2016: 65 °C üzerindeki içecekler yemek borusu kanseri için muhtemel kanserojen. Kanıtlar Çin, İran, Türkiye ve Güney Amerika’da yaklaşık 70 °C’de içilen içeceklerden geliyor. Risk kahvenin ya da çayın kendisinde değil, sıcaklıkta.',src:['loomis2016']},
+{org:'yemek',dir:'k',g:1,ttl:'Reflü',num:'OR 1,06 → 1,18',txt:'15 vaka-kontrol çalışmasının 2014 meta-analizinde ilişki yoktu (0,94–1,19); 40 çalışma ve 122.074 kişiyi kapsayan 2026 analizinde küçük bir artış bulundu (1,03–1,36), klinik önemi belirsiz. Barrett özofagusuyla ilişki yok. Kişisel tetikleyici olabilir.',src:['kim2014gerd','muftah2026']},
+{org:'yemek',dir:'n',g:1,ttl:'Ülser',num:'İlişki yok',txt:'Japonya’da 8.013 sağlıklı yetişkinde kahve mide ve onikiparmak ülseri, reflü özofajiti ya da erozif olmayan reflüyle ilişkili bulunmadı.',src:['shimamoto2013']},
+
+{org:'kas',dir:'f',g:3,ttl:'Egzersiz performansı',num:'3–6 mg/kg, yaklaşık 60 dakika önce',txt:'ISSN: egzersizden yaklaşık 60 dakika önce 3–6 mg/kg kafein performansı artırır; 2 mg/kg bile etkili olabilir, 9 mg/kg yan etkiler getirir. EFSA: 3 mg/kg dayanıklılık performansını artırır.',src:['issn2021','efsa2011']},
+{org:'kas',dir:'f',g:2,ttl:'Kilo',num:'Her çay kaşığı şeker: 4 yılda +0,09 kg',txt:'Üç ABD kohortunda şekersiz kahve tüketimindeki artış daha az kilo alımıyla ilişkiliydi; kahveye eklenen her çay kaşığı şeker 4 yılda 0,09 kg ekledi, krema etkisizdi.',src:['henn2023']},
+{org:'kas',dir:'f',g:2,ttl:'Genetik kanıt: vücut ağırlığı',num:'Mendel randomizasyonu',txt:'Genetik olarak yüksek kafein düzeyi daha düşük beden kitle indeksiyle ilişkili.',src:['larsson2023']},
+
+{org:'kemik',dir:'k',g:1,ttl:'Kırık',num:'Kadın 1,14 · erkek 0,76',txt:'Poole’un derlemesinde yüksek tüketim kadınlarda kırık riskinde hafif artışla (1,05–1,24; fincan başına 1,05), erkeklerde azalmayla (0,62–0,94) ilişkiliydi.',src:['poole2017']},
+{org:'kemik',dir:'k',g:1,ttl:'Kemik yoğunluğu',num:'Günde 4+ fincan: yoğunluk %2–4 düşük',txt:'61.433 İsveçli kadında kahve kırık riskini artırmadı; günde 4 ve üzeri fincan %2–4 daha düşük kemik mineral yoğunluğuyla ilişkiliydi, ama osteoporoz farkı anlamlı değildi (OR 1,28; 0,88–1,87).',src:['hallstrom2013']},
+{org:'kemik',dir:'f',g:2,ttl:'Gut',num:'Günde 6+ fincan: RR 0,41',txt:'45.869 erkekte günde 4–5 fincan %40, 6 ve üzeri fincan %59 daha düşük gut riskiyle ilişkiliydi; ilişki doz bağımlı.',src:['choi2007']},
+
+{org:'deri',dir:'f',g:1,ttl:'Deri kanserleri',num:'Melanom ve bazal hücreli karsinomda daha düşük risk',txt:'Poole’un derlemesinde melanom ve melanom dışı deri kanserlerinde daha düşük risk; 11 bölgeyi kapsayan şemsiye derlemede günde en az 1 fincan bazal hücreli karsinomla ters ilişkili. WCRF deri kanseri için kanıtı “sınırlı” buluyor.',src:['poole2017','papadimitriou2021','wcrf2018']},
+{org:'deri',dir:'f',g:1,ttl:'Rozasea',num:'HR 0,76',txt:'82.737 kadında en yüksek kafein beşte birinde rozasea riski %24 düşüktü; ilişki kafeinli kahveye özgüydü, kafeinsizde görülmedi.',src:['li2018']},
+
+{org:'goz',dir:'k',g:1,ttl:'Göz içi basıncı ve glokom',num:'Yüksek genetik riskte glokom 3,9 kat',txt:'UK Biobank’te yüksek kafein genel olarak göz içi basıncını önemsiz düzeyde düşürdü (0,10 mmHg). Glokom genetik riski en yüksek çeyrekte ise günde 480 mg’ın üzeri basıncı 0,35 mmHg artırdı; 321 mg ve üzerinde glokom sıklığı 3,9 kat yüksekti.',src:['kimj2021']},
+
+{org:'ureme',dir:'r',g:2,ttl:'Gebelik kaybı',num:'Her 100 mg/gün: +%7',txt:'Prospektif çalışmaların doz-yanıt analizinde her 100 mg/gün kafein gebelik kaybı riskini %7 artırdı (%3–12); 350–699 mg’da RR 1,40, 700 mg ve üzerinde 1,72. Poole’un derlemesinde yüksek ve düşük tüketimde 1,46.',src:['chen2016loss','poole2017']},
+{org:'ureme',dir:'r',g:2,ttl:'Düşük doğum ağırlığı',num:'350 mg ve üzeri: RR 1,60',txt:'Günde 50–149 mg’da 1,13, 150–349 mg’da 1,38, 350 mg ve üzerinde 1,60. Poole’un derlemesinde yüksek ve düşük tüketimde OR 1,31; ikinci trimesterde erken doğum 1,12.',src:['chen2014lbw','poole2017']},
+{org:'ureme',dir:'r',g:1,ttl:'Bebek ve çocuk büyümesi',num:'−84 g, −0,44 cm',txt:'Plazma kafeini en yüksek çeyrekteki annelerin bebekleri 84,3 g daha hafif ve 0,44 cm daha kısaydı; günde 50 mg’ın üzerindeki alım bile daha küçük bebekle ilişkiliydi. Aynı ekip çocukların sonraki yıllarda daha kısa kaldığını bildirdi.',src:['gleason2021','gleason2022']},
+{org:'ureme',dir:'n',g:2,ttl:'Kurumların sınırı',num:'Günde 200 mg',txt:'EFSA ve ACOG gebelikte günde 200 mg’a kadar kafeini kabul ediyor; ACOG bu düzeyin düşük ya da erken doğumda önemli bir etken olmadığını belirtiyor. TÜBER 2022 200–300 mg, Health Canada 300 mg diyor. Emzirmede EFSA 200 mg.',src:['efsa2015','acog2010','tuber2022','healthcanada']},
+{org:'ureme',dir:'n',g:2,ttl:'Kafein vücutta daha uzun kalır',num:'Yarılanma ömrü 3 → 10,5 saat',txt:'Gebelik ilerledikçe kafein yıkımı yavaşlar: bir çalışmada yarılanma ömrü gebe olmayan kadınlarda ortalama 3 saatken gebeliğin son 4 haftasında 10,5 saate çıktı; üçüncü trimesterde 15 saate kadar uzayabiliyor.',src:['knutti1982','pj2022']},
+{org:'ureme',dir:'f',g:3,ttl:'Endometrium kanseri',num:'WCRF: “muhtemel” koruma',txt:'WCRF 2018 raporu kahvenin endometrium (rahim iç zarı) kanseri riskini muhtemelen azalttığı sonucuna vardı; Poole’un derlemesi de daha düşük risk buldu.',src:['wcrf2018','poole2017']},
+{org:'ureme',dir:'f',g:1,ttl:'Prostat kanseri',num:'RR 0,91',txt:'16 kohortlu meta-analizde en yüksek tüketimde prostat kanseri riski %9 daha düşük; fincan başına yaklaşık %1.',src:['chen2021prostate']}
+];
+
+const FOREST=[
+{sys:'olum',m:'RR',l:'Tüm nedenlere bağlı ölüm',c:'3,5 fincan/gün ve hiç',e:.85,lo:.82,hi:.89,src:'kim2019'},
+{sys:'olum',m:'RR',l:'Kalp-damar ölümü',c:'2,5 fincan/gün ve hiç',e:.83,lo:.80,hi:.87,src:'kim2019'},
+{sys:'olum',m:'RR',l:'Kalp-damar hastalığı',c:'3,5 fincan/gün ve hiç',e:.85,lo:.80,hi:.90,src:'ding2014circ'},
+{sys:'olum',m:'HR',l:'Aritmi',c:'her ek fincan',e:.97,lo:.96,hi:.98,src:'kimej2021'},
+{sys:'olum',m:'HR',l:'AF nüksü (DECAF denemesi)',c:'kahve ve uzak durma',e:.61,lo:.42,hi:.89,src:'wong2025'},
+{sys:'olum',m:'RR',l:'Erken ventrikül atımı (CRAVE denemesi)',c:'kahve günü ve kahvesiz gün',e:1.54,lo:1.19,hi:2.00,src:'marcus2023'},
+{sys:'olum',m:'OR',l:'Kalp krizi, yavaş metabolize edenler',c:'4+ fincan ve 1’den az, CYP1A2 *1F',e:1.64,lo:1.14,hi:2.34,src:'cornelis2006'},
+{sys:'metab',m:'RR',l:'Tip 2 diyabet',c:'en yüksek ve en düşük tüketim',e:.70,lo:.65,hi:.75,src:'poole2017'},
+{sys:'metab',m:'?',l:'Siroz',c:'herhangi bir tüketim ve hiç',e:.61,lo:.45,hi:.84,src:'poole2017'},
+{sys:'metab',m:'?',l:'Kronik karaciğer hastalığı',c:'her ek fincan',e:.74,lo:.65,hi:.83,src:'poole2017'},
+{sys:'metab',m:'HR',l:'Safra taşı',c:'6’dan fazla fincan ve hiç',e:.77,lo:.61,hi:.94,src:'nordestgaard2020'},
+{sys:'metab',m:'HR',l:'Böbrek taşı (erkek)',c:'en yüksek ve en düşük kafein beşte biri',e:.74,lo:.62,hi:.88,src:'ferraro2014'},
+{sys:'metab',m:'RR',l:'Gut (erkek)',c:'6+ fincan ve hiç',e:.41,lo:.19,hi:.88,src:'choi2007'},
+{sys:'kanser',m:'RR',l:'Kanser (tüm türler)',c:'en yüksek ve en düşük tüketim',e:.82,lo:.74,hi:.89,src:'poole2017'},
+{sys:'kanser',m:'RR',l:'Karaciğer kanseri',c:'günde +2 fincan',e:.65,lo:.59,hi:.72,src:'kennedy2017'},
+{sys:'kanser',m:'RR',l:'Kanser ölümü',c:'2 fincan/gün ve hiç',e:.96,lo:.94,hi:.99,src:'kim2019'},
+{sys:'beyin',m:'HR',l:'Parkinson hastalığı',c:'en yüksek tüketim ve hiç',e:.63,lo:.46,hi:.88,src:'zhao2024'},
+{sys:'beyin',m:'HR',l:'Demans',c:'en yüksek ve en düşük çeyrek, kafeinli kahve',e:.82,lo:.76,hi:.89,src:'zhang2026'},
+{sys:'beyin',m:'RR',l:'Alzheimer hastalığı',c:'en yüksek ve en düşük tüketim',e:.73,lo:.55,hi:.97,src:'poole2017'},
+{sys:'beyin',m:'RR',l:'Depresyon',c:'her ek fincan',e:.92,lo:.87,hi:.97,src:'wang2016dep'},
+{sys:'gebelik',m:'?',l:'Gebelik kaybı',c:'en yüksek ve en düşük tüketim',e:1.46,lo:1.06,hi:1.99,src:'poole2017'},
+{sys:'gebelik',m:'OR',l:'Düşük doğum ağırlığı',c:'en yüksek ve en düşük tüketim',e:1.31,lo:1.03,hi:1.67,src:'poole2017'},
+{sys:'gebelik',m:'?',l:'Erken doğum (2. trimester)',c:'en yüksek ve en düşük tüketim',e:1.12,lo:1.02,hi:1.22,src:'poole2017'},
+{sys:'diger',m:'RR',l:'Kırık (kadın)',c:'en yüksek ve en düşük tüketim',e:1.14,lo:1.05,hi:1.24,src:'poole2017'},
+{sys:'diger',m:'RR',l:'Kırık (erkek)',c:'en yüksek ve en düşük tüketim',e:.76,lo:.62,hi:.94,src:'poole2017'},
+{sys:'diger',m:'HR',l:'Rozasea (kadın)',c:'en yüksek ve en düşük kafein beşte biri',e:.76,lo:.69,hi:.84,src:'li2018'},
+{sys:'diger',m:'OR',l:'Reflü (2014 meta-analizi)',c:'kahve içen ve içmeyen',e:1.06,lo:.94,hi:1.19,src:'kim2014gerd'},
+{sys:'diger',m:'OR',l:'Reflü (2026 meta-analizi)',c:'kahve içen ve içmeyen',e:1.18,lo:1.03,hi:1.36,src:'muftah2026'}
+];
+
+const DOSE={
+t2d:{n:'Tip 2 diyabet',u:'cup',x:'Fincan/gün',src:['ding2014dc'],series:[{n:'Tip 2 diyabet',m:'RR',pts:[[0,1,null,null,'Hiç (referans)'],[1,.92,.90,.94],[2,.85,.82,.88],[3,.79,.75,.83],[4,.75,.71,.80],[5,.71,.65,.76],[6,.67,.61,.74]]}],note:'28 prospektif çalışma, 1,1 milyon kişi. Her fincan riski düzenli olarak düşürüyor ve eğri 6 fincana kadar düzleşmiyor. Kafeinsiz kahvede de benzer bir eğilim var (fincan başına 0,94).'},
+kvh:{n:'Kalp-damar hastalığı',u:'cup',x:'Fincan/gün',src:['ding2014circ'],series:[{n:'Kalp-damar hastalığı',m:'RR',pts:[[0,1,null,null,'Hiç (referans)'],[1.5,.89,.84,.94],[3.5,.85,.80,.90],[5,.95,.87,1.03]]}],note:'U biçimli ilişki: en düşük risk 3–5 fincan civarında. Günde 5 fincanda güven aralığı 1’i aşıyor, yani artık anlamlı bir fark yok; ama riskte artış da görülmüyor.'},
+olum:{n:'Tüm nedenlere bağlı ölüm',u:'cup',x:'Fincan/gün',src:['freedman2012'],series:[
+ {n:'Erkek',m:'HR',pts:[[0,1,null,null,'Hiç (referans)'],[.5,.99,.95,1.04,'1 fincandan az'],[1,.94,.90,.99,'1 fincan'],[2.5,.90,.86,.93,'2–3 fincan'],[4.5,.88,.84,.93,'4–5 fincan'],[6.5,.90,.85,.96,'6+ fincan']]},
+ {n:'Kadın',m:'HR',pts:[[0,1,null,null,'Hiç (referans)'],[.5,1.01,.96,1.07,'1 fincandan az'],[1,.95,.90,1.01,'1 fincan'],[2.5,.87,.83,.92,'2–3 fincan'],[4.5,.84,.79,.90,'4–5 fincan'],[6.5,.85,.78,.93,'6+ fincan']]}],note:'NIH-AARP çalışmasında 402.260 kişi. Kategoriler (1’den az, 1, 2–3, 4–5, 6+ fincan) temsilî noktalarda gösterildi. Düşüş kadınlarda biraz daha belirgin; 6+ fincanda risk yeniden yükselmiyor.'},
+gebelik:{n:'Gebelikte kafein',u:'mg',x:'Günlük kafein (mg)',src:['chen2016loss','chen2014lbw'],series:[
+ {n:'Gebelik kaybı',m:'RR',pts:[[25,1,null,null,'50 mg’ın altı (referans)'],[100,1.02,.85,1.24,'50–149 mg'],[250,1.16,.94,1.41,'150–349 mg'],[525,1.40,1.16,1.68,'350–699 mg'],[800,1.72,1.40,2.13,'700 mg ve üzeri']]},
+ {n:'Düşük doğum ağırlığı',m:'?',pts:[[25,1,null,null,'50 mg’ın altı (referans)'],[100,1.13,1.06,1.21,'50–149 mg'],[250,1.38,1.18,1.62,'150–349 mg'],[450,1.60,1.24,2.08,'350 mg ve üzeri']]}],note:'Referans günde 50 mg’ın altı. Risk dozla artıyor; düşük doğum ağırlığında 50–149 mg’da bile küçük bir artış var. Açık uçlu kategoriler (350 ve 700 mg üzeri) temsilî noktalarda gösterildi.'},
+tas:{n:'Böbrek taşı',u:'mg',x:'Günlük kafein (mg, beşte birlik grupların ortancası)',src:['ferraro2014'],series:[{n:'Böbrek taşı (erkek)',m:'HR',pts:[[7,1,null,null,'7 mg (referans)'],[58,1.05,.91,1.21,'58 mg'],[152,.89,.76,1.03,'152 mg'],[357,.81,.69,.96,'357 mg'],[627,.74,.62,.88,'627 mg']]}],note:'Erkek sağlık çalışanları kohortu. Yaklaşık 350 mg’dan itibaren anlamlı bir düşüş görülüyor; kadın kohortlarında da benzer eğilim var.'},
+gut:{n:'Gut',u:'cup',x:'Fincan/gün',src:['choi2007'],series:[{n:'Gut (erkek)',m:'RR',pts:[[0,1,null,null,'Hiç (referans)'],[.5,.97,null,null,'1 fincandan az'],[2,.92,null,null,'1–3 fincan'],[4.5,.60,.41,.87,'4–5 fincan'],[6.5,.41,.19,.88,'6+ fincan']]}],note:'45.869 erkek. 1’den az ve 1–3 fincan kategorilerinin güven aralıkları burada gösterilmedi. Belirgin düşüş günde 4 fincandan itibaren başlıyor.'}
+};
+
+const DRINKS=[
+{id:'turk',n:'Türk kahvesi, 65 mL',mg:56,caf:3.9,src:'hanci2013'},
+{id:'esp',n:'Espresso, 60 mL (EFSA ortalaması)',mg:80,caf:1.5,src:'efsa2015'},
+{id:'esp2',n:'Çift espresso, 18 g kahve',mg:189,caf:3,est:1,src:'beckett2022'},
+{id:'filtre',n:'Filtre kahve, 200 mL (EFSA ortalaması)',mg:90,caf:0,src:'efsa2015'},
+{id:'v60',n:'V60, kâğıt filtre, 15 g kahve',mg:150,caf:0,src:'beckett2022'},
+{id:'press',n:'French press, 15 g kahve',mg:104,caf:3.5,src:'beckett2022'},
+{id:'moka',n:'Moka, 40 mL',mg:51,caf:1.5,est:1,src:'beckett2022'},
+{id:'cold',n:'Soğuk demleme, 120 mL',mg:149,caf:null,src:'beckett2022'},
+{id:'hazir',n:'Hazır kahve, 150 mL',mg:76,caf:0,src:'hanci2013'},
+{id:'decaf',n:'Kafeinsiz kahve, 240 mL',mg:8,caf:0,src:'fda2024'},
+{id:'cay',n:'Çay, 100 mL ince belli',mg:25,caf:0,src:'efsa2015'},
+{id:'kola',n:'Kola, 330 mL',mg:37,caf:0,src:'efsa2015'},
+{id:'enerji',n:'Enerji içeceği, 250 mL',mg:80,caf:0,src:'efsa2015'},
+{id:'cikolata',n:'Bitter çikolata, 50 g',mg:25,caf:0,src:'efsa2015'},
+{id:'ozel',n:'Diğer: mg değerini siz girin',mg:50,caf:0,src:''}
+];
+
+const HL=[
+{v:5,n:'Ortalama yetişkin: 5 saat',src:'iom2001'},
+{v:3.5,n:'Sigara içen: 3,5 saat',src:'parsons1978'},
+{v:10.7,n:'Oral kontraseptif: 10,7 saat',src:'patwardhan1980'},
+{v:10.5,n:'Gebelik, son haftalar: 10,5 saat',src:'knutti1982'},
+{v:31,n:'Fluvoksamin kullanan: 31 saat',src:'jeppesen1996'}
+];
+
+const PERS=[
+{id:'panik',n:'Panik bozukluğu ya da yoğun kaygı',d:'r',note:'Panik bozukluğu olanların yarısı yüksek doz kafeinle atak yaşadı; kaygı 400 mg’ın üzerinde belirgin artıyor. Düşük dozda kalmak ve tek seferde büyük doz almamak mantıklı.',src:['klevebrant2022','liu2024anx']},
+{id:'tansiyon',n:'Tansiyonum 160/100 ya da üzerinde',d:'r',note:'Ağır hipertansiyonda günde 2+ fincan kahve kalp-damar ölümünün iki katına çıkmasıyla ilişkiliydi. Tansiyonunuz kontrol altına alınana dek kahveyi hekiminizle konuşun.',src:['teramoto2022']},
+{id:'ritim',n:'Sık ekstra atım ya da çarpıntı',d:'k',note:'Kahve içilen günlerde erken ventrikül atımları %54 arttı; buna karşılık AF hastalarında kahve nüksü artırmadı, azalttı. Belirtileriniz kahveyle artıyorsa azaltmayı deneyin.',src:['marcus2023','wong2025']},
+{id:'reflu',n:'Reflü',d:'k',note:'Kahvenin reflüyle ilişkisi küçük ve tutarsız, ama kişisel tetikleyici olabilir. Belirtiler artıyorsa miktarı ya da saati değiştirmeyi deneyin.',src:['kim2014gerd','muftah2026']},
+{id:'tiroid',n:'Levotiroksin (tiroid ilacı) kullanıyorum',d:'k',note:'Kahve ilaçla birlikte alınınca emilim %27–36 azalabilir. İlacı suyla aç karnına alıp kahve için en az 60 dakika bekleyin.',src:['benvenga2008']},
+{id:'demir',n:'Demir eksikliği ya da demir takviyesi',d:'k',note:'Yemekle içilen kahve demir emilimini %39 azaltır. Kahveyi yemekten en az 1 saat önce için, yemekten sonra değil.',src:['morck1983']},
+{id:'glokom',n:'Glokom ya da ailede glokom',d:'r',note:'Genetik yatkınlığı yüksek olanlarda günde 321 mg ve üzeri kafein glokom sıklığının 3,9 kat olmasıyla ilişkiliydi. Göz hekiminizle konuşun.',src:['kimj2021']},
+{id:'uyku',n:'Uyku sorunu',d:'r',note:'Son kafeini öğleye çekmeyi deneyin: 107 mg’lık bir kahve için yatıştan en az 8,8 saat önce öneriliyor ve uyku kaybı fark edilmeden de oluşabiliyor.',src:['gardiner2023','drake2013']},
+{id:'kolesterol',n:'Yüksek kolesterol',d:'r',note:'Filtresiz kahve (Türk kahvesi, French press, kaynatma) kafestol taşır; kâğıt filtreli demlemeye geçmek en basit adım. Yukarıdaki kafestol tahminine bakın.',src:['urgert1995','svatun2022']}
+];
+
+const TL=[
+{y:'15. yy',k:'tarih',t:'Yemen’de gece ibadeti',x:'Yemenli Sufiler gece zikirlerinde uyanık kalmak için kahve içiyor; içeceğin bilinen ilk yaygın kullanımı bu.',src:['hattox1985']},
+{y:'1500 dolayı',k:'tarih',t:'Kahve Mekke’de',x:'Kahve Yemen’den Mekke’ye ulaşıyor ve kısa sürede tartışma konusu oluyor.',src:['hattox1985']},
+{y:'1511',k:'tarih',t:'Mekke yasağı',x:'Haziran 1511’de Mekke’de Hayır Bey fakihleri ve hekimleri toplayıp kahveyi yasaklatıyor; Memlük sultanı Kansu Gavri yasağı kaldırıyor. Tartışmanın bir kolu baştan beri sağlıktı.',src:['hattox1985']},
+{y:'1543',k:'tarih',t:'İstanbul’a ilk kahve',x:'Kâtip Çelebi’ye göre kahve 1543’te gemilerle İstanbul’a geliyor ve aleyhte fetvalarla karşılanıyor.',src:['tdv','katip1656']},
+{y:'1554–55',k:'tarih',t:'Tahtakale’de ilk kahvehaneler',x:'Peçevî’ye göre Halepli Hakem ve Şamlı Şems İstanbul’da ilk kahvehaneleri açıyor.',src:['tdv']},
+{y:'1590’lar',k:'tarih',t:'Şeyhülislam kahveyi savunuyor',x:'Şeyhülislam Bostanzâde Mehmed Efendi kahvenin yasak olmadığı görüşünü savunuyor.',src:['tdv']},
+{y:'1633',k:'tarih',t:'IV. Murad’ın yasağı',x:'2 Eylül 1633’teki Cibali yangınından sonra kahvehaneler kapatılıyor, Eyüp’te 120 kahve dükkânı yıkılıyor. Kâtip Çelebi ve Solakzâde yasağı onaylamıyor; kahvehaneler IV. Mehmed döneminde yeniden açılıyor.',src:['tdv','katip1656']},
+{y:'1652',k:'tarih',t:'Londra’nın ilk kahvehanesi',x:'Pasqua Rosée Londra’da ilk kahvehaneyi açıyor; kahve Avrupa’da kısa sürede bir sağlık içeceği olarak da tanıtılıyor.',src:['pendergrast1999']},
+{y:'1656',k:'tarih',t:'Mîzânü’l-Hakk',x:'Kâtip Çelebi son eserinde kahve ve tütün tartışmalarını ele alıyor ve yasakların toplumda karşılık bulmadığını savunuyor.',src:['katip1656']},
+{y:'1671',k:'bilim',t:'Batı’da ilk kahve incelemesi',x:'Antoine Faustus Nairon’un Roma’da yayımlanan Latince risalesi Avrupa’daki ilk müstakil kahve incelemesi; keçi çobanı efsanesinin bilinen ilk yazılı hâli de burada. “Kaldi” adı sonradan ekleniyor.',src:['nairon1671']},
+{y:'1674',k:'tarih',t:'Kadınların kahve dilekçesi',x:'Londra’da yayımlanan hiciv dilekçe kahvenin erkekleri iktidarsız kıldığını iddia ediyor; erkekler aynı yıl yanıt yayımlıyor.',src:['petition1674']},
+{y:'1685',k:'bilim',t:'Dufour’un incelemesi',x:'Lyon’da kahve, çay ve çikolatanın sağlık etkileri üzerine yazılmış erken dönem incelemelerden biri yayımlanıyor.',src:['dufour1685']},
+{y:'1819',k:'bilim',t:'Kafein bulunuyor',x:'Kimyager Friedlieb Ferdinand Runge, Goethe’nin verdiği kahve çekirdeklerinden kafeini yalıtıyor; tanım 1820’de yayımlanıyor.',src:['runge1820']},
+{y:'1838',k:'tarih',t:'Balzac ve kahve',x:'Balzac “Modern uyarıcılar üzerine inceleme”de kahvenin yazarlık üzerindeki etkisini anlatıyor.',src:['balzac1838']},
+{y:'1911',k:'bilim',t:'Coca-Cola davası ve ilk çift kör deneyler',x:'ABD hükümetinin Coca-Cola’daki kafeine karşı açtığı dava sırasında Harry Hollingworth kafeinin zihinsel ve motor performansa etkisini çift kör ve kontrollü deneylerle inceliyor.',src:['hollingworth1912']},
+{y:'1981',k:'bilim',t:'Pankreas kanseri alarmı',x:'NEJM’deki bir vaka-kontrol çalışması kahveyi pankreas kanseriyle ilişkilendiriyor; 1986’da aynı grup bulguyu doğrulayamıyor.',src:['macmahon1981','hsieh1986']},
+{y:'1991',k:'kurum',t:'IARC: “olası kanserojen”',x:'IARC mesane kanseri bulguları nedeniyle kahveyi Grup 2B’ye alıyor.',src:['iarc1991']},
+{y:'2006',k:'bilim',t:'Genler ve kalp krizi',x:'CYP1A2 genotipi, kahvenin kalp krizi riskini kişiden kişiye değiştirebileceğini gösteriyor.',src:['cornelis2006']},
+{y:'2012',k:'bilim',t:'400 bin kişide kahve ve ölüm',x:'NIH-AARP çalışması kahve içenlerde daha düşük ölüm riski buluyor; kahvenin sağlık imajı tersine dönmeye başlıyor.',src:['freedman2012']},
+{y:'2013',k:'kurum',t:'UNESCO ve Türk kahvesi',x:'Türk kahvesi kültürü ve geleneği UNESCO’nun İnsanlığın Somut Olmayan Kültürel Mirası listesine giriyor.',src:['unesco2013']},
+{y:'2015',k:'kurum',t:'EFSA’nın kafein görüşü',x:'Avrupa Gıda Güvenliği Otoritesi yetişkin için günde 400 mg, gebelik ve emzirmede 200 mg sınırlarını belirliyor.',src:['efsa2015']},
+{y:'2016',k:'kurum',t:'IARC kahveyi listeden çıkarıyor',x:'1.000’den fazla çalışma incelendikten sonra kahve Grup 3’e iniyor; 65 °C üzerindeki çok sıcak içecekler Grup 2A’ya giriyor.',src:['loomis2016']},
+{y:'2017',k:'bilim',t:'218 meta-analizlik şemsiye',x:'BMJ’deki şemsiye derleme kahvenin çoğu sonuçta zarardan çok yararla ilişkili olduğunu, gebeliğin bunun istisnası olduğunu gösteriyor. Aynı yıl AB akrilamid için referans düzeyleri getiriyor.',src:['poole2017','eu2017']},
+{y:'2018',k:'bilim',t:'Genetikten bağımsız ilişki',x:'UK Biobank’te ters ilişki günde 8+ fincana kadar ve kafein metabolizması genetiğinden bağımsız olarak sürüyor. WCRF karaciğer ve endometrium kanserinde “muhtemel” koruma sonucuna varıyor.',src:['loftfield2018','wcrf2018']},
+{y:'2019',k:'kurum',t:'Kaliforniya uyarıyı kaldırıyor',x:'Kaliforniya, kavurma ve demlemeden doğan kimyasallar nedeniyle kahveye kanser uyarısı konmasını gerektirmeyen düzenlemeyi 1 Ekim 2019’da yürürlüğe koyuyor.',src:['oehha2019']},
+{y:'2022',k:'kurum',t:'TÜBER 2022',x:'Türkiye Beslenme Rehberi yetişkinler için günde 400 mg, gebelikte 200–300 mg kafein sınırı veriyor.',src:['tuber2022']},
+{y:'2023',k:'bilim',t:'CRAVE ve uyku',x:'NEJM’deki randomize CRAVE denemesi kahvenin adım sayısını artırdığını, uykuyu kısalttığını ve ekstra atımları artırdığını gösteriyor; bir uyku meta-analizi 8,8 saat kuralını öneriyor.',src:['marcus2023','gardiner2023']},
+{y:'2024',k:'bilim',t:'Kahve bakterisi ve Parkinson',x:'Kahve içenlerin bağırsağında Lawsonibacter asaccharolyticus tanımlanıyor; EPIC4PD kafein metabolitlerini daha düşük Parkinson riskine bağlıyor.',src:['manghi2024','zhao2024']},
+{y:'2025',k:'bilim',t:'Sabah kahvesi ve DECAF',x:'European Heart Journal’da sabah içenlerde daha düşük ölüm bildiriliyor; Kasım’da yayımlanan DECAF denemesinde kahve AF nüksünü azaltıyor.',src:['wang2025','wong2025']},
+{y:'2026',k:'bilim',t:'Demans ve metilen klorür',x:'JAMA’daki 131 bin kişilik analiz kafeinli kahveyi daha düşük demans riskiyle ilişkilendiriyor. ABD’nin yeni beslenme rehberi kafein için yeni öneri getirmiyor; FDA kafeinsiz kahvede metilen klorür kararını Kasım itibarıyla henüz vermedi.',src:['zhang2026','dga2025','fdaMC2026']}
+];
+
+const MYTHS=[
+{q:'Kahve vücudu susuz bırakır.',v:'yanlis',a:'Ilımlı tüketimde hayır. 50 erkekte günde 4 × 200 mL kahve, aynı miktar suyla aynı hidrasyonu sağladı. Kahve günlük sıvıya sayılabilir.',src:['killer2014']},
+{q:'Kahve kansere yol açar.',v:'yanlis',a:'IARC 2016’da kahveyi kanserojen saymadı (Grup 3); yüksek tüketim genel kanser riskinde %18 düşüşle ilişkili, karaciğer ve endometrium kanserinde koruma “muhtemel”. İki not var: 65 °C üzerinde içmek risklidir ve kavurmada akrilamid oluşur.',src:['loomis2016','poole2017','wcrf2018']},
+{q:'Kahve kalbe zararlıdır, ritmi bozar.',v:'kismen',a:'Büyük ölçüde yanlış: düzenli kahve daha düşük kalp-damar riskiyle ilişkili ve DECAF denemesinde AF nüksünü azalttı. Ama ekstra atımları artırabilir ve ağır hipertansiyonda riskli görünüyor.',src:['ding2014circ','wong2025','marcus2023','teramoto2022']},
+{q:'Kafeinsiz kahvenin hiçbir faydası yoktur.',v:'yanlis',a:'Tip 2 diyabet, karaciğer kanseri ve genel ölümle ters ilişki kafeinsizde de görülüyor. Parkinson ve demans ilişkisi ise kafeinsizde yok; o faydalar büyük olasılıkla kafeinden.',src:['ding2014dc','kennedy2017','loftfield2018','zhao2024','zhang2026']},
+{q:'Türk kahvesi kolesterolü etkilemez.',v:'yanlis',a:'Filtresiz olduğu için kafestol ve kahveol fincana geçer: fincan başına ortalama 3,9 mg kafestol. Dört haftalık denemede günde 3+ fincan kan yağlarını artırdı; total kolesterol artışı koyu kavrumda anlamlıydı.',src:['urgert1995','eren2022','eren2019']},
+{q:'Kahve kemikleri eritir.',v:'kismen',a:'Kanıt karışık. Meta-analizler kadınlarda kırık riskinde hafif artış bulsa da 61 bin İsveçli kadında kırık riski artmadı; yalnızca günde 4+ fincanda kemik yoğunluğu %2–4 düşüktü.',src:['poole2017','hallstrom2013']},
+{q:'Kahve ülser yapar.',v:'yanlis',a:'8.013 kişilik Japon çalışmasında kahve mide ve onikiparmak ülseriyle ilişkili bulunmadı.',src:['shimamoto2013']},
+{q:'Kahve reflüyü tetikler.',v:'kismen',a:'Ortalamada etki küçük: 2014 meta-analizinde ilişki yok, 2026 analizinde küçük bir artış var (OR 1,18). Bazı kişilerde tetikleyici olabilir; kendi belirtinizi izleyin.',src:['kim2014gerd','muftah2026']},
+{q:'Kahve bağımlılık yapar.',v:'kismen',a:'Fiziksel bağımlılık gerçek: düzenli içenlerin yaklaşık yarısında bırakınca baş ağrısı olur, %13’ünde belirgin sıkıntı. Belirtiler 2–9 gün sürer ve geçer.',src:['juliano2004']},
+{q:'Koyu kavrum daha sert, yani daha kafeinlidir.',v:'yanlis',a:'Kafein kavurmayla pek değişmez; acılık ve gövde kavurma ürünlerinden gelir. Kafeini asıl belirleyen tür (robusta, arabikanın yaklaşık 1,7 katı), doz ve demleme yöntemidir.',src:['cwikova2022','iarc1991','beckett2022']},
+{q:'Kahve kilo aldırır.',v:'yanlis',a:'Sade kahve tersine daha az kilo alımıyla ilişkili ve genetik analizler kafeinin vücut ağırlığını düşürebildiğini düşündürüyor. Kilo, eklenen şekerden ve şuruptan gelir: her çay kaşığı şeker 4 yılda 0,09 kg.',src:['henn2023','larsson2023']},
+{q:'Akşam kahvesi uykumu etkilemiyor.',v:'yanlis',a:'Çoğu kişi için yanlış: 400 mg kafein yatıştan 6 saat önce bile uykuyu 1 saatten fazla kısalttı ve katılımcılar bunu fark etmedi. Kafeinin yarılanma ömrü ortalama 5 saattir.',src:['drake2013','iom2001']},
+{q:'Gebelikte kahve tamamen yasaktır.',v:'kismen',a:'Kurumlar tam yasak değil, günde 200 mg sınır öneriyor (TÜBER 200–300). Risk dozla arttığı ve düşük dozlarda bile bebek büyüklüğüyle ilişki görüldüğü için düşük tutmak en güvenlisi.',src:['efsa2015','acog2010','tuber2022','gleason2021']},
+{q:'Espresso en kafeinli kahvedir.',v:'kismen',a:'Mililitre başına evet (4,2 mg/mL’ye kadar), fincan başına her zaman değil: 120 mL soğuk demleme 149 mg, 120 mL V60 89 mg verir; tek bir espresso 42–122 mg arasında. Ticari espressolarda fincan başına 51–322 mg ölçüldü.',src:['beckett2022','crozier2012']}
+];
+
+const CAFR=[
+{n:'Türk ve Yunan kahvesi',m:3.9,sd:3.2},
+{n:'French press',m:3.5,sd:1.2},
+{n:'İskandinav kaynatma',m:3.0,sd:2.8},
+{n:'Espresso',m:1.5,sd:1.0},
+{n:'Filtre, hazır, perkolatör',m:0,sd:0}
+];
+
+const GLOS=[
+{id:'rr',t:'Göreli risk (RR)',g:'oku',d:'Kahve içenlerde bir hastalığın görülme olasılığının, içmeyenlerdekine oranı. 1 fark yok demek; 0,85 riskin %15 daha düşük, 1,30 ise %30 daha yüksek olduğu anlamına gelir.',p:['göreli risk','RR'],cs:['RR']},
+{id:'hr',t:'Tehlike oranı (HR)',g:'oku',d:'İnsanları yıllarca izleyen çalışmalarda kullanılır: iki grupta olayın (hastalık, ölüm) zaman içinde ne hızla görüldüğünü karşılaştırır. Okunuşu göreli riskle aynıdır: 1’in altı daha az, üstü daha çok.',p:['tehlike oranı','HR'],cs:['HR']},
+{id:'or',t:'Olasılık oranı (OR)',g:'oku',d:'Çoğunlukla hastaları hasta olmayanlarla karşılaştıran çalışmalarda kullanılır; bir durumun “olma şansının” oranıdır. Hastalık nadirse değeri göreli riske çok yakındır ve aynı şekilde okunur.',p:['olasılık oranı','OR'],cs:['OR']},
+{id:'ga',t:'%95 güven aralığı',g:'oku',d:'Parantez içindeki iki sayı. Gerçek değerin büyük olasılıkla bu aralıkta olduğunu gösterir. Aralık darsa sonuç kesindir; aralık 1’i kesiyorsa (ör. 0,94–1,19) fark olup olmadığı belli değildir.',p:['güven aralığı','%95 GA']},
+{id:'anlamli',t:'İstatistiksel olarak anlamlı',g:'oku',d:'Bulunan farkın şans eseri çıkmış olma ihtimalinin düşük olduğu anlamına gelir. Farkın büyük ya da önemli olduğunu söylemez.',p:['anlamlı']},
+{id:'mutlak',t:'Göreli ve mutlak fark',g:'oku',d:'“%18 daha düşük risk” göreli bir farktır. Kaç kişiyi etkilediği hastalığın ne kadar sık olduğuna bağlıdır: nadir bir hastalıkta büyük görünen göreli fark, gerçekte az sayıda kişi demek olabilir.',p:['mutlak']},
+{id:'kisiyil',t:'Kişi-yıl',g:'oku',d:'İzlenen kişi sayısı ile izlenen yılların çarpımı. 100.000 kişi-yılda 141 vaka, örneğin 10.000 kişi 10 yıl izlendiğinde yaklaşık 141 vaka demektir.',p:['kişi-yıl']},
+{id:'ceyrek',t:'Çeyrek ve beşte bir',g:'oku',d:'Katılımcılar tüketimlerine göre sıralanıp dört (çeyrek) ya da beş (beşte bir) eşit gruba ayrılır; en çok içenler en az içenlerle karşılaştırılır.',p:['çeyre','beşte bir']},
+{id:'dozyanit',t:'Doz–yanıt',g:'oku',d:'Miktar arttıkça etkinin nasıl değiştiği. Her fincanla risk düzenli azalıyor ya da artıyorsa doz–yanıt ilişkisi vardır; bu, ilişkinin gerçek olma ihtimalini güçlendirir.',p:['doz-yanıt','doz–yanıt','doz bağımlı']},
+{id:'referans',t:'Referans grup',g:'oku',d:'Karşılaştırmanın yapıldığı grup; çoğunlukla hiç kahve içmeyenler ya da en az içenler. Grafiklerde değeri 1 kabul edilir.',p:['referans']},
+
+{id:'meta',t:'Meta-analiz',g:'cal',d:'Aynı soruyu inceleyen çok sayıda çalışmanın sonuçlarını istatistiksel olarak birleştiren araştırma. Tek bir çalışmadan daha güvenilir bir ortalama verir.',p:['meta-analiz']},
+{id:'semsiye',t:'Şemsiye derleme',g:'cal',d:'Meta-analizlerin derlemesi: bir konudaki bütün meta-analizleri bir arada değerlendirir. Poole 2017, kahve üzerine 218 meta-analizi topladı.',p:['şemsiye']},
+{id:'kohort',t:'Kohort çalışması',g:'cal',d:'Sağlıklı insanların alışkanlıkları kaydedilir ve yıllarca kimin hastalandığı izlenir. İlişkiyi gösterir, ama kahvenin hastalığa neden olduğunu ya da koruduğunu tek başına kanıtlamaz.',p:['kohort']},
+{id:'vakakontrol',t:'Vaka-kontrol çalışması',g:'cal',d:'Hastalığı olanlar ile olmayanların geçmişteki alışkanlıkları karşılaştırılır. Hızlı ve ucuzdur, ama hatırlama hatalarına açıktır.',p:['vaka-kontrol']},
+{id:'kesitsel',t:'Kesitsel çalışma',g:'cal',d:'İnsanlara tek bir anda bakılır; alışkanlık ile hastalık aynı anda ölçülür. Hangisinin önce geldiğini söyleyemez.',p:['kesitsel']},
+{id:'rct',t:'Randomize kontrollü deneme',g:'cal',d:'Katılımcılar kurayla gruplara ayrılır: biri kahve içer, diğeri içmez. Gruplar baştan benzer olduğu için neden-sonuç ilişkisini en iyi gösteren yöntemdir.',p:['randomize']},
+{id:'mr',t:'Mendel randomizasyonu',g:'cal',d:'Doğuştan gelen gen farklarını “doğanın kurası” gibi kullanır: kafeini farklı yıkan genlere sahip insanları karşılaştırarak yaşam tarzı karışıklıklarından bağımsız bir sonuç arar.',p:['mendel randomizasyonu','genetik analiz']},
+{id:'karistirici',t:'Karıştırıcı etken',g:'cal',d:'Hem kahveyle hem hastalıkla ilişkili üçüncü bir etken. Örneğin geçmişte kahve içenler daha çok sigara içiyordu; sigara hesaba katılmazsa kahve haksız yere suçlu görünebilir.',p:['karıştırıcı','sigara düzeltmesi','sigara için düzeltil']},
+{id:'tersneden',t:'Ters nedensellik',g:'cal',d:'Etkinin tersten işlemesi: hastalanan kişiler kahveyi bırakabilir, bu da içmeyenleri olduğundan daha hasta gösterir.',p:['ters nedensellik']},
+{id:'gozlemsel',t:'Gözlemsel çalışma',g:'cal',d:'Araştırmacının bir şeyi değiştirmeden, insanların kendi alışkanlıklarını izlediği çalışma (kohort, vaka-kontrol, kesitsel). İlişki gösterir, nedenselliği kanıtlamaz.',p:['gözlemsel']},
+{id:'nedensel',t:'Nedensel ilişki',g:'cal',d:'Birinin diğerine gerçekten yol açtığı ilişki. Birlikte görülmek (ilişki) nedensellik anlamına gelmez.',p:['nedensel','nedensellik']},
+
+{id:'yarilanma',t:'Yarılanma ömrü',g:'kahve',d:'Vücuttaki kafeinin yarısının atılması için geçen süre; ortalama 5 saat. 100 mg kafein 5 saat sonra yaklaşık 50, 10 saat sonra 25 mg’a iner.',p:['yarılanma']},
+{id:'kafestol',t:'Kafestol ve kahveol',g:'kahve',d:'Kahvenin yağında bulunan, kanda kolesterolü yükselten maddeler (diterpenler). Kâğıt filtre bunları tutar; Türk kahvesi, French press ve kaynatma kahvede fincana geçer.',p:['kafestol','kahveol','diterpen']},
+{id:'klorojenik',t:'Klorojenik asit',g:'kahve',d:'Kahvede bol bulunan bitkisel bir bileşik (polifenol). Kavurma ilerledikçe azalır; açık kavrumda daha fazladır.',p:['klorojenik']},
+{id:'akrilamid',t:'Akrilamid',g:'kahve',d:'Kızartma ve kavurma gibi yüksek ısıda pişirmede oluşan, yüksek dozda kanser riskiyle ilişkilendirilen bir madde. Kahvede kavurmanın başında oluşur, kavurma ilerledikçe azalır.',p:['akrilamid']},
+{id:'cyp1a2',t:'CYP1A2',g:'kahve',d:'Karaciğerde kafeini yıkan enzim. Geni bazı insanlarda kafeini hızlı, bazılarında yavaş yıkar; sigara bu enzimi hızlandırır, bazı ilaçlar yavaşlatır.',p:['CYP1A2']},
+{id:'paraksantin',t:'Paraksantin ve teofilin',g:'kahve',d:'Kafein vücutta yıkıldığında oluşan maddeler (metabolitler); kanda ölçülerek kişinin ne kadar kafein aldığı tahmin edilebilir.',p:['paraksantin','metabolit']},
+
+{id:'kardiyovaskuler',t:'Kalp-damar (kardiyovasküler) hastalık',g:'beden',d:'Kalp krizi, inme ve kalp yetmezliği gibi kalp ve damarları etkileyen hastalıkların ortak adı.',p:['kalp-damar']},
+{id:'af',t:'Atriyal fibrilasyon (AF)',g:'beden',d:'Kalbin üst odacıklarının düzensiz ve hızlı çalıştığı yaygın ritim bozukluğu; inme riskini artırır.',p:['AF','atriyal fibrilasyon','flutter']},
+{id:'aritmi',t:'Aritmi',g:'beden',d:'Kalp ritminin düzensizleşmesi; çarpıntı olarak hissedilebilir.',p:['aritmi','ritim bozuklu']},
+{id:'ekstra',t:'Ekstra atım (erken ventrikül ya da atriyal atım)',g:'beden',d:'Kalbin normal ritmin arasına erken attığı tek tek vuruşlar; “kalp tekledi” hissi. Çoğu zaman zararsızdır.',p:['ventrikül atım','atriyal atım','ekstra atım']},
+{id:'kardiyoversiyon',t:'Kardiyoversiyon',g:'beden',d:'Düzensiz kalp ritmini elektrik şoku ya da ilaçla normale döndürme işlemi.',p:['kardiyoversiyon']},
+{id:'hipertansiyon',t:'Hipertansiyon',g:'beden',d:'Yüksek tansiyon. “160/100” büyük tansiyonun 160, küçük tansiyonun 100 mmHg ya da üzeri olduğu ileri derece yüksekliği anlatır.',p:['hipertansiyon','tansiyon']},
+{id:'kolesterol',t:'Total ve LDL kolesterol',g:'beden',d:'Kandaki yağ türü. LDL “kötü” kolesterol olarak bilinir. mmol/L ve mg/dL iki ölçü birimidir: 1 mmol/L yaklaşık 39 mg/dL eder.',p:['LDL','kolesterol','mmol/L']},
+{id:'homosistein',t:'Homosistein',g:'beden',d:'Kanda ölçülen bir amino asit; yüksek düzeyi kalp-damar riskiyle ilişkilendirilir.',p:['homosistein']},
+{id:'siroz',t:'Siroz',g:'beden',d:'Karaciğerin uzun süreli hasar sonucu sertleşip yara dokusuyla dolması; karaciğerin işlevini kaybetmesine yol açabilir.',p:['siroz']},
+{id:'fibrozis',t:'Fibrozis',g:'beden',d:'Bir organda yara dokusu birikmesi; karaciğerde sirozun erken evresidir.',p:['fibrozis']},
+{id:'hcc',t:'Hepatoselüler karsinom',g:'beden',d:'En sık görülen karaciğer kanseri türü.',p:['hepatoselüler']},
+{id:'tip2',t:'Tip 2 diyabet',g:'beden',d:'Vücudun insülini iyi kullanamadığı, çoğunlukla yetişkinlikte başlayan şeker hastalığı.',p:['tip 2 diyabet','diyabet']},
+{id:'bki',t:'Beden kitle indeksi (BKİ)',g:'beden',d:'Kilonun boyun karesine bölünmesiyle bulunan, vücut ağırlığının boya göre uygunluğunu gösteren sayı.',p:['beden kitle']},
+{id:'mikrobiyota',t:'Mikrobiyota',g:'beden',d:'Bağırsakta yaşayan bakteri ve diğer mikroorganizmaların tamamı.',p:['mikrobiyota','bakteri']},
+{id:'reflu',t:'Reflü (GÖRH) ve Barrett özofagusu',g:'beden',d:'Reflü, mide asidinin yemek borusuna kaçması; yanma ve ekşime yapar. Barrett özofagusu, uzun süreli reflüde yemek borusu iç yüzeyinin değişmesidir.',p:['reflü','barrett','özofag']},
+{id:'ulser',t:'Ülser',g:'beden',d:'Mide ya da onikiparmak bağırsağının iç yüzeyinde açılan yara.',p:['ülser']},
+{id:'glokom',t:'Glokom ve göz içi basıncı',g:'beden',d:'Glokom (göz tansiyonu) çoğunlukla göz içi basıncının yükselmesiyle görme sinirinin zarar gördüğü hastalıktır.',p:['glokom','göz içi bas']},
+{id:'rozasea',t:'Rozasea',g:'beden',d:'Yüzde kızarıklık ve sivilceye benzer kabarıklıklarla seyreden süreğen deri hastalığı.',p:['rozasea']},
+{id:'gut',t:'Gut',g:'beden',d:'Kanda ürik asidin yükselip eklemlerde, sıklıkla ayak başparmağında, ağrılı iltihap yapması.',p:['gut']},
+{id:'kmy',t:'Kemik mineral yoğunluğu',g:'beden',d:'Kemiğin ne kadar sağlam olduğunu gösteren ölçüm; düşükse kemik erimesi (osteoporoz) ve kırık riski artar.',p:['kemik mineral','kemik yoğunluğu','osteoporoz']},
+{id:'derikanser',t:'Melanom ve bazal hücreli karsinom',g:'beden',d:'İki deri kanseri türü: melanom daha nadir ama daha tehlikelidir; bazal hücreli karsinom en sık görülen, genellikle yavaş seyreden türdür.',p:['melanom','bazal hücreli']},
+{id:'endometrium',t:'Endometrium',g:'beden',d:'Rahmin iç zarı; endometrium kanseri bu dokudan gelişir.',p:['endometrium']},
+{id:'trimester',t:'Trimester',g:'beden',d:'Gebeliğin üç aylık dönemleri; üçüncü trimester son üç aydır.',p:['trimester']},
+{id:'iarc',t:'IARC grupları',g:'beden',d:'Dünya Sağlık Örgütü’nün kanser ajansı maddeleri kanıta göre gruplar. Grup 2A “muhtemelen kanserojen”, Grup 2B “olası kanserojen”, Grup 3 “sınıflandırılamaz” (kanser yaptığına dair yeterli kanıt yok) demektir.',p:['Grup 2A','Grup 2B','Grup 3','IARC']},
+{id:'levotiroksin',t:'Levotiroksin',g:'beden',d:'Tiroid bezi az çalışanlara verilen tiroid hormonu ilacı.',p:['levotiroksin','tiroksin']},
+{id:'progresyon',t:'Progresyon ve sağkalım',g:'beden',d:'Progresyon hastalığın ilerlemesi, sağkalım tanıdan sonra hayatta kalınan süredir.',p:['sağkalım','ilerleme']}
+];
+const GG=[['oku','Sayıları okumak'],['cal','Çalışma türleri'],['kahve','Kahve ve kafein'],['beden','Hastalıklar ve beden']];
+
+// ---------- yardımcılar ----------
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(x,d=2)=>(+x).toFixed(d).replace('.',',');
+const nr=x=>Math.round(x).toLocaleString('tr-TR');
+const tk=t=>String(t).replace('.',',');
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const LIBI={};LIB.forEach(x=>{LIBI[x.id]=x;});
+const VI={f:'▼',r:'▲',k:'◆',n:'●'};
+const VL={f:'Ağırlıkla fayda',r:'Risk sinyali',k:'Karışık tablo',n:'Nötr / belirsiz'};
+const VS={f:'Fayda',r:'Risk',k:'Karışık',n:'Nötr'};
+const GL={3:'Güçlü',2:'Orta',1:'Sınırlı'};
+const ic=v=>`<span class="ic v-${v}" aria-hidden="true">${VI[v]}</span>`;
+const strH=g=>`<span class="str" title="Kanıt gücü: ${GL[g]}"><span aria-hidden="true">${[1,2,3].map(i=>`<i${i<=g?' class="on"':''}></i>`).join('')}</span>${GL[g]}</span>`;
+const refs=ids=>{const ok=(ids||[]).filter(id=>LIBI[id]);return ok.length?`<span class="refs">${ok.map(id=>`<a class="ref" href="#ref-${id}">${esc(LIBI[id].c)}</a>`).join(' · ')}</span>`:'';};
+const GI={};GLOS.forEach(g=>{GI[g.id]=g;});
+const GPAT=GLOS.flatMap(g=>g.p.map(p=>{const ab=/[A-Z]{2}/.test(p);const src=p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return {id:g.id,re:new RegExp('(^|[^\\p{L}\\p{N}])('+src+')'+(ab?'(?![\\p{L}\\p{N}])':''),ab?'u':'iu')};}));
+function terms(text,max=5){
+  const t=String(text==null?'':text),hits=[],used=new Set();
+  for(const P of GPAT){
+    if(used.has(P.id)||hits.length>=max)continue;
+    const m=P.re.exec(t);if(!m)continue;
+    const st=m.index+m[1].length,en=st+m[2].length;
+    if(hits.some(h=>st<h.en&&en>h.st))continue;
+    hits.push({st,en,id:P.id});used.add(P.id);
+  }
+  hits.sort((a,b)=>a.st-b.st);
+  let out='',i=0;
+  hits.forEach(h=>{out+=esc(t.slice(i,h.st))+`<a class="term" href="#t-${h.id}" data-t="${h.id}">${esc(t.slice(h.st,h.en))}</a>`;i=h.en;});
+  return out+esc(t.slice(i));
+}
+const ML={RR:'RR',HR:'HR',OR:'OR','?':'Oran'};
+const mTitle=m=>m==='?'?' title="Derlemede ölçü türü belirtilmemiş"':'';
+const raf=(()=>{const q=new Map();return fn=>{if(q.has(fn))return;q.set(fn,requestAnimationFrame(()=>{q.delete(fn);fn();}));};})();
+function chips(el,items,cur,onPick){
+  el.innerHTML=items.map(([k,l])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${k===cur}">${esc(l)}</button>`).join('');
+  el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||!el.contains(b))return;$$('.chip',el).forEach(c=>c.setAttribute('aria-pressed',String(c===b)));onPick(b.dataset.k);});
+}
+function tip(el,html,x,y,box){
+  el.innerHTML=html;el.classList.add('on');
+  const w=el.offsetWidth,h=el.offsetHeight;
+  let l=x+14,t=y-h-12;
+  if(l+w>box.w-4)l=x-w-14;
+  if(l<4)l=4;
+  if(t<4)t=Math.min(y+14,box.h-h-4);
+  el.style.transform=`translate(${Math.round(l)}px,${Math.round(t)}px)`;
+}
+const untip=el=>el.classList.remove('on');
+function labelTables(){
+  $$('table.stack').forEach(t=>{
+    const hs=$$('thead th',t).map(th=>th.textContent.trim());
+    $$('tbody tr',t).forEach(tr=>Array.from(tr.children).forEach((td,i)=>{if(hs[i])td.setAttribute('data-l',hs[i]);}));
+  });
+}
+
+// ---------- beden haritası ----------
+const BR=[[132,84],[134,102],[160,112],[180,124],[190,146],[195,190],[201,238],[208,286],[213,326],[217,350],[209,370],[199,362],[199,330],[190,288],[182,240],[174,196],[166,160],[162,200],[158,250],[164,300],[168,340],[164,400],[158,460],[156,520],[152,570],[160,590],[138,594],[134,572],[134,520],[130,460],[126,400],[122,360]];
+const SIL=(()=>{
+  const P=BR.concat(BR.slice().reverse().map(p=>[240-p[0],p[1]]));const n=P.length;
+  let d=`M${P[0][0]},${P[0][1]}`;
+  for(let i=0;i<n;i++){
+    const a=P[(i-1+n)%n],b=P[i],c=P[(i+1)%n],e=P[(i+2)%n];
+    d+=`C${(b[0]+(c[0]-a[0])/6).toFixed(1)},${(b[1]+(c[1]-a[1])/6).toFixed(1)} ${(c[0]-(e[0]-b[0])/6).toFixed(1)},${(c[1]-(e[1]-b[1])/6).toFixed(1)} ${c[0]},${c[1]}`;
+  }
+  return d+'Z';
+})();
+const ORGS=[
+  {el:'<ellipse cx="96" cy="152" rx="15" ry="29"/>'},
+  {el:'<ellipse cx="144" cy="152" rx="15" ry="29"/>'},
+  {g:'bobrek',el:'<ellipse cx="96" cy="251" rx="7" ry="10.5"/>'},
+  {g:'bobrek',el:'<ellipse cx="144" cy="251" rx="7" ry="10.5"/>'},
+  {g:'bagirsak',t:6,el:'<path d="M101,316 L100,274 C100,267 105,263 112,263 L128,263 C135,263 140,267 140,274 L140,310 C140,316 137,319 132,319"/>'},
+  {g:'bagirsak',t:3,el:'<path d="M108,276 C115,272 125,272 132,276 M107,288 C115,284 125,284 133,288 M107,300 C115,296 125,296 133,300 M110,311 C116,307 123,307 129,310"/>'},
+  {g:'bobrek',el:'<ellipse cx="120" cy="347" rx="9" ry="6"/>'},
+  {g:'ureme',el:'<path d="M112,322 C112,316 128,316 128,322 C128,330 124,335 120,337 C116,335 112,330 112,322 Z"/>'},
+  {g:'pankreas',el:'<path d="M112,243 C120,237 136,236 150,239 C154,241 153,247 147,247 C134,247 122,249 114,249 C110,248 109,245 112,243 Z"/>'},
+  {g:'yemek',t:5,el:'<path d="M120,92 C120,128 123,168 130,196"/>'},
+  {g:'yemek',el:'<path d="M131,196 C145,189 161,195 161,211 C161,229 148,240 134,239 C125,238 123,230 130,226 C138,222 146,218 145,208 C144,202 137,201 131,204 Z"/>'},
+  {g:'karaciger',el:'<path d="M84,192 C100,183 128,183 142,192 C140,201 132,206 122,210 C108,217 95,225 87,222 C80,214 80,200 84,192 Z"/>'},
+  {g:'safra',el:'<ellipse cx="104" cy="228" rx="5" ry="7"/>'},
+  {g:'kalp',el:'<path d="M130,171 C118,163 114,153 119,147 C123,142 128,144 130,149 C132,144 137,142 141,147 C146,153 142,163 130,171 Z"/>'},
+  {g:'beyin',el:'<path d="M100,42 C98,30 108,21 120,21 C132,21 142,30 140,42 C139,51 131,55 120,55 C109,55 101,51 100,42 Z"/>'},
+  {g:'goz',el:'<circle cx="109" cy="62" r="3.6"/>'},
+  {g:'goz',el:'<circle cx="131" cy="62" r="3.6"/>'},
+  {g:'kas',el:'<ellipse cx="55" cy="190" rx="7" ry="19" transform="rotate(6 55 190)"/>'},
+  {g:'deri',el:'<rect x="33" y="288" width="12" height="24" rx="4" transform="rotate(8 39 300)"/>'},
+  {g:'kemik',t:5,el:'<path d="M147,358 L146,446"/>'},
+  {g:'kemik',el:'<circle cx="146" cy="456" r="6.5"/>'},
+  {g:'kemik',el:'<circle cx="150" cy="585" r="3.6"/>'}
+];
+const OORDER=['genel','kalp','beyin','karaciger','pankreas','safra','bobrek','bagirsak','yemek','kas','kemik','deri','goz','ureme'];
+let selG='kalp',bodyW=0;
+const orgSVG=()=>ORGS.map(o=>{
+  if(!o.g)return o.el.replace(/^<(\w+)/,'<$1 class="lung"');
+  const cls=`org v-${ORG[o.g].v}${o.t?' tube':''}`;
+  return o.el.replace(/^<(\w+)/,`<$1 class="${cls}" data-g="${o.g}"${o.t?` style="stroke-width:${o.t}px"`:''}`);
+}).join('');
+const silSVG=()=>`<g class="silg" data-g="genel"><path d="${SIL}" class="sil-o"/><ellipse cx="120" cy="52" rx="29" ry="35" class="sil-o"/><path d="${SIL}" class="sil-f"/><ellipse cx="120" cy="52" rx="29" ry="35" class="sil-f"/></g>`;
+function spread(items,top,bottom,gap){
+  items.sort((a,b)=>a.y-b.y);
+  const cl=items.map(it=>({its:[it],y:it.y}));
+  const pos=c=>{const n=c.its.length,mean=c.its.reduce((s,i)=>s+i.y,0)/n;c.y=clamp(mean-(n-1)*gap/2,top,bottom-(n-1)*gap);};
+  cl.forEach(pos);
+  let again=true;
+  while(again){again=false;
+    for(let i=0;i<cl.length-1;i++){const a=cl[i],b=cl[i+1];
+      if(a.y+a.its.length*gap>b.y+0.01){a.its=a.its.concat(b.its);cl.splice(i+1,1);pos(a);again=true;break;}
+    }
+  }
+  cl.forEach(c=>c.its.forEach((it,j)=>{it.ly=c.y+j*gap;}));
+}
+function drawBody(force){
+  const fig=$('#bodyfig'),svg=$('#bodysvg');
+  const W=Math.round(fig.clientWidth);if(!W)return;
+  if(W===bodyW&&!force)return;bodyW=W;
+  const narrow=W<580;fig.classList.toggle('narrow',narrow);
+  const H=narrow?460:640,oy=narrow?10:16;
+  const s=narrow?(H-20)/600:Math.min((W-2*184)/240,(H-32)/600);
+  const ox=(W-240*s)/2;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const btns=$$('.olab',fig);
+  let lines='';
+  if(!narrow){
+    const L=[],R=[];
+    OORDER.forEach(g=>{const o=ORG[g];const it={g,ax:ox+o.a[0]*s,ay:oy+o.a[1]*s};it.y=it.ay;(o.sd==='L'?L:R).push(it);});
+    spread(L,26,H-26,50);spread(R,26,H-26,50);
+    const exL=ox+14*s,exR=ox+226*s;
+    L.concat(R).forEach(it=>{
+      const isL=ORG[it.g].sd==='L',ex=isL?exL:exR,lx=isL?ex-10:ex+10;
+      lines+=`<path class="lead" data-g="${it.g}" d="M${it.ax.toFixed(1)},${it.ay.toFixed(1)}L${ex.toFixed(1)},${it.ly.toFixed(1)}L${lx.toFixed(1)},${it.ly.toFixed(1)}"/><circle class="anc" cx="${it.ax.toFixed(1)}" cy="${it.ay.toFixed(1)}" r="2.6"/>`;
+      const b=btns.find(x=>x.dataset.g===it.g);b.classList.toggle('L',isL);b.style.left=lx.toFixed(1)+'px';b.style.top=it.ly.toFixed(1)+'px';
+    });
+  }else btns.forEach(b=>{b.style.left='';b.style.top='';b.classList.remove('L');});
+  svg.innerHTML=`<g transform="translate(${ox.toFixed(2)},${oy}) scale(${s.toFixed(4)})">${silSVG()}${orgSVG()}</g>${lines}`;
+  markSel();
+}
+function markSel(){
+  $$('#bodysvg [data-g]').forEach(el=>el.classList.toggle('on',el.dataset.g===selG));
+  $$('#olabs .olab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===selG)));
+}
+function renderOrg(g){
+  const o=ORG[g],fs=F.filter(f=>f.org===g),cnt={f:0,r:0,k:0,n:0};
+  fs.forEach(f=>{cnt[f.dir]++;});
+  const cs=['f','r','k','n'].filter(k=>cnt[k]).map(k=>`<span>${ic(k)} ${cnt[k]} ${VS[k].toLocaleLowerCase('tr')}</span>`).join('<span aria-hidden="true">·</span>');
+  const p=$('#orgp');
+  p.innerHTML=`<div class="ph"><h3>${esc(o.n)}</h3><span class="verdict v-${o.v}">${ic(o.v)}<span class="t">${VL[o.v]}</span></span></div><p class="sum">${terms(o.sum,3)}</p><p class="small mute cnt">${fs.length} bulgu: ${cs}</p>`+
+    fs.map(f=>`<article class="fnd"><h4>${esc(f.ttl)}</h4><div class="meta"><span class="dirtag">${ic(f.dir)}<span>${VS[f.dir]}</span></span>${strH(f.g)}</div><div class="num">${terms(f.num,2)}</div><p>${terms(f.txt)}</p>${refs(f.src)}</article>`).join('');
+  p.classList.remove('swap');void p.offsetWidth;p.classList.add('swap');
+}
+function selectOrg(g){
+  if(!ORG[g])return;selG=g;markSel();renderOrg(g);$('#orgLive').textContent=ORG[g].n+' seçildi';
+  if(window.matchMedia('(max-width:999px)').matches){const p=$('#orgp');const r=p.getBoundingClientRect();if(r.top>innerHeight*.75)p.scrollIntoView({block:'start'});}
+}
+$('#olabs').innerHTML=OORDER.map(g=>`<button type="button" class="olab" data-g="${g}" aria-pressed="false">${ic(ORG[g].v)}<span>${esc(ORG[g].sl)}</span></button>`).join('');
+$('#bodyfig').addEventListener('click',e=>{const t=e.target.closest('[data-g]');if(t)selectOrg(t.dataset.g);});
+
+// ---------- orman grafiği ----------
+const FSYS=[['all','Tümü'],['olum','Ölüm ve kalp'],['metab','Metabolizma, karaciğer, taşlar'],['kanser','Kanser'],['beyin','Beyin'],['gebelik','Gebelik'],['diger','Diğer']];
+const FSN=Object.fromEntries(FSYS);
+const fst={sys:'all',sort:false,table:false};
+const FD=[0.35,2.5];
+const fx=v=>(Math.log(clamp(v,FD[0],FD[1]))-Math.log(FD[0]))/(Math.log(FD[1])-Math.log(FD[0]))*100;
+const fsig=r=>r.hi<1?'f':r.lo>1?'r':'n';
+const FSL={f:'anlamlı düşüş',r:'anlamlı artış',n:'belirsiz'};
+function renderForest(){
+  let rows=FOREST.filter(r=>fst.sys==='all'||r.sys===fst.sys);
+  if(fst.sort)rows=rows.slice().sort((a,b)=>a.e-b.e);
+  const box=$('#forest');
+  if(fst.table){
+    box.innerHTML=`<div class="tw stackw"><table class="stack"><thead><tr><th>Sonuç</th><th>Karşılaştırma</th><th>Ölçü</th><th class="n">Tahmin</th><th class="n">%95 GA</th><th>Yön</th><th>Kaynak</th></tr></thead><tbody>${rows.map(r=>{const s=fsig(r);return `<tr><td>${esc(r.l)}</td><td>${esc(r.c)}</td><td${mTitle(r.m)}>${ML[r.m]}${r.m==='?'?'*':''}</td><td class="n">${nf(r.e)}</td><td class="n">${nf(r.lo)}–${nf(r.hi)}</td><td>${ic(s)} ${FSL[s]}</td><td>${refs([r.src])}</td></tr>`;}).join('')}</tbody></table></div>`;
+    labelTables();return;
+  }
+  const T=[0.5,0.75,1,1.5,2];
+  const grid=T.map(t=>`<i class="gl${t===1?' one':''}" style="left:${fx(t).toFixed(2)}%"></i>`).join('');
+  const one=fx(1).toFixed(2);
+  const axis=`<div class="faxis" aria-hidden="true"><span class="sp"></span><div class="ticks">${T.map(t=>`<span style="left:${fx(t).toFixed(2)}%">${tk(t)}</span>`).join('')}</div><span class="sp"></span></div>`;
+  const cap=`<div class="faxis" aria-hidden="true"><span class="sp"></span><div class="ticks"><span class="cl" style="right:${(100-fx(1)).toFixed(2)}%">← daha düşük risk</span><span class="cr" style="left:${one}%">daha yüksek risk →</span></div><span class="sp"></span></div>`;
+  let last='',html='';
+  rows.forEach(r=>{
+    if(!fst.sort&&fst.sys==='all'&&r.sys!==last){html+=`<div class="fgrp">${esc(FSN[r.sys])}</div>`;last=r.sys;}
+    const s=fsig(r),a=fx(r.lo),b=fx(r.hi);
+    html+=`<div class="frow"><div class="fl"><b>${esc(r.l)}</b><span>${esc(r.c)} · <a class="ref" href="#ref-${r.src}">${esc(LIBI[r.src].c)}</a></span></div><div class="ftrack v-${s}" aria-hidden="true">${grid}<i class="ci" style="left:${a.toFixed(2)}%;width:${Math.max(.6,b-a).toFixed(2)}%"></i>${r.lo<FD[0]?'<i class="clip l"></i>':''}${r.hi>FD[1]?'<i class="clip r"></i>':''}<i class="pt" style="left:${fx(r.e).toFixed(2)}%"></i></div><div class="fv">${ic(s)} <span class="mm"${mTitle(r.m)}>${ML[r.m]}${r.m==='?'?'*':''}</span> <span class="tab">${nf(r.e)}</span> <span class="mute tab">(${nf(r.lo)}–${nf(r.hi)})</span><span class="sr">, ${FSL[s]}</span></div></div>`;
+  });
+  box.innerHTML=`<div class="forest">${axis}${html}${axis}${cap}</div><p class="small mute" style="margin:10px 6px 0">* Oran: kaynak derlemede ölçü türü (RR ya da OR) belirtilmemiş.</p>`;
+}
+$('#fcount').textContent=FOREST.length;
+chips($('#fsys'),FSYS,'all',k=>{fst.sys=k;renderForest();});
+$('#fsort').addEventListener('click',e=>{fst.sort=!fst.sort;e.currentTarget.setAttribute('aria-pressed',String(fst.sort));renderForest();});
+$('#ftab').addEventListener('click',e=>{fst.table=!fst.table;e.currentTarget.setAttribute('aria-pressed',String(fst.table));renderForest();});
+
+// ---------- doz–yanıt ----------
+const DKEYS=[['t2d','Tip 2 diyabet'],['kvh','Kalp-damar hastalığı'],['olum','Tüm ölüm (erkek, kadın)'],['gebelik','Gebelik'],['tas','Böbrek taşı'],['gut','Gut']];
+const dst={key:'t2d',table:false};
+const dLabel=(d,p)=>p[4]||(d.u==='mg'?`${nr(p[0])} mg/gün`:`${tk(p[0])} fincan/gün`);
+const ciTxt=p=>p[2]==null?'':` (${nf(p[2])}–${nf(p[3])})`;
+const isRef=p=>p[1]===1&&p[2]==null;
+let dGeo=null;
+function renderDose(){
+  const d=DOSE[dst.key];
+  $('#dtitle').textContent=d.n;
+  $('#dleg').innerHTML=d.series.length>1?d.series.map((s,i)=>`<span class="ser-${i+1}"><i></i><span style="color:var(--ink)">${esc(s.n)}</span></span>`).join(''):'';
+  $('#dnote').innerHTML=terms(d.note,3);
+  $('#dsrc').innerHTML=refs(d.src);
+  $('#dsvg').setAttribute('aria-label',`${d.n}: göreli risk ve ${d.x.toLocaleLowerCase('tr')}`);
+  $('#dtable').innerHTML=`<div class="tw stackw"><table class="stack"><thead><tr><th>Seri</th><th>Tüketim</th><th>Ölçü</th><th class="n">Değer</th><th class="n">%95 GA</th></tr></thead><tbody>${d.series.flatMap(s=>s.pts.map(p=>`<tr><td>${esc(s.n)}</td><td>${esc(dLabel(d,p))}</td><td${mTitle(s.m)}>${ML[s.m]}</td><td class="n">${nf(p[1])}</td><td class="n">${p[2]==null?'—':nf(p[2])+'–'+nf(p[3])}</td></tr>`)).join('')}</tbody></table></div>`;
+  $('#dtable').hidden=!dst.table;$('#dfig').hidden=dst.table;
+  labelTables();
+  if(!dst.table)drawDose();
+}
+function drawDose(){
+  const d=DOSE[dst.key],fig=$('#dfig'),svg=$('#dsvg');
+  const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
+  const m={l:44,r:W<520?14:22,t:14,b:44};
+  const pts=d.series.flatMap(s=>s.pts);
+  const xmaxRaw=Math.max(...pts.map(p=>p[0]));
+  const step=d.u==='mg'?(xmaxRaw>600?200:100):1;
+  const xMax=Math.ceil(xmaxRaw*1.04/step)*step;
+  const vals=pts.flatMap(p=>[p[1],p[2]==null?p[1]:p[2],p[3]==null?p[1]:p[3]]);
+  const ylo=Math.min(1,...vals)/1.07,yhi=Math.max(1,...vals)*1.07;
+  const X=x=>m.l+x/xMax*(W-m.l-m.r);
+  const Y=y=>m.t+(Math.log(yhi)-Math.log(y))/(Math.log(yhi)-Math.log(ylo))*(H-m.t-m.b);
+  let yt=[0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1,1.25,1.5,1.75,2,2.5,3].filter(t=>t>=ylo&&t<=yhi);
+  if(yt.length>7)yt=yt.filter((t,i)=>t===1||i%2===0);
+  const xt=[];for(let x=0;x<=xMax+1e-9;x+=step)xt.push(x);
+  const xtShow=W<420&&xt.length>7?xt.filter((x,i)=>i%2===0):xt;
+  let g='<g class="ax">';
+  yt.forEach(t=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t).toFixed(1)}" y2="${Y(t).toFixed(1)}"${t===1?' class="zero"':''}/><text x="${m.l-8}" y="${(Y(t)+4).toFixed(1)}" text-anchor="end">${tk(t)}</text>`;});
+  xtShow.forEach(x=>{g+=`<text x="${X(x).toFixed(1)}" y="${H-m.b+18}" text-anchor="middle">${nr(x)}</text>`;});
+  g+=`<text class="ttl" x="${(m.l+(W-m.r))/2}" y="${H-6}" text-anchor="middle">${esc(d.x)}</text>`;
+  g+=`<text x="${W-m.r}" y="${(Y(1)-6).toFixed(1)}" text-anchor="end">referans = 1</text></g>`;
+  let body='',labs=[];
+  d.series.forEach((s,i)=>{
+    const P=s.pts.slice().sort((a,b)=>a[0]-b[0]);
+    const up=P.map(p=>`${X(p[0]).toFixed(1)},${Y(p[3]==null?p[1]:p[3]).toFixed(1)}`),dn=P.slice().reverse().map(p=>`${X(p[0]).toFixed(1)},${Y(p[2]==null?p[1]:p[2]).toFixed(1)}`);
+    body+=`<g class="ser-${i+1}"><path class="ar" d="M${up.join('L')}L${dn.join('L')}Z"/><path class="ln" d="M${P.map(p=>`${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('L')}"/>${P.map(p=>`<circle class="dot" cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="4.5"/>`).join('')}</g>`;
+    if(d.series.length>1){const e=P[P.length-1];labs.push({x:X(e[0]),y:Y(e[1]),t:s.n});}
+    else{const ex=P.reduce((a,b)=>(Math.abs(Math.log(b[1]))>Math.abs(Math.log(a[1]))?b:a));labs.push({x:X(ex[0]),y:Y(ex[1]),t:nf(ex[1]),pt:1});}
+  });
+  if(labs.length===2&&Math.abs(labs[0].y-labs[1].y)<16){const mid=(labs[0].y+labs[1].y)/2,up=labs[0].y<=labs[1].y?0:1;labs[up].y=mid-9;labs[1-up].y=mid+9;}
+  labs.forEach(l=>{const right=l.x>W-m.r-70;body+=`<text class="dlab" x="${(right?l.x-10:l.x+10).toFixed(1)}" y="${(l.pt?l.y-10:l.y+4).toFixed(1)}" text-anchor="${right?'end':'start'}">${esc(l.t)}</text>`;});
+  body+=`<line class="xh" id="dxh" x1="0" x2="0" y1="${m.t}" y2="${H-m.b}" visibility="hidden"/><rect class="ov" id="dov" x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}"/>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=g+body;
+  const xs=[...new Set(pts.map(p=>p[0]))].sort((a,b)=>a-b);
+  dGeo={X,Y,xs,W,H,m,d};
+}
+function doseHover(e){
+  if(!dGeo)return;const {X,xs,W,H,d}=dGeo;
+  const r=$('#dsvg').getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+  let best=xs[0];xs.forEach(x=>{if(Math.abs(X(x)-px)<Math.abs(X(best)-px))best=x;});
+  const xh=$('#dxh');xh.setAttribute('x1',X(best));xh.setAttribute('x2',X(best));xh.setAttribute('visibility','visible');
+  let lab='',rows='';
+  d.series.forEach((s,i)=>{const p=s.pts.find(q=>q[0]===best);if(!p)return;lab=lab||dLabel(d,p);rows+=`<div class="ser-${i+1}"><span class="sw"></span><span style="color:var(--ink)">${d.series.length>1?esc(s.n)+': ':''}${isRef(p)?'1 (karşılaştırma grubu)':`${ML[s.m]} ${nf(p[1])}${ciTxt(p)}`}</span></div>`;});
+  tip($('#dtip'),`<b>${esc(lab)}</b>${rows}`,X(best),py,{w:W,h:H});
+}
+function doseLeave(){untip($('#dtip'));const xh=$('#dxh');if(xh)xh.setAttribute('visibility','hidden');}
+chips($('#dsel'),DKEYS,'t2d',k=>{dst.key=k;renderDose();});
+$('#dtab').addEventListener('click',e=>{dst.table=!dst.table;e.currentTarget.setAttribute('aria-pressed',String(dst.table));renderDose();});
+$('#dsvg').addEventListener('pointermove',e=>{if(e.target.id==='dov')doseHover(e);else doseLeave();});
+$('#dsvg').addEventListener('pointerdown',e=>{if(e.target.id==='dov')doseHover(e);});
+$('#dsvg').addEventListener('pointerleave',doseLeave);
+
+// ---------- kafein hesaplayıcı ----------
+const DRI={};DRINKS.forEach(d=>{DRI[d.id]=d;});
+const PROF={
+  yet:{n:'Yetişkin',lim:()=>400,one:200,txt:'EFSA, FDA ve TÜBER: günde 400 mg. EFSA: tek seferde 200 mg.',src:['efsa2015','fda2024','tuber2022']},
+  gebe:{n:'Gebe',lim:()=>200,one:0,txt:'EFSA ve ACOG: günde 200 mg (TÜBER 200–300 mg, Health Canada 300 mg).',src:['efsa2015','acog2010']},
+  emz:{n:'Emziren',lim:()=>200,one:200,txt:'EFSA: tek seferde ve gün boyunca 200 mg (Health Canada 300 mg).',src:['efsa2015','healthcanada']},
+  erg:{n:'Ergen (13–18 yaş)',lim:w=>2.5*w,one:0,txt:'TÜBER ve Health Canada: günde kilogram başına 2,5 mg (EFSA 3 mg/kg).',src:['tuber2022','healthcanada','efsa2015']}
+};
+const DEFDAY=[{t:'08:00',d:'filtre',q:1},{t:'10:30',d:'cay',q:2},{t:'13:30',d:'turk',q:1},{t:'16:00',d:'esp',q:1}];
+const cst={p:'yet',rows:[],pers:new Set(),table:false};
+const mkRow=o=>({t:o.t,d:o.d,q:o.q,mg:o.mg!=null?o.mg:DRI[o.d].mg});
+const pT=s=>{const m=/^(\d{1,2}):(\d{2})/.exec(s||'');if(!m)return NaN;let h=+m[1]+(+m[2])/60;if(h<6)h+=24;return h;};
+const pBed=s=>{const m=/^(\d{1,2}):(\d{2})/.exec(s||'');if(!m)return 23;let h=+m[1]+(+m[2])/60;if(h<12)h+=24;return Math.min(h,30);};
+const fT=h=>{h=((h%24)+24)%24;let H=Math.floor(h),M=Math.round((h-H)*60);if(M===60){H=(H+1)%24;M=0;}return String(H).padStart(2,'0')+':'+String(M).padStart(2,'0');};
+const KA=Math.LN2/0.25;
+function amt(t,doses,ke){let A=0;for(const d of doses){for(let k=0;k<7;k++){const dt=t-d.t+24*k;if(dt<=0)continue;A+=d.mg*KA/(KA-ke)*(Math.exp(-ke*dt)-Math.exp(-KA*dt));}}return A;}
+const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:0;};
+function rowH(r,i){
+  return `<div class="drow" data-i="${i}"><label class="t"><span class="ml">Saat</span><input type="time" data-f="t" value="${esc(r.t)}"></label><label class="s"><span class="ml">İçecek</span><select data-f="d">${DRINKS.map(d=>`<option value="${d.id}"${d.id===r.d?' selected':''}>${esc(d.n)}</option>`).join('')}</select></label><label class="q"><span class="ml">Adet</span><input type="number" data-f="q" min="0" max="20" step="0.5" value="${r.q}" inputmode="decimal"></label><label class="m"><span class="ml">mg / adet</span><input type="number" data-f="mg" min="0" max="2000" step="1" value="${r.mg}" inputmode="numeric"></label><button type="button" class="x" data-f="x" aria-label="Bu içeceği sil">×</button></div>`;
+}
+function renderRows(){
+  $('#cdrinks').innerHTML=cst.rows.length?cst.rows.map(rowH).join(''):'<p class="small mute" style="margin:0">Henüz içecek yok. “+ İçecek ekle” ile başlayın.</p>';
+}
+let lastCalc=null;
+function calc(){
+  const w=clamp(num($('#cw').value)||75,20,250);
+  const hl=clamp(num($('#chl').value)||5,1,48),ke=Math.LN2/hl;
+  const bed=pBed($('#cbed').value);
+  const P=PROF[cst.p],lim=P.lim(w);
+  const doses=cst.rows.map(r=>({t:pT(r.t),mg:Math.max(0,num(r.mg)*num(r.q)),n:DRI[r.d].n})).filter(d=>d.mg>0&&isFinite(d.t)).sort((a,b)=>a.t-b.t);
+  const total=doses.reduce((s,d)=>s+d.mg,0);
+  const maxOne=doses.reduce((m,d)=>Math.max(m,d.mg),0);
+  const bedA=amt(bed,doses,ke),morning=amt(6,doses,ke);
+  const before=doses.filter(d=>d.mg>=20&&d.t<=bed),last=before.length?before[before.length-1]:null;
+  const gap=last?bed-last.t:null;
+  let caf=0,cafNA=0,cafEst=false;
+  cst.rows.forEach(r=>{const d=DRI[r.d],q=num(r.q);if(q<=0)return;if(d.caf==null){cafNA++;return;}caf+=d.caf*q;if(d.est&&d.caf>0)cafEst=true;});
+  const pct=lim?total/lim:0,st=pct>1?'r':pct>0.8?'k':'f';
+  const SI={f:'✓',k:'◆',r:'▲'},ST={f:'Sınırın altında',k:'Sınıra yakın',r:'Sınırın üstünde'};
+  const stat=(s,t)=>`<div class="status v-${s}"><span aria-hidden="true">${SI[s]}</span><span class="t">${t}</span></div>`;
+  const tile=(k,v,d,x='')=>`<div class="tile"><div class="k">${k}</div><div class="v tab">${v}</div><div class="d">${d}</div>${x}</div>`;
+  $('#ctiles').innerHTML=[
+    tile('Günlük toplam',`${nr(total)} mg`,`Sınırınız ${nr(lim)} mg (${esc(P.n.toLocaleLowerCase('tr'))})`,`<div class="meter v-${st}"><i style="width:${Math.min(100,pct*100).toFixed(1)}%"></i></div>${stat(st,`${ST[st]} · %${nr(pct*100)}`)}`),
+    tile('Kiloya göre',`${nf(total/w,1)} mg/kg`,'Yetişkin için EFSA: günde yaklaşık 5,7 mg/kg, tek seferde 3 mg/kg'),
+    tile('En büyük tek doz',`${nr(maxOne)} mg`,P.one?`EFSA: tek seferde ${P.one} mg’a kadar`:'Bu profilde günlük sınır esas alınır',P.one&&maxOne>P.one?stat('k','Tek doz sınırının üstünde'):''),
+    tile(`Yatışta (${fT(bed)}) vücutta`,`${nr(bedA)} mg`,`Kanda yaklaşık ${nf(bedA/(0.7*w),1)} mg/L · sabah 06:00’da ${nr(morning)} mg`),
+    tile('Son kafein ile yatış arası',gap==null?'—':`${nf(gap,1)} saat`,'Önerilen: kahve için en az 8,8 saat',gap==null?'':stat(gap>=8.8?'f':'k',gap>=8.8?'Yeterli ara':'8,8 saatten kısa')),
+    tile('Kafestol',`${nf(caf,1)} mg/gün`,caf>0?`Total kolesterolde tahmini +${nf(caf*0.5,1)} mg/dL${cafEst?' (kısmen tahmini)':''}`:'Filtre ve hazır kahvede ihmal edilebilir',cafNA?`<div class="d">${cafNA} içecekte ölçüm yok</div>`:'')
+  ].join('');
+  const notes=[];
+  if(!doses.length)notes.push(['n','Henüz kafeinli içecek eklemediniz.',[]]);
+  if(pct>1)notes.push(['r',`Günlük toplam (${nr(total)} mg), seçtiğiniz profilin sınırını (${nr(lim)} mg) aşıyor.`,P.src]);
+  if(cst.p==='gebe'&&total>0)notes.push(['r','Gebelikte risk dozla artıyor; günde 50 mg’ın üzerindeki alım bile daha küçük bebekle ilişkiliydi.',['chen2016loss','gleason2021']]);
+  if(cst.p==='erg')notes.push(['k',`Ergenler için TÜBER ve Health Canada günde ${nr(2.5*w)} mg (2,5 mg/kg), EFSA ${nr(3*w)} mg (3 mg/kg) öneriyor; enerji içeceklerini de sayın.`,['tuber2022','healthcanada','efsa2015']]);
+  if(gap!=null&&gap<8.8)notes.push(['k',`Son kafeinli içecek yatıştan ${nf(gap,1)} saat önce. 107 mg’lık bir kahve için en az 8,8 saat öneriliyor; uyku kaybı fark edilmeden de oluşabiliyor.`,['gardiner2023','drake2013']]);
+  if(P.one&&maxOne>P.one)notes.push(['k',`Tek seferde ${nr(maxOne)} mg: EFSA’nın ${P.one} mg’lık tek doz sınırının üstünde. Dozu güne yaymayı düşünün.`,['efsa2015']]);
+  if(hl>=10&&doses.length)notes.push(['k',`Yarılanma ömrü ${nf(hl,1)} saat olduğunda kafein birikir: bu düzende güne vücudunuzda yaklaşık ${nr(morning)} mg kafeinle başlıyorsunuz.`,['iom2001']]);
+  PERS.forEach(p=>{if(cst.pers.has(p.id))notes.push([p.d,p.note,p.src]);});
+  const NI={r:'▲',k:'◆',f:'✓',n:'●'};
+  $('#cnotes').innerHTML=notes.map(([d,t,s])=>`<li class="v-${d}"><span aria-hidden="true">${NI[d]}</span> <span class="t">${esc(t)}</span> ${refs(s)}</li>`).join('');
+  lastCalc={doses,ke,bed,w};
+  drawCalc();
+  const tb=$('#ctable');
+  if(cst.table){
+    let rows='';for(let h=6;h<30;h++){const a=amt(h,doses,ke);rows+=`<tr><td class="n">${fT(h)}</td><td class="n">${nr(a)} mg</td><td class="n">${nf(a/(0.7*w),1)} mg/L</td></tr>`;}
+    tb.innerHTML=`<div class="tw stackw"><table class="stack"><thead><tr><th>Saat</th><th class="n">Vücuttaki kafein</th><th class="n">Kan düzeyi</th></tr></thead><tbody>${rows}</tbody></table></div>`;labelTables();
+  }
+  tb.hidden=!cst.table;
+}
+let cGeo=null;
+function drawCalc(){
+  const S=lastCalc;if(!S)return;
+  const fig=$('#cfig'),svg=$('#csvg'),W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
+  const m={l:46,r:16,t:16,b:34},t0=6,t1=30;
+  const N=Math.max(120,Math.min(480,Math.round(W)));
+  const pts=[];let ymax=0;
+  for(let i=0;i<=N;i++){const t=t0+(t1-t0)*i/N,a=amt(t,S.doses,S.ke);pts.push([t,a]);if(a>ymax)ymax=a;}
+  const raw=Math.max(50,ymax*1.15),stepY=raw>400?100:raw>200?50:raw>100?25:10,yM=Math.ceil(raw/stepY)*stepY;
+  const X=t=>m.l+(t-t0)/(t1-t0)*(W-m.l-m.r),Y=a=>m.t+(1-a/yM)*(H-m.t-m.b);
+  const z0=Math.max(t0,S.bed-8.8),z1=Math.min(t1,S.bed);
+  let g=`<rect class="zone" x="${X(z0).toFixed(1)}" y="${m.t}" width="${Math.max(0,X(z1)-X(z0)).toFixed(1)}" height="${H-m.t-m.b}"/><g class="ax">`;
+  for(let y=0;y<=yM+1e-9;y+=stepY){g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(y).toFixed(1)}" y2="${Y(y).toFixed(1)}"${y===0?' class="zero"':''}/><text x="${m.l-8}" y="${(Y(y)+4).toFixed(1)}" text-anchor="end">${nr(y)}</text>`;}
+  const hs=W<480?6:3;
+  for(let t=t0;t<=t1;t+=hs){g+=`<text x="${X(t).toFixed(1)}" y="${H-m.b+18}" text-anchor="middle">${fT(t)}</text>`;}
+  g+=`<text x="${m.l}" y="${m.t-4}" class="ttl">mg</text></g>`;
+  g+=`<text class="zl" x="${(X(z0)+6).toFixed(1)}" y="${m.t+15}">8,8 saat</text>`;
+  const line=pts.map(p=>`${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('L');
+  g+=`<g class="ser-b"><path class="ar" d="M${X(t0).toFixed(1)},${Y(0).toFixed(1)}L${line}L${X(t1).toFixed(1)},${Y(0).toFixed(1)}Z"/><path class="ln" d="M${line}"/></g>`;
+  const bx=X(S.bed),bedA=amt(S.bed,S.doses,S.ke),full=bx+150<W-m.r,short=bx+52<W-m.r;
+  const bl=full?`Yatış ${fT(S.bed)} · ${nr(bedA)} mg`:'Yatış';
+  g+=`<line class="bedl" x1="${bx.toFixed(1)}" x2="${bx.toFixed(1)}" y1="${m.t}" y2="${H-m.b}"/><text class="dlab" x="${(full||short?bx+6:bx-6).toFixed(1)}" y="${m.t+15}" text-anchor="${full||short?'start':'end'}">${bl}</text>`;
+  g+=`<g class="ser-b">${S.doses.map(d=>`<circle class="dot" cx="${X(d.t).toFixed(1)}" cy="${Y(0).toFixed(1)}" r="4.5"/>`).join('')}</g>`;
+  g+=`<line class="xh" id="cxh" x1="0" x2="0" y1="${m.t}" y2="${H-m.b}" visibility="hidden"/><circle class="dot ser-b" id="cdot" r="4.5" cx="-20" cy="-20" visibility="hidden"/><rect class="ov" id="cov" x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}"/>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.setAttribute('aria-label',`Gün içinde vücuttaki kafein; yatışta yaklaşık ${nr(bedA)} mg`);
+  svg.innerHTML=g;
+  cGeo={X,Y,t0,t1,W,H,m,S};
+}
+function calcHover(e){
+  if(!cGeo)return;const {X,Y,t0,t1,W,H,m,S}=cGeo;
+  const r=$('#csvg').getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+  const near=S.doses.find(d=>Math.abs(X(d.t)-px)<10&&py>H-m.b-16);
+  if(near){tip($('#ctip'),`<b>${fT(near.t)}</b><br>${esc(near.n)} · ${nr(near.mg)} mg`,X(near.t),Y(0),{w:W,h:H});$('#cxh').setAttribute('visibility','hidden');$('#cdot').setAttribute('visibility','hidden');return;}
+  let t=t0+(px-m.l)/(W-m.l-m.r)*(t1-t0);t=clamp(Math.round(t*12)/12,t0,t1);
+  const a=amt(t,S.doses,S.ke);
+  const xh=$('#cxh');xh.setAttribute('x1',X(t));xh.setAttribute('x2',X(t));xh.setAttribute('visibility','visible');
+  const dt=$('#cdot');dt.setAttribute('cx',X(t));dt.setAttribute('cy',Y(a));dt.setAttribute('visibility','visible');
+  tip($('#ctip'),`<b>${fT(t)}</b><br>${nr(a)} mg · kanda yaklaşık ${nf(a/(0.7*S.w),1)} mg/L`,X(t),Y(a),{w:W,h:H});
+}
+function calcLeave(){untip($('#ctip'));['cxh','cdot'].forEach(id=>{const el=$('#'+id);if(el)el.setAttribute('visibility','hidden');});}
+$('#csvg').addEventListener('pointermove',e=>{if(e.target.id==='cov')calcHover(e);else calcLeave();});
+$('#csvg').addEventListener('pointerdown',e=>{if(e.target.id==='cov')calcHover(e);});
+$('#csvg').addEventListener('pointerleave',calcLeave);
+$('#cform').addEventListener('submit',e=>e.preventDefault());
+chips($('#cprof'),Object.keys(PROF).map(k=>[k,PROF[k].n]),'yet',k=>{
+  const prev=cst.p;cst.p=k;$('#cproftxt').innerHTML=esc(PROF[k].txt)+' '+refs(PROF[k].src);
+  if(k==='gebe'){$('#chls').value='10.5';$('#chl').value='10.5';}
+  else if(prev==='gebe'&&$('#chls').value==='10.5'){$('#chls').value='5';$('#chl').value='5';}
+  calc();
+});
+$('#cproftxt').innerHTML=esc(PROF.yet.txt)+' '+refs(PROF.yet.src);
+$('#chls').innerHTML=HL.map(h=>`<option value="${h.v}">${esc(h.n)}</option>`).join('')+'<option value="ozel">Kendi değerim</option>';
+$('#chls').addEventListener('change',e=>{if(e.target.value!=='ozel'){$('#chl').value=e.target.value;}calc();});
+$('#chl').addEventListener('input',()=>{const v=num($('#chl').value),h=HL.find(x=>x.v===v);$('#chls').value=h?String(h.v):'ozel';calc();});
+['cw','cbed'].forEach(id=>$('#'+id).addEventListener('input',calc));
+$('#cdrinks').addEventListener('input',e=>{
+  const el=e.target,row=el.closest('.drow');if(!row)return;
+  const r=cst.rows[+row.dataset.i],f=el.dataset.f;if(!r)return;
+  if(f==='t')r.t=el.value;else if(f==='q')r.q=num(el.value);else if(f==='mg')r.mg=num(el.value);
+  else if(f==='d'){r.d=el.value;if(el.value!=='ozel'){r.mg=DRI[el.value].mg;row.querySelector('[data-f=mg]').value=r.mg;}}
+  calc();
+});
+$('#cdrinks').addEventListener('click',e=>{const b=e.target.closest('[data-f=x]');if(!b)return;cst.rows.splice(+b.closest('.drow').dataset.i,1);renderRows();calc();});
+$('#cadd').addEventListener('click',()=>{
+  const lastT=cst.rows.length?pT(cst.rows[cst.rows.length-1].t):7;
+  cst.rows.push(mkRow({t:fT(isFinite(lastT)?Math.min(lastT+2,29):9),d:'filtre',q:1}));renderRows();calc();
+  const sel=$$('#cdrinks select');if(sel.length)sel[sel.length-1].focus();
+});
+$('#cdemo').addEventListener('click',()=>{cst.rows=DEFDAY.map(mkRow);renderRows();calc();});
+$('#cclear').addEventListener('click',()=>{cst.rows=[];renderRows();calc();});
+$('#ctab').addEventListener('click',e=>{cst.table=!cst.table;e.currentTarget.setAttribute('aria-pressed',String(cst.table));calc();});
+$('#cpers').innerHTML=PERS.map(p=>`<label><input type="checkbox" value="${p.id}"><span>${esc(p.n)}</span></label>`).join('');
+$('#cpers').addEventListener('change',e=>{const c=e.target;if(c.type!=='checkbox')return;if(c.checked)cst.pers.add(c.value);else cst.pers.delete(c.value);calc();});
+
+// ---------- kafestol grafiği ----------
+(function(){
+  const D=8,T=[0,2,4,6,8],x=v=>v/D*100;
+  const grid=T.map(t=>`<i class="gl" style="left:${x(t)}%"></i>`).join('');
+  const rows=CAFR.map(r=>{const lo=Math.max(0,r.m-r.sd),hi=Math.min(D,r.m+r.sd);
+    return `<div class="cafrow"><b>${esc(r.n)}</b><div class="ctrack" aria-hidden="true">${grid}${r.m>0?`<i class="rng" style="left:${x(lo)}%;width:${x(hi)-x(lo)}%"></i>`:''}<i class="pt" style="left:${x(r.m)}%"></i></div><span class="val tab">${r.m>0?`${nf(r.m,1)} ± ${nf(r.sd,1)} mg`:'≈0 mg'}</span></div>`;}).join('');
+  const axis=`<div class="cafaxis" aria-hidden="true"><span class="sp"></span><div class="ticks">${T.map(t=>`<span style="left:${x(t)}%">${t}</span>`).join('')}</div><span class="sp"></span></div>`;
+  $('#cafchart').innerHTML=rows+axis;
+})();
+
+// ---------- zaman çizelgesi ----------
+const TLK=[['all','Tümü'],['tarih','Tarih ve kültür'],['bilim','Bilim'],['kurum','Kurumlar ve rehberler']];
+const TLN=Object.fromEntries(TLK);
+function renderTL(k){
+  $('#tl').innerHTML=TL.filter(e=>k==='all'||e.k===k).map(e=>`<li><div><div class="yr">${esc(e.y)}</div><div class="kind">${esc(TLN[e.k])}</div></div><div><h3>${esc(e.t)}</h3><p>${terms(e.x,2)}</p>${refs(e.src)}</div></li>`).join('');
+}
+chips($('#tlsel'),TLK,'all',renderTL);
+
+// ---------- inanışlar ----------
+const MV={yanlis:['✕','Yanlış'],kismen:['◐','Kısmen doğru'],dogru:['✓','Doğru']};
+$('#myths').innerHTML=MYTHS.map(m=>`<article class="myth"><p class="q">${esc(m.q)}</p><span class="mv ${m.v}"><span aria-hidden="true">${MV[m.v][0]}</span>${MV[m.v][1]}</span><p>${terms(m.a,3)}</p>${refs(m.src)}</article>`).join('');
+
+// ---------- kütüphane ----------
+const KL={semsiye:'Şemsiye derleme',meta:'Meta-analiz',kohort:'Kohort ve gözlemsel',rct:'Deneme ve farmakokinetik',mr:'Mendel randomizasyonu',rehber:'Rehber ve kurum',kimya:'Kimya ve demleme',kitap:'Kitap',tarih:'Tarih kaynağı'};
+const LK=[['all','Tümü'],['meta','Şemsiye ve meta-analiz'],['kohort','Kohort'],['rct','Deneme'],['mr','Mendel randomizasyonu'],['rehber','Rehber ve kurum'],['kimya','Kimya'],['kitap','Kitap'],['tarih','Tarih'],['tr','Türkçe']];
+const norm=s=>String(s).toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[̀-ͯ]/g,'');
+const LIBS=LIB.slice().sort((a,b)=>b.y-a.y||a.c.localeCompare(b.c,'tr'));
+LIBS.forEach(x=>{x._s=norm([x.c,x.t,x.a,x.s,x.n,KL[x.k]].join(' '));});
+const lst={k:'all',q:'',all:false};
+const KORD=['semsiye','meta','kohort','rct','mr','rehber','kimya','kitap','tarih'];
+const KGRP={semsiye:'Şemsiye derlemeler ve meta-analizler',meta:'Şemsiye derlemeler ve meta-analizler',kohort:'Kohort ve gözlemsel çalışmalar',rct:'Randomize denemeler ve farmakokinetik',mr:'Mendel randomizasyonu',rehber:'Rehberler ve resmî kurumlar',kimya:'Kimya ve demleme',kitap:'Kitaplar',tarih:'Tarih kaynakları'};
+LIBS.sort((a,b)=>KORD.indexOf(a.k)-KORD.indexOf(b.k)||b.y-a.y||a.c.localeCompare(b.c,'tr'));
+const LIMIT=24;
+function libOk(x){
+  if(lst.k==='tr'){if(x.lang!=='tr')return false;}
+  else if(lst.k==='meta'){if(x.k!=='meta'&&x.k!=='semsiye')return false;}
+  else if(lst.k!=='all'&&x.k!==lst.k)return false;
+  if(lst.q){const terms=norm(lst.q).split(/\s+/).filter(Boolean);return terms.every(t=>x._s.includes(t));}
+  return true;
+}
+function renderLib(){
+  let items=LIBS.filter(libOk);
+  const plain=lst.k==='all'&&!lst.q,cut=plain&&!lst.all&&items.length>LIMIT;
+  const shown=cut?items.slice(0,LIMIT):items;
+  $('#libc').textContent=`${shown.length} / ${LIB.length} kaynak gösteriliyor`;
+  const mb=$('#libmore');mb.hidden=!cut;if(cut)mb.textContent=`Tüm kaynakları göster (${items.length})`;
+  let lastG='';
+  $('#lib').innerHTML=shown.length?shown.map(x=>{let h='';if(plain&&KGRP[x.k]!==lastG){lastG=KGRP[x.k];h=`<li class="lgrp">${esc(lastG)}</li>`;}return h+`<li id="ref-${x.id}"><div class="y">${esc(x.yl||x.y)}<span class="kd">${esc(KL[x.k])}</span></div><div><div class="ti">${esc(x.t)}</div><div class="ci">${esc(x.a)} · <i>${esc(x.s)}</i></div><p class="no">${esc(x.n)}</p>${x.u?`<a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">Kaynağa git<span class="sr"> (yeni sekmede açılır)</span>&nbsp;↗</a>`:''}</div></li>`;}).join(''):'<li class="empty">Eşleşen kaynak yok.</li>';
+}
+$('#libmore').addEventListener('click',()=>{lst.all=true;renderLib();});
+chips($('#libk'),LK,'all',k=>{lst.k=k;renderLib();});
+$('#libq').addEventListener('input',e=>{lst.q=e.target.value.trim();renderLib();});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a.ref');if(!a)return;
+  const id=a.getAttribute('href').slice(1);
+  if(!document.getElementById(id)){lst.k='all';lst.q='';lst.all=true;$('#libq').value='';$$('#libk .chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.k==='all')));renderLib();}
+});
+
+// ---------- sözlük ----------
+$('#gloss').innerHTML=GG.map(([k,l])=>`<div class="ggrp"><h3>${esc(l)}</h3><dl>${GLOS.filter(g=>g.g===k).map(g=>`<div id="t-${g.id}"><dt>${esc(g.t)}</dt><dd>${esc(g.d)}</dd></div>`).join('')}</dl></div>`).join('');
+const gpop=document.createElement('div');gpop.className='gpop';gpop.id='gpop';gpop.setAttribute('role','dialog');gpop.hidden=true;document.body.appendChild(gpop);
+let gFrom=null;
+function gClose(){if(!gpop.hidden){gpop.hidden=true;if(gFrom)gFrom.setAttribute('aria-expanded','false');gFrom=null;}}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a.term');
+  if(a){e.preventDefault();const g=GI[a.dataset.t];if(!g)return;
+    if(gFrom===a){gClose();return;}
+    gClose();gFrom=a;a.setAttribute('aria-expanded','true');
+    gpop.innerHTML=`<b>${esc(g.t)}</b><p>${esc(g.d)}</p><a href="#t-${g.id}" class="gall">Sözlükte gör</a><button type="button" class="gx" aria-label="Kapat">×</button>`;
+    gpop.hidden=false;
+    const r=a.getBoundingClientRect(),w=Math.min(320,innerWidth-24);gpop.style.width=w+'px';
+    let l=r.left+scrollX;if(l+w>scrollX+innerWidth-12)l=scrollX+innerWidth-12-w;if(l<scrollX+12)l=scrollX+12;
+    gpop.style.left=l+'px';gpop.style.top=(r.bottom+scrollY+8)+'px';
+    return;}
+  if(e.target.closest('.gx')||(!e.target.closest('#gpop')&&!gpop.hidden))gClose();
+  if(e.target.closest('.gall'))gClose();
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'){const f=gFrom;gClose();if(f)f.focus();}});
+
+// ---------- gezinti ----------
+const navA=$$('nav.scroll a'),navS=navA.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
+let navCur=-1;
+function spy(){
+  let cur=-1;navS.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=140)cur=i;});
+  if(cur===navCur)return;navCur=cur;
+  navA.forEach((a,i)=>a.setAttribute('aria-current',String(i===cur)));
+  if(cur>=0){const a=navA[cur],w=a.parentElement;w.scrollTo({left:Math.max(0,a.offsetLeft-w.clientWidth/2+a.offsetWidth/2)});}
+}
+addEventListener('scroll',()=>raf(spy),{passive:true});
+
+// ---------- başlat ----------
+cst.rows=DEFDAY.map(mkRow);
+if(location.hash.startsWith('#ref-'))lst.all=true;
+renderRows();
+renderForest();
+renderTL('all');
+renderLib();
+drawBody(true);
+renderOrg(selG);
+renderDose();
+calc();
+labelTables();
+spy();
+const ro=new ResizeObserver(ents=>ents.forEach(en=>{
+  const id=en.target.id;
+  if(id==='bodyfig')raf(drawBody);
+  else if(id==='dfig')raf(drawDose);
+  else if(id==='cfig')raf(drawCalc);
+}));
+['bodyfig','dfig','cfig'].forEach(id=>ro.observe(document.getElementById(id)));
+if(location.hash&&location.hash.startsWith('#ref-')){const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView();}
+
+}
+</script>
+</body>
+</html>

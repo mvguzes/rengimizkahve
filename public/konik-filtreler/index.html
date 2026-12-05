@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Sibarist, CAFEC (TH-1/2/3) ve Hario (Meteor dahil) filtre kağıtlarının süzülme hızı, doku, fincan ve fiyat karşılaştırması.">
+<style>
+:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; font: 14px system-ui, -apple-system, "Segoe UI", sans-serif; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+</style>
+<title>Filtre Kağıdı Kıyası</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Literata:opsz,wght@7..72,400..600&display=swap">
+<style>
+/* Düzen: tek sütun okuma akışı (en fazla 46rem). Kağıt grisi zemin, tablolar ve listeler açık "yaprak" yüzeyde.
+   Renk yalnızca markayı işaretler: Sibarist kehribar, Hario arduvaz mavisi, CAFEC nötr gri. */
+:root {
+  --paper: #EEF0EC;
+  --sheet: #FAFBF9;
+  --ink: #1B1E21;
+  --ink-2: #4A5157;
+  --muted: #656C72;
+  --line: #D3D8D1;
+  --fiber: #E0E4DC;
+  --fiber-edge: #59615F;
+  --sib: #A2530F;
+  --har: #23639B;
+  --caf: #868D93;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Literata", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121416; --sheet: #1A1D20; --ink: #E6E8E3; --ink-2: #B6BBBF; --muted: #969DA3; --line: #2E3337;
+    --fiber: #2B3034; --fiber-edge: #A3ABA9; --sib: #CF7E3E; --har: #5A96D0; --caf: #6B7379;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121416; --sheet: #1A1D20; --ink: #E6E8E3; --ink-2: #B6BBBF; --muted: #969DA3; --line: #2E3337;
+  --fiber: #2B3034; --fiber-edge: #A3ABA9; --sib: #CF7E3E; --har: #5A96D0; --caf: #6B7379;
+  color-scheme: dark;
+}
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+
+.page {
+  max-width: 46rem; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--muted); }
+a:hover { text-decoration-color: var(--ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+p { margin: 0; }
+h1, h2, h3, h4 { font-family: var(--display); text-wrap: balance; margin: 0; }
+h1 { font-stretch: 125%; font-weight: 800; font-size: clamp(2rem, 6.5vw + .6rem, 3.6rem); line-height: 1.02; letter-spacing: -.012em; margin-top: 6px; }
+h2 { font-stretch: 122%; font-weight: 750; font-size: clamp(1.4rem, 3.4vw + .7rem, 2.05rem); line-height: 1.1; letter-spacing: -.005em; }
+h3.sub { font-stretch: 115%; font-weight: 700; font-size: 1.0625rem; line-height: 1.25; margin-top: 30px; }
+.eyebrow, .src-pub {
+  font-family: var(--display); font-stretch: 112%; font-weight: 650; font-size: .75rem;
+  letter-spacing: .09em; text-transform: uppercase; color: var(--muted);
+}
+.eyebrow { margin-bottom: 8px; }
+.lede { font-size: 1.0625rem; line-height: 1.6; color: var(--ink-2); max-width: 38rem; margin-top: 12px; }
+.note { font-size: .875rem; line-height: 1.55; color: var(--muted); max-width: 38rem; margin-top: 14px; }
+.surface { background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; }
+section { padding-top: 60px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 8px); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Marka işaretleri */
+.k { display: inline-flex; align-items: center; gap: .5em; }
+.mark { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 2px; background: var(--c, var(--caf)); }
+.mark.sib { --c: var(--sib); } .mark.har { --c: var(--har); } .mark.caf { --c: var(--caf); }
+.mark.hatch { background: repeating-linear-gradient(135deg, var(--c) 0 2px, transparent 2px 4px); box-shadow: inset 0 0 0 1px var(--c); }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px;
+  background: var(--paper); border-radius: 4px;
+  font-family: var(--display); font-weight: 600; font-size: .8125rem; line-height: 1.2;
+}
+
+/* Giriş */
+.crepe-line { display: block; width: 100%; height: 12px; margin-top: 26px; }
+.crepe-line .face { fill: none; stroke: var(--muted); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.toc { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px; font-family: var(--display); font-weight: 550; font-size: .875rem; }
+.toc a { color: var(--ink-2); padding: 4px 0; }
+
+/* Kısa karar */
+.picks { list-style: none; margin: 20px 0 0; padding: 0; }
+.picks li { display: grid; gap: 4px 20px; padding: 14px 16px; }
+.picks li + li { border-top: 1px solid var(--line); }
+.pick-when { font-size: .9375rem; line-height: 1.45; color: var(--ink-2); }
+.pick-what { font-family: var(--display); font-weight: 700; font-size: 1rem; line-height: 1.3; }
+.pick-why { font-size: .875rem; line-height: 1.5; color: var(--muted); }
+@media (min-width: 640px) {
+  .picks li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .pick-when { grid-row: span 2; }
+}
+
+/* Süzülme hızı kademeleri */
+.tiers { list-style: none; margin: 20px 0 0; padding: 0; }
+.tiers > li { display: grid; gap: 10px 20px; padding: 14px 16px; }
+.tiers > li + li { border-top: 1px solid var(--line); }
+.tier-label { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-stretch: 112%; font-weight: 700; font-size: .9375rem; }
+.pips { display: inline-flex; gap: 3px; }
+.pips i { display: block; width: 6px; height: 12px; border-radius: 1px; background: var(--ink); }
+.pips i.off { background: var(--line); }
+.tier-items { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+@media (min-width: 640px) {
+  .tiers > li { grid-template-columns: 9rem minmax(0, 1fr); align-items: start; }
+  .tier-label { padding-top: 6px; }
+}
+.prices { list-style: none; margin: 12px 0 0; padding: 4px 16px; max-width: 30rem; }
+.prices li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; padding: 10px 0; font-family: var(--display); font-size: .875rem; }
+.prices li + li { border-top: 1px solid var(--line); }
+.prices .k { font-weight: 600; }
+.prices .amt { font-weight: 700; font-variant-numeric: tabular-nums; }
+.prices .amt small { font-weight: 500; color: var(--muted); font-size: .75rem; }
+
+/* Çubuk grafikler */
+.chart { margin: 20px 0 0; padding: 16px; }
+.legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: var(--display); font-weight: 550; font-size: .8125rem; color: var(--ink-2); }
+.round { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.round.first { margin-top: 0; padding-top: 0; border-top: 0; }
+.round-title { font-family: var(--display); font-stretch: 112%; font-weight: 700; font-size: .9375rem; }
+.round-meta { font-size: .8125rem; line-height: 1.45; color: var(--muted); margin-top: 2px; }
+.bars { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
+.bar-name { font-family: var(--display); font-weight: 600; font-size: .875rem; line-height: 1.3; }
+.track {
+  position: relative; height: 20px; margin-top: 4px;
+  background-image: linear-gradient(to right, var(--line) 0 1px, transparent 1px);
+  background-size: 25% 100%; background-repeat: repeat-x;
+}
+.bar { position: absolute; left: 0; top: 4px; height: 12px; width: calc(var(--v) / var(--max, 240) * 100%); background: var(--c); border-radius: 0 4px 4px 0; }
+.variant .bar { background: repeating-linear-gradient(135deg, var(--c) 0 2.5px, transparent 2.5px 5px); box-shadow: inset 0 0 0 1px var(--c); }
+.bar-val {
+  position: absolute; top: 50%; left: calc(var(--v) / var(--max, 240) * 100% + 4px); transform: translateY(-50%);
+  padding: 1px 4px; background: var(--sheet); line-height: 1.2;
+  font-family: var(--display); font-weight: 700; font-size: .8125rem; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap;
+}
+.bar-note { font-size: .8125rem; line-height: 1.45; color: var(--ink-2); margin-top: 3px; }
+.axis { position: relative; height: 20px; margin-top: 10px; border-top: 1px solid var(--line); font-family: var(--display); font-weight: 500; font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.axis span { position: absolute; top: 5px; transform: translateX(-50%); }
+.axis span:first-child { transform: none; }
+.chart figcaption { font-size: .8125rem; line-height: 1.5; color: var(--muted); margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+.takeaway { font-size: 1rem; line-height: 1.6; max-width: 38rem; margin-top: 18px; }
+.takeaway + .takeaway { margin-top: 10px; }
+
+/* Yüzey dokusu */
+.tex { list-style: none; margin: 16px 0 0; padding: 2px 16px; }
+.tex li { padding: 14px 0; }
+.tex li + li { border-top: 1px solid var(--line); }
+.tex-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; }
+.tex-name { font-family: var(--display); font-weight: 650; font-size: .9375rem; }
+.tex-tag { font-family: var(--display); font-weight: 500; font-size: .8125rem; color: var(--muted); }
+.crepe { display: block; width: 100%; max-width: 36rem; height: auto; aspect-ratio: 320 / 44; margin: 8px 0 6px; }
+.crepe .fiber { fill: var(--fiber); }
+.crepe .face { fill: none; stroke: var(--fiber-edge); stroke-width: 1.25; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.tex-note { font-size: .875rem; line-height: 1.5; color: var(--ink-2); }
+
+/* Sibarist kağıtları */
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 12px; margin-top: 14px; }
+.pair > div { padding: 14px 16px; }
+.pair h4 { font-stretch: 122%; font-weight: 800; font-size: 1.05rem; letter-spacing: .02em; margin-bottom: 8px; }
+.pair ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: .9375rem; line-height: 1.5; }
+
+/* Şekil ve kağıt listeleri */
+.shapes { list-style: none; margin: 14px 0 0; padding: 0; display: grid; column-gap: 32px; }
+.shapes li { padding: 14px 0; border-top: 1px solid var(--line); display: grid; gap: 4px; align-content: start; }
+.shape-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-family: var(--display); font-stretch: 122%; font-weight: 800; font-size: 1rem; letter-spacing: .02em; }
+.shape-fit { font-family: var(--display); font-weight: 550; font-size: .8125rem; line-height: 1.4; color: var(--ink-2); }
+.shape-desc { font-size: .9375rem; line-height: 1.55; }
+.shape-note { font-size: .875rem; line-height: 1.5; color: var(--ink-2); margin-top: 6px; padding-left: 10px; border-left: 2px solid var(--har); }
+.tag { font-stretch: 100%; font-weight: 500; font-size: .8125rem; letter-spacing: 0; color: var(--muted); }
+@media (min-width: 640px) { .shapes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Tablolar */
+.table-wrap { margin-top: 18px; overflow-x: auto; }
+table { width: 100%; min-width: 21rem; border-collapse: collapse; font-family: var(--display); font-size: .8125rem; line-height: 1.4; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; }
+thead th { font-stretch: 112%; font-weight: 750; font-size: .875rem; border-bottom: 1px solid var(--line); }
+thead th small { display: block; font-stretch: 100%; font-weight: 500; font-size: .75rem; color: var(--muted); }
+tbody th { font-weight: 650; font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+tbody tr + tr > * { border-top: 1px solid var(--line); }
+td { font-variant-numeric: tabular-nums; }
+
+/* Kaynaklar */
+.sources { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+.sources li { font-size: .9375rem; line-height: 1.45; }
+.src-pub { display: block; font-size: .6875rem; margin-bottom: 2px; }
+.foot { margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="page" lang="tr">
+
+<header class="hero">
+  <p class="eyebrow">Sibarist · CAFEC · Hario</p>
+  <h1>Filtre Kağıdı Kıyası</h1>
+  <p class="lede">Aynı kahve ve aynı reçeteyle bile kağıt değişince fincan değişiyor. Farkı süzülme hızı, yüzey dokusu ve kağıdın ince partikülleri tutma biçimi belirliyor. Sayfa önce kağıtları süzülme hızına göre gruplayıp kör tadım verisini gösteriyor, sonra Sibarist, CAFEC ve Hario serilerini tek tek açıyor.</p>
+  <svg class="crepe-line" viewBox="0 0 640 12" preserveAspectRatio="none" data-amp="2.4" data-wl="7" aria-hidden="true"></svg>
+  <nav class="toc" aria-label="Bölümler">
+    <a href="#karar">Kısa karar</a>
+    <a href="#hiz">Süzülme hızı</a>
+    <a href="#tadim">Kör tadım</a>
+    <a href="#doku">Yüzey dokusu</a>
+    <a href="#sibarist">Sibarist</a>
+    <a href="#cafec">CAFEC</a>
+    <a href="#hario">Hario</a>
+    <a href="#kaynaklar">Kaynaklar</a>
+  </nav>
+</header>
+
+<section id="karar">
+  <p class="eyebrow">Kısa karar</p>
+  <h2>Hangi durumda hangi kağıt</h2>
+  <ul class="picks surface">
+    <li>
+      <p class="pick-when">Her gün, reçeteyi değiştirmeden</p>
+      <p class="pick-what"><span class="k"><i class="mark har"></i>Hario kulaklı, Japon yapımı</span></p>
+      <p class="pick-why">Kör tadımda üç turda da favori: tatlı ve sulu. Yakın alternatif beyaz CAFEC Abaca.</p>
+    </li>
+    <li>
+      <p class="pick-when">Açık kavrumda en yüksek berraklık</p>
+      <p class="pick-what"><span class="k"><i class="mark sib"></i>Sibarist FAST</span></p>
+      <p class="pick-why">Temiz ve floral. Tatlılık için öğütümü ve süreyi bu kağıda göre ayarla.</p>
+    </li>
+    <li>
+      <p class="pick-when">Hario ailesinde hızlı süzülme, daha ince öğütüm</p>
+      <p class="pick-what"><span class="k"><i class="mark har"></i>Hario V60 Meteor</span></p>
+      <p class="pick-why">Abaka ve PLA içerir. Hario'ya göre klasik V60 kağıdının yaklaşık 3 katı geçirgen.</p>
+    </li>
+    <li>
+      <p class="pick-when">Sibarist'te daha fazla tatlılık ve gövde</p>
+      <p class="pick-what"><span class="k"><i class="mark sib"></i>Sibarist B3</span></p>
+      <p class="pick-why">FAST'ten biraz yavaş süzülür; daha kalın ve sert kağıt.</p>
+    </li>
+    <li>
+      <p class="pick-when">Çok ince parçacık üreten, tıkanmaya yatkın kahve</p>
+      <p class="pick-what"><span class="k"><i class="mark caf"></i>CAFEC TH-3 (T-90)</span></p>
+      <p class="pick-why">İki yüzdeki yüksek krep su yollarını açık tutar.</p>
+    </li>
+    <li>
+      <p class="pick-when">Yavaş demlenen, aromatik ve gövdeli açık kavrum</p>
+      <p class="pick-what"><span class="k"><i class="mark caf"></i>CAFEC TH-1 (T-92)</span></p>
+      <p class="pick-why">Beş dakikayı aşan demleme süreleri bu kağıtta normal.</p>
+    </li>
+    <li>
+      <p class="pick-when">Koyu kavrumda tatlılık ve gövde</p>
+      <p class="pick-what"><span class="k"><i class="mark caf"></i>CAFEC TH-2 (T-83)</span></p>
+      <p class="pick-why">83°C su için tasarlandı; demlemenin ikinci yarısında süzülmeyi frenler.</p>
+    </li>
+  </ul>
+</section>
+
+<section id="hiz">
+  <p class="eyebrow">Süzülme hızı</p>
+  <h2>Hızlıdan yavaşa</h2>
+  <p class="lede">Hızlı süzülen kağıt daha ince öğütüme izin verir; aynı öğütümde demleme kısalır. Yavaş kağıtta su kahveyle daha uzun temas eder. Uygulama testinde öğütümü bu gruplara göre ayarlamak işe yarar.</p>
+  <ul class="tiers surface">
+    <li>
+      <p class="tier-label"><span class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Çok hızlı</p>
+      <div class="tier-items">
+        <span class="chip"><i class="mark sib"></i>Sibarist FAST</span>
+        <span class="chip"><i class="mark har"></i>Hario Meteor</span>
+      </div>
+    </li>
+    <li>
+      <p class="tier-label"><span class="pips" aria-hidden="true"><i></i><i></i><i></i><i class="off"></i></span>Hızlı</p>
+      <div class="tier-items">
+        <span class="chip"><i class="mark sib"></i>Sibarist B3</span>
+        <span class="chip"><i class="mark caf"></i>CAFEC Abaca+</span>
+        <span class="chip"><i class="mark caf"></i>CAFEC TH-3 (T-90)</span>
+        <span class="chip"><i class="mark caf"></i>CAFEC Abaca</span>
+        <span class="chip"><i class="mark har"></i>Hario kutulu, eski</span>
+      </div>
+    </li>
+    <li>
+      <p class="tier-label"><span class="pips" aria-hidden="true"><i></i><i></i><i class="off"></i><i class="off"></i></span>Orta</p>
+      <div class="tier-items">
+        <span class="chip"><i class="mark har"></i>Hario kulaklı, Japon</span>
+        <span class="chip"><i class="mark caf"></i>CAFEC TH-2 (T-83)</span>
+      </div>
+    </li>
+    <li>
+      <p class="tier-label"><span class="pips" aria-hidden="true"><i></i><i class="off"></i><i class="off"></i><i class="off"></i></span>Yavaş</p>
+      <div class="tier-items">
+        <span class="chip"><i class="mark caf"></i>CAFEC TH-1 (T-92)</span>
+        <span class="chip"><i class="mark har"></i>Hario, Hollanda üretimi</span>
+      </div>
+    </li>
+  </ul>
+  <p class="note">Gruplar kaynakların tariflerine ve ayrı ayrı yapılmış ölçümlere dayanan kaba bir sınıflama; tüm kağıtlar aynı koşulda ölçülmedi. Grup içindeki sıra hız sırası değil.</p>
+
+  <h3 class="sub">100 adet başına liste fiyatı</h3>
+  <ul class="prices surface">
+    <li><span class="k"><i class="mark har"></i>Hario standart V60</span><span class="amt">6–15 <small>EUR / USD</small></span></li>
+    <li><span class="k"><i class="mark caf"></i>CAFEC</span><span class="amt">≈ 12 <small>CAD</small></span></li>
+    <li><span class="k"><i class="mark sib"></i>Sibarist</span><span class="amt">44–55 <small>USD</small></span></li>
+    <li><span class="k"><i class="mark har"></i>Hario Meteor</span><span class="amt">≈ 53 <small>USD, 50'lik 26,50</small></span></li>
+  </ul>
+  <p class="note">Yurt dışı satıcıların liste fiyatları; Türkiye fiyatları farklı olabilir. Meteor fiyat olarak Sibarist ile aynı bantta.</p>
+</section>
+
+<section id="tadim">
+  <p class="eyebrow">Kör tadım</p>
+  <h2>Aynı reçete, farklı kağıt</h2>
+  <p class="lede">Vibrant Coffee Roasters açık kavrum kahvelerle, ön demleme ve iki dökümden oluşan aynı V60 reçetesini kullanıp kağıtları kör tadımda karşılaştırdı. Çubuklar toplam demleme süresini gösteriyor. Her tur farklı kahve ve değirmenle yapıldı; süreleri yalnızca tur içinde kıyasla.</p>
+  <figure class="chart surface">
+    <ul class="legend">
+      <li class="k"><i class="mark sib"></i>Sibarist</li>
+      <li class="k"><i class="mark har"></i>Hario, Japon yapımı kulaklı</li>
+      <li class="k"><i class="mark caf"></i>CAFEC</li>
+      <li class="k"><i class="mark sib hatch"></i>Daha ince öğütüm</li>
+    </ul>
+
+    <div class="round">
+      <p class="round-title">1. tur</p>
+      <p class="round-meta">Etiyopya Keramo Village · Mahlkönig Guatemala</p>
+      <ol class="bars">
+        <li style="--v:159;--c:var(--sib)">
+          <p class="bar-name">Sibarist</p>
+          <div class="track"><span class="bar"></span><span class="bar-val">2:39</span></div>
+          <p class="bar-note">Floral ve temiz, ama Hario'dan daha az sulu ve tatlı.</p>
+        </li>
+        <li class="variant" style="--v:166;--c:var(--sib)">
+          <p class="bar-name">Sibarist, daha ince</p>
+          <div class="track"><span class="bar"></span><span class="bar-val">2:46</span></div>
+          <p class="bar-note">Lezzet iyileşmedi, burukluk arttı.</p>
+        </li>
+        <li style="--v:169;--c:var(--caf)">
+          <p class="bar-name">CAFEC Abaca, beyaz</p>
+          <div class="track"><span class="bar"></span><span class="bar-val">2:49</span></div>
+        </li>
+        <li style="--v:174;--c:var(--har)">
+          <p class="bar-name">Hario kulaklı</p>
+          <div class="track"><span class="bar"></span><span class="bar-val">2:54</span></div>
+          <p class="bar-note">Şeftalimsi, sulu ve en tatlı fincan; soğudukça parfümsü. Açık ara favori.</p>
+        </li>
+        <li style="--v:181;--c:var(--caf)">
+          <p class="bar-name">CAFEC Abaca, kahverengi</p>
+          <div class="track"><span class="bar"></span><span class="bar-val">3:01</span></div>
+        </li>
+      </ol>
+      <div class="axis" aria-hidden="true"><span style="left:0">0:00</span><span style="left:25%">1:00</span><span style="left:50%">2:00</span><span style="left:75%">3:00</span></div>
+    </div>
+
+    <div class="round">
+      <p class="round-title">2. tur</p>
+      <p class="round-meta">Ekvador Finca Los Girasoles, natural Caturra · Comandante, 24 klik</p>
+      <ol class="bars">
+        <li style="--v:123;--c:var(--sib)">
+          <p class="bar-name">Sibarist</p>
+          <div class="track"><span class="bar"></span><span class="bar-val">2:03</span></div>
+          <p class="bar-note">Çok hafif ağız hissi; parlak ama tatlılığı eksik.</p>
+        </li>
+        <li class="variant" style="--v:138;--c:var(--sib)">
+          <p class="bar-name">Sibarist, 23 klik</p>
+          <div class="track"><span class="bar"></span><span class="bar-val">2:18</span></div>
+          <p class="bar-note">Daha dolgun ve yuvarlak, ama fazla buruk.</p>
+        </li>
+        <li style="--v:149;--c:var(--caf)">
+          <p class="bar-name">CAFEC Abaca, beyaz</p>
+          <div class="track"><span class="bar"></span><span class="bar-val">2:29</span></div>
+        </li>
+        <li style="--v:156;--c:var(--caf)">
+          <p class="bar-name">CAFEC TH-3 (T-90)</p>
+          <div class="track"><span class="bar"></span><span class="bar-val">2:36</span></div>
+        </li>
+        <li style="--v:160;--c:var(--caf)">
+          <p class="bar-name">CAFEC Abaca, kahverengi</p>
+          <div class="track"><span class="bar"></span><span class="bar-val">2:40</span></div>
+        </li>
+        <li style="--v:161;--c:var(--har)">
+          <p class="bar-name">Hario kulaklı</p>
+          <div class="track"><span class="bar"></span><span class="bar-val">2:41</span></div>
+          <p class="bar-note">Yuvarlak, tatlı, parlak ve sulu. Açık favori.</p>
+        </li>
+        <li style="--v:163;--c:var(--caf)">
+          <p class="bar-name">CAFEC Traditional</p>
+          <div class="track"><span class="bar"></span><span class="bar-val">2:43</span></div>
+        </li>
+      </ol>
+      <div class="axis" aria-hidden="true"><span style="left:0">0:00</span><span style="left:25%">1:00</span><span style="left:50%">2:00</span><span style="left:75%">3:00</span></div>
+    </div>
+
+    <div class="round">
+      <p class="round-title">3. tur</p>
+      <p class="round-meta">Uganda Sironko, yıkanmış anaerobik · Baratza Vario, çelik bıçak · Sibarist bu turda yok</p>
+      <ol class="bars">
+        <li style="--v:162;--c:var(--caf)">
+          <p class="bar-name">CAFEC Abaca, beyaz</p>
+          <div class="track"><span class="bar"></span><span class="bar-val">2:42</span></div>
+        </li>
+        <li style="--v:184;--c:var(--har)">
+          <p class="bar-name">Hario kulaklı</p>
+          <div class="track"><span class="bar"></span><span class="bar-val">3:04</span></div>
+          <p class="bar-note">Orman meyvesi, narenciye asiditesi, hafif şekerleme notaları. Az farkla favori.</p>
+        </li>
+        <li style="--v:185;--c:var(--caf)">
+          <p class="bar-name">CAFEC Abaca, kahverengi</p>
+          <div class="track"><span class="bar"></span><span class="bar-val">3:05</span></div>
+        </li>
+      </ol>
+      <div class="axis" aria-hidden="true"><span style="left:0">0:00</span><span style="left:25%">1:00</span><span style="left:50%">2:00</span><span style="left:75%">3:00</span></div>
+    </div>
+    <figcaption>Kaynak: Vibrant Coffee Roasters, Ekim 2023. Su: Third Wave Water, tam güç. Tadımlar kördü.</figcaption>
+  </figure>
+  <p class="takeaway">Üç turun üçünde de Japon yapımı kulaklı Hario favori çıktı ve yazarlar onu açık kavrumlar için en iyi kağıt olarak önerdi. Sibarist aynı öğütümde 15–38 saniye önce bitti, daha hafif ve daha az tatlı bir fincan verdi. Bir kademe inceltmek gövdeyi artırdı ama burukluk getirdi. Yazarlar başka kahve, reçete ve değirmenlerde sonucun değişebileceğini de not ediyor.</p>
+  <p class="takeaway">Hario Meteor ve CAFEC TH-1 ile TH-2 bu testte yer almıyor.</p>
+</section>
+
+<section id="doku">
+  <p class="eyebrow">Yüzey dokusu</p>
+  <h2>Süzülmeyi yüzey belirliyor</h2>
+  <p class="lede">Kahveye bakan iç yüz pürüzsüzse ince partiküller ona yapışır, su yolları daralır ve süzülme uzar. Krep denen kırışık doku bu yolları açık tutar. Krepin yüksekliği ve sıklığı süzülme hızını ayarlar.</p>
+  <p class="note">Her çizimde üst kenar kahveye bakan iç yüz, alt kenar dripper'a bakan dış yüz. Çizimler şematiktir, ölçekli değildir.</p>
+  <ul class="tex surface">
+    <li>
+      <div class="tex-head"><span class="tex-name k"><i class="mark har"></i>Hario kutulu, eski</span><span class="tex-tag">iki yüz pürüzlü</span></div>
+      <svg class="crepe" viewBox="0 0 320 44" data-top="3,10" data-bot="3,10" data-seed="3" aria-hidden="true"></svg>
+      <p class="tex-note">Pamuksu doku iki yüzde de boşluk bırakır; tıkanmadan, hızlı ve tutarlı süzülür.</p>
+    </li>
+    <li>
+      <div class="tex-head"><span class="tex-name k"><i class="mark har"></i>Hario kulaklı 100'lük</span><span class="tex-tag">iç yüz daha pürüzsüz</span></div>
+      <svg class="crepe" viewBox="0 0 320 44" data-top="0.8,10" data-bot="3,10" data-seed="5" aria-hidden="true"></svg>
+      <p class="tex-note">İnceler iç yüze yapışır, kahve yatağı sıkışır ve süzülme uzar.</p>
+    </li>
+    <li>
+      <div class="tex-head"><span class="tex-name k"><i class="mark caf"></i>CAFEC TH-1 (T-92)</span><span class="tex-tag">yalnız dış yüz krepli</span></div>
+      <svg class="crepe" viewBox="0 0 320 44" data-top="0,10" data-bot="3.6,13" data-seed="8" aria-hidden="true"></svg>
+      <p class="tex-note">Bilerek yavaş. Su filtrede birikir; temas süresi ve aroma artar.</p>
+    </li>
+    <li>
+      <div class="tex-head"><span class="tex-name k"><i class="mark caf"></i>CAFEC TH-3 (T-90)</span><span class="tex-tag">iki yüzde yüksek krep</span></div>
+      <svg class="crepe" viewBox="0 0 320 44" data-top="5,15" data-bot="5,15" data-seed="13" aria-hidden="true"></svg>
+      <p class="tex-note">Çok sayıda su yolu kalır. Tıkanmaya dayanıklı, TH serisinin en hızlısı.</p>
+    </li>
+    <li>
+      <div class="tex-head"><span class="tex-name k"><i class="mark caf"></i>CAFEC TH-2 (T-83)</span><span class="tex-tag">iki yüzde alçak krep</span></div>
+      <svg class="crepe" viewBox="0 0 320 44" data-top="2,13" data-bot="2,13" data-seed="21" aria-hidden="true"></svg>
+      <p class="tex-note">İlk yarıda rahat süzülür; inceler biriktikçe ikinci yarıda frenler.</p>
+    </li>
+    <li>
+      <div class="tex-head"><span class="tex-name k"><i class="mark caf"></i>CAFEC Abaca+</span><span class="tex-tag">alçak ama en sık krep</span></div>
+      <svg class="crepe" viewBox="0 0 320 44" data-top="2,6" data-bot="2,6" data-seed="34" aria-hidden="true"></svg>
+      <p class="tex-note">Yüzey alanı geniş. Üreticiye göre serinin en düzgün ve istikrarlı süzülen kağıdı.</p>
+    </li>
+  </ul>
+  <p class="note">Sibarist ve Hario Meteor için krep bilgisi yayımlanmadığından çizilmedi. Sibarist kumaşa benzer, çok ince gözenekli bir kağıt; Meteor kağıt, abaka ve PLA'dan oluşan çok katmanlı bir yapı olarak tanımlanıyor.</p>
+</section>
+
+<section id="sibarist">
+  <p class="eyebrow">Sibarist</p>
+  <h2>Altı şekil, iki kağıt</h2>
+  <p class="lede">Barselona'da üretilen Sibarist aynı kağıt teknolojisini farklı demleyici geometrilerine uyarlıyor. Kutunun yan yüzündeki işaretler şekli, boyu ve adedi gösteriyor.</p>
+
+  <h3 class="sub">Kağıt</h3>
+  <div class="pair">
+    <div class="surface">
+      <h4>FAST</h4>
+      <ul>
+        <li>En hızlı süzülme; kaliteli standart kağıtlardan yüzde 15–40 hızlı.</li>
+        <li>Temiz, berrak, parlak fincan. Floral ve meyvemsi notalar öne çıkar.</li>
+        <li>Bazı reçetelerde espressoya yakın incelikte öğütüme izin verir.</li>
+      </ul>
+    </div>
+    <div class="surface">
+      <h4>B3</h4>
+      <ul>
+        <li>FAST'ten biraz yavaş, orta-hızlı süzülme.</li>
+        <li>Daha kalın ve sert. Dripper'da formunu korur, bypass azalır.</li>
+        <li>Daha tatlı, dengeli ve dolgun gövdeli fincan.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub">Şekiller</h3>
+  <ul class="shapes">
+    <li>
+      <p class="shape-name">CONE</p>
+      <p class="shape-fit">60° konikler: Hario V60, Origami, Graycano ve benzerleri</p>
+      <p class="shape-desc">Sibarist'in V60 filtresi. Boylar S (01), M (02) ve XL (Chemex).</p>
+    </li>
+    <li>
+      <p class="shape-name">FLAT</p>
+      <p class="shape-fit">Düz tabanlılar: Kalita 185, Orea ve benzerleri</p>
+      <p class="shape-desc">Oluksuz düz filtre. Dalgaların bıraktığı hava boşluklarını ve bypass'ı azaltır, incelerin oluklara sıkışmasını önler.</p>
+    </li>
+    <li>
+      <p class="shape-name">FLAT 2</p>
+      <p class="shape-fit">Düz tabanlılar, 02 boy</p>
+      <p class="shape-desc">FLAT'ın gelişmiş sürümü. Tamamen kapalı düz yatağı dripper duvarına tam oturur, hava kanallarını keser ve sıfır bypass hedefler. Tak-çalıştır; FAST kağıt, 100'lük.</p>
+    </li>
+    <li>
+      <p class="shape-name">TRAPEZOID</p>
+      <p class="shape-fit">Clever Dripper ve No. 4 kağıt kullanan makineler, örneğin Moccamaster</p>
+      <p class="shape-desc">Immersion demlemede hızlı ve kontrollü süzülme, temiz bir fincan.</p>
+    </li>
+    <li>
+      <p class="shape-name">HYBRID</p>
+      <p class="shape-fit">Konik dripper'lar, S ve M boy</p>
+      <p class="shape-desc">Düz taban ile koni arasında bir geometri. Süzülmeyi hızlandırır, incelerin tek noktada birikmesini ve tıkanmayı azaltır. FAST ve B3 seçeneği var; B3 sürümü 2021 Dünya Brewers Cup şampiyonu Matt Winton ile geliştirildi. Kullanıcılara göre katlaması alışkanlık istiyor.</p>
+    </li>
+    <li>
+      <p class="shape-name">DUAL C.</p>
+      <p class="shape-fit">Açık tabanlı 60° konikler</p>
+      <p class="shape-desc">Çift hazneli koni. Bölme aynı demlemede iki ayrı hazne oluşturur; her birinde farklı doz, oran, öğütüm, hatta farklı kahve kullanılabilir. Günlük kullanımdan çok profil denemesi için.</p>
+    </li>
+  </ul>
+  <p class="note">Paket seçenekleri 25, 50 ve 100'lük; DUAL 30'luk satılıyor.</p>
+</section>
+
+<section id="cafec">
+  <p class="eyebrow">CAFEC</p>
+  <h2>Krep ile ayarlanan süzülme</h2>
+  <p class="lede">CAFEC, Japon üretici Sanyo Sangyo'nun markası. Kavruma özel seri Türkiye'de TH-1, TH-2 ve TH-3 koduyla bulunuyor; bazı yurt dışı satıcılar aynı kağıtları T-92, T-83 ve T-90 adıyla satıyor. T kodundaki sayı önerilen su sıcaklığıdır.</p>
+  <p class="note">Numaralar kavrum sırasını izlemiyor: TH-2 koyu, TH-3 orta-koyu kavrum için.</p>
+  <div class="table-wrap surface">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col"><span class="sr">Özellik</span></th>
+          <th scope="col">TH-1<small>T-92</small></th>
+          <th scope="col">TH-3<small>T-90</small></th>
+          <th scope="col">TH-2<small>T-83</small></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Kavrum</th><td>Açık</td><td>Orta-koyu</td><td>Koyu</td></tr>
+        <tr><th scope="row">Su</th><td>92°C</td><td>90°C</td><td>83°C</td></tr>
+        <tr><th scope="row">Kalınlık</th><td>0,15 mm</td><td>0,28 mm</td><td>0,22 mm</td></tr>
+        <tr><th scope="row">Yoğunluk</th><td>Yüksek</td><td>Düşük</td><td>Orta</td></tr>
+        <tr><th scope="row">Krep</th><td>Yalnız dış yüz</td><td>İki yüz, en yüksek</td><td>İki yüz, alçak</td></tr>
+        <tr><th scope="row">Süzülme</th><td>Yavaş, 5 dk üzeri normal</td><td>Serinin en hızlısı</td><td>Orta, sonda frenler</td></tr>
+        <tr><th scope="row">Fincan</th><td>Temiz, aromatik, gövdeli</td><td>Dengeli, zengin</td><td>Gövdeli, tatlı</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="chart surface">
+    <div class="round first">
+      <p class="round-title">Süzülme süresi</p>
+      <p class="round-meta">200 cc su, 13 g kahve · saniye</p>
+      <ol class="bars" style="--max:60">
+        <li style="--v:32;--c:var(--caf)">
+          <p class="bar-name">Abaca+</p>
+          <div class="track"><span class="bar"></span><span class="bar-val">32 sn</span></div>
+        </li>
+        <li style="--v:38;--c:var(--caf)">
+          <p class="bar-name">TH-3 (T-90)</p>
+          <div class="track"><span class="bar"></span><span class="bar-val">38 sn</span></div>
+        </li>
+        <li style="--v:44;--c:var(--caf)">
+          <p class="bar-name">Abaca</p>
+          <div class="track"><span class="bar"></span><span class="bar-val">44 sn</span></div>
+        </li>
+        <li style="--v:49;--c:var(--caf)">
+          <p class="bar-name">TH-2 (T-83)</p>
+          <div class="track"><span class="bar"></span><span class="bar-val">49 sn</span></div>
+        </li>
+        <li style="--v:52;--c:var(--caf)">
+          <p class="bar-name">TH-1 (T-92)</p>
+          <div class="track"><span class="bar"></span><span class="bar-val">52 sn</span></div>
+        </li>
+      </ol>
+      <div class="axis" aria-hidden="true"><span style="left:0">0</span><span style="left:25%">15</span><span style="left:50%">30</span><span style="left:75%">45</span></div>
+    </div>
+    <figcaption>Kaynak: Kohi Raifu. Ölçüm koşulları ayrıntılı verilmemiş. Kahvesiz, yalnız 200 cc suyla süreler 11–18 saniye arasında ve sıralama benzer; en yavaşı yine TH-1.</figcaption>
+  </figure>
+
+  <ul class="shapes">
+    <li>
+      <p class="shape-name">Abaca <span class="tag">kırmızı paket</span></p>
+      <p class="shape-fit">Her kavrum ve yöntem · 0,25 mm</p>
+      <p class="shape-desc">Abaka (Manila keneviri) lifinden. Orta-yüksek hız, orta-hafif gövde. Japonya Hand Drip Şampiyonası'nda onaylı kağıt. Beyaz ve kahverengi seçenekleri var; kör tadımda yazarlar beyazı tercih etti.</p>
+    </li>
+    <li>
+      <p class="shape-name">Abaca+ <span class="tag">siyah paket</span></p>
+      <p class="shape-fit">Her kavrum ve yöntem · 0,22 mm</p>
+      <p class="shape-desc">İnce taneli üretimle krepler sıklaştırılmış, yüzey alanı genişletilmiş. Üreticiye göre serinin en düzgün ve istikrarlı süzülen kağıdı. Satıcılar fincanı farklı tarif ediyor: Kohi Raifu temiz fincan için öneriyor, Sigma Coffee Abaca'dan daha gövdeli ve tatlı buluyor.</p>
+    </li>
+  </ul>
+  <p class="note">Bağımsız bir laboratuvar testi (MIM Coffee Lab) kavruma özel serinin iddialarını doğruladı; Abaca+ genel amaçlı kağıt olarak iyi sonuç verdi.</p>
+</section>
+
+<section id="hario">
+  <p class="eyebrow">Hario</p>
+  <h2>Aynı isim, farklı kağıtlar</h2>
+  <p class="lede">Hario V60 kağıtları seriye ve üretim yerine göre belirgin biçimde ayrışıyor. Satın alırken paketteki seri adına ve üretim yerine bak.</p>
+  <ul class="shapes">
+    <li>
+      <p class="shape-name">Kulaklı 100'lük</p>
+      <p class="shape-fit">Japon yapımı, buruşuk poşette</p>
+      <p class="shape-desc">İç yüz daha pürüzsüz, dış yüz pürüzlü; bu yüzden süzülme biraz uzar. Bir forum kullanıcısı 3 dakikalık demlemede yaklaşık 20 saniye fark bildiriyor. Yine de Vibrant'ın kör tadımında üç turun üçünde favori çıktı.</p>
+    </li>
+    <li>
+      <p class="shape-name">V60 Meteor <span class="tag">yeni seri</span></p>
+      <p class="shape-fit">01 ve 02 boy · 50'lik kutu · Japon yapımı</p>
+      <p class="shape-desc">Kağıt, abaka ve PLA'dan çok katmanlı kağıt; malzeme olarak Sibarist'e yakın. Hario'ya göre klasik V60 kağıdının yaklaşık 3 katı geçirgenlik, daha ince öğütümde tıkanmadan süzülme ve daha net bir fincan. SCAJ 2025 Yeni Ürün Ödülü aldı. Bağımsız kör tadım verisi henüz az.</p>
+    </li>
+    <li>
+      <p class="shape-name">Kutulu 40'lık <span class="tag">eski kutular</span></p>
+      <p class="shape-fit">Kulaksız, kutuda</p>
+      <p class="shape-desc">İki yüzü de pürüzlü, pamuksu doku; hızlı ve tutarlı süzülür. Yıllarca referans kağıt kabul edildi. CAFEC'in ürettiği Origami kağıtlarından ayırt edilemiyor.</p>
+      <p class="shape-note">Not: Bu tanım eski kutular için geçerli. Hario artık kutulara da poşetli Hario ile aynı kağıdı koyuyor; kutu tek başına eski kağıdın işareti değil.</p>
+    </li>
+    <li>
+      <p class="shape-name">Hollanda üretimi</p>
+      <p class="shape-fit">Paketteki üretim yerine bak</p>
+      <p class="shape-desc">Kaynaklar yavaş ve tutarsız buluyor; önerilmiyor.</p>
+    </li>
+  </ul>
+
+  <h3 class="sub">Meteor için Hario'nun ölçümü</h3>
+  <div class="table-wrap surface">
+    <table>
+      <thead>
+        <tr><th scope="col">Dripper</th><th scope="col">Standart V60 kağıdı</th><th scope="col">Meteor</th><th scope="col">Fark</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">V60</th><td>3:06</td><td>2:42</td><td>−24&nbsp;sn</td></tr>
+        <tr><th scope="row">V60 Switch</th><td>3:04</td><td>2:24</td><td>−40&nbsp;sn</td></tr>
+        <tr><th scope="row">Mugen, tek döküm</th><td>2:42</td><td>2:17</td><td>−25&nbsp;sn</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Toplam demleme süresi. Switch'te vana 2:00'de açıldı. Üreticinin kendi testi; yöntem ayrıntısı verilmemiş. Kaynak: Hario UK, Ocak 2026.</p>
+</section>
+
+<section id="kaynaklar">
+  <p class="eyebrow">Kaynaklar</p>
+  <h2>Bilgiler nereden geldi</h2>
+  <ul class="sources">
+    <li><span class="src-pub">Vibrant Coffee Roasters · Ekim 2023</span><a href="https://www.vibrantcoffeeroasters.com/blog/v60-filters" target="_blank" rel="noopener">Battle of the V60 Filters</a></li>
+    <li><span class="src-pub">Drip Roast · Ocak 2026</span><a href="https://www.driproast.com/best-v60-filters/" target="_blank" rel="noopener">The Ultimate Guide to the Best V60 Filters</a></li>
+    <li><span class="src-pub">Hario</span><a href="https://global.hario.com/product/coffee/VCF-MT.html" target="_blank" rel="noopener">V60 Coffee Paper Filter METEOR</a></li>
+    <li><span class="src-pub">Hario UK · Ocak 2026</span><a href="https://www.hario.co.uk/blogs/news/precision-speed-introducing-the-hario-v60-meteor-paper-filter" target="_blank" rel="noopener">Introducing the Hario V60 Meteor Paper Filter</a></li>
+    <li><span class="src-pub">Hario USA</span><a href="https://www.hario-usa.com/products/v60-meteor-filters-02" target="_blank" rel="noopener">V60 Meteor Filters 02</a></li>
+    <li><span class="src-pub">Kohi Raifu</span><a href="https://kohiraifu.com/blogs/gears/which-cafec-paper-filter-is-right-for-me" target="_blank" rel="noopener">Which Cafec Paper Filter is Right for Me?</a></li>
+    <li><span class="src-pub">Story Coffee</span><a href="https://storycoffee.pl/en/product/cafec-light-roast-th-1-cup-4/" target="_blank" rel="noopener">Cafec Light Roast TH-1 (T-92)</a></li>
+    <li><span class="src-pub">Sigma Coffee</span><a href="https://sigmacoffee.co.uk/products/cafec-filter-papers" target="_blank" rel="noopener">Cafec Filter Papers</a></li>
+    <li><span class="src-pub">CAFEC · Sanyo Sangyo</span><a href="https://cafec-jp.com/products/filterpaper/" target="_blank" rel="noopener">Filter paper</a></li>
+    <li><span class="src-pub">The Basic Barista</span><a href="https://thebasicbarista.com/en-us/products/cafec-roast-specific-filter-papers-100pk" target="_blank" rel="noopener">Cafec Roast Specific Filter Papers</a></li>
+    <li><span class="src-pub">The Basic Barista</span><a href="https://thebasicbarista.com/en-us/blogs/article/top-5-fastest-flowing-coffee-filters" target="_blank" rel="noopener">Top 5 Fastest Flowing Coffee Filters</a></li>
+    <li><span class="src-pub">MIM Coffee Lab · Nisan 2025</span><a href="https://mimcoffeelab.com/en/articles/cafec-en/" target="_blank" rel="noopener">CAFEC T-92, T-90, T-83 ve Abaca+ analizi</a></li>
+    <li><span class="src-pub">Home Coffee Solutions</span><a href="https://homecoffeesolutions.com/collections/cafec-paper-filters" target="_blank" rel="noopener">CAFEC Paper Filters</a></li>
+    <li><span class="src-pub">Wildkaffee · Temmuz 2024</span><a href="https://wild-kaffee.com/en/blogs/brewing-of-coffee/sibarist-filter-paper-comparison" target="_blank" rel="noopener">Sibarist filter paper comparison</a></li>
+    <li><span class="src-pub">Slow Pour Supply</span><a href="https://www.slowpoursupply.co/products/sibarist-filters-flat-2-m-for-flat-bottom-brewers" target="_blank" rel="noopener">Sibarist FLAT 2 M</a></li>
+    <li><span class="src-pub">Eight Ounce Coffee</span><a href="https://eightouncecoffee.ca/products/sibarist-hybrid-specialty-coffee-filters" target="_blank" rel="noopener">Sibarist HYBRID</a></li>
+    <li><span class="src-pub">Rogue Wave Coffee</span><a href="https://roguewavecoffee.ca/products/sibarist-b3-hybrid-specialty-coffee-filters-with-matt-winton" target="_blank" rel="noopener">Sibarist B3 HYBRID, Matt Winton ile</a></li>
+    <li><span class="src-pub">Coffee Beanery</span><a href="https://coffeebeanery.com/products/sibarist-filters-cone-xl-for-chemex" target="_blank" rel="noopener">Sibarist CONE XL, Chemex için</a></li>
+    <li><span class="src-pub">Home-Barista</span><a href="https://www.home-barista.com/brewing/v60-filter-differences-t95086.html" target="_blank" rel="noopener">V60 Filter Differences</a></li>
+    <li><span class="src-pub">eBay</span><a href="https://www.ebay.de/p/24065547780" target="_blank" rel="noopener">Hario V60-01 kağıt, 100'lük</a></li>
+    <li><span class="src-pub">eBay</span><a href="https://www.ebay.com/itm/225708706241" target="_blank" rel="noopener">Hario V60 02 kulaklı, 100'lük</a></li>
+  </ul>
+  <p class="note foot">Kasım 2026. Fiyatlar yurt dışı liste fiyatlarıdır ve değişebilir.</p>
+</section>
+
+</div>
+
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function seeded(seed) {
+    var s = (seed >>> 0) || 1;
+    return function () { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+  }
+  // Bir kenar boyunca krep tümsekleri: her tümsek yarım sinüs, yüksekliği hafifçe değişken.
+  function edge(width, y, amp, wl, dir, rnd) {
+    if (!amp) return [[0, y], [width, y]];
+    var count = Math.ceil(width / wl) + 1, amps = [], pts = [], x, t, k;
+    for (var i = 0; i < count; i++) amps.push(amp * (0.72 + 0.28 * rnd()));
+    for (x = 0; x <= width; x += 1) {
+      t = x / wl; k = Math.floor(t);
+      pts.push([x, y + dir * amps[k] * Math.sin(Math.PI * (t - k))]);
+    }
+    return pts;
+  }
+  function path(pts, start) {
+    return pts.map(function (p, i) {
+      return ((i || !start) ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(2);
+    }).join("");
+  }
+  function el(cls, d) {
+    var p = document.createElementNS(NS, "path");
+    p.setAttribute("class", cls); p.setAttribute("d", d);
+    return p;
+  }
+  function band(svg) {
+    var W = 320, mid = 22, half = 5.5;
+    var top = (svg.getAttribute("data-top") || "0,10").split(",").map(Number);
+    var bot = (svg.getAttribute("data-bot") || "0,10").split(",").map(Number);
+    var rnd = seeded(Number(svg.getAttribute("data-seed")) || 7);
+    var tp = edge(W, mid - half, top[0], top[1], -1, rnd);
+    var bp = edge(W, mid + half, bot[0], bot[1], 1, rnd);
+    svg.appendChild(el("fiber", path(tp, true) + path(bp.slice().reverse(), false) + "Z"));
+    svg.appendChild(el("face", path(tp, true)));
+    svg.appendChild(el("face", path(bp, true)));
+  }
+  function line(svg) {
+    var pts = edge(640, 9, Number(svg.getAttribute("data-amp")) || 2, Number(svg.getAttribute("data-wl")) || 8, -1, seeded(11));
+    svg.appendChild(el("face", path(pts, true)));
+  }
+  try {
+    Array.prototype.forEach.call(document.querySelectorAll("svg.crepe"), band);
+    Array.prototype.forEach.call(document.querySelectorAll("svg.crepe-line"), line);
+  } catch (e) { /* çizimler süs değil ama sayfa onlarsız da okunur */ }
+})();
+</script>
+</body>
+</html>

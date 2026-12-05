@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+</style>
+<title>CVA Tadım Defteri</title>
+<meta name="description" content="SCA Coffee Value Assessment (CVA) ile evde cupping: puan ver, skor otomatik hesaplansın, sonucu metin ya da tablo olarak al.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: tek sütun "tadım kâğıdı"; üstte yapışkan sekme + canlı skor şeridi; her form bölümü SCA standart koduyla etiketli bir kâğıt kartı */
+:root {
+  --bg: #EEEFEA;
+  --surface: #FFFFFF;
+  --sunk: #E5E6E0;
+  --ink: #221E1B;
+  --muted: #67625C;
+  --line: #D4D5CD;
+  --accent: #9B2335;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #F5E2E5;
+  --ok: #3D6A38;
+  --ok-soft: #E0EBDB;
+  --warn: #A3500E;
+  --warn-soft: #F7E7D7;
+  --font-display: "IBM Plex Sans Condensed", "IBM Plex Sans", "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, "Noto Sans Mono", Menlo, monospace;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151413; --surface: #1F1D1B; --sunk: #2A2724; --ink: #ECE7E1; --muted: #A69F97; --line: #37332F;
+    --accent: #E46C7F; --accent-ink: #1A1011; --accent-soft: #3C2329; --ok: #8FBC86; --ok-soft: #1E2D1C;
+    --warn: #E9A266; --warn-soft: #3A2716; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #151413; --surface: #1F1D1B; --sunk: #2A2724; --ink: #ECE7E1; --muted: #A69F97; --line: #37332F;
+  --accent: #E46C7F; --accent-ink: #1A1011; --accent-soft: #3C2329; --ok: #8FBC86; --ok-soft: #1E2D1C;
+  --warn: #E9A266; --warn-soft: #3A2716; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--surface);
+}
+.wrap {
+  max-width: 760px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 6.5vw, 2.8rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.45rem; font-weight: 700; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--accent); }
+.mono, output, .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em;
+  color: var(--muted);
+}
+.muted { color: var(--muted); }
+.small { font-size: 0.88rem; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Sticky bar */
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.bar-inner { display: flex; align-items: center; gap: 12px; padding-block: 10px; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
+.tabs { display: flex; gap: 4px; background: var(--sunk); border-radius: 999px; padding: 3px; margin-left: auto; }
+.tab {
+  border: 0; background: transparent; color: var(--muted); font: 600 0.9rem var(--font-body);
+  padding: 6px 14px; border-radius: 999px; cursor: pointer;
+}
+.tab[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
+.pill {
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px;
+  padding: 5px 12px; font: 600 0.9rem var(--font-mono); font-variant-numeric: tabular-nums; cursor: pointer; white-space: nowrap;
+}
+.pill.ok { background: var(--ok-soft); border-color: transparent; color: var(--ok); }
+@media (max-width: 460px) { .brand { display: none; } .tabs { margin-left: 0; } .pill { margin-left: auto; } }
+
+main { padding-block: 24px 64px; }
+.view { display: grid; gap: 18px; }
+.intro { display: grid; gap: 10px; padding-block: 6px 4px; }
+.intro p { max-width: 62ch; color: var(--muted); }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px; display: grid; gap: 16px; min-width: 0;
+}
+.card-head { display: grid; gap: 4px; }
+.sub { display: grid; gap: 14px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.sub:first-of-type { border-top: 0; padding-top: 0; }
+.hint { font-size: 0.88rem; color: var(--muted); max-width: 62ch; }
+
+.banner {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+  background: var(--accent-soft); border-radius: var(--radius); padding: 12px 14px; font-size: 0.92rem;
+}
+.banner p { flex: 1 1 240px; }
+
+/* Fields */
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 540px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.field { display: grid; gap: 4px; min-width: 0; }
+.field label { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+input[type="text"], input[type="date"], select, textarea {
+  width: 100%; min-width: 0; font: 1rem var(--font-body); color: var(--ink);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px;
+}
+textarea { resize: vertical; min-height: 2.6em; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+
+/* Intensity sliders */
+.int-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; }
+.int-row label { font-weight: 600; }
+.int-row label .en { font-weight: 400; color: var(--muted); font-size: 0.85rem; margin-left: 4px; }
+.int-row output { font-size: 1.15rem; font-weight: 600; min-width: 2.2ch; text-align: right; }
+.int-row input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); margin: 4px 0 0; }
+.int-row.unset input[type="range"] { opacity: 0.45; }
+.int-row.unset output { color: var(--muted); }
+.ticks { grid-column: 1 / -1; position: relative; height: 1.1em; font: 0.7rem var(--font-mono); color: var(--muted); }
+.ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.ticks span:first-child { transform: none; }
+.ticks span:last-child { transform: translateX(-100%); }
+
+/* Chips */
+.chip-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.chip-head h3 { font-size: 0.95rem; }
+.count { font: 0.8rem var(--font-mono); color: var(--muted); }
+.count.full { color: var(--accent); font-weight: 600; }
+.cata { display: grid; gap: 8px; }
+.cata-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.cata-group .chip.sub-chip { font-size: 0.82rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  border-radius: 999px; padding: 5px 11px; font: 500 0.88rem var(--font-body); cursor: pointer;
+  display: inline-flex; align-items: baseline; gap: 5px;
+}
+.chip small { color: var(--muted); font-size: 0.72rem; }
+.chip.cat { font-weight: 600; }
+.chip.sub-chip { border-style: dashed; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); border-style: solid; }
+.chip[aria-pressed="true"] small { color: inherit; opacity: 0.8; }
+.chip:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Affective scale */
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 0.75rem var(--font-mono); color: var(--muted); }
+.aff-row { display: grid; gap: 6px; padding-block: 8px; border-bottom: 1px solid var(--line); }
+.aff-row:last-of-type { border-bottom: 0; }
+.aff-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.aff-top b { font-weight: 600; }
+.aff-top .en { color: var(--muted); font-size: 0.85rem; margin-left: 4px; }
+.aff-top .anchor { font-size: 0.8rem; color: var(--muted); text-align: right; }
+.scale { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; max-width: 420px; }
+.scale button {
+  aspect-ratio: 1 / 1; max-width: 100%; min-width: 0; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  border-radius: 8px; font: 600 0.95rem var(--font-mono); cursor: pointer; padding: 0;
+}
+.scale button[data-mid] { border-style: dashed; }
+.scale button[aria-checked="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.sumline { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; padding-top: 4px; }
+
+/* Cups */
+.cups-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.cups-top select { width: auto; }
+.cup-row {
+  display: grid; grid-template-columns: 5.5em auto auto minmax(0, 1fr); gap: 8px 12px; align-items: center;
+  padding-block: 8px; border-bottom: 1px solid var(--line);
+}
+.cup-row:last-child { border-bottom: 0; }
+.cup-row .cup-n { font: 600 0.9rem var(--font-mono); }
+.toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; cursor: pointer; white-space: nowrap; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+.cup-row select { padding: 6px 8px; font-size: 0.9rem; }
+@media (max-width: 540px) {
+  .cup-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cup-row .cup-n { grid-column: 1 / -1; }
+  .cup-row select { grid-column: 1 / -1; }
+}
+.rule { background: var(--warn-soft); color: var(--ink); border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; }
+.rule b { color: var(--warn); }
+
+/* Result */
+.result { border: 2px solid var(--ink); }
+.score-wrap { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 18px; }
+.score { font: 600 clamp(3rem, 14vw, 4.4rem)/1 var(--font-mono); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; border-radius: 999px; padding: 3px 10px; font-size: 0.82rem; font-weight: 600; background: var(--sunk); color: var(--muted); }
+.badge.ok { background: var(--ok-soft); color: var(--ok); }
+.calc { display: grid; gap: 4px; font: 0.88rem var(--font-mono); font-variant-numeric: tabular-nums; }
+.calc div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dotted var(--line); padding-block: 3px; }
+.calc div.neg span:last-child { color: var(--warn); }
+.calc div.tot { border-bottom: 0; font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn {
+  border: 1px solid var(--ink); background: var(--ink); color: var(--surface); border-radius: 8px;
+  padding: 9px 14px; font: 600 0.92rem var(--font-body); cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.danger { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.status { font-size: 0.85rem; color: var(--ok); min-height: 1.3em; }
+pre.summary {
+  margin: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px;
+  font: 0.8rem/1.5 var(--font-mono); white-space: pre-wrap; word-break: break-word; max-height: 360px; overflow: auto;
+}
+
+/* Guide */
+.guide { display: grid; gap: 18px; }
+.guide .card p, .guide .card li { max-width: 66ch; }
+.guide ol, .guide ul { margin: 0; padding-left: 1.25em; display: grid; gap: 8px; }
+.qa { background: var(--accent-soft); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; }
+.qa b { font-family: var(--font-display); }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; min-width: 480px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--sunk); font-weight: 600; font-size: 0.8rem; }
+tr:last-child td { border-bottom: 0; }
+td .en { color: var(--muted); font-size: 0.78rem; }
+.formula { font: 600 0.95rem var(--font-mono); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; white-space: nowrap; }
+.toc { display: flex; flex-wrap: wrap; gap: 6px; }
+.toc a { text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 0.85rem; color: var(--ink); background: var(--surface); }
+.guide section { scroll-margin-top: 70px; }
+footer { padding-block: 8px 24px; font-size: 0.82rem; color: var(--muted); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .chip, .scale button, .tab { transition: background-color .12s, color .12s, border-color .12s; }
+}
+</style>
+</head>
+<body>
+<header class="bar" lang="tr">
+  <div class="wrap bar-inner">
+    <span class="brand">CVA Tadım Defteri</span>
+    <nav class="tabs" role="tablist" aria-label="Görünüm">
+      <button class="tab" role="tab" id="tab-tadim" aria-selected="true" data-view="tadim">Tadım</button>
+      <button class="tab" role="tab" id="tab-rehber" aria-selected="false" data-view="rehber">Rehber</button>
+    </nav>
+    <button class="pill" id="pill" type="button" title="Sonuca git">Skor —</button>
+  </div>
+</header>
+
+<main class="wrap" lang="tr">
+
+<!-- ========== TADIM ========== -->
+<section class="view" id="view-tadim" aria-labelledby="tab-tadim">
+  <div class="intro">
+    <span class="eyebrow">SCA Coffee Value Assessment · ev cupping'i</span>
+    <h1>CVA Tadım Defteri</h1>
+    <p>Bir numuneyi önce tanımla, sonra puanla. Skor kendiliğinden hesaplanır; en altta tüm puanları ve tanımları tek metin ya da tablo satırı olarak alırsın.</p>
+  </div>
+
+  <div class="banner" id="exampleBanner" hidden>
+    <p>Form örnek değerlerle açıldı. Kendi tadımına başlamak için temizle.</p>
+    <button class="btn danger" type="button" id="clearExample">Örneği temizle</button>
+  </div>
+
+  <!-- Numune -->
+  <form class="card" id="infoForm" autocomplete="off">
+    <div class="card-head">
+      <span class="eyebrow">Numune bilgisi</span>
+      <h2>Numune</h2>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="f-code">Numune kodu</label><input type="text" id="f-code" data-info="code" placeholder="ör. A1"></div>
+      <div class="field"><label for="f-coffee">Kahve / lot</label><input type="text" id="f-coffee" data-info="coffee" placeholder="ör. Etiyopya Guji"></div>
+      <div class="field"><label for="f-process">İşleme</label>
+        <select id="f-process" data-info="process">
+          <option value="">Seç</option><option>Yıkanmış</option><option>Natürel</option><option>Honey</option><option>Anaerobik</option><option>Diğer</option>
+        </select></div>
+      <div class="field"><label for="f-roast">Kavurma derecesi (göz kararı)</label>
+        <select id="f-roast" data-info="roastLevel">
+          <option value="">Seç</option><option>Açık</option><option>Açık-orta</option><option>Orta</option><option>Orta-koyu</option><option>Koyu</option>
+        </select></div>
+      <div class="field"><label for="f-rdate">Kavurma tarihi</label><input type="date" id="f-rdate" data-info="roastDate"></div>
+      <div class="field"><label for="f-cdate">Tadım tarihi</label><input type="date" id="f-cdate" data-info="cupDate"></div>
+      <div class="field"><label for="f-taster">Tadımcı</label><input type="text" id="f-taster" data-info="taster" placeholder="Ad veya baş harf"></div>
+      <div class="field"><label for="f-grind">Öğütüm ayarı</label><input type="text" id="f-grind" data-info="grind" placeholder="ör. Red Clix 52"></div>
+    </div>
+  </form>
+
+  <!-- Tanımlayıcı -->
+  <div class="card" id="descCard">
+    <div class="card-head">
+      <span class="eyebrow">SCA-103 · tanımlayıcı değerlendirme</span>
+      <h2>Bu kahvede ne var?</h2>
+      <p class="hint">Yoğunluk 0–15: bir özelliğin ne kadar belirgin olduğu. İyi ya da kötü demek değildir; beğeniyi sonraki bölümde verirsin.</p>
+    </div>
+
+    <div class="sub">
+      <h3>Koku: fragrance ve aroma</h3>
+      <div id="int-fragrance"></div>
+      <div id="int-aroma"></div>
+      <div class="chip-head"><h3>Koku tanımlayıcıları</h3><span class="count" id="cnt-ortho"></span></div>
+      <div class="cata" id="cata-ortho"></div>
+      <div class="field"><label for="n-ortho">Serbest not (ör. "yasemin", "bergamot")</label><input type="text" id="n-ortho" data-note="ortho"></div>
+    </div>
+
+    <div class="sub">
+      <h3>Tat: flavor ve aftertaste</h3>
+      <div id="int-flavor"></div>
+      <div id="int-aftertaste"></div>
+      <div class="chip-head"><h3>Tat tanımlayıcıları <span class="muted small">(ağızdan burna gelen koku)</span></h3><span class="count" id="cnt-retro"></span></div>
+      <div class="cata" id="cata-retro"></div>
+      <div class="chip-head"><h3>Ana tatlar <span class="muted small">(dilde; sadece öne çıkanlar)</span></h3><span class="count" id="cnt-tastes"></span></div>
+      <div class="chips" id="chips-tastes"></div>
+      <div class="field"><label for="n-retro">Serbest not</label><input type="text" id="n-retro" data-note="retro"></div>
+    </div>
+
+    <div class="sub">
+      <h3>Asidite</h3>
+      <div id="int-acidity"></div>
+      <div class="field"><label for="n-acidity">Nasıl bir asidite? (kendi kelimelerinle)</label><input type="text" id="n-acidity" data-note="acidity" placeholder="ör. limonumsu, elma gibi, sulu"></div>
+    </div>
+
+    <div class="sub">
+      <h3>Tatlılık</h3>
+      <div id="int-sweetness"></div>
+      <div class="field"><label for="n-sweetness">Nasıl bir tatlılık?</label><input type="text" id="n-sweetness" data-note="sweetness" placeholder="ör. bal, olgun meyve, karamel"></div>
+    </div>
+
+    <div class="sub">
+      <h3>Mouthfeel (ağız hissi)</h3>
+      <div id="int-mouthfeel"></div>
+      <div class="chip-head"><h3>Doku</h3><span class="count" id="cnt-mouth"></span></div>
+      <div class="chips" id="chips-mouth"></div>
+      <div class="field"><label for="n-mouth">Serbest not</label><input type="text" id="n-mouth" data-note="mouth"></div>
+    </div>
+  </div>
+
+  <!-- Beğenisel -->
+  <div class="card" id="affCard">
+    <div class="card-head">
+      <span class="eyebrow">SCA-104 · beğenisel değerlendirme</span>
+      <h2>Kalite izlenimin</h2>
+      <p class="hint">Her kalemi 1–9 arası puanla. 5 nötrdür. Overall'ı en sona, kahve soğuduktan sonra bırak.</p>
+    </div>
+    <div class="legend"><span>1 aşırı düşük</span><span>3 orta düşük</span><span>5 ne yüksek ne düşük</span><span>7 orta yüksek</span><span>9 aşırı yüksek</span></div>
+    <div id="affRows"></div>
+    <div class="sumline"><span>Toplam (8 kalem)</span><span class="num" id="affSum">—</span></div>
+  </div>
+
+  <!-- Fincanlar -->
+  <div class="card" id="cupCard">
+    <div class="card-head">
+      <span class="eyebrow">Fincan kontrolü · uniformity ve defekt</span>
+      <h2>Fincanlar</h2>
+      <p class="hint">Standart numune başına 5 fincandır. Her fincanı ayrı tat; diğerlerinden belirgin farklı olanı ve kusurlu olanı işaretle.</p>
+    </div>
+    <div class="cups-top">
+      <label for="cupCount" class="small"><b>Fincan sayısı</b></label>
+      <select id="cupCount"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select>
+      <span class="small muted" id="cupNote"></span>
+    </div>
+    <div id="cupRows"></div>
+    <p class="rule"><b>Kural:</b> Uniform olmayan fincan −2, defektli fincan −4. Defektli fincan aynı zamanda uniform değil sayılır (toplam −6). Tüm fincanlar aynı şekilde defektliyse uniform değil işaretlenmez.</p>
+  </div>
+
+  <!-- Sonuç -->
+  <div class="card result" id="result">
+    <div class="card-head">
+      <span class="eyebrow">Sonuç</span>
+      <h2>CVA skoru</h2>
+    </div>
+    <div class="score-wrap">
+      <span class="score" id="score">—</span>
+      <span class="badge" id="badge">8 kalemin hepsi puanlanınca hesaplanır</span>
+    </div>
+    <div class="calc" id="calc"></div>
+    <div class="actions">
+      <button class="btn" type="button" id="btnCopy">Özeti kopyala</button>
+      <button class="btn ghost" type="button" id="btnTxt" hidden>Metin indir (.txt)</button>
+      <button class="btn ghost" type="button" id="btnCsv" hidden>Tablo indir (.csv)</button>
+      <span id="resetWrap"><button class="btn ghost" type="button" id="btnReset">Yeni tadım</button></span>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <pre class="summary" id="summary" tabindex="0" aria-label="Tadım özeti"></pre>
+    <p class="hint">CSV, Türkçe Excel için noktalı virgülle ayrılır; her tadım tek satırdır, birden çok kahveyi aynı tabloda toplayabilirsin.</p>
+  </div>
+</section>
+
+<!-- ========== REHBER ========== -->
+<section class="view guide" id="view-rehber" aria-labelledby="tab-rehber" hidden>
+  <div class="intro">
+    <span class="eyebrow">Rehber</span>
+    <h1>Evde CVA ile cupping</h1>
+    <p>SCA, 2024'te 2004'ten beri kullanılan cupping formunun yerine Coffee Value Assessment'ı (CVA) resmi standart yaptı. Yeni sistem iki soruyu ayırır: "Bu kahvede ne var?" (tanımlayıcı) ve "Ne kadar kaliteli buldum?" (beğenisel). Demleme protokolü neredeyse aynı kaldı; değişen, kâğıda ne yazdığın.</p>
+  </div>
+
+  <nav class="toc" aria-label="İçindekiler">
+    <a href="#g-fincan">Kaç fincan?</a><a href="#g-akis">Adım adım</a><a href="#g-flavor">Flavor'ın altında ne var?</a>
+    <a href="#g-diger">Asidite, tatlılık, mouthfeel</a><a href="#g-begeni">Beğenisel form</a><a href="#g-uniform">Uniformity</a>
+    <a href="#g-ceza">Eksi puanlar</a><a href="#g-skor">Skor</a><a href="#g-eski">Eski sistem</a><a href="#g-kaynak">Kaynaklar</a>
+  </nav>
+
+  <section class="card" id="g-hazirlik">
+    <div class="card-head"><span class="eyebrow">Hazırlık</span><h2>Ekipman ve parametreler</h2></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Parametre</th><th>Değer</th></tr></thead>
+      <tbody>
+        <tr><td>Oran</td><td>150 ml suya 8,25 g (1:18,2); 200 ml fincanda 11 g</td></tr>
+        <tr><td>Su</td><td>93°C, TDS ~150 ppm civarı</td></tr>
+        <tr><td>Öğütüm</td><td>Filtre ayarından birkaç tık iri (Comandante C40 standart aks ~25–27 klik, Red Clix ~50–54); tadımdan en fazla 15 dakika önce</td></tr>
+        <tr><td>Kavurma</td><td>Açık-orta; tadımdan 8–24 saat önce</td></tr>
+        <tr><td>Ekipman</td><td>0,1 g terazi, sıcaklık ayarlı kettle, aynı hacimli fincanlar, derin kaşık, kaşık çalkalama bardağı, tükürük kabı, zamanlayıcı</td></tr>
+      </tbody>
+    </table></div>
+    <p>Karşılaştırdığın numuneler aynı gün kavrulmuş, aynı süre dinlenmiş ve aynı değirmende aynı ayarda öğütülmüş olsun.</p>
+  </section>
+
+  <section class="card" id="g-fincan">
+    <div class="card-head"><span class="eyebrow">Fincan sayısı</span><h2>Bir kahve için kaç fincan?</h2></div>
+    <p><b>Standart: numune başına 5 fincan.</b> Fincanların hepsi aynı kahveden, aynı oranla hazırlanır. Amaç aynı kahvenin her fincanda aynı davranıp davranmadığını görmek: tek bir kusurlu çekirdek sadece bir fincana düşer ve o fincanı ötekilerden ayırır.</p>
+    <ul>
+      <li><b>Evde 3 fincan</b> makul alt sınırdır; uniformity ve defekt kontrolü hâlâ anlamlıdır.</li>
+      <li><b>1–2 fincanla</b> uniformity güvenilir değerlendirilemez; tek fincanda hiç değerlendirilemez. Bu durumda tadım yine yapılır ama fincan kontrolü atlanır.</li>
+      <li>Her fincanı ayrı tart ve ayrı öğüt. Öğütmeden önce değirmeni aynı numuneden birkaç çekirdekle temizle, önceki kahve karışmasın.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="g-akis">
+    <div class="card-head"><span class="eyebrow">Akış</span><h2>Adım adım tadım</h2></div>
+    <p>SCA önce tanımlayıcı, sonra beğenisel değerlendirmeyi önerir; beğeni, tanımı etkilemesin.</p>
+    <ol>
+      <li><b>Hazırlık:</b> Kahveyi tart, fincanların altına numara yaz. Hangi numunenin hangisi olduğunu tadım bitene kadar açıklama.</li>
+      <li><b>Kuru koku (fragrance):</b> Öğütür öğütmez kokla. Yoğunluğu işaretle, koku tanımlayıcılarını seç.</li>
+      <li><b>Su:</b> 93°C suyu fincanın ağzına kadar dök, zamanlayıcıyı başlat, dokunma.</li>
+      <li><b>Kabuk kırma (aroma), 3–5. dakika:</b> Kaşıkla kabuğu üç kez it, burnunu yaklaştır. Aroma yoğunluğunu işaretle.</li>
+      <li><b>Temizlik:</b> Yüzeydeki köpüğü iki kaşıkla al.</li>
+      <li><b>İlk tadım, ~70°C (8–10. dakika):</b> Kaşıkla sert slurp yap. Flavor, aftertaste, asidite, tatlılık ve mouthfeel yoğunluklarını ve tanımlayıcılarını işaretle.</li>
+      <li><b>Soğurken:</b> Asidite ve tatlılık ılıkken, kusurlar ve denge soğudukça netleşir. Beğenisel puanları bu sırada ver; izlenimin değişirse puanı güncelle.</li>
+      <li><b>Fincan kontrolü:</b> Her fincanı ayrı tat, farklı olanı ve kusurlu olanı işaretle. Overall'ı en son ver.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="g-flavor">
+    <div class="card-head"><span class="eyebrow">Tanımlayıcı form</span><h2>Flavor'ın altında ne var?</h2></div>
+    <div class="qa">
+      <b>Kısa cevap: iki ayrı şey.</b>
+      <p>Flavor kutusunun bir tarafında burnun algıladığı koku tanımlayıcıları, diğer tarafında dilin algıladığı ana tatlar var. Acı, tatlı ve ekşi ikinci gruba girer.</p>
+    </div>
+    <h3>1. Tat tanımlayıcıları (en fazla 5)</h3>
+    <p>Yudumladığında ağızdan burna yükselen koku (retronazal). Kuru koku ve aromadaki listenin aynısı kullanılır. Bir kategoriyle birlikte alt başlığını da işaretleyebilir, daha kesin notu serbest yazabilirsin: Meyvemsi + Orman meyvesi işaretle, nota "yaban mersini" yaz.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Kategori</th><th>Alt başlıklar</th><th>Örnek notlar</th></tr></thead>
+      <tbody>
+        <tr><td>Çiçeksi <span class="en">Floral</span></td><td>—</td><td>yasemin, portakal çiçeği, gül</td></tr>
+        <tr><td>Meyvemsi <span class="en">Fruity</span></td><td>Orman meyvesi, Kuru meyve, Narenciye</td><td>yaban mersini, kuru üzüm, hurma, limon, bergamot</td></tr>
+        <tr><td>Ekşi/Fermente <span class="en">Sour/Fermented</span></td><td>Ekşimsi, Fermente</td><td>şarap, sirke, aşırı olgun meyve</td></tr>
+        <tr><td>Yeşil/Bitkisel <span class="en">Green/Vegetative</span></td><td>—</td><td>taze ot, bezelye, çiğ sebze</td></tr>
+        <tr><td>Diğer <span class="en">Other</span></td><td>Kimyasal, Küflü/Toprak, Odunsu</td><td>ilaç, nemli toprak, kâğıt, odun</td></tr>
+        <tr><td>Kavrulmuş <span class="en">Roasted</span></td><td>Tahıl, Yanık, Tütün</td><td>ekmek kabuğu, malt, isli, tütün</td></tr>
+        <tr><td>Fındıksı/Kakao <span class="en">Nutty/Cocoa</span></td><td>Fındıksı, Kakao</td><td>fındık, badem, kakao, bitter çikolata</td></tr>
+        <tr><td>Baharatlı <span class="en">Spice</span></td><td>—</td><td>tarçın, karanfil, karabiber</td></tr>
+        <tr><td>Tatlı <span class="en">Sweet</span></td><td>Vanilya, Esmer şeker</td><td>karamel, bal, pekmez, vanilya</td></tr>
+      </tbody>
+    </table></div>
+    <h3>2. Ana tatlar (en fazla 2)</h3>
+    <p>Dilde algılanan beş temel tat: <b>tuzlu, ekşi, tatlı, acı, umami</b>. Sadece belirgin öne çıkanları işaretle. Her kahvede biraz acılık vardır; acıyı ancak öne çıkıyorsa, özellikle masadaki diğer kahvelere göre fark ediliyorsa işaretle.</p>
+    <p class="hint">"Ekşi" ve "tatlı" iki yerde geçer. Koku listesindeki Ekşi/Fermente ve Tatlı burnun algıladığı kokudur; ana tatlardaki ekşi ve tatlı dildeki histir. Fermente bir koku alıyorsan koku listesini, dilde ekşilik hissediyorsan ana tatları işaretle.</p>
+  </section>
+
+  <section class="card" id="g-diger">
+    <div class="card-head"><span class="eyebrow">Tanımlayıcı form</span><h2>Asidite, tatlılık ve mouthfeel</h2></div>
+    <p><b>Asidite:</b> Kahvenin uyandırdığı ekşi tat algısı. Yoğunluğunu 0–15 işaretlersin; liste yoktur, karakterini kendi kelimelerinle yazarsın: limonumsu, elma gibi, sulu, keskin, yumuşak.</p>
+    <p><b>Tatlılık:</b> Hem tat hem koku olarak algılanan tatlılık. Yoğunluk + serbest kelime: bal, karamel, olgun meyve. Çoğu tadımcı ortalama bir kahveyi 15'lik skalada 5 civarında işaretler.</p>
+    <p><b>Mouthfeel:</b> Body'nin yerini aldı. Yoğunluk skalası gövdenin ağırlığını, doku listesi niteliğini gösterir. En fazla 2 seç:</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Doku</th><th>Ne demek?</th></tr></thead>
+      <tbody>
+        <tr><td>Pürüzlü <span class="en">Rough</span></td><td>Dilde kumlu, tozlu bir his</td></tr>
+        <tr><td>Yağlı <span class="en">Oily</span></td><td>Damağı kaplayan, kaygan bir his</td></tr>
+        <tr><td>Pürüzsüz <span class="en">Smooth</span></td><td>Kadifemsi, yumuşak akan bir his</td></tr>
+        <tr><td>Ağzı kurutan <span class="en">Mouth-drying</span></td><td>Buruk, ağzı çeken his (tanen benzeri)</td></tr>
+        <tr><td>Metalik <span class="en">Metallic</span></td><td>Dilde demir, bozuk para benzeri his</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="card" id="g-begeni">
+    <div class="card-head"><span class="eyebrow">SCA-104</span><h2>Beğenisel form</h2></div>
+    <p>Sekiz kalem 1–9 arası puanlanır: fragrance, aroma, flavor, aftertaste, asidite, tatlılık, mouthfeel ve overall. Puan, o kalemin kalitesine dair senin izlenimindir. 5 nötrdür; 5'in üstü olumlu, altı olumsuz.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Puan</th><th>Anlamı</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Aşırı düşük</td></tr><tr><td class="num">2</td><td>Çok düşük</td></tr>
+        <tr><td class="num">3</td><td>Orta derecede düşük</td></tr><tr><td class="num">4</td><td>Hafif düşük</td></tr>
+        <tr><td class="num">5</td><td>Ne yüksek ne düşük</td></tr><tr><td class="num">6</td><td>Hafif yüksek</td></tr>
+        <tr><td class="num">7</td><td>Orta derecede yüksek</td></tr><tr><td class="num">8</td><td>Çok yüksek</td></tr>
+        <tr><td class="num">9</td><td>Aşırı yüksek</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>İki form birbirinden bağımsızdır.</b> Bir Kenya'nın asiditesi çok yoğun olabilir (tanımlayıcıda 12) ama sert ve hoş değilse beğenide 4 alır. Yoğunluk yüksek diye beğeni de yüksek olmak zorunda değil.</p>
+  </section>
+
+  <section class="card" id="g-uniform">
+    <div class="card-head"><span class="eyebrow">Fincan kontrolü</span><h2>Uniformity nedir?</h2></div>
+    <p>Uniformity, aynı numunenin fincanları arasındaki tutarlılıktır. Beş fincan da aynı kahveden hazırlandığı için aynı tadı vermesi beklenir. Bir fincan belirgin şekilde farklıysa, o lotta homojen olmayan çekirdekler var demektir: farklı olgunlukta kirazlar, karışmış partiler ya da tek tük kusurlu çekirdekler.</p>
+    <ul>
+      <li><b>Uniform değil say:</b> Fincanda diğerlerinde olmayan bir karakter varsa (fazladan fermente bir nota, kurutan bir doku) ya da diğerlerinde olan bir karakter eksikse (meyve hiç yok).</li>
+      <li><b>Sayma:</b> Demlemeden gelen küçük farklar. Bir fincanın biraz daha koyu ya da sulu gelmesi uniformity kusuru değildir.</li>
+    </ul>
+    <p>Satın alma açısından anlamı: uniform olmayan bir lot, aldığın çuvalda kalitenin dalgalanacağı riskini gösterir.</p>
+  </section>
+
+  <section class="card" id="g-ceza">
+    <div class="card-head"><span class="eyebrow">Cezalar</span><h2>Eksi puanlar nasıl belirlenir?</h2></div>
+    <p>Puanlar fincan başına işaretlenir ve skordan düşülür. Yeni sistemde eksi puanın iki kaynağı var:</p>
+    <ul>
+      <li><b>Uniform olmayan fincan: −2.</b> Diğerlerinden belirgin farklı her fincan için.</li>
+      <li><b>Defektli fincan: −4.</b> Fincanda belirgin bir duyusal kusur varsa: patates (çiğ patates, bezelye kabuğu kokusu), küf ya da fenolik (ilaç, klor). Kusurun türü ve fincan numarası birlikte yazılır.</li>
+      <li><b>Defektli fincan aynı zamanda uniform değildir.</b> Tek bir defektli fincan toplam −6 getirir.</li>
+      <li><b>İstisna:</b> Beş fincanın beşi de aynı şekilde defektliyse fincanlar birbirinden farklı değildir; uniform değil işaretlenmez. Ceza 5 × −4 = −20 olur.</li>
+    </ul>
+    <div class="tbl"><table>
+      <thead><tr><th>Durum (5 fincan)</th><th>Ceza</th></tr></thead>
+      <tbody>
+        <tr><td>Bir fincan farklı, kusur yok</td><td class="num">−2</td></tr>
+        <tr><td>Bir fincan defektli</td><td class="num">−6</td></tr>
+        <tr><td>Bir fincan farklı + bir fincan defektli</td><td class="num">−8</td></tr>
+        <tr><td>Beş fincan da aynı şekilde defektli</td><td class="num">−20</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="card" id="g-skor">
+    <div class="card-head"><span class="eyebrow">Hesap</span><h2>Skor nasıl hesaplanır?</h2></div>
+    <div class="formula">Skor = 0,65625 × (8 kalemin toplamı) + 52,75 − 2 × uniform olmayan − 4 × defektli</div>
+    <p>Sonuç en yakın 0,25'e yuvarlanır. Her kaleme 5 (nötr) veren kahve 79'da kalır; 80 ve üstü için ortalama izlenimin nötrün üstüne çıkması gerekir. Hepsi 9 olursa 100, hepsi 1 olursa 58 çıkar.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Her kaleme verilen puan</th><th>Ceza yokken skor</th></tr></thead>
+      <tbody>
+        <tr><td class="num">5</td><td class="num">79,00</td></tr><tr><td class="num">6</td><td class="num">84,25</td></tr>
+        <tr><td class="num">7</td><td class="num">89,50</td></tr><tr><td class="num">8</td><td class="num">94,75</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="card" id="g-eski">
+    <div class="card-head"><span class="eyebrow">Karşılaştırma</span><h2>Eski sistem (2004) kısaca</h2></div>
+    <p>Eski formda 10 kategori vardı: fragrance/aroma, flavor, aftertaste, acidity, body, balance ve overall 6–10 arasında çeyrek puanla; uniformity, clean cup ve sweetness ise fincan başına 2 puanla değerlendirilirdi. Kusurlar "taint" (hafif) ve "fault" (ağır) olarak fincan sayısıyla çarpılıp düşülürdü.</p>
+    <ul>
+      <li>Yoğunluk ile kalite tek puanda birleşirdi; yeni sistemde ikisi ayrı formlarda.</li>
+      <li>Body'nin yerini Mouthfeel aldı; Balance ayrı kategori olmaktan çıktı.</li>
+      <li>Sweetness pratikte hep tam puan alırdı; artık hem yoğunluğu hem kalitesi puanlanıyor.</li>
+      <li>Clean cup ayrı kategori değil; kusur artık defektli fincan olarak işaretleniyor.</li>
+      <li>Skor yine 100 üzerinden ve 80 eşiği korundu, ama hesap mantığı farklı. Eski notlarındaki 85 ile yeni sistemdeki 85'i doğrudan karşılaştırma.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="g-kaynak">
+    <div class="card-head"><span class="eyebrow">Kaynaklar</span><h2>Kaynaklar</h2></div>
+    <ul class="small">
+      <li><a href="https://sca.coffee/sca-news/cva-in-action-activities-9g33z" target="_blank" rel="noopener">SCA: The Coffee Value Assessment (CVA) In Action</a></li>
+      <li><a href="https://sca.coffee/sca-news/cva-in-action-affective-9mt5m" target="_blank" rel="noopener">SCA: CVA In Action, The Affective Assessment</a></li>
+      <li><a href="https://dailycoffeenews.com/2024/11/05/sca-officially-adopts-new-cupping-forms-and-standards/" target="_blank" rel="noopener">Daily Coffee News: SCA Officially Adopts New Cupping Forms and Standards</a></li>
+      <li><a href="https://kaffeemacher.ch/en/blogs/kaffeewissen/coffee-value-assessment" target="_blank" rel="noopener">Kaffeemacher: Coffee Value Assessment</a></li>
+      <li><a href="https://open-exam-prep.com/study-guides/sca-q-grader/cva-descriptive-affective/cva-descriptive-form" target="_blank" rel="noopener">SCA-103 Descriptive Assessment özeti</a></li>
+      <li><a href="https://open-exam-prep.com/study-guides/sca-q-grader/olfactory-evaluation-standards/cva-olfactory-cata-categories" target="_blank" rel="noopener">CVA olfaktif tanımlayıcı listesi</a></li>
+      <li><a href="https://open-exam-prep.com/study-guides/sca-q-grader/cva-descriptive-affective/cva-affective-form-scoring" target="_blank" rel="noopener">SCA-104 Affective Assessment ve skor</a></li>
+      <li><a href="https://open-exam-prep.com/study-guides/sca-q-grader/cva-descriptive-affective/cva-defects-uniformity-practicals" target="_blank" rel="noopener">Defekt ve uniformity kuralları</a></li>
+    </ul>
+  </section>
+</section>
+
+<footer>Bu araç SCA'nın resmi formu değildir; CVA standartlarının (SCA-103, SCA-104) yapısını ev kullanımı için izler.</footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  try { document.documentElement.setAttribute("lang", "tr"); } catch (e) { /* yok */ }
+
+  /* ---------- Data ---------- */
+  var DESC = [
+    ["fragrance", "Fragrance", "kuru koku"], ["aroma", "Aroma", "ıslak koku"],
+    ["flavor", "Flavor", "tat"], ["aftertaste", "Aftertaste", "ağızda kalan"],
+    ["acidity", "Asidite", "acidity"], ["sweetness", "Tatlılık", "sweetness"],
+    ["mouthfeel", "Mouthfeel", "ağız hissi"]
+  ];
+  var AFF = [
+    ["fragrance", "Fragrance", "kuru koku"], ["aroma", "Aroma", "ıslak koku"],
+    ["flavor", "Flavor", "tat"], ["aftertaste", "Aftertaste", "ağızda kalan"],
+    ["acidity", "Asidite", ""], ["sweetness", "Tatlılık", ""],
+    ["mouthfeel", "Mouthfeel", "ağız hissi"], ["overall", "Overall", "genel izlenim"]
+  ];
+  var ANCHORS = ["", "Aşırı düşük", "Çok düşük", "Orta derecede düşük", "Hafif düşük", "Ne yüksek ne düşük",
+    "Hafif yüksek", "Orta derecede yüksek", "Çok yüksek", "Aşırı yüksek"];
+  var CATA = [
+    { id: "floral", tr: "Çiçeksi", en: "Floral", subs: [] },
+    { id: "fruity", tr: "Meyvemsi", en: "Fruity", subs: [["berry", "Orman meyvesi", "Berry"], ["dried", "Kuru meyve", "Dried fruit"], ["citrus", "Narenciye", "Citrus"]] },
+    { id: "sourferm", tr: "Ekşi/Fermente", en: "Sour/Fermented", subs: [["sour", "Ekşimsi", "Sour"], ["ferm", "Fermente", "Fermented"]] },
+    { id: "green", tr: "Yeşil/Bitkisel", en: "Green/Vegetative", subs: [] },
+    { id: "other", tr: "Diğer", en: "Other", subs: [["chem", "Kimyasal", "Chemical"], ["musty", "Küflü/Toprak", "Musty/Earthy"], ["woody", "Odunsu", "Woody"]] },
+    { id: "roasted", tr: "Kavrulmuş", en: "Roasted", subs: [["cereal", "Tahıl", "Cereal"], ["burnt", "Yanık", "Burnt"], ["tobacco", "Tütün", "Tobacco"]] },
+    { id: "nutcocoa", tr: "Fındıksı/Kakao", en: "Nutty/Cocoa", subs: [["nutty", "Fındıksı", "Nutty"], ["cocoa", "Kakao", "Cocoa"]] },
+    { id: "spice", tr: "Baharatlı", en: "Spice", subs: [] },
+    { id: "sweet", tr: "Tatlı", en: "Sweet", subs: [["vanilla", "Vanilya", "Vanilla"], ["brownsugar", "Esmer şeker", "Brown sugar"]] }
+  ];
+  var TASTES = [["salty", "Tuzlu", "Salty"], ["sour", "Ekşi", "Sour"], ["sweet", "Tatlı", "Sweet"], ["bitter", "Acı", "Bitter"], ["umami", "Umami", "Umami"]];
+  var MOUTH = [["rough", "Pürüzlü", "Rough"], ["oily", "Yağlı", "Oily"], ["smooth", "Pürüzsüz", "Smooth"], ["drying", "Ağzı kurutan", "Mouth-drying"], ["metallic", "Metalik", "Metallic"]];
+  var DEFECTS = ["Patates", "Küflü", "Fenolik", "Diğer"];
+  var LIMITS = { ortho: 5, retro: 5, tastes: 2, mouth: 2 };
+  var KEY = "cva-tadim-defteri-v1";
+
+  var LABEL = {};
+  CATA.forEach(function (c) { LABEL[c.id] = c.tr; c.subs.forEach(function (s) { LABEL[s[0]] = s[1]; }); });
+  var TASTE_L = {}; TASTES.forEach(function (t) { TASTE_L[t[0]] = t[1]; });
+  var MOUTH_L = {}; MOUTH.forEach(function (t) { MOUTH_L[t[0]] = t[1]; });
+
+  function emptyCups() { var a = []; for (var i = 0; i < 5; i++) a.push({ nu: false, def: false, type: "" }); return a; }
+  function blank() {
+    return {
+      example: false,
+      info: { code: "", coffee: "", process: "", roastLevel: "", roastDate: "", cupDate: "", taster: "", grind: "" },
+      desc: { fragrance: null, aroma: null, flavor: null, aftertaste: null, acidity: null, sweetness: null, mouthfeel: null },
+      ortho: [], retro: [], tastes: [], mouth: [],
+      notes: { ortho: "", retro: "", acidity: "", sweetness: "", mouth: "" },
+      aff: { fragrance: null, aroma: null, flavor: null, aftertaste: null, acidity: null, sweetness: null, mouthfeel: null, overall: null },
+      cupCount: 5, cups: emptyCups()
+    };
+  }
+  function example() {
+    var s = blank();
+    s.example = true;
+    s.info = { code: "Örnek", coffee: "Etiyopya Guji (örnek)", process: "Natürel", roastLevel: "Açık-orta", roastDate: "", cupDate: "", taster: "", grind: "Red Clix 52" };
+    s.desc = { fragrance: 9, aroma: 10, flavor: 9, aftertaste: 7, acidity: 10, sweetness: 7, mouthfeel: 6 };
+    s.ortho = ["fruity", "berry", "floral", "sweet"];
+    s.retro = ["berry", "citrus", "cocoa"];
+    s.tastes = ["sweet", "sour"];
+    s.mouth = ["smooth"];
+    s.notes = { ortho: "yaban mersini, yasemin", retro: "bergamot", acidity: "parlak, limonumsu", sweetness: "bal, olgun meyve", mouth: "" };
+    s.aff = { fragrance: 7, aroma: 7, flavor: 7, aftertaste: 6, acidity: 7, sweetness: 7, mouthfeel: 6, overall: 7 };
+    s.cups[3].nu = true;
+    return s;
+  }
+
+  var state;
+  try {
+    var raw = localStorage.getItem(KEY);
+    state = raw ? JSON.parse(raw) : null;
+  } catch (e) { state = null; }
+  if (!state || !state.desc || !state.aff) state = example();
+  if (!state.cups || state.cups.length !== 5) state.cups = emptyCups();
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage yok: sorun değil */ } }
+
+  /* ---------- Helpers ---------- */
+  function $(id) { return document.getElementById(id); }
+  function el(tag, attrs, text) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { if (attrs[k] !== null && attrs[k] !== undefined) n.setAttribute(k, attrs[k]); });
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function fmt(x, d) { return x.toFixed(d === undefined ? 2 : d).replace(".", ","); }
+  function dash(v) { return v === null || v === undefined || v === "" ? "—" : String(v); }
+
+  /* ---------- Build: intensity sliders ---------- */
+  DESC.forEach(function (d) {
+    var host = $("int-" + d[0]);
+    var row = el("div", { "class": "int-row" });
+    var lab = el("label", { "for": "r-" + d[0] }, d[1]);
+    lab.appendChild(el("span", { "class": "en" }, d[2]));
+    var out = el("output", { id: "o-" + d[0], "for": "r-" + d[0] }, "—");
+    var rng = el("input", { type: "range", id: "r-" + d[0], min: "0", max: "15", step: "1", value: "0", "data-k": d[0], "aria-label": d[1] + " yoğunluğu, 0 ile 15 arası" });
+    var ticks = el("div", { "class": "ticks", "aria-hidden": "true" });
+    [["0", "0%"], ["5 orta", "33.33%"], ["10 yüksek", "66.67%"], ["15", "100%"]].forEach(function (t) {
+      var sp = el("span", null, t[0]); sp.style.left = t[1]; ticks.appendChild(sp);
+    });
+    row.appendChild(lab); row.appendChild(out); row.appendChild(rng); row.appendChild(ticks);
+    host.appendChild(row);
+    rng.addEventListener("input", function () { state.desc[d[0]] = Number(rng.value); touch(); });
+  });
+
+  /* ---------- Build: chips ---------- */
+  function chip(list, id, tr, en, cls) {
+    var b = el("button", { type: "button", "class": "chip " + (cls || ""), "data-list": list, "data-id": id, "aria-pressed": "false" }, tr);
+    if (en) b.appendChild(el("small", null, en));
+    return b;
+  }
+  ["ortho", "retro"].forEach(function (list) {
+    var host = $("cata-" + list);
+    CATA.forEach(function (c) {
+      var g = el("div", { "class": "cata-group" });
+      g.appendChild(chip(list, c.id, c.tr, null, "cat"));
+      c.subs.forEach(function (s) { g.appendChild(chip(list, s[0], s[1], null, "sub-chip")); });
+      host.appendChild(g);
+    });
+  });
+  TASTES.forEach(function (t) { $("chips-tastes").appendChild(chip("tastes", t[0], t[1], null, "")); });
+  MOUTH.forEach(function (t) { $("chips-mouth").appendChild(chip("mouth", t[0], t[1], t[2], "")); });
+
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest(".chip");
+    if (!b || b.disabled) return;
+    var list = b.getAttribute("data-list"), id = b.getAttribute("data-id");
+    var arr = state[list], i = arr.indexOf(id);
+    if (i >= 0) arr.splice(i, 1);
+    else if (arr.length < LIMITS[list]) arr.push(id);
+    touch();
+  });
+
+  /* ---------- Build: affective ---------- */
+  AFF.forEach(function (a) {
+    var row = el("div", { "class": "aff-row" });
+    var top = el("div", { "class": "aff-top" });
+    var name = el("span"); name.appendChild(el("b", null, a[1])); if (a[2]) name.appendChild(el("span", { "class": "en" }, a[2]));
+    top.appendChild(name);
+    top.appendChild(el("span", { "class": "anchor", id: "an-" + a[0] }, ""));
+    var sc = el("div", { "class": "scale", role: "radiogroup", "aria-label": a[1] + " puanı, 1 ile 9 arası" });
+    for (var v = 1; v <= 9; v++) {
+      var btn = el("button", { type: "button", role: "radio", "aria-checked": "false", "data-aff": a[0], "data-v": String(v), title: v + " · " + ANCHORS[v], "aria-label": v + ", " + ANCHORS[v] }, String(v));
+      if (v === 5) btn.setAttribute("data-mid", "");
+      sc.appendChild(btn);
+    }
+    row.appendChild(top); row.appendChild(sc);
+    $("affRows").appendChild(row);
+  });
+  $("affRows").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-aff]"); if (!b) return;
+    var k = b.getAttribute("data-aff"), v = Number(b.getAttribute("data-v"));
+    state.aff[k] = state.aff[k] === v ? null : v;
+    touch();
+  });
+
+  /* ---------- Build: info + notes ---------- */
+  document.querySelectorAll("[data-info]").forEach(function (inp) {
+    inp.addEventListener("input", function () { state.info[inp.getAttribute("data-info")] = inp.value; touch(true); });
+  });
+  document.querySelectorAll("[data-note]").forEach(function (inp) {
+    inp.addEventListener("input", function () { state.notes[inp.getAttribute("data-note")] = inp.value; touch(true); });
+  });
+  $("infoForm").addEventListener("submit", function (e) { e.preventDefault(); });
+
+  /* ---------- Cups ---------- */
+  function renderCups() {
+    var host = $("cupRows"); host.textContent = "";
+    var n = state.cupCount;
+    for (var i = 0; i < n; i++) {
+      var c = state.cups[i];
+      var row = el("div", { "class": "cup-row" });
+      row.appendChild(el("span", { "class": "cup-n" }, "Fincan " + (i + 1)));
+      var t1 = el("label", { "class": "toggle" });
+      var nu = el("input", { type: "checkbox", id: "nu-" + i, "data-cup": String(i), "data-f": "nu" }); nu.checked = c.nu;
+      t1.appendChild(nu); t1.appendChild(document.createTextNode("Uniform değil"));
+      var t2 = el("label", { "class": "toggle" });
+      var df = el("input", { type: "checkbox", id: "df-" + i, "data-cup": String(i), "data-f": "def" }); df.checked = c.def;
+      t2.appendChild(df); t2.appendChild(document.createTextNode("Defektli"));
+      var sel = el("select", { id: "dt-" + i, "data-cup": String(i), "data-f": "type", "aria-label": "Fincan " + (i + 1) + " kusur türü" });
+      sel.appendChild(el("option", { value: "" }, c.def ? "Kusur türü seç" : "Kusur türü"));
+      DEFECTS.forEach(function (d) { var o = el("option", { value: d }, d); if (c.type === d) o.selected = true; sel.appendChild(o); });
+      sel.disabled = !c.def;
+      row.appendChild(t1); row.appendChild(t2); row.appendChild(sel);
+      host.appendChild(row);
+    }
+    var note = n === 1 ? "Tek fincanda uniformity değerlendirilemez." : n === 2 ? "İki fincanla uniformity güvenilir değil; en az 3 önerilir." : n < 5 ? "Ev için yeterli; standart 5 fincandır." : "SCA standardı.";
+    $("cupNote").textContent = note;
+  }
+  $("cupCount").addEventListener("change", function () { state.cupCount = Number($("cupCount").value); applyDefectRule(); renderCups(); touch(); });
+  $("cupRows").addEventListener("change", function (ev) {
+    var t = ev.target, i = Number(t.getAttribute("data-cup")), f = t.getAttribute("data-f");
+    if (isNaN(i) || !f) return;
+    var c = state.cups[i];
+    if (f === "nu") c.nu = t.checked;
+    if (f === "type") c.type = t.value;
+    if (f === "def") {
+      c.def = t.checked;
+      if (!c.def) { c.type = ""; c.nu = false; }
+      applyDefectRule();
+    }
+    renderCups(); touch();
+  });
+  function applyDefectRule() {
+    var n = state.cupCount, cups = state.cups.slice(0, n);
+    var allDef = n > 1 && cups.every(function (c) { return c.def; });
+    if (allDef) cups.forEach(function (c) { c.nu = false; });
+    else cups.forEach(function (c) { if (c.def) c.nu = true; });
+  }
+
+  /* ---------- Compute ---------- */
+  function compute() {
+    var sum = 0, done = 0;
+    AFF.forEach(function (a) { var v = state.aff[a[0]]; if (v !== null && v !== undefined) { sum += v; done++; } });
+    var cups = state.cups.slice(0, state.cupCount);
+    var u = cups.filter(function (c) { return c.nu; }).length;
+    var d = cups.filter(function (c) { return c.def; }).length;
+    var res = { sum: sum, done: done, u: u, d: d, complete: done === 8 };
+    if (res.complete) {
+      res.base = 0.65625 * sum + 52.75;
+      res.pen = 2 * u + 4 * d;
+      res.score = Math.round((res.base - res.pen) * 4) / 4;
+    }
+    return res;
+  }
+
+  /* ---------- Summary text + CSV ---------- */
+  function listLabels(arr, map) { return arr.length ? arr.map(function (k) { return map[k] || k; }).join(", ") : "—"; }
+  function cupList(f) {
+    var out = [];
+    state.cups.slice(0, state.cupCount).forEach(function (c, i) { if (c[f]) out.push(String(i + 1) + (f === "def" && c.type ? " (" + c.type + ")" : "")); });
+    return out;
+  }
+  function buildText(r) {
+    var I = state.info, D = state.desc, N = state.notes, A = state.aff;
+    var L = [];
+    L.push("CVA TADIM ÖZETİ");
+    L.push("================");
+    L.push("Numune: " + dash(I.code) + "   Kahve / lot: " + dash(I.coffee));
+    L.push("İşleme: " + dash(I.process) + "   Kavurma derecesi: " + dash(I.roastLevel));
+    L.push("Kavurma tarihi: " + dash(I.roastDate) + "   Tadım tarihi: " + dash(I.cupDate));
+    L.push("Tadımcı: " + dash(I.taster) + "   Öğütüm: " + dash(I.grind) + "   Fincan: " + state.cupCount);
+    L.push("");
+    L.push("TANIMLAYICI (yoğunluk 0–15)");
+    L.push("Fragrance: " + dash(D.fragrance) + "   Aroma: " + dash(D.aroma));
+    L.push("  Koku tanımlayıcıları: " + listLabels(state.ortho, LABEL) + (N.ortho ? " · " + N.ortho : ""));
+    L.push("Flavor: " + dash(D.flavor) + "   Aftertaste: " + dash(D.aftertaste));
+    L.push("  Tat tanımlayıcıları: " + listLabels(state.retro, LABEL) + (N.retro ? " · " + N.retro : ""));
+    L.push("  Ana tatlar: " + listLabels(state.tastes, TASTE_L));
+    L.push("Asidite: " + dash(D.acidity) + (N.acidity ? " · " + N.acidity : ""));
+    L.push("Tatlılık: " + dash(D.sweetness) + (N.sweetness ? " · " + N.sweetness : ""));
+    L.push("Mouthfeel: " + dash(D.mouthfeel) + "   Doku: " + listLabels(state.mouth, MOUTH_L) + (N.mouth ? " · " + N.mouth : ""));
+    L.push("");
+    L.push("BEĞENİSEL (1–9)");
+    AFF.forEach(function (a) { L.push(("  " + a[1] + ":            ").slice(0, 16) + dash(A[a[0]])); });
+    L.push("  Toplam:       " + (r.done ? r.sum : "—") + (r.complete ? "" : "  (" + r.done + "/8 kalem)"));
+    L.push("");
+    L.push("FİNCANLAR");
+    var nu = cupList("nu"), df = cupList("def");
+    L.push("  Uniform olmayan: " + nu.length + (nu.length ? " (fincan " + nu.join(", ") + ")" : ""));
+    L.push("  Defektli: " + df.length + (df.length ? " (fincan " + df.join(", ") + ")" : ""));
+    L.push("");
+    L.push("SKOR");
+    if (r.complete) {
+      L.push("  0,65625 × " + r.sum + " + 52,75 = " + fmt(r.base));
+      L.push("  Ceza: −" + r.pen + " (" + r.u + " × 2 + " + r.d + " × 4)");
+      L.push("  CVA skoru: " + fmt(r.score) + "  (0,25'e yuvarlanmış)");
+    } else {
+      L.push("  Hesaplanmadı: " + r.done + "/8 beğenisel kalem puanlandı.");
+    }
+    L.push("");
+    L.push("SCA CVA yapısına göre (SCA-103 / SCA-104).");
+    return L.join("\n");
+  }
+  function csvCell(v) {
+    var s = v === null || v === undefined ? "" : String(v);
+    return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function buildCSV(r) {
+    var I = state.info, D = state.desc, N = state.notes, A = state.aff;
+    var cols = [
+      ["Numune", I.code], ["Kahve / lot", I.coffee], ["İşleme", I.process], ["Kavurma derecesi", I.roastLevel],
+      ["Kavurma tarihi", I.roastDate], ["Tadım tarihi", I.cupDate], ["Tadımcı", I.taster], ["Öğütüm", I.grind], ["Fincan sayısı", state.cupCount],
+      ["Fragrance yoğunluk", D.fragrance], ["Aroma yoğunluk", D.aroma],
+      ["Koku tanımlayıcıları", state.ortho.map(function (k) { return LABEL[k]; }).join(", ")], ["Koku notu", N.ortho],
+      ["Flavor yoğunluk", D.flavor], ["Aftertaste yoğunluk", D.aftertaste],
+      ["Tat tanımlayıcıları", state.retro.map(function (k) { return LABEL[k]; }).join(", ")], ["Ana tatlar", state.tastes.map(function (k) { return TASTE_L[k]; }).join(", ")], ["Tat notu", N.retro],
+      ["Asidite yoğunluk", D.acidity], ["Asidite notu", N.acidity], ["Tatlılık yoğunluk", D.sweetness], ["Tatlılık notu", N.sweetness],
+      ["Mouthfeel yoğunluk", D.mouthfeel], ["Mouthfeel doku", state.mouth.map(function (k) { return MOUTH_L[k]; }).join(", ")], ["Mouthfeel notu", N.mouth]
+    ];
+    AFF.forEach(function (a) { cols.push([a[1] + " (1-9)", A[a[0]]]); });
+    cols.push(["Beğenisel toplam", r.done ? r.sum : ""]);
+    cols.push(["Uniform olmayan fincan", r.u], ["Defektli fincan", r.d], ["Defekt türleri", cupList("def").join(", ")]);
+    cols.push(["Ceza", r.complete ? -r.pen : ""], ["CVA skoru", r.complete ? fmt(r.score) : ""]);
+    return "﻿" + cols.map(function (c) { return csvCell(c[0]); }).join(";") + "\r\n" + cols.map(function (c) { return csvCell(c[1]); }).join(";") + "\r\n";
+  }
+
+  /* ---------- Render ---------- */
+  function render() {
+    // info + notes (only set when different to keep cursor)
+    document.querySelectorAll("[data-info]").forEach(function (inp) { var v = state.info[inp.getAttribute("data-info")] || ""; if (inp.value !== v) inp.value = v; });
+    document.querySelectorAll("[data-note]").forEach(function (inp) { var v = state.notes[inp.getAttribute("data-note")] || ""; if (inp.value !== v) inp.value = v; });
+    // sliders
+    DESC.forEach(function (d) {
+      var v = state.desc[d[0]], rng = $("r-" + d[0]), row = rng.parentNode;
+      row.classList.toggle("unset", v === null || v === undefined);
+      $("o-" + d[0]).textContent = v === null || v === undefined ? "—" : String(v);
+      if (v !== null && v !== undefined && Number(rng.value) !== v) rng.value = String(v);
+      if ((v === null || v === undefined) && rng.value !== "0") rng.value = "0";
+    });
+    // chips
+    ["ortho", "retro", "tastes", "mouth"].forEach(function (list) {
+      var arr = state[list], full = arr.length >= LIMITS[list];
+      document.querySelectorAll('.chip[data-list="' + list + '"]').forEach(function (b) {
+        var on = arr.indexOf(b.getAttribute("data-id")) >= 0;
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.disabled = full && !on;
+      });
+      var cnt = $("cnt-" + list);
+      cnt.textContent = arr.length + " / " + LIMITS[list];
+      cnt.classList.toggle("full", full);
+    });
+    // affective
+    document.querySelectorAll("button[data-aff]").forEach(function (b) {
+      b.setAttribute("aria-checked", state.aff[b.getAttribute("data-aff")] === Number(b.getAttribute("data-v")) ? "true" : "false");
+    });
+    AFF.forEach(function (a) { var v = state.aff[a[0]]; $("an-" + a[0]).textContent = v ? ANCHORS[v] : ""; });
+    $("cupCount").value = String(state.cupCount);
+
+    var r = compute();
+    $("affSum").textContent = r.done ? r.sum + (r.complete ? "" : "  (" + r.done + "/8)") : "—";
+
+    var calc = $("calc"); calc.textContent = "";
+    function line(a, b, cls) { var d = el("div", cls ? { "class": cls } : null); d.appendChild(el("span", null, a)); d.appendChild(el("span", null, b)); calc.appendChild(d); }
+    if (r.complete) {
+      $("score").textContent = fmt(r.score);
+      var ok = r.score >= 80;
+      $("badge").textContent = ok ? "80 ve üzeri · specialty eşiğinin üstünde" : "80 altında · specialty eşiğinin altında";
+      $("badge").className = "badge" + (ok ? " ok" : "");
+      line("8 kalemin toplamı", String(r.sum));
+      line("0,65625 × " + r.sum + " + 52,75", fmt(r.base));
+      line("Uniform olmayan fincan × 2", r.u ? "−" + 2 * r.u : "0", r.u ? "neg" : "");
+      line("Defektli fincan × 4", r.d ? "−" + 4 * r.d : "0", r.d ? "neg" : "");
+      line("CVA skoru (0,25'e yuvarlanmış)", fmt(r.score), "tot");
+      $("pill").textContent = "Skor " + fmt(r.score);
+      $("pill").className = "pill" + (ok ? " ok" : "");
+    } else {
+      $("score").textContent = "—";
+      $("badge").textContent = r.done + "/8 kalem puanlandı · hepsi puanlanınca hesaplanır";
+      $("badge").className = "badge";
+      $("pill").textContent = "Skor —";
+      $("pill").className = "pill";
+    }
+    $("summary").textContent = buildText(r);
+    $("exampleBanner").hidden = !state.example;
+    return r;
+  }
+
+  function touch() {
+    state.example = false;
+    save(); render();
+  }
+
+  /* ---------- Actions ---------- */
+  function setStatus(msg) { $("status").textContent = msg; if (msg) setTimeout(function () { if ($("status").textContent === msg) $("status").textContent = ""; }, 4000); }
+  $("btnCopy").addEventListener("click", function () {
+    var text = $("summary").textContent;
+    function fallback() {
+      var range = document.createRange(); range.selectNodeContents($("summary"));
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      setStatus("Özet seçildi; kopyalayabilirsin.");
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { setStatus("Özet kopyalandı."); }, fallback);
+      } else fallback();
+    } catch (e) { fallback(); }
+  });
+
+  function fname(ext) {
+    var base = (state.info.code || state.info.coffee || "numune").toLocaleLowerCase("tr-TR")
+      .replace(/ç/g, "c").replace(/ğ/g, "g").replace(/ı/g, "i").replace(/ö/g, "o").replace(/ş/g, "s").replace(/ü/g, "u")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "numune";
+    var d = state.info.cupDate || new Date().toISOString().slice(0, 10);
+    return "cva-" + base + "-" + d + "." + ext;
+  }
+
+  var dl = null, dlMode = "pending";
+  function showDl() { var on = dlMode === "cap" || dlMode === "blob"; $("btnTxt").hidden = !on; $("btnCsv").hidden = !on; }
+  if (window.claude && typeof window.claude.use === "function") {
+    window.claude.use("downloads").then(function (ns) { dl = ns; dlMode = ns ? "cap" : "none"; showDl(); }, function () { dlMode = "none"; showDl(); });
+  } else { dlMode = "blob"; showDl(); }
+
+  function offer(filename, data, mime) {
+    if (dlMode === "cap" && dl) {
+      dl.save({ filename: filename, data: data }).then(function () { setStatus("Dosya kaydedildi: " + filename); }, function (err) {
+        var code = err && err.code;
+        if (code === "declined") setStatus("İndirme iptal edildi.");
+        else if (code === "rate_limited") setStatus("Bir indirme penceresi zaten açık; birazdan tekrar dene.");
+        else { setStatus("Bu görünümde indirme kullanılamıyor; özeti kopyalayabilirsin."); dlMode = "none"; showDl(); }
+      });
+    } else if (dlMode === "blob") {
+      try {
+        var blob = new Blob([data], { type: mime });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a"); a.href = url; a.download = filename; document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1000);
+        setStatus("İndirildi: " + filename);
+      } catch (e) { setStatus("İndirme başlatılamadı; özeti kopyalayabilirsin."); }
+    }
+  }
+  $("btnTxt").addEventListener("click", function () { offer(fname("txt"), $("summary").textContent, "text/plain;charset=utf-8"); });
+  $("btnCsv").addEventListener("click", function () { offer(fname("csv"), buildCSV(compute()), "text/csv;charset=utf-8"); });
+
+  // In-page confirm for reset
+  function resetUI(confirming) {
+    var w = $("resetWrap"); w.textContent = "";
+    if (!confirming) {
+      var b = el("button", { type: "button", "class": "btn ghost", id: "btnReset" }, "Yeni tadım");
+      b.addEventListener("click", function () { resetUI(true); });
+      w.appendChild(b);
+    } else {
+      var y = el("button", { type: "button", "class": "btn danger", id: "btnResetYes" }, "Evet, tüm formu temizle");
+      var n = el("button", { type: "button", "class": "btn ghost", id: "btnResetNo" }, "Vazgeç");
+      y.addEventListener("click", function () { state = blank(); renderCups(); save(); render(); resetUI(false); setStatus("Form temizlendi."); });
+      n.addEventListener("click", function () { resetUI(false); });
+      w.appendChild(y); w.appendChild(document.createTextNode(" ")); w.appendChild(n);
+      y.focus();
+    }
+  }
+  resetUI(false);
+  $("clearExample").addEventListener("click", function () {
+    state = blank(); renderCups(); save(); render(); window.scrollTo({ top: 0 }); $("f-code").focus();
+  });
+
+  /* ---------- Views ---------- */
+  function show(view) {
+    if (view !== "rehber") view = "tadim";
+    $("view-tadim").hidden = view !== "tadim";
+    $("view-rehber").hidden = view !== "rehber";
+    $("tab-tadim").setAttribute("aria-selected", view === "tadim" ? "true" : "false");
+    $("tab-rehber").setAttribute("aria-selected", view === "rehber" ? "true" : "false");
+  }
+  function viewFromHash() {
+    var h = (location.hash || "").replace("#", "");
+    if (h === "rehber" || h.indexOf("g-") === 0) return "rehber";
+    return "tadim";
+  }
+  document.querySelectorAll(".tab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      var v = t.getAttribute("data-view");
+      show(v);
+      try { history.replaceState(null, "", "#" + v); } catch (e) { location.hash = v; }
+      window.scrollTo({ top: 0 });
+    });
+  });
+  window.addEventListener("hashchange", function () { show(viewFromHash()); });
+  $("pill").addEventListener("click", function () {
+    show("tadim");
+    try { history.replaceState(null, "", "#tadim"); } catch (e) { /* yok */ }
+    $("result").scrollIntoView({ block: "start" });
+  });
+
+  show(viewFromHash());
+  renderCups();
+  render();
+})();
+</script>
+</body>
+</html>

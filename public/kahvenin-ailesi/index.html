@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coffea Soy Ağacı</title>
+<meta name="description" content="Kahve türlerinin akrabalığı, Arabica'nın anne-babası, çeşitlerin ebeveynleri, hangi türün içildiği ve tadı: dokununca açılan bir soy ağacı.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Schibsted+Grotesk:wght@500;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<style>
+/* Layout: tek sütunlu saha rehberi; üstte aile şeması, ortada dokunarak açılan soy ağacı, altta türlerin lezzet kartları */
+:root {
+  --bg: #EDF2EC;
+  --surface: #FAFCF9;
+  --ink: #14231B;
+  --muted: #4C5D53;
+  --line: #C6D2C9;
+  --accent: #B3322A;
+  --accent-soft: #F7E2DD;
+  --father: #2C5A88;
+  --world-bg: #D6E9D8;
+  --world-fg: #1C5431;
+  --rare-bg: #F4E5C6;
+  --rare-fg: #6C4607;
+  --none-bg: #E2E7E3;
+  --none-fg: #45514A;
+  --font-display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1612;
+    --surface: #15201A;
+    --ink: #E2ECE5;
+    --muted: #A1B3A8;
+    --line: #2B3C33;
+    --accent: #FF7B6B;
+    --accent-soft: #3B1F1B;
+    --father: #8DB9F0;
+    --world-bg: #1F3A2A;
+    --world-fg: #A8DCB7;
+    --rare-bg: #3D2E12;
+    --rare-fg: #F0CB85;
+    --none-bg: #26302B;
+    --none-fg: #B7C3BC;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1612;
+  --surface: #15201A;
+  --ink: #E2ECE5;
+  --muted: #A1B3A8;
+  --line: #2B3C33;
+  --accent: #FF7B6B;
+  --accent-soft: #3B1F1B;
+  --father: #8DB9F0;
+  --world-bg: #1F3A2A;
+  --world-fg: #A8DCB7;
+  --rare-bg: #3D2E12;
+  --rare-fg: #F0CB85;
+  --none-bg: #26302B;
+  --none-fg: #B7C3BC;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap {
+  max-width: 46rem;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+h1, h2, h3 { font-family: var(--font-display); color: var(--ink); margin: 0; text-wrap: balance; }
+
+/* Başlık */
+.top { display: flex; flex-direction: column; gap: 12px; }
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+h1 { font-weight: 800; font-size: clamp(2.15rem, 8.5vw, 3.3rem); line-height: 1.02; letter-spacing: -.025em; }
+.deck { margin: 0; font-size: 1.15rem; line-height: 1.5; color: var(--muted); max-width: 36rem; text-wrap: pretty; }
+h2 { font-weight: 700; font-size: 1.55rem; line-height: 1.15; letter-spacing: -.012em; }
+.lead, .note { margin: 0; color: var(--muted); max-width: 38rem; text-wrap: pretty; }
+.note { font-size: .97rem; }
+
+/* Kısaca */
+.kisaca ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.kisaca li { position: relative; padding-left: 22px; max-width: 38rem; text-wrap: pretty; }
+.kisaca li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: .52em;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.kisaca b { font-family: var(--font-display); font-weight: 700; }
+
+/* Aile şeması */
+.aile {
+  margin: 0;
+  padding: 16px 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.aile svg { display: block; width: 100%; max-width: 520px; height: auto; margin-inline: auto; font-family: var(--font-display); }
+.aile figcaption { font-size: .97rem; color: var(--muted); padding-inline: 6px; max-width: 38rem; margin-inline: auto; text-wrap: pretty; }
+.dg-line { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.dg-head { fill: var(--muted); }
+.dg-box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.dg-dash { stroke-dasharray: 5 4; stroke: var(--muted); }
+.dg-arabica { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.dg-t { fill: var(--ink); font-size: 12px; }
+.dg-b { font-size: 14px; font-weight: 800; }
+.dg-b2 { font-size: 12.5px; font-weight: 700; }
+.dg-i { font-family: var(--font-body); font-style: italic; font-weight: 600; font-size: 13px; }
+.dg-big { font-size: 15px; }
+.dg-m { fill: var(--muted); font-size: 11px; }
+.dg-it { font-style: italic; }
+.dg-mom { fill: var(--accent); font-size: 12px; font-weight: 700; }
+.dg-dad { fill: var(--father); font-size: 12px; font-weight: 700; }
+
+/* Etiketler */
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  line-height: 1.45;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chip.d-world { background: var(--world-bg); color: var(--world-fg); border-color: transparent; }
+.chip.d-small { color: var(--world-fg); border-color: var(--world-fg); }
+.chip.d-rare { background: var(--rare-bg); color: var(--rare-fg); border-color: transparent; }
+.chip.d-none { background: var(--none-bg); color: var(--none-fg); border-color: transparent; }
+.chip.mom { color: var(--accent); border-color: var(--accent); }
+.chip.dad { color: var(--father); border-color: var(--father); }
+.chip.child { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+
+/* Nasıl okunur */
+.okuma { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 14px; align-items: baseline; }
+.okuma dt { justify-self: start; }
+.okuma dd { margin: 0; color: var(--muted); font-size: .98rem; }
+@media (max-width: 480px) {
+  .okuma { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .okuma dd { margin-bottom: 10px; }
+}
+
+/* Araçlar */
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.search {
+  flex: 1 1 15rem;
+  min-width: 0;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.search::placeholder { color: var(--muted); }
+.btn {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: .92rem;
+  color: var(--ink);
+  background: transparent;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  padding: 8px 14px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.btn:hover { background: var(--ink); color: var(--bg); }
+.search:focus-visible, .btn:focus-visible, .ref:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.legend-label {
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.fbtn { cursor: pointer; min-height: 40px; padding: 6px 12px; font-size: .72rem; border-width: 1.5px; }
+.fbtn[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px currentColor; }
+.fbtn[aria-pressed="true"]::before { content: "✓ "; }
+.fbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.status { margin: 0; min-height: 1.4em; font-size: .92rem; color: var(--muted); }
+
+/* Cins kartı */
+.cins {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cins p { margin: 0; font-size: .98rem; color: var(--muted); text-wrap: pretty; }
+
+/* Ağaç */
+.tree { display: flex; flex-direction: column; gap: 6px; }
+.node > summary {
+  list-style: none;
+  cursor: pointer;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: background-color .25s, border-color .25s;
+}
+.node > summary::-webkit-details-marker { display: none; }
+.sumrow { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; min-height: 44px; }
+.chev { flex: none; width: 18px; height: 18px; margin-top: 3px; color: var(--muted); transition: transform .15s ease; }
+.node[open] > summary .chev { transform: rotate(90deg); }
+.head { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.l1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.nm { font-family: var(--font-display); font-weight: 700; font-size: 1.06rem; line-height: 1.25; }
+.sci { font-style: italic; color: var(--muted); font-size: .95rem; }
+.sci.alt { font-style: normal; }
+.par { font-size: .93rem; color: var(--muted); line-height: 1.4; }
+.count { flex: none; font-family: var(--font-mono); font-size: .72rem; color: var(--muted); margin-top: 4px; white-space: nowrap; }
+.body { display: flex; flex-direction: column; gap: 10px; padding: 10px 0 4px 10px; }
+.facts { margin: 0; display: flex; flex-direction: column; gap: 10px; max-width: 40rem; }
+.frow dt {
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.frow dd { margin: 2px 0 0; font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+.how { color: var(--muted); }
+.mom-l { font-family: var(--font-display); font-weight: 700; color: var(--accent); }
+.dad-l { font-family: var(--font-display); font-weight: 700; color: var(--father); }
+.ref {
+  font: inherit;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.ref:hover { color: var(--accent); }
+.plain { font-family: var(--font-display); font-weight: 700; }
+.kids { display: flex; flex-direction: column; gap: 6px; padding-left: 8px; border-left: 2px solid var(--line); }
+.node.flash > summary { background: var(--accent-soft); border-color: var(--accent); }
+
+/* Lezzet kartları */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 10px; }
+.card {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.card h3 { font-weight: 700; font-size: 1.18rem; line-height: 1.2; }
+.card .facts { gap: 8px; }
+.card .btn { align-self: flex-start; margin-top: auto; }
+
+/* Kaynaklar */
+.kaynak ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: .93rem; color: var(--muted); }
+.kaynak a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 2px; overflow-wrap: anywhere; }
+
+/* Terimler, şema bağlantıları, geri dön */
+.term {
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.term.mom { color: var(--accent); }
+.term.dad { color: var(--father); }
+.dg-link { cursor: pointer; }
+.dg-link:hover .dg-box, .dg-link:focus-visible .dg-box { stroke: var(--accent); stroke-width: 2.5; }
+.dg-link:hover .dg-arabica, .dg-link:focus-visible .dg-arabica { stroke-width: 3.5; }
+.dg-link:focus-visible { outline: none; }
+.backbtn {
+  position: fixed;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: .95rem;
+  color: var(--surface);
+  background: var(--ink);
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  min-height: 48px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .2);
+  cursor: pointer;
+}
+.backbtn svg { width: 18px; height: 18px; }
+.backbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap" lang="tr">
+  <header class="top">
+    <p class="eyebrow">Coffea cinsi · 133 tür</p>
+    <h1>Kahvenin soy ağacı</h1>
+    <p class="deck">Kahve türleri birbirinin atası değil, aynı ailenin kardeşleri. Tek istisna, iki türün çocuğu olan Arabica. Her dala dokunup anne-babasını, tadını ve fincana girip girmediğini görebilirsin.</p>
+  </header>
+
+  <section class="kisaca" aria-labelledby="h-kisaca">
+    <h2 id="h-kisaca">Kısaca</h2>
+    <ul>
+      <li><b>Türler kardeştir.</b> 133 kahve türü ortak bir atadan gelir. Liberica ya da Stenophylla, Arabica'nın atası değil kuzenidir.</li>
+      <li><b>Arabica iki türün çocuğudur.</b> Annesi <i>Coffea eugenioides</i>, babası <i>Coffea canephora</i>, yani Robusta.</li>
+      <li><b>Typica, Bourbon, Gesha tür değildir.</b> Hepsi Arabica'nın içindeki çeşitlerdir.</li>
+    </ul>
+  </section>
+
+  <figure class="aile">
+    <svg viewBox="0 0 360 412" role="img" aria-label="Coffea cinsinin 133 türü ortak bir atadan gelir. Anne Coffea eugenioides ile baba Coffea canephora, yani Robusta, doğal melezleşmeyle Arabica'yı oluşturdu. Diğer türler Arabica'nın atası değil kuzenidir. Typica, Bourbon, Gesha gibi adlar Arabica'nın çeşitleridir.">
+      <defs>
+        <marker id="dg-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 0 L10 5 L0 10 Z" class="dg-head"></path>
+        </marker>
+      </defs>
+      <path class="dg-line" d="M180 58 V78 M62 78 H298 M62 78 V98 M180 78 V98 M298 78 V98"></path>
+      <path class="dg-line" d="M62 174 V204 M180 174 V204 M62 204 H180"></path>
+      <path class="dg-line" d="M121 204 V242" marker-end="url(#dg-ok)"></path>
+      <path class="dg-line" d="M121 314 V350" marker-end="url(#dg-ok)"></path>
+      <rect class="dg-box" x="70" y="8" width="220" height="50" rx="10"></rect>
+      <text class="dg-t dg-b" x="180" y="30" text-anchor="middle">Coffea cinsi</text>
+      <text class="dg-m" x="180" y="48" text-anchor="middle">133 tür · hepsi ortak bir atadan</text>
+      <a class="dg-link" href="#n-eugenioides" data-ref="eugenioides" aria-label="Eugenioides'i ağaçta göster">
+        <rect class="dg-box" x="6" y="98" width="112" height="76" rx="10"></rect>
+        <text class="dg-t dg-i" x="62" y="121" text-anchor="middle">C. eugenioides</text>
+        <text class="dg-mom" x="62" y="141" text-anchor="middle">♀ anne</text>
+        <text class="dg-m" x="62" y="160" text-anchor="middle">Doğu Afrika</text>
+      </a>
+      <a class="dg-link" href="#n-canephora" data-ref="canephora" aria-label="Robusta'yı ağaçta göster">
+        <rect class="dg-box" x="124" y="98" width="112" height="76" rx="10"></rect>
+        <text class="dg-t dg-i" x="180" y="121" text-anchor="middle">C. canephora</text>
+        <text class="dg-dad" x="180" y="141" text-anchor="middle">♂ baba</text>
+        <text class="dg-m" x="180" y="160" text-anchor="middle">Robusta</text>
+      </a>
+      <a class="dg-link" href="#n-liberica-grup" data-ref="liberica-grup" aria-label="Diğer türleri ağaçta göster">
+        <rect class="dg-box dg-dash" x="242" y="98" width="112" height="76" rx="10"></rect>
+        <text class="dg-t dg-b2" x="298" y="121" text-anchor="middle">Diğer 130 tür</text>
+        <text class="dg-m" x="298" y="141" text-anchor="middle">Liberica, Excelsa</text>
+        <text class="dg-m" x="298" y="160" text-anchor="middle">Stenophylla…</text>
+      </a>
+      <text class="dg-m dg-it" x="298" y="196" text-anchor="middle">atası değil, kuzeni</text>
+      <text class="dg-m" x="131" y="227">doğal melez</text>
+      <a class="dg-link" href="#n-arabica" data-ref="arabica" aria-label="Arabica'yı ağaçta göster">
+        <rect class="dg-arabica" x="31" y="244" width="180" height="70" rx="10"></rect>
+        <text class="dg-t dg-i dg-big" x="121" y="268" text-anchor="middle">C. arabica</text>
+        <text class="dg-t" x="121" y="288" text-anchor="middle">44 kromozom = 22 + 22</text>
+        <text class="dg-m" x="121" y="305" text-anchor="middle">350–610 bin yıl önce doğdu</text>
+      </a>
+      <a class="dg-link" href="#n-etiyopya" data-ref="etiyopya" aria-label="Arabica çeşitlerini ağaçta göster">
+        <rect class="dg-box" x="7" y="352" width="228" height="52" rx="10"></rect>
+        <text class="dg-t dg-b2" x="121" y="374" text-anchor="middle">Typica, Bourbon, Gesha, SL28…</text>
+        <text class="dg-m" x="121" y="393" text-anchor="middle">hepsi Arabica'nın çeşitleri</text>
+      </a>
+    </svg>
+    <figcaption>Türler aynı ailenin kardeşleri. Arabica, annesi <i>C. eugenioides</i> ve babası <i>C. canephora</i> (Robusta) olan tek melez tür. Liberica, Excelsa ya da Stenophylla onun atası değil, kuzenidir. Kutulara dokunarak ağaçta o dala gidebilirsin.</figcaption>
+  </figure>
+
+  <section aria-labelledby="h-agac">
+    <h2 id="h-agac">Soy ağacı</h2>
+    <p class="lead">Bir dala dokununca bilgileri ve alt dalları açılır. Altı çizili adlara dokunursan o bitkiye gidersin. Sağ altta beliren “Geri dön” düğmesi seni kaldığın yere getirir.</p>
+    <dl class="okuma">
+      <dt><span class="term">Tür</span></dt>
+      <dd>Ayrı bilimsel adı olan, kendi içinde üreyen birim. Örnek: <i>Coffea arabica</i>.</dd>
+      <dt><span class="term">Genetik grup · hat</span></dt>
+      <dd>Bir türün içindeki akraba ağaç toplulukları. Örnek: Typica, Bourbon.</dd>
+      <dt><span class="term">Mutasyon</span></dt>
+      <dd>Tek bir atadan kendiliğinden değişimle doğan çeşit. Örnek: Caturra.</dd>
+      <dt><span class="term">Seleksiyon</span></dt>
+      <dd>İyi bir ağacın seçilip çoğaltılmasıyla oluşan çeşit. Örnek: SL28.</dd>
+      <dt><span class="term">Melez</span></dt>
+      <dd>İki ebeveynin çaprazı, × ile yazılır. Örnek: Catuaí.</dd>
+      <dt><span class="term mom">♀ Anne</span> <span class="term dad">♂ Baba</span></dt>
+      <dd>Yalnızca kesin bilinen yerlerde gösterildi. Diğer çaprazlarda iki ebeveyn × ile yazıldı.</dd>
+    </dl>
+    <div class="tools">
+      <label for="ara" class="sr">Ağaçta ara</label>
+      <input id="ara" class="search" type="search" placeholder="Ara: Gesha, Caturra, Robusta…" autocomplete="off" spellcheck="false">
+      <button id="hepsiniAc" class="btn" type="button">Hepsini aç</button>
+      <button id="hepsiniKapat" class="btn" type="button">Kapat</button>
+    </div>
+    <div class="legend" role="group" aria-label="İçilebilirliğe göre filtrele">
+      <span class="legend-label">Filtrele:</span>
+      <button type="button" class="chip fbtn d-world" data-filter="world" aria-pressed="false">Dünya çapında içilir</button>
+      <button type="button" class="chip fbtn d-small" data-filter="small" aria-pressed="false">Az miktarda ticari</button>
+      <button type="button" class="chip fbtn d-rare" data-filter="rare" aria-pressed="false">Nadir ya da yerel</button>
+      <button type="button" class="chip fbtn d-none" data-filter="none" aria-pressed="false">Kahve olarak kullanılmıyor</button>
+    </div>
+    <p id="sonuc" class="status" aria-live="polite"></p>
+    <div class="cins">
+      <div class="l1"><span class="nm">Coffea</span><span class="chip">Cins</span></div>
+      <p>133 tür, hepsi ortak bir atadan gelen akrabalar. Aşağıdaki türler bu cinsin dalları. Familyası kökboyagiller (Rubiaceae), yani gardenya ve kınakına ağacıyla aynı aile.</p>
+    </div>
+    <div id="agac" class="tree"></div>
+  </section>
+
+  <section aria-labelledby="h-icilir">
+    <h2 id="h-icilir">Hangi tür içilir, tadı nasıl?</h2>
+    <p class="note">Dünyada içilen kahvenin neredeyse tamamı Arabica ve Robusta. Diğerleri az miktarda ya da yalnızca yerelde içiliyor. Lezzet notları genel eğilimdir; rakım, toprak, işleme ve kavurma fincanı çok değiştirir.</p>
+    <div id="kartlar" class="cards"></div>
+  </section>
+
+  <section class="kaynak" aria-labelledby="h-kaynak">
+    <h2 id="h-kaynak">Kaynaklar</h2>
+    <ul>
+      <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11018527/" target="_blank" rel="noopener">Salojärvi ve ark. 2024, Nature Genetics: Arabica genomu ve kökeni</a></li>
+      <li><a href="https://link.springer.com/doi/10.1007/s002990050028" target="_blank" rel="noopener">Orozco-Castillo ve ark. 1996, Plant Cell Reports: Arabica'nın anne türü</a></li>
+      <li><a href="https://zaguan.unizar.es/record/165574?ln=fr" target="_blank" rel="noopener">Davis ve ark. 2025, Nature Plants: Liberica'nın üç türe ayrılması</a></li>
+      <li><a href="https://www.catie.ac.cr/en/?p=36869" target="_blank" rel="noopener">CATIE 2025: 133 tür, Excelsa ve Liberica farkı</a></li>
+      <li><a href="https://www.kew.org/about-us/press-media/forgotten-coffee-species-futureproofing-industry-against-climate-change" target="_blank" rel="noopener">Kew 2021: Stenophylla'nın tadı ve sıcağa dayanıklılığı</a></li>
+      <li><a href="https://www.frontiersin.org/articles/10.3389/fsufs.2021.740137" target="_blank" rel="noopener">Davis ve ark. 2021, Frontiers: Racemosa ve Zanguebariae</a></li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2717059" target="_blank" rel="noopener">Gomez ve ark. 2009, BMC Evolutionary Biology: Robusta'nın genetik grupları</a></li>
+      <li><a href="https://sprudge.com/?p=181142" target="_blank" rel="noopener">Sprudge: Eugenioides kahvesi</a></li>
+      <li><a href="https://specialtycoffee.id/articles/liberica-vs-excelsa/" target="_blank" rel="noopener">Indonesia Specialty Coffee: Liberica ve Excelsa lezzeti</a></li>
+      <li><a href="https://nguyencoffeesupply.com/blogs/news/7-differences-between-arabica-and-robusta-coffee" target="_blank" rel="noopener">Nguyen Coffee Supply: Arabica ve Robusta farkları</a></li>
+      <li><a href="https://www.cafeimports.com/europe/blog/?p=52997" target="_blank" rel="noopener">Cafe Imports 2023: Pink Bourbon DNA testleri</a></li>
+      <li><a href="https://www.teaandcoffee.net/?p=19371" target="_blank" rel="noopener">World Coffee Research 2018: SL34 ve SL14'ün Typica grubu</a></li>
+      <li><a href="https://ozonecoffee.co.uk/blogs/varietals/sl-34" target="_blank" rel="noopener">Ozone Coffee: SL34 ve French Mission</a></li>
+      <li><a href="https://open-exam-prep.com/study-guides/sca-q-grader/coffee-botany-genetics-cultivars/elite-introgressed-varieties" target="_blank" rel="noopener">SCA Q-Grader çalışma notu: Gesha, SL'ler ve Catimor</a></li>
+      <li><a href="https://ozonecoffee.co.uk/blogs/varietals/jaadi-the-yemeni-coffee-that-isnt-quite-a-varietal" target="_blank" rel="noopener">Ozone Coffee: Yemenia ve yerel adlar</a></li>
+      <li><a href="https://dailycoffeenews.com/?p=113855" target="_blank" rel="noopener">Daily Coffee News: Yemenia açık artırması</a></li>
+      <li><a href="https://www.cirad.fr/en/press-area/press-releases/2019/starmaya-coffee-seeds-arabica" target="_blank" rel="noopener">CIRAD 2019: Starmaya</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Starmaya_coffee" target="_blank" rel="noopener">Wikipedia: Starmaya</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Coffea_racemosa" target="_blank" rel="noopener">Wikipedia: Coffea racemosa</a></li>
+      <li><a href="https://varieties.worldcoffeeresearch.org/varieties/t5296" target="_blank" rel="noopener">World Coffee Research: T5296 ve Centroamericano</a></li>
+      <li><a href="https://ozonecoffee.co.uk/blogs/varietals/centroamerico" target="_blank" rel="noopener">Ozone Coffee: Centroamericano (H1) ebeveynleri</a></li>
+      <li><a href="https://varieties.worldcoffeeresearch.org/varieties/sl28" target="_blank" rel="noopener">World Coffee Research: SL28</a></li>
+      <li><a href="https://doi.org/10.1126/sciadv.aav3473" target="_blank" rel="noopener">Davis ve ark. 2019, Science Advances: yabani kahve türlerinin nesli tükenme riski</a></li>
+      <li><a href="https://doi.org/10.1038/s41477-021-00891-4" target="_blank" rel="noopener">Davis ve ark. 2021, Nature Plants: Stenophylla'nın Arabica benzeri tadı</a></li>
+      <li><a href="https://doi.org/10.1186/s12870-024-04890-3" target="_blank" rel="noopener">Marie ve ark. 2024, BMC Plant Biology: Geisha aromasındaki limonen geni</a></li>
+      <li><a href="https://powo.science.kew.org/taxon/747110-1" target="_blank" rel="noopener">POWO (Kew): Coffea excelsa adının durumu</a></li>
+      <li><a href="https://genebank.ilri.org/gringlobal/taxon/taxonomydetail?id=409466" target="_blank" rel="noopener">GRIN Taxonomy: Coffea liberica var. dewevrei (Lebrun, 1941)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Geisha_(coffee)" target="_blank" rel="noopener">Wikipedia: Geisha kahvesi</a></li>
+      <li><a href="https://www.coffeereview.com/understanding-the-geisha-cultivar/" target="_blank" rel="noopener">Coffee Review 2010: Geisha çeşidini anlamak</a></li>
+      <li><a href="https://perfectdailygrind.com/2024/10/diversity-in-gesha-coffee-panama-processing/" target="_blank" rel="noopener">Perfect Daily Grind 2024: Panama Gesha ve işleme</a></li>
+      <li><a href="https://sprudge.com/a-panama-gesha-broke-price-records-again-390362.html" target="_blank" rel="noopener">Sprudge 2025: Panama Gesha'nın fiyat rekoru</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/World_Brewers_Cup" target="_blank" rel="noopener">Wikipedia: World Brewers Cup şampiyonları</a></li>
+    </ul>
+  </section>
+
+  <button id="geri" class="backbtn" type="button" hidden>
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 L5.5 8 L10 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    Geri dön
+  </button>
+</div>
+
+<script>
+const TREE = [
+  {
+    id: "eugenioides", name: "Eugenioides", sci: "Coffea eugenioides", rank: "Tür", role: "mom", drink: "rare",
+    facts: [
+      ["Köken", "Doğu Afrika: Ruanda, Tanzanya, Uganda, Kenya ve Kongo Demokratik Cumhuriyeti."],
+      ["Tadı", "Çok tatlı, acılığı az. Susamlı şeker, kızarmış marshmallow, limon şekeri ve mısır gevreği sütünü andıran alışılmadık notalar. Bazıları kahveye benzemediğini söylüyor."],
+      ["Kafein", "Düşük."],
+      ["Nerede içilir", "Çok niş. Üretimin büyük kısmı Kolombiya'daki Finca Inmaculada'da."],
+      ["Arabica ile bağı", "Arabica'nın annesi. Arabica'ya anneden geçen kloroplast DNA'sı bu türü işaret ediyor."]
+    ]
+  },
+  {
+    id: "canephora", name: "Robusta", sci: "Coffea canephora", rank: "Tür", role: "dad", drink: "world", alias: ["canephora"],
+    facts: [
+      ["Köken", "Batı ve Orta Afrika. Afrika'nın tropik ormanlarında, kahve türleri içinde en geniş doğal yayılış onun."],
+      ["Tadı", "Sert, acı ve gövdeli. Topraksı, odunsu, fındıksı ve bitter çikolatalı. Şekeri ve yağı daha az, acılık veren klorojenik asidi daha fazla. Espressoda kalın krema verir."],
+      ["Kafein", "Yüksek, Arabica'nın yaklaşık iki katı."],
+      ["Nerede içilir", "Dünya üretiminin yaklaşık %40'ı. Hazır kahvenin ve birçok espresso harmanının temeli."],
+      ["Biyoloji", "22 kromozom. Kendine kısır, döllenmek için başka bir bitkinin çiçek tozu gerekir."],
+      ["Arabica ile bağı", "Arabica'nın babası. Genleri sonradan bazı Arabica çeşitlerine yeniden aktarıldı:", [{ name: "Timor Hibriti", ref: "timor" }]]
+    ],
+    children: [
+      { id: "gine", name: "Gine grubu", rank: "Genetik grup", facts: [["Nerede", "Batı Afrika, özellikle Fildişi Sahili."]] },
+      {
+        id: "kongo", name: "Kongo grubu", rank: "Genetik grup",
+        facts: [["Nerede", "Orta Afrika. Klasik ayrımda SG1 ve SG2 diye iki alt gruba bölünür; daha yeni genetik çalışmalar daha fazla grup tanımlıyor."]],
+        children: [
+          { id: "conilon", name: "Conilon", sci: "Kouillou", rank: "Tarım tipi", facts: [["Grup", "Kabaca SG1 alt grubu."], ["Özellik", "Daha çalımsı ve kuraklığa dayanıklı. Brezilya'da yaygın."]] },
+          { id: "robustatip", name: "Robusta tipleri", rank: "Tarım tipi", facts: [["Grup", "Kabaca SG2 alt grubu."], ["Özellik", "Daha güçlü gelişir. Ticaretteki “Robusta” adı bu tiplerden gelir."]] }
+        ]
+      }
+    ]
+  },
+  {
+    id: "arabica", name: "Arabica", sci: "Coffea arabica", rank: "Tür", role: "child", drink: "world", open: true,
+    parents: {
+      mom: { name: "C. eugenioides", short: "Eugenioides", ref: "eugenioides" },
+      dad: { name: "C. canephora (Robusta)", short: "Robusta", ref: "canephora" },
+      how: "doğal melez, 350–610 bin yıl önce"
+    },
+    facts: [
+      ["Köken", "Etiyopya'nın güneybatı ormanları. Ayrıca Güney Sudan'ın Boma Platosu ve Kenya'nın Marsabit Dağı."],
+      ["Tadı", "Tatlı, asiditesi parlak. Çiçeksi ve meyvemsiden çikolata ve fındığa uzanan geniş bir aroma yelpazesi."],
+      ["Kafein", "Orta, Robusta'nın yaklaşık yarısı."],
+      ["Nerede içilir", "Dünya kahve üretiminin yaklaşık %60'ı ve specialty kahvenin büyük bölümü."],
+      ["Biyoloji", "44 kromozom: 22'si anneden, 22'si babadan. Kendi kendini dölleyebilen az sayıdaki kahve türünden biri. Genetik çeşitliliği düşük."]
+    ],
+    children: [
+      {
+        id: "etiyopya", name: "Etiyopya ve Güney Sudan yerel çeşitleri", rank: "Genetik grup",
+        parents: { text: "Doğadaki yabani Arabica popülasyonları" },
+        facts: [
+          ["Ne demek", "Yemen darboğazından geçmemiş, en çeşitli Arabica havuzu. Ticarette çoğu zaman “heirloom” ya da “landrace” adıyla toptan satılır."],
+          ["Tadı", "Genelde çiçeksi, narenciyeli, bergamotlu. Doğal işlemde orman meyveleri."]
+        ],
+        children: [
+          {
+            id: "heirloom", name: "Heirloom", sci: "yerel çeşitler", rank: "Yerel çeşit", alias: ["landrace", "Kurume", "Wolisho", "Dega"],
+            parents: { text: "Yabani popülasyonlardan çiftçilerin kuşaklar boyu yaptığı seçim" },
+            facts: [["Not", "Kurume, Wolisho, Dega gibi çok sayıda yerel ad var."]]
+          },
+          {
+            id: "jarc", name: "JARC seçimleri", sci: "74110 · 74112 · 74158", rank: "Seleksiyon",
+            parents: { text: "Etiyopya yerel popülasyonlarından seçim" },
+            facts: [["Not", "Jimma Tarım Araştırma Merkezi'nin hatları. Koddaki 74, 1974 toplamasını gösterir."]]
+          },
+          {
+            id: "gesha", name: "Gesha", sci: "Geisha", rank: "Yerel çeşit", alias: ["Geisha"],
+            parents: { text: "Etiyopya'nın Gesha bölgesindeki ağaçlar, 1936'da toplandı" },
+            facts: [
+              ["Yolculuğu", "Tanzanya'daki Lyamungu istasyonu → 1953'te Kosta Rika'daki CATIE (T2722 kodu) → 1960'larda Panama'nın Boquete bölgesi. Yaprak pasına dayanıklı diye dikildi, verimi düşük olduğu için çoğu çiftçi başka çeşitlere döndü."],
+              ["Tadı", "Yasemin, bergamot ve şeftali. Çay gibi zarif bir gövde. 2024'te yayımlanan bir çalışma, Geisha'nın narenciye ve çiçek notalarında limonen üreten bir genin (_CaTPS10-like_) büyük rol oynadığını gösterdi."],
+              ["Neden öne çıktı", "2004'te Hacienda La Esmeralda'nın Geisha'sı Best of Panama'yı kazanıp rekor fiyata (21 $/lb) satıldı. Ayırt edici aroması yüksek rakım, volkanik toprak ve özenli işlemeyle birleşince yarışmaların gözdesi oldu: 2011–2026 arasındaki 15 Dünya Demleme Şampiyonası'nın 10'unda şampiyonun kahvesi Gesha'ydı. 2025'te bir Panama Gesha'sı açık artırmada 30.204 $/kg ile rekor kırdı."]
+            ]
+          },
+          {
+            id: "rume", name: "Rume Sudan", rank: "Yabani hat",
+            parents: { text: "Güney Sudan'ın Boma Platosu'ndaki yabani Arabica" },
+            facts: [["Ebeveyni olduğu çeşitler", "", [{ name: "Centroamericano (H1)", ref: "h1" }, { name: "Ruiru 11 · Batian", ref: "ruiru" }]]]
+          },
+          {
+            id: "pinkbourbon", name: "Pink Bourbon", rank: "Yerel çeşit", alias: ["pembe"],
+            parents: { text: "DNA testlerine göre Etiyopya kökenli. Adına rağmen Bourbon'la akraba değil" },
+            facts: [
+              ["Not", "Kolombiya'da Bourbon ağaçlarının arasında bulundu. 2017 ve 2023'teki iki ayrı test Etiyopya kökenini gösterdi."],
+              ["Tadı", "Etiyopya kahvelerini andıran meyvemsi, çiçeksi bir fincan."]
+            ]
+          }
+        ]
+      },
+      {
+        id: "yemen", name: "Yemen popülasyonları", rank: "Genetik grup",
+        parents: { text: "Etiyopya'dan Yemen'e götürülen Arabica" },
+        facts: [
+          ["Ne demek", "Arabica'nın tarıma alındığı ilk merkezlerden. Buradan dünyaya yalnızca birkaç tohum çıktığı için bugünkü çeşitlerin genetik tabanı dar."],
+          ["Tadı", "Yemen kahveleri genelde şarapsı ve baharatlı, kuru meyve ve çikolata notalı."]
+        ],
+        children: [
+          {
+            id: "yemenia", name: "Yemenia", sci: "New-Yemen", rank: "Genetik grup", alias: ["Udaini", "Jaadi", "Ja'adi"],
+            parents: { text: "Yemen'deki yerel popülasyonlar" },
+            facts: [
+              ["Not", "2020'de duyuruldu ve dünyada yalnızca Yemen'de bulunuyor. Udaini, Ja'adi gibi yerel adlar ağacın genetik grubunu güvenilir biçimde göstermiyor."],
+              ["Tadı", "İlk açık artırmasında 90 puanı geçen lotlar çıkardı."]
+            ]
+          },
+          {
+            id: "typica", name: "Typica", rank: "Kurucu hat",
+            parents: { text: "Yemen popülasyonu" },
+            facts: [
+              ["Yolculuğu", "Yemen → Hindistan → Hollandalılarla Java → Amsterdam ve Paris botanik bahçeleri → Karayipler ve Latin Amerika."],
+              ["Tadı", "Temiz, tatlı, yumuşak asidite."]
+            ],
+            children: [
+              {
+                id: "maragogipe", name: "Maragogipe", rank: "Mutasyon",
+                parents: { from: { name: "Typica", ref: "typica" }, how: "doğal mutasyon, Brezilya, 1870" },
+                facts: [["Özellik", "Çok iri çekirdek, “fil çekirdeği” diye de anılır."], ["Tadı", "Yumuşak, hafif gövdeli."]]
+              },
+              { id: "pache", name: "Pache", rank: "Mutasyon", parents: { from: { name: "Typica", ref: "typica" }, how: "bodur mutasyon, Guatemala" } },
+              {
+                id: "sumatra", name: "Sumatra", rank: "Seleksiyon",
+                parents: { from: { name: "Typica", ref: "typica" }, how: "Endonezya'da seçilmiş hat" },
+                facts: [["Ebeveyni olduğu çeşit", "", [{ name: "Mundo Novo", ref: "mundonovo" }]]]
+              },
+              {
+                id: "bluemountain", name: "Blue Mountain", rank: "Seleksiyon",
+                parents: { from: { name: "Typica", ref: "typica" }, how: "Jamaika" },
+                facts: [["Tadı", "Yumuşak, dengeli, az acı."]]
+              },
+              {
+                id: "kona", name: "Kona", rank: "Seleksiyon",
+                parents: { from: { name: "Typica", ref: "typica" }, how: "Hawaii" },
+                facts: [["Tadı", "Yumuşak ve tatlı."]]
+              },
+              {
+                id: "sl34", name: "SL34", rank: "Seleksiyon",
+                parents: { from: { name: "Typica grubu", ref: "typica" }, how: "Kenya, Scott Laboratuvarları, 1930'ların sonu, tek bir ağaçtan" },
+                facts: [["Not", "Uzun süre Bourbon sanıldı. DNA testleri Typica grubundan olduğunu gösterdi."], ["Tadı", "Frenk üzümü, yoğun narenciye asiditesi."]]
+              }
+            ]
+          },
+          {
+            id: "bourbon", name: "Bourbon", rank: "Kurucu hat",
+            parents: { text: "Yemen popülasyonu" },
+            facts: [
+              ["Yolculuğu", "Yemen → 18. yüzyıl başında Bourbon adası (bugünkü Réunion) → Latin Amerika. Kenya'ya 1893'te Fransız misyonerlerle geldi, “French Mission” adı buradan gelir."],
+              ["Tadı", "Tatlı, karamelli, dengeli asidite."]
+            ],
+            children: [
+              {
+                id: "caturra", name: "Caturra", rank: "Mutasyon",
+                parents: { from: { name: "Bourbon", ref: "bourbon" }, how: "bodur mutasyon, Brezilya" },
+                facts: [["Tadı", "Parlak asidite, hafif-orta gövde."]]
+              },
+              { id: "villasarchi", name: "Villa Sarchi", rank: "Mutasyon", parents: { from: { name: "Bourbon", ref: "bourbon" }, how: "bodur mutasyon, Kosta Rika" } },
+              { id: "pacas", name: "Pacas", rank: "Mutasyon", parents: { from: { name: "Bourbon", ref: "bourbon" }, how: "bodur mutasyon, El Salvador, 1949" } },
+              {
+                id: "laurina", name: "Laurina", sci: "Bourbon Pointu", rank: "Mutasyon",
+                parents: { from: { name: "Bourbon", ref: "bourbon" }, how: "Réunion'da ortaya çıkan mutasyon" },
+                facts: [["Kafein", "Doğal olarak düşük."], ["Tadı", "Tatlı, acılığı az."]]
+              },
+              {
+                id: "sl28", name: "SL28", rank: "Seleksiyon",
+                parents: { from: { name: "Bourbon grubu", ref: "bourbon" }, how: "Kenya, Scott Laboratuvarları, 1935" },
+                facts: [["Not", "Tanganyika Drought Resistant adlı hattan seçildi. Genetik testler onu Bourbon grubuna yerleştiriyor."], ["Tadı", "Frenk üzümü (cassis), parlak ve yoğun asidite."]]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "tb", name: "Typica × Bourbon melezleri", rank: "Grup",
+        facts: [["Ne demek", "İki kurucu hattın doğal yolla ya da ıslahla çaprazlanmasından doğan çeşitler."]],
+        children: [
+          {
+            id: "mundonovo", name: "Mundo Novo", rank: "Doğal melez",
+            parents: { pair: [{ name: "Sumatra (Typica)", ref: "sumatra" }, { name: "Kırmızı Bourbon", ref: "bourbon" }], how: "Brezilya, 1940'lar" },
+            facts: [["Tadı", "Gövdeli, asiditesi düşük-orta."]]
+          },
+          {
+            id: "catuai", name: "Catuaí", rank: "Islah melezi",
+            parents: { pair: [{ name: "Mundo Novo", ref: "mundonovo" }, { name: "Sarı Caturra", ref: "caturra" }], how: "Brezilya (IAC), 1949'da çaprazlandı, 1972'de piyasaya çıktı" },
+            facts: [["Tadı", "Dengeli, orta gövde."]]
+          },
+          {
+            id: "pacamara", name: "Pacamara", rank: "Islah melezi",
+            parents: { pair: [{ name: "Pacas", ref: "pacas" }, { name: "Maragogipe", ref: "maragogipe" }], how: "El Salvador, 1958" },
+            facts: [["Tadı", "Çok gövdeli ve karmaşık. Tropikal meyve ve bitkisel notalar."], ["Özellik", "Çok iri çekirdek."]]
+          }
+        ]
+      },
+      {
+        id: "rg", name: "Robusta geni taşıyanlar", rank: "Grup",
+        facts: [["Ne demek", "Yaprak pası salgınları yüzünden ıslahçılar Robusta'nın dayanıklılık genlerini Arabica'ya aktardı. Bu genlerin kaynağı Timor Hibriti."]],
+        children: [
+          {
+            id: "timor", name: "Timor Hibriti", rank: "Türler arası melez",
+            parents: { pair: [{ name: "Arabica", ref: "arabica" }, { name: "Robusta", ref: "canephora" }], how: "kendiliğinden, Timor adası, 20. yüzyıl başı" },
+            facts: [["Özellik", "Arabica gibi 44 kromozomlu ve yaprak pasına dayanıklı."]],
+            children: [
+              {
+                id: "catimor", name: "Catimor", rank: "Islah melezi",
+                parents: { pair: [{ name: "Timor Hibriti", ref: "timor" }, { name: "Caturra", ref: "caturra" }], how: "CIFC, Portekiz, 1959" },
+                facts: [["Tadı", "Dengeli. İlk hatlar Bourbon ve Typica'dan daha sade bulunurdu."]],
+                children: [
+                  { id: "colombia", name: "Variedad Colombia", rank: "Seleksiyon", parents: { text: "Caturra × Timor Hibriti hatları, Kolombiya, 1982" } },
+                  {
+                    id: "castillo", name: "Castillo", rank: "Seleksiyon",
+                    parents: { text: "Caturra × Timor Hibriti hatları, Kolombiya, 2005" },
+                    facts: [["Tadı", "Dengeli, temiz, orta asidite."]]
+                  },
+                  { id: "catimorsec", name: "Costa Rica 95 · IHCAFE 90 · Lempira", rank: "Seleksiyon", parents: { text: "Orta Amerika'da yapılan Catimor seçimleri" } }
+                ]
+              },
+              {
+                id: "sarchimor", name: "Sarchimor", rank: "Islah melezi",
+                parents: { pair: [{ name: "Villa Sarchi", ref: "villasarchi" }, { name: "Timor Hibriti", ref: "timor" }] },
+                children: [
+                  { id: "obata", name: "Obatã · IAPAR 59", rank: "Seleksiyon", parents: { text: "Brezilya'da yapılan Sarchimor seçimleri" } },
+                  { id: "parainema", name: "Parainema", rank: "Seleksiyon", parents: { text: "Honduras'ta yapılan Sarchimor seçimi" } },
+                  {
+                    id: "marsellesa", name: "Marsellesa", rank: "Seleksiyon",
+                    parents: { text: "CIRAD ve ECOM'un Sarchimor seçimi" },
+                    facts: [["Ebeveyni olduğu çeşit", "", [{ name: "Starmaya (babası)", ref: "starmaya" }]]]
+                  },
+                  {
+                    id: "t5296", name: "T5296", rank: "Seleksiyon",
+                    parents: { text: "Pasa dayanıklı Sarchimor hattı" },
+                    facts: [["Ebeveyni olduğu çeşit", "", [{ name: "Centroamericano (H1)", ref: "h1" }]]]
+                  }
+                ]
+              },
+              {
+                id: "ruiru", name: "Ruiru 11 · Batian", rank: "Islah melezi",
+                parents: { text: "Timor Hibriti, Rume Sudan, SL28, SL34 ve K7 gibi hatların karmaşık melezleri. Kenya, 1985 ve 2010" }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "f1", name: "F1 hibritler", rank: "Grup",
+        facts: [["Ne demek", "Genetik olarak uzak iki ebeveynin ilk kuşağı. Melez gücü sayesinde verimli ve dayanıklılar. Tohumundan ekilince özellikleri dağıldığı için genelde doku kültürüyle çoğaltılırlar."]],
+        children: [
+          {
+            id: "h1", name: "Centroamericano", sci: "H1", rank: "F1 hibrit", alias: ["H1"],
+            parents: { pair: [{ name: "T5296 (Sarchimor)", ref: "t5296" }, { name: "Rume Sudan", ref: "rume" }] }
+          },
+          {
+            id: "starmaya", name: "Starmaya", rank: "F1 hibrit",
+            parents: {
+              mom: { name: "CIR-SM01, erkek kısır bir Arabica mutantı", short: "CIR-SM01" },
+              dad: { name: "Marsellesa", ref: "marsellesa" }
+            },
+            facts: [
+              ["Not", "Tohumla çoğaltılabilen ilk F1 Arabica hibriti. CIRAD ve ECOM geliştirdi."],
+              ["Tadı", "Tatlılığı öne çıkan temiz bir fincan, SCA puanı 82,5."]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "liberica-grup", name: "Liberica grubu", rank: "Tür grubu", alias: ["Liberica kompleksi"],
+    facts: [["Ne demek", "2025'e kadar tek tür sayılıyordu. Genomik çalışma üç ayrı tür olduğunu gösterdi. Üçü birbirinin kardeşi, Arabica'nın soyunda yer almıyorlar."]],
+    children: [
+      {
+        id: "liberica", name: "Liberica", sci: "Coffea liberica", rank: "Tür", drink: "small", alias: ["Barako"],
+        facts: [
+          ["Köken", "Batı Afrika."],
+          ["Tadı", "Olgun jackfruit (nangka) kokusu. Odunsu, isli, çiçeksi ve bitkisel notalar, dolgun ve ağır gövde."],
+          ["Kafein", "Arabica'dan biraz düşük."],
+          ["Nerede içilir", "Filipinler'de “Barako” adıyla, ayrıca Malezya, Endonezya ve Fiji'de. Güneydoğu Asya'da yeniden yükselişte."],
+          ["Özellik", "Büyük ağaç, ekili kahveler içinde en iri çekirdek. Çiçeği genelde sekiz taç yapraklı."]
+        ]
+      },
+      {
+        id: "dewevrei", name: "Excelsa", sci: "Coffea dewevrei", rank: "Tür", drink: "small", alias: ["dewevrei"],
+        facts: [
+          ["Köken", "Orta Afrika."],
+          ["Tadı", "Ekşimsi ve meyvemsi. Orman meyvesi ve tropikal meyve kokusu, canlı asidite, doğal tatlılık, hafif baharat, orta gövde."],
+          ["Kafein", "Düşük."],
+          ["Nerede içilir", "Güneydoğu Asya'da. Harmanlara parlaklık için %10–20 oranında katılır."],
+          ["Not", "1899'da _Coffea dewevrei_, 1903'te _Coffea excelsa_ adıyla ayrı tür olarak tanımlandı. 1941'de Liberica'nın varyetesine indirildi; Kew'in 2006 sınıflandırması da bunu izledi. 2025'te yeniden ayrı tür oldu. Çiçeği genelde beş taç yapraklı."]
+        ]
+      },
+      {
+        id: "klainei", name: "Klainei", sci: "Coffea klainei", rank: "Tür", drink: "none",
+        facts: [
+          ["Köken", "Batı-Orta Afrika: Kamerun, Gabon, Angola."],
+          ["Tadı", "Bilinmiyor."],
+          ["Nerede içilir", "Ticari kullanımı yok."],
+          ["Not", "Az tanınan bir tür, 2025'te Liberica'dan ayrıldı."]
+        ]
+      }
+    ]
+  },
+  {
+    id: "stenophylla", name: "Stenophylla", sci: "Coffea stenophylla", rank: "Tür", drink: "rare",
+    facts: [
+      ["Köken", "Batı Afrika: Gine, Sierra Leone, Fildişi Sahili. 400 metreye kadar sıcak ovalar."],
+      ["Tadı", "Arabica'ya çok benzer: doğal tatlılık, orta-yüksek asidite, meyvemsilik, iyi gövde. Şeftali, frenk üzümü, mandalina, bal, siyah çay, yasemin, çikolata ve karamel notaları. Kör testte jürinin %81'i Arabica sandı."],
+      ["Nerede içilir", "Bir zamanlar Batı Afrika'da yetiştiriliyordu. Bugün çok nadir, üzerinde çalışmalar sürüyor."],
+      ["Özellik", "Yıllık ortalama 24,9 °C'de yetişebiliyor, yani Arabica'dan 6,2–6,8 °C daha sıcakta. 1954'ten 2018'e kadar doğada görülmedi."]
+    ]
+  },
+  {
+    id: "racemosa", name: "Racemosa", sci: "Coffea racemosa", rank: "Tür", drink: "rare", alias: ["Inhambane"],
+    facts: [
+      ["Köken", "Mozambik ile Güney Afrika'nın KwaZulu-Natal bölgesindeki kıyı ormanları."],
+      ["Tadı", "Aromatik, açık renkli bir içecek. Baharat, tatlı otlar, meyan kökü ve frenk üzümü, hafif asidite."],
+      ["Kafein", "Düşük. Arabica'nın yarısından az, Robusta'nın dörtte biri."],
+      ["Nerede içilir", "Yerelde “Inhambane kahvesi” olarak. Kavrulurken bazen üzerine tuz serpilir. Güney Afrika'da küçük bir üretim var."]
+    ]
+  },
+  {
+    id: "zanguebariae", name: "Zanguebariae", sci: "Coffea zanguebariae", rank: "Tür", drink: "rare", alias: ["Ibo"],
+    facts: [
+      ["Köken", "Kuzey Mozambik: Ibo ve Quirimba adaları ile Pemba çevresi."],
+      ["Tadı", "Değişken. Bitkisel, tuzlumsu, lavanta, yasemin, anason, meyan kökü, bitter çikolata ve kakule notaları."],
+      ["Nerede içilir", "Yerelde “Ibo kahvesi” olarak. 1893'te “_C. ibo_” adıyla satılmış."]
+    ]
+  },
+  {
+    id: "diger", name: "Diğer yabani türler", sci: "yaklaşık 124 tür", rank: "Grup", drink: "none",
+    facts: [
+      ["Ne demek", "Afrika, Madagaskar, Hint Okyanusu adaları ve Asya'daki yabani kahve türleri."],
+      ["Tadı", "Çoğunun tadı bilinmiyor."],
+      ["Nerede içilir", "Genelde kahve olarak kullanılmıyor."],
+      ["Not", "Bazıları hiç kafein içermiyor. 2019'daki bir Kew çalışmasına göre, o tarihte bilinen 124 kahve türünün en az %60'ı nesli tükenme tehdidi altında."]
+    ],
+    children: [
+      { id: "charrieriana", name: "Charrieriana", sci: "Coffea charrieriana", rank: "Tür", drink: "none", facts: [["Not", "2008'de Kamerun'da bulunan, kafeinsiz bir tür."]] }
+    ]
+  }
+];
+</script>
+<script>
+(function () {
+  "use strict";
+  var DRINK = {
+    world: { label: "Dünya çapında içilir", cls: "d-world" },
+    small: { label: "Az miktarda ticari", cls: "d-small" },
+    rare: { label: "Nadir ya da yerel", cls: "d-rare" },
+    none: { label: "Kahve olarak kullanılmıyor", cls: "d-none" }
+  };
+  var ROLE = {
+    mom: "♀ Arabica'nın annesi",
+    dad: "♂ Arabica'nın babası",
+    child: "İki türün çocuğu"
+  };
+  var byId = {};
+  var all = [];
+  var roots = [];
+  var reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false;
+
+  function h(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function norm(s) {
+    return (s || "").toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i");
+  }
+  function refEl(p) {
+    if (p.ref) {
+      var b = h("button", "ref", p.name);
+      b.type = "button";
+      b.setAttribute("data-ref", p.ref);
+      return b;
+    }
+    return h("span", "plain", p.name);
+  }
+  function shortName(p) { return p.short || p.name; }
+  function parentSummary(par) {
+    if (!par) return "";
+    if (par.mom) return "♀ " + shortName(par.mom) + " × ♂ " + shortName(par.dad);
+    if (par.pair) return par.pair.map(shortName).join(" × ");
+    if (par.from) return "Atası: " + shortName(par.from);
+    return "";
+  }
+  function parentNames(par) {
+    if (!par) return "";
+    if (par.mom) return par.mom.name + " " + par.dad.name;
+    if (par.pair) return par.pair.map(function (p) { return p.name; }).join(" ");
+    if (par.from) return par.from.name;
+    return "";
+  }
+  function parentLabel(par) {
+    if (par.mom || par.pair) return "Ebeveynler";
+    if (par.from) return "Atası";
+    return "Kökeni";
+  }
+  function row(label, dd) {
+    var d = h("div", "frow");
+    d.appendChild(h("dt", null, label));
+    d.appendChild(dd);
+    return d;
+  }
+  function parentsDD(par) {
+    var dd = h("dd");
+    if (par.mom) {
+      dd.appendChild(h("span", "mom-l", "♀ Anne: "));
+      dd.appendChild(refEl(par.mom));
+      dd.appendChild(document.createTextNode(" · "));
+      dd.appendChild(h("span", "dad-l", "♂ Baba: "));
+      dd.appendChild(refEl(par.dad));
+    } else if (par.pair) {
+      par.pair.forEach(function (p, i) {
+        if (i) dd.appendChild(document.createTextNode(" × "));
+        dd.appendChild(refEl(p));
+      });
+    } else if (par.from) {
+      dd.appendChild(refEl(par.from));
+    } else if (par.text) {
+      dd.appendChild(document.createTextNode(par.text + "."));
+    }
+    if (par.how) dd.appendChild(h("span", "how", " · " + par.how));
+    return dd;
+  }
+  function appendRich(el, s) {
+    String(s).split("_").forEach(function (part, i) {
+      if (part) el.appendChild(i % 2 ? h("i", null, part) : document.createTextNode(part));
+    });
+  }
+  function factDD(f) {
+    var dd = h("dd");
+    if (f[1]) appendRich(dd, f[1]);
+    if (f[2]) {
+      f[2].forEach(function (r, i) {
+        if (i) dd.appendChild(document.createTextNode(", "));
+        else if (f[1]) dd.appendChild(document.createTextNode(" "));
+        dd.appendChild(refEl(r));
+      });
+    }
+    return dd;
+  }
+  function chev() {
+    var ns = "http://www.w3.org/2000/svg";
+    var s = document.createElementNS(ns, "svg");
+    s.setAttribute("viewBox", "0 0 16 16");
+    s.setAttribute("class", "chev");
+    s.setAttribute("aria-hidden", "true");
+    var p = document.createElementNS(ns, "path");
+    p.setAttribute("d", "M6 3.5 L10.5 8 L6 12.5");
+    p.setAttribute("fill", "none");
+    p.setAttribute("stroke", "currentColor");
+    p.setAttribute("stroke-width", "2");
+    p.setAttribute("stroke-linecap", "round");
+    p.setAttribute("stroke-linejoin", "round");
+    s.appendChild(p);
+    return s;
+  }
+
+  function build(n, parent, container) {
+    var det = h("details", "node");
+    det.id = "n-" + n.id;
+    var sum = h("summary");
+    var line = h("div", "sumrow");
+    var head = h("div", "head");
+    var l1 = h("div", "l1");
+    l1.appendChild(h("span", "nm", n.name));
+    if (n.sci) l1.appendChild(h("span", /^(Coffea|C\.) /.test(n.sci) ? "sci" : "sci alt", n.sci));
+    head.appendChild(l1);
+    var chips = h("div", "chips");
+    chips.appendChild(h("span", "chip", n.rank));
+    if (n.role) chips.appendChild(h("span", "chip " + n.role, ROLE[n.role]));
+    if (n.drink) chips.appendChild(h("span", "chip " + DRINK[n.drink].cls, DRINK[n.drink].label));
+    head.appendChild(chips);
+    var ps = parentSummary(n.parents);
+    if (ps) head.appendChild(h("div", "par", ps));
+    line.appendChild(chev());
+    line.appendChild(head);
+    var kidCount = n.children ? n.children.length : 0;
+    if (kidCount) line.appendChild(h("span", "count", kidCount + " dal"));
+    sum.appendChild(line);
+    det.appendChild(sum);
+
+    var body = h("div", "body");
+    var dl = h("dl", "facts");
+    if (n.parents) dl.appendChild(row(parentLabel(n.parents), parentsDD(n.parents)));
+    (n.facts || []).forEach(function (f) { dl.appendChild(row(f[0], factDD(f))); });
+    if (dl.childNodes.length) body.appendChild(dl);
+
+    var entry = {
+      n: n, el: det, parent: parent, kids: [], open: !!n.open,
+      hay: norm([n.name, n.sci || "", (n.alias || []).join(" "), parentNames(n.parents)].join(" "))
+    };
+    byId[n.id] = entry;
+    all.push(entry);
+
+    if (kidCount) {
+      var kids = h("div", "kids");
+      n.children.forEach(function (c) { entry.kids.push(build(c, entry, kids)); });
+      body.appendChild(kids);
+    }
+    det.appendChild(body);
+    det.open = entry.open;
+    container.appendChild(det);
+    return entry;
+  }
+
+  var treeEl = document.getElementById("agac");
+  TREE.forEach(function (n) { roots.push(build(n, null, treeEl)); });
+
+  var input = document.getElementById("ara");
+  var statusEl = document.getElementById("sonuc");
+  function setStatus(t) { statusEl.textContent = t; }
+  function restore() { all.forEach(function (e) { e.el.hidden = false; e.el.open = e.open; }); }
+  function showAll(e) { e.kids.forEach(function (k) { k.el.hidden = false; showAll(k); }); }
+  function search(q) {
+    var nq = norm(q.trim());
+    if (!nq) { restore(); setStatus(""); return; }
+    var hits = 0;
+    function visit(e) {
+      var kidVisible = false;
+      e.kids.forEach(function (k) { if (visit(k)) kidVisible = true; });
+      var self = e.hay.indexOf(nq) !== -1;
+      if (self) { hits++; showAll(e); }
+      var vis = self || kidVisible;
+      e.el.hidden = !vis;
+      e.el.open = vis;
+      return vis;
+    }
+    roots.forEach(visit);
+    setStatus(hits ? hits + " sonuç" : "Sonuç yok. Başka bir yazımla dene.");
+  }
+  var activeFilter = null;
+  var fbtns = Array.prototype.slice.call(document.querySelectorAll(".fbtn"));
+  function updateFilterButtons() {
+    fbtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-filter") === activeFilter ? "true" : "false");
+    });
+  }
+  function clearFilter() {
+    if (!activeFilter) return;
+    activeFilter = null;
+    updateFilterButtons();
+  }
+  function applyFilter(cat) {
+    input.value = "";
+    if (activeFilter === cat) { clearFilter(); restore(); setStatus(""); return; }
+    activeFilter = cat;
+    updateFilterButtons();
+    var hits = 0;
+    function visit(e) {
+      var kidVisible = false;
+      e.kids.forEach(function (k) { if (visit(k)) kidVisible = true; });
+      var self = e.n.drink === cat;
+      if (self) { hits++; showAll(e); }
+      var vis = self || kidVisible;
+      e.el.hidden = !vis;
+      e.el.open = kidVisible && !self;
+      return vis;
+    }
+    roots.forEach(visit);
+    setStatus(hits + " sonuç. Filtreyi kaldırmak için etikete yeniden dokun.");
+  }
+  fbtns.forEach(function (b) {
+    b.addEventListener("click", function () { applyFilter(b.getAttribute("data-filter")); });
+  });
+
+  input.addEventListener("input", function () { clearFilter(); search(input.value); });
+
+  document.getElementById("hepsiniAc").addEventListener("click", function () {
+    input.value = "";
+    clearFilter();
+    setStatus("");
+    all.forEach(function (e) { e.el.hidden = false; e.el.open = true; });
+  });
+  document.getElementById("hepsiniKapat").addEventListener("click", function () {
+    input.value = "";
+    clearFilter();
+    setStatus("");
+    all.forEach(function (e) { e.el.hidden = false; e.el.open = false; });
+  });
+
+  var geri = document.getElementById("geri");
+  var origin = null;
+  function currentY() { return window.pageYOffset || document.documentElement.scrollTop || 0; }
+  function scrollToEl(el) {
+    var r = el.getBoundingClientRect();
+    var y = Math.max(0, currentY() + r.top - Math.round(window.innerHeight * 0.25));
+    try { window.scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" }); } catch (err) { window.scrollTo(0, y); }
+    setTimeout(function () {
+      var r2 = el.getBoundingClientRect();
+      if (r2.bottom < 0 || r2.top > window.innerHeight) {
+        try { el.scrollIntoView({ block: "center" }); } catch (err) { el.scrollIntoView(); }
+      }
+    }, 900);
+  }
+  function focusQuiet(el) {
+    try { el.focus({ preventScroll: true }); } catch (err) { /* odak verilemezse sessizce geç */ }
+  }
+
+  function reveal(id, from) {
+    var e = byId[id];
+    if (!e) return;
+    if (input.value || activeFilter) {
+      input.value = "";
+      clearFilter();
+      setStatus("");
+      all.forEach(function (x) { x.el.hidden = false; });
+    }
+    var p = e.parent;
+    while (p) { p.el.open = true; p = p.parent; }
+    e.el.open = true;
+    var s = e.el.querySelector("summary");
+    origin = from || null;
+    scrollToEl(s);
+    focusQuiet(s);
+    e.el.classList.remove("flash");
+    void e.el.offsetWidth;
+    e.el.classList.add("flash");
+    setTimeout(function () { e.el.classList.remove("flash"); }, 1800);
+    if (origin) geri.hidden = false;
+  }
+  geri.addEventListener("click", function () {
+    var o = origin;
+    origin = null;
+    geri.hidden = true;
+    if (o && document.documentElement.contains(o) && o.getClientRects().length) {
+      scrollToEl(o);
+      focusQuiet(o);
+    }
+  });
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest ? ev.target.closest("[data-ref]") : null;
+    if (!b) return;
+    ev.preventDefault();
+    reveal(b.getAttribute("data-ref"), b);
+  });
+
+  var ORDER = ["arabica", "canephora", "liberica", "dewevrei", "stenophylla", "eugenioides", "racemosa", "zanguebariae", "klainei", "diger"];
+  var cards = document.getElementById("kartlar");
+  ORDER.forEach(function (id) {
+    var e = byId[id];
+    if (!e) return;
+    var n = e.n;
+    var c = h("article", "card");
+    var top = h("div", "card-top");
+    top.appendChild(h("h3", null, n.name));
+    if (n.sci) top.appendChild(h("span", /^(Coffea|C\.) /.test(n.sci) ? "sci" : "sci alt", n.sci));
+    c.appendChild(top);
+    var chips = h("div", "chips");
+    chips.appendChild(h("span", "chip " + DRINK[n.drink].cls, DRINK[n.drink].label));
+    if (n.role) chips.appendChild(h("span", "chip " + n.role, ROLE[n.role]));
+    c.appendChild(chips);
+    var dl = h("dl", "facts");
+    ["Tadı", "Kafein", "Nerede içilir"].forEach(function (k) {
+      var f = (n.facts || []).filter(function (x) { return x[0] === k; })[0];
+      if (f) {
+        var dd = h("dd");
+        appendRich(dd, f[1]);
+        dl.appendChild(row(k, dd));
+      }
+    });
+    c.appendChild(dl);
+    var b = h("button", "btn", "Ağaçta göster");
+    b.type = "button";
+    b.setAttribute("data-ref", id);
+    c.appendChild(b);
+    cards.appendChild(c);
+  });
+})();
+</script>
+</body>
+</html>

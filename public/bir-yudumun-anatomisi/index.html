@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bir Yudumun Anatomisi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Figtree:wght@400;500;650&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sıcak, meraklı, öğretici; bir tadımcının defteri kadar insani, bir laboratuvar kadar kesin.
+   IDEA: mercekle yakınlaşma; fincandan atoma inip asitlerle yeniden dile ve buruna çıkmak.
+   PICTURE: altı basamaklı merdiven: element, grup, molekül, sınıf, yiyecek, algı.
+   COLOUR and TYPE: espresso kahvesi zemin, kiraz kırmızısı vurgu, yeşil çekirdek destek; Fraunces + Figtree.
+   LAYOUT: koyu açılış bandı, ardından beyaz ve espresso bantlar dönüşümlü; her bölüm bir basamak. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15100d);--ink:light-dark(#1f1612,#efe6df);--mute:light-dark(#6d5d54,#b5a69c);
+--line:light-dark(#e8dfd8,#33261f);--soft:light-dark(#f7f1ec,#1f1713);
+--esp:#2a1a13;--espInk:#f6eee8;--espMute:#cdb9ab;
+--cherry:light-dark(#b81d2e,#ef5b67);--cherryBg:light-dark(#fbe9eb,#3a1519);
+--bean:light-dark(#5f7a3a,#a9c27f);--beanBg:light-dark(#eef3e4,#1f2a15);
+--min:light-dark(#4e6478,#9db3c7);--minBg:light-dark(#e9eef3,#18222c);
+--gold:light-dark(#9a6a12,#e0b25a);--goldBg:light-dark(#f8efdc,#2e2412)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(36px,6vw,58px)}h2{font-size:clamp(30px,4.2vw,44px)}h3{font-size:21px;line-height:1.2}
+p{margin:0 0 .8em;max-width:68ch}
+a{color:var(--cherry)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.dark{background:var(--esp);color:var(--espInk)}.dark p,.dark li{color:var(--espInk)}.dark .mute{color:var(--espMute)}
+.soft{background:var(--soft)}
+.mute{color:var(--mute)}.small{font-size:14px}
+.lead{font-size:clamp(17px,1.8vw,20px);max-width:62ch}
+.step{font:500 15px Figtree;color:var(--cherry);margin:0 0 6px}
+.dark .step{color:#ff8a92}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--esp);border-bottom:1px solid #4a3328;position:relative;z-index:5}
+nav.scroll a{flex:none;color:var(--espInk);text-decoration:none;font-size:14.5px;padding:8px 12px;border-radius:99px;min-height:40px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:#46302a}
+@media(min-width:900px){nav.scroll{position:sticky;top:0}}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cherry);outline-offset:2px}
+/* hero */
+.hero h1{max-width:16ch}
+.lens{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:28px 0 0;position:relative}
+.lens button{background:none;border:0;padding:6px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--espInk);min-height:44px}
+.lens svg{width:100%;max-width:150px;aspect-ratio:1;display:block;transition:transform .35s}
+.lens button[aria-pressed=true] svg{transform:scale(1.07)}
+.lens button[aria-pressed=true] .ring{stroke:#ff8a92;stroke-width:3}
+.lens .lab{font-size:14.5px;font-weight:650;text-align:center}
+.lens .num{font-size:12.5px;color:var(--espMute)}
+.lensInfo{margin-top:12px;background:#3a261d;border-radius:14px;padding:20px 22px;min-height:150px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px}
+.lensInfo h3{color:#fff}.lensInfo ul{margin:0;padding-left:18px}
+.summary{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px}
+.summary div{overflow-wrap:anywhere;border-top:2px solid #6c4a3c;padding-top:10px;font-size:15px;color:var(--espMute)}
+.summary b{display:block;color:#fff;font-size:16px;margin-bottom:2px}
+@media(max-width:600px){.lens{grid-template-columns:repeat(6,minmax(64px,1fr));overflow-x:auto}.lens .num{display:none}.lens .lab{font-size:12.5px}.lensInfo{grid-template-columns:1fr}}
+.mono{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin:16px 0 28px}
+.mono>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.mono .chain{margin:6px 0 0}
+.one{font:600 clamp(19px,2.2vw,23px)/1.4 Fraunces,Georgia,serif;max-width:60ch;margin:6px 0 22px}
+.els{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin:8px 0 22px}
+.elTier{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.elTier h4{margin:0 0 2px;font-size:15px}.elTier p{margin:0 0 8px;font-size:13.5px;color:var(--mute)}
+.elRow{display:flex;flex-wrap:wrap;gap:6px}
+.el{border:1px solid var(--line);background:var(--soft);border-radius:8px;min-width:44px;min-height:44px;padding:4px 8px;font:650 17px Fraunces,Georgia,serif;transition:opacity .25s}
+.el.big{font-size:24px;min-width:52px}
+.el[aria-pressed=true]{background:var(--cherry);color:#fff;border-color:var(--cherry)}
+.el.off,.cls.off{opacity:.35}
+.clsWrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.clsWrap{grid-template-columns:1fr}}
+.clsGrp{margin-bottom:14px}.clsGrp h4{margin:0 0 6px;font-size:14px;color:var(--mute);font-weight:650}
+.clsRow{display:flex;flex-wrap:wrap;gap:8px}
+.cls{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:9px 13px;min-height:44px;font-size:15px;text-align:left;transition:opacity .25s;border-left:4px solid var(--cc)}
+.cls[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 12px}
+.chain span{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:14px}
+.chain i{font-style:normal;color:var(--cherry);font-weight:700}
+.elMini{display:inline-flex;gap:4px;flex-wrap:wrap}
+.elMini b{font:650 14px Fraunces,Georgia,serif;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.roleRow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.role{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 14px;min-height:44px;font-size:15px}
+.role[aria-pressed=true]{background:var(--cherry);color:#fff;border-color:var(--cherry)}
+.rtag{display:inline-block;font-size:12.5px;font-weight:650;padding:2px 8px;border-radius:99px;background:var(--cherryBg);color:var(--cherry);margin:0 4px 4px 0;white-space:nowrap}
+.molGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;align-items:start}
+@media(max-width:820px){.molGrid{grid-template-columns:1fr}}
+.molPick{display:flex;flex-wrap:wrap;gap:6px}
+.molPick button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:7px 11px;min-height:40px;font-size:14.5px}
+.molPick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fx{font:600 17px ui-monospace,Menlo,monospace;color:var(--cherry);overflow-wrap:anywhere}
+.foodBtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.fbar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:4px 0 4px;border:1px solid var(--line)}
+.fbar span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:650;white-space:nowrap;overflow:hidden;transition:flex-basis .5s}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin:6px 0 14px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* atoms */
+.atoms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(92px,100%),1fr));gap:10px;margin:22px 0}
+.atom{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px;text-align:left;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
+.atom .sym{font:650 30px Fraunces,serif;line-height:1}
+.atom .nm{font-size:13.5px;color:var(--mute)}
+.atom[aria-pressed=true]{border-color:var(--cherry);box-shadow:inset 0 0 0 2px var(--cherry)}
+.atom.org .sym{color:var(--bean)}.atom.inorg .sym{color:var(--min)}
+.panel{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:var(--bg)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:13px;font-weight:650;padding:3px 9px;border-radius:99px;margin:0 6px 6px 0;white-space:nowrap}
+.t-tat{background:var(--cherryBg);color:var(--cherry)}.t-koku{background:var(--beanBg);color:var(--bean)}
+.t-agiz{background:var(--goldBg);color:var(--gold)}.t-renk{background:#efe3dc;color:#6a3f2c}
+:root[data-theme=dark] .t-renk{background:#3a2a22;color:#e2bba5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .t-renk{background:#3a2a22;color:#e2bba5}}
+.t-yok{background:var(--soft);color:var(--mute);border:1px solid var(--line)}
+.t-canli{background:var(--beanBg);color:var(--bean)}.t-cansiz{background:var(--minBg);color:var(--min)}
+/* groups */
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px;margin-top:20px}
+.grp{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg)}
+.grp .f{font:600 19px/1.2 ui-monospace,Menlo,monospace;color:var(--cherry);margin-bottom:6px;overflow-wrap:anywhere}
+.grp h3{font-size:18px}
+.grp p{font-size:15px;margin:0 0 6px}
+/* families */
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 14px;min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dark .chip{background:transparent;border-color:#6c4a3c;color:var(--espInk)}
+.dark .chip[aria-pressed=true]{background:var(--espInk);color:var(--esp)}
+.famGrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px;align-items:start}
+@media(max-width:860px){.famGrid{grid-template-columns:1fr}}
+.bars{display:flex;flex-direction:column;gap:4px}
+.bar{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 4.2em;align-items:center;gap:10px;background:none;border:0;padding:6px 8px;border-radius:10px;text-align:left;min-height:44px}
+.bar:hover{background:var(--soft)}
+.bar[aria-pressed=true]{background:var(--soft);box-shadow:inset 3px 0 0 var(--cherry)}
+.bar.dim{opacity:.32}
+.bar .n{font-size:15px;font-weight:500}
+.bar .tr{height:14px;background:var(--soft);border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.bar .tr i{display:block;height:100%;border-radius:3px;transition:width .5s}
+.bar .v{font-size:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.famInfo h3{font-size:26px}
+dl.kv{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 14px;margin:12px 0;font-size:15px}
+dl.kv dt{color:var(--mute)}dl.kv dd{margin:0}
+@media(max-width:480px){dl.kv{grid-template-columns:1fr}dl.kv dt{margin-top:6px}}
+/* senses */
+.senseGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px;margin-top:22px}
+.sense{border-top:3px solid #6c4a3c;padding-top:12px}
+.sense h3{color:#fff}
+.nose{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;background:#3a261d;border-radius:14px;padding:20px 22px}
+@media(max-width:700px){.nose{grid-template-columns:1fr}}
+.meter{height:12px;border-radius:99px;background:#5a3e33;overflow:hidden;margin:4px 0 10px}
+.meter i{display:block;height:100%;border-radius:99px;transition:width .45s}
+.pro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;margin:22px 0 8px}
+@media(max-width:760px){.pro{grid-template-columns:1fr}}
+.proFig{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:10px}
+.proFig svg{width:100%;height:auto;display:block}
+.proFig text{font-family:Figtree,sans-serif;font-weight:650;fill:var(--ink)}
+.proFig .t-s{font-size:13px;font-weight:500;fill:var(--mute)}
+.proFig .hp{fill:var(--cherry)}.proFig .el{fill:var(--min)}.proFig .wat{fill:var(--min);opacity:.18}
+.proFig .ln{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
+.proFig .arr{stroke:var(--cherry);stroke-width:2.4;fill:none;marker-end:url(#ah)}
+.proFig .orb{stroke:var(--mute);stroke-width:1.4;fill:none;stroke-dasharray:4 4}
+.proSteps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.proSteps button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 14px;min-height:44px;font-size:15px}
+.proSteps button[aria-pressed=true]{background:var(--cherry);color:#fff;border-color:var(--cherry)}
+.proFig .pulse{animation:pl 1.6s ease-in-out infinite}
+@keyframes pl{50%{opacity:.35}}
+.gate{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start;margin-top:20px}
+@media(max-width:820px){.gate{grid-template-columns:1fr}}
+.budFig{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:8px}
+.budFig svg{width:100%;height:auto;display:block}
+.budFig text{font-family:Figtree,sans-serif;font-size:14px;font-weight:650;fill:var(--ink)}
+.budFig .sm{font-size:11.5px;font-weight:500;fill:var(--mute)}
+.budFig [data-g]{cursor:pointer;transition:opacity .25s}
+.budFig .off{opacity:.18}
+.gateBtns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.gateBtns button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 14px;min-height:44px;font-size:15px;display:flex;align-items:center;gap:8px}
+.gateBtns button i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.gateBtns button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.mols{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.mols button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:7px 11px;min-height:40px;font-size:14.5px}
+.mols button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.myth{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.myth div{border-top:2px solid var(--line);padding-top:10px;font-size:15px}
+.bitter{margin-top:30px;border:1px solid var(--line);border-radius:16px;padding:22px 24px;background:var(--soft)}
+.bitter{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px 40px;align-items:start}
+@media(max-width:900px){.bitter{grid-template-columns:1fr}}
+.bitter .bL p{max-width:none}
+.roastSeg{display:flex;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:12px 0 16px;max-width:460px}
+.roastSeg button{flex:1;border:0;padding:10px 8px;min-height:44px;font-size:15px;background:var(--bg)}
+.roastSeg button[aria-pressed=true]{color:#fff}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.brow:first-child{padding-top:0}.brow:last-child{border-bottom:0}
+.brow span:first-child{font-weight:650}
+.brow .tr{height:16px;background:var(--bg);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.brow .tr i{display:block;height:100%;background:#8e5fb0;transition:width .5s}
+.brow small{grid-column:1/-1;color:var(--mute);font-size:13.5px;margin-top:-2px}
+@media(max-width:520px){.brow{grid-template-columns:1fr}}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:12px;margin:20px 0 6px}
+.gloss button{text-align:left;background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--gc);border-radius:12px;padding:14px 16px;min-height:44px;font-size:15px;line-height:1.5}
+.gloss button b{display:block;font:650 20px Fraunces,Georgia,serif;margin-bottom:4px;color:var(--gc)}
+.gloss button em{display:block;font-style:normal;color:var(--mute);font-size:13.5px;margin-top:6px}
+div.scroll{overflow-x:auto;max-width:100%}
+.wGrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px;margin:12px 0 18px}
+.wCard{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg)}
+.wCard h4{margin:0 0 4px;font:650 19px Fraunces,Georgia,serif}
+.wCard .ion{font:600 15px ui-monospace,Menlo,monospace;color:var(--cherry);margin-bottom:6px}
+.wCard p{font-size:15px;margin:0 0 6px}
+.evid{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.4em;gap:8px 12px;align-items:center;margin:6px 0}
+.evid .tr{height:18px;border-radius:5px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.evid .tr i{display:block;height:100%}
+.evid .v{text-align:right;font-variant-numeric:tabular-nums}
+.wTool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start;margin-top:14px}
+@media(max-width:860px){.wTool{grid-template-columns:1fr}}
+.wTool label.sl{display:block;margin:12px 0 2px;font-size:15px}
+.wTool label.sl b{float:right;font-variant-numeric:tabular-nums}
+.wTool input[type=range]{width:100%;accent-color:var(--cherry);height:40px}
+.wVerdict{font:650 clamp(20px,2.4vw,26px)/1.25 Fraunces,Georgia,serif;margin:0 0 10px}
+.wm{margin:8px 0}.wm .pl{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.wm .meter{background:var(--soft);border:1px solid var(--line);height:12px;margin:3px 0 0}
+.chk{list-style:none;padding:0;margin:10px 0;font-size:14.5px}
+.chk li{padding:4px 0 4px 26px;position:relative}
+.chk li::before{content:'';position:absolute;left:0;top:8px;width:14px;height:14px;border-radius:50%;background:var(--c)}
+/* acid kinds */
+.kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;margin-top:18px}
+.kind{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg)}
+.kind .fm{font:500 15px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;margin:6px 0 8px;color:var(--mute)}
+.kind .fm b{color:var(--cherry)}.kind .fm u{color:var(--bean);text-decoration:none;font-weight:700}
+.verdict{font-weight:650;font-size:15px;margin-top:6px}
+.ph{margin-top:28px}
+.ph input[type=range]{width:100%;accent-color:var(--cherry);height:44px}
+select{font:inherit;font-size:16px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.split{display:flex;height:42px;border-radius:10px;overflow:hidden;margin:10px 0;font-size:14px;font-weight:650}
+.split span{display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden;transition:width .3s}
+.phScale{position:relative;height:20px;font-size:12.5px;color:var(--mute)}
+.phScale span{position:absolute;transform:translateX(-50%)}
+.band45{position:absolute;top:-62px;height:42px;border:2px dashed var(--ink);border-radius:8px;pointer-events:none;opacity:.55}
+/* acid atlas */
+.atlas{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:24px;margin-top:20px}
+@media(max-width:760px){.atlas{grid-template-columns:1fr}}
+.acidList{display:flex;flex-direction:column;gap:4px}
+@media(max-width:760px){.acidList{flex-direction:row;overflow-x:auto;padding-bottom:6px}.acidList button{flex:none}}
+.acidList button{background:none;border:1px solid transparent;border-radius:10px;padding:9px 12px;text-align:left;min-height:44px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.acidList button[aria-pressed=true]{border-color:var(--cherry);background:var(--cherryBg)}
+.acidList small{color:var(--mute);font-size:12.5px;white-space:nowrap}
+.acidCard{border:1px solid var(--line);border-radius:16px;padding:22px 24px;background:var(--bg)}
+.acidCard h3{font-size:32px}
+.foods{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.foods span{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:6px 11px;font-size:15px}
+.profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 22px;margin:10px 0 14px}
+@media(max-width:520px){.profile{grid-template-columns:1fr}}
+.profile .pl{font-size:13.5px;color:var(--mute);display:flex;justify-content:space-between}
+.profile .meter{background:var(--soft);border:1px solid var(--line);height:10px;margin:3px 0 8px}
+.callout{border-left:3px solid var(--cherry);padding:4px 0 4px 14px;margin:14px 0}
+/* roast */
+.roastRows{margin-top:10px}
+.rrow{display:grid;grid-template-columns:7em minmax(0,1fr) 5.4em;gap:10px;align-items:center;margin:6px 0}
+.rrow .tr{height:26px;background:#3a261d;border-radius:6px;overflow:hidden}
+.rrow .tr i{display:block;height:100%;transition:width .5s}
+.rrow .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* trainer */
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px;margin:16px 0}
+.calc label{display:flex;flex-direction:column;gap:6px;font-size:14.5px;color:var(--mute)}
+.calc input{font:inherit;font-size:16px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.result{font:650 clamp(26px,4vw,38px)/1.1 Fraunces,serif;color:var(--cherry);margin:4px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:650;color:var(--mute);font-size:14px}
+td.r,th.r{text-align:right;white-space:nowrap}
+ol.steps{padding-left:22px}ol.steps li{margin-bottom:8px;max-width:68ch}
+.refs li{margin-bottom:8px;font-size:15px;max-width:80ch}
+footer{padding:28px max(5vw,16px);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bar{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.6em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav class="scroll" aria-label="Bölümler">
+<a href="#giris">Giriş</a><a href="#elementler">1 Elementler</a><a href="#gruplar">2 Gruplar</a><a href="#molekuller">3 Moleküller</a><a href="#siniflar">4 Sınıflar</a><a href="#yiyecek">5 Yiyecek</a><a href="#duyular">6 Algı</a><a href="#ikinci-kisim">Kahvede asitler</a><a href="#kahve-asitleri">Kahvenin asitleri</a><a href="#kavrum">Kavrum</a><a href="#su">Su ve alkalinite</a><a href="#egzersiz">Dilini eğit</a><a href="#kaynaklar">Kaynaklar</a>
+</nav>
+
+<header id="giris" class="band dark hero">
+<div class="wrap">
+<h1>Bir yudumun içinde ne var?</h1>
+<p class="lead">Bir kahveye "elma gibi" ya da "sirkemsi" dediğimizde, atomlardan kurulmuş bir yapıyı dil ve burunla okuyoruz. Bu sayfa o yapıyı altı basamaklı tek bir merdivenle anlatır: elementten algıya. Sonra aynı merdivenle kahvenin asitlerine iner. Bir basamağa dokun.</p>
+
+<div class="lens" id="lens" role="group" aria-label="Altı basamak"></div>
+<div class="lensInfo" id="lensInfo" aria-live="polite"></div>
+
+<div class="summary">
+<div><b>Birinci kısım · Her yiyecek için</b>1 Elementler → 2 Fonksiyonel gruplar → 3 Moleküller → 4 Sınıflar → 5 Yiyecek → 6 Algı</div>
+<div><b>İkinci kısım · Kahvede asitler</b>"Asit" ne demek → kahvenin asitleri ve mutfaktaki akrabaları → kavurmanın etkisi → suyla buluşma: alkalinite ve mineraller → dili eğitmek</div>
+<div><b>Bu sıralama kimin?</b>Sayfanın değil, bilimin. İlk üç basamak kimyanın, dördüncüsü biyokimya ve beslenme biliminin, beşincisi gıda biliminin, altıncısı duyu fizyolojisinin standart düzeyleridir. Sayfa yalnızca örnekleri kahveden ve mutfaktan seçer.</div>
+</div>
+</div>
+</header>
+
+<section id="elementler" class="band">
+<div class="wrap">
+<p class="step">1. basamak · Kimya</p>
+<h2>Elementler: maddenin alfabesi</h2>
+<p class="lead">Bir yiyeceği ne kadar bölersen böl, sonunda elementlere ulaşırsın. Yiyeceklerde yaklaşık yirmi element anlam taşır, ama kütlenin büyük kısmı dört harften oluşur: C, H, O ve N. Bir elemente dokun.</p>
+<div class="els" id="els" role="group" aria-label="Elementler"></div>
+<div class="two">
+<div class="panel" id="elInfo" aria-live="polite"></div>
+<div>
+<h3>Organik ve inorganik: canlı ve cansız yapı taşları</h3>
+<p><span class="tag t-canli">Organik</span> Bitkinin, mayanın ya da bakterinin kurduğu karbon iskeletli moleküller: şekerler, proteinler, yağlar, organik asitler, kafein. Hepsinin omurgası C–C ve C–H bağlarıdır.</p>
+<p><span class="tag t-cansiz">İnorganik</span> Karbon iskeleti taşımayan yapılar: su, potasyum, magnezyum, kalsiyum iyonları ve fosfat. Bitki bunları topraktan alır, kendisi üretmez. Fosforik asit de bu yüzden "cansız" bir asittir.</p>
+<p class="mute small">Elementler tek başına tat ya da koku vermez. Belirleyici olan, molekül içinde hangi düzende bağlandıklarıdır. Bu düzenler bir sonraki basamaktır.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="gruplar" class="band soft">
+<div class="wrap">
+<p class="step">2. basamak · Organik kimya</p>
+<h2>Fonksiyonel gruplar: molekülün kişiliği</h2>
+<p class="lead">Elementler molekül içinde küçük, tekrar eden kalıplar kurar. Kimyacılar bunlara fonksiyonel grup der. Bir molekülün ekşi, tatlı, kokulu ya da acı olmasını büyük ölçüde bu kalıplar belirler. Tat ve koku dünyası için şu sekizi neredeyse yeter.</p>
+<div class="groups" id="groups"></div>
+</div>
+</section>
+
+<section id="molekuller" class="band">
+<div class="wrap">
+<p class="step">3. basamak · Kimya ve biyokimya</p>
+<h2>Moleküller: grupların cümlesi</h2>
+<p class="lead">Atomlar ve gruplar bağlarla birleşince molekül olur. Canlılar az sayıda küçük molekülü, yani yapı taşını, zincirleyerek büyük moleküller kurar. Bu, biyolojinin en temel düzenidir.</p>
+<div class="mono">
+<div><b>Şekerler</b><div class="chain"><span>glukoz</span><i>→</i><span>nişasta, selüloz</span></div></div>
+<div><b>Proteinler</b><div class="chain"><span>amino asit</span><i>→</i><span>peptit</span><i>→</i><span>protein</span></div></div>
+<div><b>Yağlar</b><div class="chain"><span>gliserol + 3 yağ asidi</span><i>→</i><span>trigliserit</span></div></div>
+<div><b>Kalıtım</b><div class="chain"><span>nükleotit</span><i>→</i><span>DNA, RNA</span></div></div>
+<div><b>Terpenler</b><div class="chain"><span>izopren (5 C)</span><i>→</i><span>limonen</span><i>→</i><span>karotenoid</span></div></div>
+<div><b>Mutfakta</b><div class="chain"><span>şeker + amino asit + ısı</span><i>→</i><span>melanoidin</span></div></div>
+</div>
+<h3>Molekülün kimlik kartı</h3>
+<p class="small mute" style="margin:0 0 10px">Bir molekül seç: elementinden rolüne kadar bütün zinciri gör. Kartta adı geçen sınıflar bir sonraki basamaktadır.</p>
+<div class="molGrid">
+<div class="molPick" id="molPick" role="group" aria-label="Moleküller"></div>
+<div class="panel" id="molCard" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<section id="siniflar" class="band soft">
+<div class="wrap">
+<p class="step">4. basamak · Biyokimya ve beslenme bilimi</p>
+<h2>Sınıflar: ne olduğu, ne yaptığı</h2>
+<p class="lead">Benzer yapıdaki moleküller sınıflara ayrılır. Buradaki gruplama bilimin kendi ayrımlarını izler: dört temel biyomolekül biyolojiden, mikro besinler beslenme biliminden, "ikincil metabolitler" bitki biyokimyasından, pişirme ürünleri gıda kimyasından gelir.</p>
+<h3>Ne olduğu: sınıflar</h3>
+<p class="small mute" style="margin:0 0 10px">Bir sınıfa dokun: hangi yapı taşlarından, onlar da hangi elementlerden yapılmış.</p>
+<div class="clsWrap">
+<div id="clsGroups"></div>
+<div class="panel" id="clsInfo" aria-live="polite"></div>
+</div>
+<h3 style="margin-top:28px">Ne yaptığı: roller</h3>
+<p>"Vitamin", "antioksidan", "uçucu", "pigment" ve "asit" bir sınıf adı değil, bir <b>görev</b> adıdır. Tıpkı "avukat" bir meslek, "konuşkan" bir özellik olduğu gibi: aynı molekül hem bir sınıfa ait olur hem birkaç görev taşıyabilir. C vitamini kimyasal olarak şekere akraba bir moleküldür; aynı zamanda vitamin, antioksidan ve ekşi bir asittir. Bir role dokun: üyelerinin hangi sınıflardan geldiği yukarıda öne çıkar.</p>
+<div class="roleRow" id="roles" role="group" aria-label="Roller"></div>
+<div class="panel" id="roleInfo" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="yiyecek" class="band">
+<div class="wrap">
+<p class="step">5. basamak · Gıda bilimi</p>
+<h2>Yiyecek: sınıfların sudaki karışımı</h2>
+<p class="one">Her yiyecek, suyun içinde dağılmış dört temel biyomolekülden, çok az miktarda vitamin ve mineralden ve tadı, kokuyu, rengi veren binlerce küçük molekülden oluşur. Bunların neredeyse hepsi aynı dört harfle yazılmıştır: C, H, O ve N.</p>
+<h3>Bir yiyeceği ayrıştır</h3>
+<p>100 gramın çoğu sudur. Suyu çıkarınca kuru maddenin neyden oluştuğu ortaya çıkar. Tadı, kokuyu ve rengi veren moleküller ise bu çubuklarda görünmeyecek kadar azdır; altta ayrıca listelenir.</p>
+<div class="foodBtns roleRow" id="foodBtns" role="group" aria-label="Yiyecekler"></div>
+<div id="foodOut" aria-live="polite"></div>
+<p class="mute small">USDA FoodData Central değerleri, 100 g için, yuvarlanmış. Kahvede USDA karbonhidratı sıfır verir; çözünmüş melanoidinler, asitler ve kafein "mineraller ve diğerleri" payındadır.</p>
+
+<h3 style="margin-top:30px">Yakın plan: kahve çekirdeği</h3>
+<p>Aynı sınıflar kahve çekirdeğinde. Çubuklar Arabica çekirdeğinde kuru kütlenin yaklaşık yüzdeleridir ve her kalem 4. basamaktaki sınıfının rengini taşır. Yeşil ile kavrulmuş arasında geçiş yaparak kavurmanın neyi yaktığını, neyi yarattığını izle; duyu filtresiyle hangisinin dile ya da buruna ulaştığını gör.</p>
+<div class="ctrl" role="group" aria-label="Çekirdek durumu">
+<button class="chip" data-state="g" aria-pressed="true">Yeşil çekirdek</button>
+<button class="chip" data-state="r" aria-pressed="false">Kavrulmuş çekirdek</button>
+</div>
+<div class="ctrl" role="group" aria-label="Duyu filtresi">
+<button class="chip" data-sense="all" aria-pressed="true">Tümü</button>
+<button class="chip" data-sense="tat" aria-pressed="false">Tat verenler</button>
+<button class="chip" data-sense="koku" aria-pressed="false">Koku verenler</button>
+<button class="chip" data-sense="agiz" aria-pressed="false">Ağız hissi</button>
+<button class="chip" data-sense="renk" aria-pressed="false">Renk</button>
+<button class="chip" data-sense="asit" aria-pressed="false">İçinde asit olanlar</button>
+</div>
+<div class="famGrid">
+<div class="bars" id="bars"></div>
+<div class="panel famInfo" id="famInfo" aria-live="polite"></div>
+</div>
+<p class="mute small">Değerler yaklaşık orta noktalardır, aralıklar kartta. Fincana bu kütlenin yalnızca çözünen ve uçabilen kısmı geçer: demlenmiş kahvenin %98'den fazlası sudur. Kaynak: Farah (2012), Illy ve Viani (2005) derlemeleri.</p>
+</div>
+</section>
+
+<section id="duyular" class="band dark">
+<div class="wrap">
+<p class="step">6. basamak · Duyu fizyolojisi</p>
+<h2>Dil neyi, burun neyi okur?</h2>
+<p class="lead">Bir molekülün duyusal bir anlam taşıması için önce bir algılayıcıya ulaşması gerekir. Suda çözünüp dile değen tat verir. Havaya karışıp buruna ulaşan koku verir. Ağzı kaplayan, büzen ya da ısıtan dokunsal bir his bırakır.</p>
+<div class="senseGrid">
+<div class="sense"><h3>Tat · dil</h3><p>Beş temel tat vardır: ekşi, tatlı, tuzlu, acı ve umami. Ekşiyi algılayan hücreler doğrudan protonlara (H⁺) yanıt verir. Bu yüzden ekşilik, asitliğin dildeki karşılığıdır.</p></div>
+<div class="sense"><h3>Koku · burun</h3><p>Uçucu moleküller burnun önünden ve yudum sırasında geniz yoluyla (retronazal) koku bölgesine çıkar. "Yaban mersini", "yasemin", "karamel" gibi adların neredeyse hepsi buradan gelir.</p></div>
+<div class="sense"><h3>Ağız hissi</h3><p>Yağlar ve melanoidinler gövde ve kremamsılık verir. Klorojenik asitler ve bazı fenolikler buruklukla ağzı kurutur. Bunlar tat değil, dokunma duyusudur.</p></div>
+<div class="sense"><h3>Hiçbir şey</h3><p>Selüloz, nişastaya benzer büyük şekerler ve çoğu mineral tek başına neredeyse sessizdir. Yine de gövdeye, ekstraksiyona ya da asitleri tamponlamaya katılırlar.</p></div>
+</div>
+<div class="nose">
+<div>
+<h3 style="color:#fff">Burnunu kapat deneyi</h3>
+<p>Bir yudum kahveyi önce burnunu tutarak, sonra burnunu bırakarak iç. Ekşilik, acılık ve tatlılık yerinde kalır. "Kırmızı elma" ya da "limon kabuğu" ise burnu açtığın anda gelir. Aradaki fark kokunun payıdır.</p>
+<div class="ctrl" role="group" aria-label="Burun durumu"><button class="chip" data-nose="kapali" aria-pressed="true">Burun kapalı</button><button class="chip" data-nose="acik" aria-pressed="false">Burun açık</button></div>
+</div>
+<div id="noseOut" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<section id="dilin-kapilari" class="band">
+<div class="wrap">
+<p class="step">6. basamak · Algılayıcılar</p>
+<h2>Dilin kapıları: hangi molekül nereden girer?</h2>
+<p class="lead">Bir tat tomurcuğu 50 ile 100 hücreden oluşan küçük bir soğana benzer. Her hücre tipi farklı bir kapı taşır: ekşi için proton kanalı, acı için yaklaşık 25 farklı reseptör, tatlı ve umami için ikili reseptörler. Kokular ise dilden değil, buruna giden yoldan okunur. Bir kapı seç ya da aşağıdan bir kahve molekülüne dokun.</p>
+<h3 style="margin-top:22px">Beş tat ne demek?</h3>
+<p class="small mute" style="margin:0">Her biri ayrı bir reseptörle algılanan, birbirine indirgenemeyen bir histir. Karta dokununca çizimdeki kapısı açılır.</p>
+<div class="gloss" id="gloss"></div>
+<div class="gate">
+<div>
+<div class="budFig" id="budFig"></div>
+<div class="gateBtns" id="gateBtns" role="group" aria-label="Algı kapıları"></div>
+</div>
+<div class="panel" id="gateInfo" aria-live="polite"></div>
+</div>
+<h3 style="margin-top:26px">Kahvedeki molekülden kapıya</h3>
+<p class="small mute" style="margin:0">Bir moleküle dokun: kısa tanımı altında açılır, çizimde hangi kapılardan girdiği yanar. Bir molekül birden fazla kapıyı çalabilir.</p>
+<div class="mols" id="mols" role="group" aria-label="Kahve molekülleri"></div>
+<div id="molOut" aria-live="polite"></div>
+<div class="myth">
+<div><b>Dil haritası bir efsanedir.</b> "Uçta tatlı, arkada acı" çizimleri yanlıştır. Beş tadın algılayıcıları dilin her bölgesindeki tomurcuklarda bulunur; duyarlılık farkları küçüktür.</div>
+<div><b>Acıyı herkes aynı duymaz.</b> Kafeine yanıt veren TAS2R43 reseptörünün geni bazı insanlarda eksik ya da farklıdır. Kafein acılığı algısı bununla ve günlük kafein alışkanlığıyla ilişkili bulunmuştur.</div>
+<div><b>Burukluk bir tat değildir.</b> Klorojenik asitler gibi fenolikler tükürükteki kayganlaştırıcı proteinlere bağlanır. Ağzın kuruması dokunma sinirleriyle algılanır.</div>
+</div>
+<div class="bitter">
+<div class="bL">
+<p class="step" style="color:#8e5fb0">Acı kapısının yakın planı</p>
+<h3 style="font-size:26px">Kavrumun acılığı nereden gelir?</h3>
+<p>Yeşil çekirdekte acılık azdır. Acılığın büyük kısmı kavurmada doğar: ısı klorojenik asitleri, proteinleri ve şekerleri yeni, acı moleküllere çevirir. Kafein sanıldığı kadar baskın değildir; çalışmalar onun payını fincandaki acılığın yaklaşık onda biri ile üçte biri arasında tahmin eder. Kafeinsiz kahvenin de acı olması bu yüzdendir. Kavrum derecesini değiştir.</p>
+<div class="roastSeg" id="roastSeg" role="group" aria-label="Kavrum derecesi"></div>
+<p class="callout" id="bitterNote" style="border-color:#8e5fb0"></p>
+<p class="mute small">Çubuklar her molekül grubunun kendi en yüksek düzeyine göre yönünü gösterir; gruplar arası miktar karşılaştırması değildir. Kafein ve mozambiozidin uyardığı reseptörler bilinir. Laktonların, fenilindanların ve diketopiperazinlerin hangi acı reseptörlerini uyardığı henüz netleşmemiştir.</p>
+</div>
+<div class="bR" id="bitterRows"></div>
+</div>
+</div>
+</section>
+
+<section id="ikinci-kisim" class="band dark">
+<div class="wrap">
+<p class="step">İkinci kısım · Kahvede asitler</p>
+<h2>Aynı merdivenle asitlere inmek</h2>
+<p class="lead">Buraya kadar her yiyecek için geçerli altı basamağı çıktık. Şimdi tek bir konuyu, kahvenin asitlerini, aynı basamaklardan geçirerek inceliyoruz. Asitle ilgili her şey bu basamaklardan birine oturur:</p>
+<div class="summary">
+<div><b>1. basamakta</b>Proton, elektronunu bırakmış bir hidrojen atomudur.</div>
+<div><b>2. basamakta</b>Protonu çoğu zaman karboksil grubu (–COOH) bırakır.</div>
+<div><b>4. basamakta</b>"Asit" bir sınıf değil, bir roldür: ekşi asitler küçük organik moleküller sınıfında, amino asitler proteinlerde, yağ asitleri lipidlerde yaşar.</div>
+<div><b>5. basamakta</b>Fincan bir karışımdır: suyun mineralleri de bu karışıma girer ve asitlerle tepkimeye girer.</div>
+<div><b>6. basamakta</b>Ekşilik, serbest protonun dildeki karşılığıdır; asetik asit ayrıca burundan da okunur.</div>
+</div>
+</div>
+</section>
+
+<section id="asit-nedir" class="band">
+<div class="wrap">
+<p class="step">Kahvede asitler · "Asit" kelimesi ne demek?</p>
+<h2>Amino asit ile malik asit neden bu kadar farklı?</h2>
+<p class="lead">Bir molekülü asit yapan şey tek bir yetenektir: suya bir proton (H⁺) bırakabilmek. Çoğu organik asitte bu protonu <b style="color:var(--cherry)">–COOH</b> karboksil grubu verir. Ama molekülün geri kalanı, o protonun dile ulaşıp ulaşmayacağını ve başka ne yapacağını belirler.</p>
+<p class="callout">4. basamakta gördüğümüz gibi "asit" bir roldür. Ekşi asitler "küçük organik moleküller" sınıfındadır; ama adında "asit" geçen başka moleküller başka sınıflarda yaşar: amino asit proteinlerde, yağ asidi lipidlerde, klorojenik asit fenoliklerde. Aşağıda hepsini yan yana koyup neden yalnızca bazılarının ekşi olduğuna bakıyoruz.</p>
+<div class="pro">
+<div class="proFig" id="proFig" aria-live="polite"></div>
+<div>
+<div class="proSteps" id="proSteps" role="group" aria-label="Proton şeması"></div>
+<h3 id="proH"></h3>
+<p id="proP"></p>
+</div>
+</div>
+<div class="kinds" id="kinds"></div>
+
+<div class="ph panel">
+<h3>Fincanın pH'ı asidin hangi yüzünü gösterir?</h3>
+<p>Zayıf bir asit suda iki biçim arasında paylaşılır: protonunu tutan yüksüz biçim (HA) ve protonunu bırakmış iyon (A⁻). Yüksüz biçim havaya geçebildiği için koku, ancak uçucu asitlerde (asetik, formik) anlam taşır. pH, asidin pKₐ değerine eşitken iki biçim yarı yarıyadır.</p>
+<div class="ctrl" style="align-items:center">
+<label for="phAcid" class="small mute">Asit</label><select id="phAcid"></select>
+<label for="ph" class="small mute" style="margin-left:8px">pH <output id="phVal" for="ph">5,00</output></label>
+</div>
+<input id="ph" type="range" min="2" max="7" step="0.05" value="5" aria-label="pH">
+<div style="position:relative">
+<div class="split" id="split"></div>
+</div>
+<div class="phScale" id="phScale"></div>
+<p id="phText" class="small" aria-live="polite" style="margin-top:12px"></p>
+<p class="mute small">Hesap: yüksüz pay = 1 / (1 + 10<sup>pH − pKₐ</sup>), 25 °C, ideal seyreltik çözelti. Çok protonlu asitlerde yalnız ilk basamak gösterilir. Demlenmiş kahvenin pH'ı çoğunlukla 4,5 ile 5,5 arasında ölçülür.</p>
+</div>
+</div>
+</section>
+
+<section id="kahve-asitleri" class="band soft">
+<div class="wrap">
+<p class="step">Kahvede asitler · Fincandaki asitler</p>
+<h2>Kahvenin asitleri ve mutfaktaki akrabaları</h2>
+<p class="lead">Her asidin ekşiliği aynı protondan gelir, ama karakteri farklıdır. Ne kadar hızlı başladığı, ne kadar sürdüğü, kokup kokmadığı ve hangi meyvede yaşadığı tadım dilimizi kurar. Bir asit seç.</p>
+<div class="atlas">
+<div class="acidList" id="acidList" role="group" aria-label="Asitler"></div>
+<article class="acidCard" id="acidCard" aria-live="polite"></article>
+</div>
+<p class="mute small" style="margin-top:14px">Karakter çubukları tadımcıların kullandığı ortak dili özetler; ölçülmüş bir duyusal puan değildir. Ölçülen değerler (pKₐ, g/L, kavrum yönü) kaynaklıdır.</p>
+</div>
+</section>
+
+<section id="kavrum" class="band dark">
+<div class="wrap two">
+<div>
+<p class="step">Kahvede asitler · Ölçülmüş fincan verisi</p>
+<h2>Kavurma asitleri nasıl değiştirir?</h2>
+<p>Ağaçta yapılan asitler (sitrik, malik, klorojenik) kavrum koyulaştıkça azalır. Isıyla şeker ve klorojenik asitlerin parçalanmasından doğan asitler (asetik, laktik, kinik, glikolik) ise artar. Ölçülen toplam asit düşer.</p>
+<label for="roastPick" class="small mute">Asit</label><br>
+<select id="roastPick" style="margin-top:6px"></select>
+<p class="mute small" style="margin-top:14px">Beş Arabica lotu (Brezilya, Bolivya, Kenya), her biri üç dereceye kavruldu. French press, 30 g kahve, 500 g su, 4 dakika. Değerler demlenmiş kahvede g/L. Dereceler çalışmanın kendi ölçeğinde görelidir. Kaynak: Rune vd. (2023), Tablo 2.</p>
+</div>
+<div>
+<div class="roastRows" id="roastRows" aria-live="polite"></div>
+<p id="roastNote" style="margin-top:14px"></p>
+</div>
+</div>
+</section>
+
+<section id="su" class="band soft">
+<div class="wrap">
+<p class="step">Kahvede asitler · Suyla buluşma</p>
+<h2>Su: fincanın görünmeyen yarısı</h2>
+<p class="lead">Filtre kahvenin %98'den fazlası sudur. Suyun mineralleri kahvenin asitleriyle fincanda karşılaşır ve ekşiliğin ne kadarının dile ulaşacağını belirler. Aşağıda kısa bir özet var.</p>
+<div class="wGrid2">
+<div class="wCard"><h4>Sertlik ≠ alkalinite</h4><div class="ion">Ca²⁺ · Mg²⁺ ↔ HCO₃⁻</div><p>Sertlik kalsiyum ve magnezyumdur. Alkalinite bikarbonattır: suyun asidi yutma kapasitesi. pH ikisinden de farklıdır; suyun o anki asitliğini söyler, ne kadar asit yutabileceğini değil.</p></div>
+<div class="wCard"><h4>Ekşiliği söndüren bikarbonattır</h4><div class="ion">HCO₃⁻ + H⁺ → CO₂ + H₂O</div><p>Bikarbonat sitrik, malik, laktik ya da asetik asit ayırt etmez; serbest protonu yakalar. Bir deneyde 300 mg/L bikarbonat algılanan asiditeyi 12,0'dan 2,9'a, meyvemsiliği 10,2'den 2,4'e indirdi.</p></div>
+<div class="wCard"><h4>Kalsiyum ve magnezyum tartışmalı</h4><div class="ion">model ↔ ölçüm</div><p>Hesaplamalı bir model magnezyumun ekstraksiyonu artırdığını öngördü; ölçüm yapan çalışmalar içme suyu düzeylerinde sınırlı etki buldu.</p></div>
+<div class="wCard"><h4>Potasyum ve sodyum</h4><div class="ion">K⁺ · Na⁺</div><p>Sertlik yapmazlar. Bikarbonat tuzu olarak suya alkalinite taşırlar. Kahvenin kendisi potasyumca zengindir; bu yüzden reçetelerde sık tercih edilir.</p></div>
+<div class="wCard"><h4>SCA hedefi</h4><div class="ion">68 / 40 mg/L CaCO₃</div><p>Kalsiyum sertliği 68 (17–85), alkalinite 40, pH 7. Standart yenileniyor. Espresso daha yüksek alkaliniteyi kaldırır, ama kazan kireci ayrı bir sınırdır.</p></div>
+<div class="wCard"><h4>"mg/L CaCO₃" ne demek?</h4><div class="ion">ortak ölçek</div><p>Farklı iyonları tek ölçekte toplamak için "bu kadar kalsiyum karbonata denk" diye yazılır. 40 mg/L CaCO₃ alkalinite = 0,8 mmol bikarbonat ≈ 49 mg/L bikarbonat iyonu.</p></div>
+</div>
+<div class="panel" style="margin-top:8px">
+<h3>Asiditeyi söndürmek kahveyi güzelleştirir mi?</h3>
+<p>Kendiliğinden hayır. Bikarbonat ekşiliği söndürürken meyveyi de götürür: deneyde asiditeyle birlikte meyvemsilik de düştü, acı ve kavrulmuş notalar arttı. Çok yüksek alkalinitede fincan "yumuşak" değil, düz ve tebeşirimsi olur. Alkalinite sıfıra yakınsa da tersi olur: asitler tamponsuz kalır, açık kavrumda keskin ve ince bir fincan çıkabilir.</p>
+<p><b>Amaç asiditeyi öldürmek değil, dengelemektir.</b> Denge orta şiddet demek değildir: tatlılık, aroma ve gövdeyle uyumlu yüksek bir asidite de dengeli olabilir. Su burada bir baharat gibidir; kahvenin kendi karakterini taşımalı, onu silmemelidir.</p>
+<ul class="small">
+<li><b>Meyvemsi, açık kavrum filtre:</b> SCA hedefi civarında ya da biraz altında alkalinite asiditeyi ve meyveyi korur.</li>
+<li><b>Fincan keskin geliyorsa:</b> Önce demlemeye bak, örneğin öğütümü biraz incelt. Sorun hâlâ sürüyorsa alkaliniteyi azar azar artırmayı dene.</li>
+<li><b>Koyu kavrum ve espresso:</b> Biraz daha yüksek alkalinite keskinliği yuvarlayabilir; ama acılığı da öne çıkarır.</li>
+<li><b>Tek değişken:</b> Bir seferde yalnız alkaliniteyi değiştir ve aynı kahveyle yan yana tat.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="egzersiz" class="band">
+<div class="wrap">
+<p class="step">Kahvede asitler · Dili eğitmek</p>
+<h2>Bir kahvede asidi nasıl tanırım?</h2>
+<p class="lead">Kahveye asit ekleyen bir deneyde 40 kişi, eklenen asidin çok küçük miktarlarında bile hangi bardağın daha ekşi olduğunu seçebildi. Ama 13 kahve uzmanı aynı asitlerin <b>adını</b> şansın üzerinde bilemedi. Ekşiliğin arttığını fark etmek kolay, hangi asit olduğunu söylemek zordur. Bu beceri, saf referanslarla bilinçli çalışınca gelişir.</p>
+<div class="two">
+<div>
+<table>
+<thead><tr><th>Kahveye eklenen asit</th><th class="r">Fark edilen ekleme</th><th>Mutfak referansı</th></tr></thead>
+<tbody id="thrBody"></tbody>
+</table>
+<p class="mute small">Başlangıç kahvesine eklenen g/L, ikili zorunlu seçim, asit başına 24 değerlendirme. Kahvedeki toplam miktar ya da saf sudaki eşik değildir. Kaynak: Rune vd. (2023), bölüm 3.6.</p>
+<h3 style="margin-top:22px">Üç bardak yöntemi</h3>
+<ol class="steps">
+<li>Aynı kahveden üç özdeş fincan doldur. Birine aşağıdaki hesapla asit ekle, diğer ikisine aynı miktarda su.</li>
+<li>Bir arkadaşın fincanların yerini karıştırsın. Farklı olanı bulmaya çalış.</li>
+<li>Bulunca adlandır: hızlı ve parlak mı (sitrik), sulu ve uzun mu (malik), yumuşak ve kremamsı mı (laktik), kokusuyla mı geldi (asetik)?</li>
+<li>Kahve soğurken tekrar tat. Ilıkta ekşilik daha belirginleşir.</li>
+</ol>
+</div>
+<div class="panel">
+<h3>Ekleme hesaplayıcı</h3>
+<div class="calc">
+<label>Asit kaynağı<select id="cSrc"></select></label>
+<label>Fincan hacmi (mL)<input id="cVol" type="number" inputmode="decimal" min="20" max="1000" value="200"></label>
+<label>Hedef ekleme (g/L)<input id="cTgt" type="number" inputmode="decimal" step="0.05" min="0.05" max="2" value="0.30"></label>
+</div>
+<p class="mute small" style="margin:0">Fincana eklenecek miktar</p>
+<div class="result" id="cOut">—</div>
+<p id="cHow" class="small"></p>
+<p class="mute small">Yalnızca gıda sınıfı ürün kullan. Saf asit tozları ve derişik çözeltiler göz ve cildi tahriş eder; tartmak için 0,01 g hassasiyette mutfak terazisi gerekir.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="kaynaklar" class="band soft">
+<div class="wrap">
+<h2>Kaynaklar</h2>
+<p>Asit atlası, kavrum tablosu ve eşik verileri senin "Kahvenin asitleri" çalışmandaki kaynaklardan alındı. Bileşim değerleri yerleşik derlemelerdendir.</p>
+<ul class="refs">
+<li><a href="https://cdn.shopify.com/s/files/1/0561/9102/5336/files/water-standards.pdf">SCAA (2009) · Water for Brewing Specialty Coffee standardı</a></li>
+<li><a href="https://www.sca.coffee/heritage-coffee-standards">SCA · Heritage Coffee Standards (arşiv)</a></li>
+<li><a href="https://sca.coffee/sca-news/25/issue-9/english/water-and-coffee-acidity-how-to-adapt-your-water-for-different-extraction-methods-25-magazine-issue-9">Wellinger · Water and Coffee Acidity, SCA 25 Magazine, sayı 9</a></li>
+<li><a href="https://doi.org/10.1021/jf501687c">Hendon, Colonna-Dashwood ve Colonna-Dashwood (2014) · The role of dissolved cations in coffee extraction</a></li>
+<li><a href="https://doi.org/10.1016/j.heliyon.2024.e26625">Bratthäll, Figueira ve Nording (2024) · Influence of divalent cations on the extraction of organic acids in coffee</a></li>
+<li><a href="https://www.baristamagazine.com/salt-of-the-earth-soul-of-the-cup-why-bicarbonate-not-hardness-runs-your-brew-water/">Barista Magazine · Kopenhag Üniversitesi bikarbonat çalışmasının özeti (Journal of Food Science)</a></li>
+<li><a href="https://doi.org/10.1016/j.crfs.2023.100485">Rune vd. (2023) · Acids in brewed coffees: Chemical composition and sensory threshold</a></li>
+<li><a href="https://doi.org/10.1080/10408398.2021.1957767">Yeager vd. (2023) · Acids in coffee: A review of sensory measurements and meta-analysis</a></li>
+<li>Blumberg, Frank ve Hofmann (2010) · Quantitative studies on the influence of the bean roasting parameters and hot water percolation on the concentrations of bitter compounds in coffee brew. <i>J Agric Food Chem</i></li>
+<li><a href="https://doi.org/10.1021/jf0632280">Frank vd. (2007) · Structure determination and sensory analysis of bitter-tasting 4-vinylcatechol oligomers</a></li>
+<li>Ginz ve Engelhardt (2000, 2001) · Identification of diketopiperazines in roasted coffee. <i>J Agric Food Chem; Eur Food Res Technol</i></li>
+<li><a href="https://doi.org/10.1021/acs.jafc.0c01373">Lang vd. (2020) · Numerous compounds orchestrate coffee's bitterness</a></li>
+<li><a href="https://doi.org/10.1093/chemse/bjp092">Meyerhof vd. (2010) · The molecular receptive ranges of human TAS2R bitter taste receptors</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5488350">Poole ve Tordoff (2017) · The taste of caffeine</a></li>
+<li><a href="https://doi.org/10.1126/science.1174601">Chandrashekar vd. (2009) · The taste of carbonation</a></li>
+<li><a href="https://doi.org/10.1146/annurev-physiol-060121-041637">Turner ve Liman (2022) · The cellular and molecular basis of sour taste</a></li>
+<li><a href="https://doi.org/10.1007/s002170000215">Ginz vd. (2000) · Formation of aliphatic acids by carbohydrate degradation during roasting of coffee</a></li>
+<li><a href="https://doi.org/10.1021/jf048701t">Farah vd. (2005) · Effect of roasting on the formation of chlorogenic acid lactones in coffee</a></li>
+<li><a href="https://doi.org/10.1128/AEM.02635-18">Zhang vd. (2019) · Following coffee production from cherries to cup</a></li>
+<li><a href="https://doi.org/10.1128/AEM.02398-16">De Bruyn vd. (2017) · Postharvest processing, microbiota and metabolite profiles of green coffee</a></li>
+<li><a href="https://doi.org/10.1021/jf9505988">Semmelroch ve Grosch (1996) · Studies on character impact odorants of coffee brews</a></li>
+<li><a href="https://doi.org/10.1093/chemse/24.6.627">Stevenson, Prescott ve Boakes (1999) · Confusing tastes and smells</a></li>
+<li>Farah, A. (2012) · Coffee constituents. <i>Coffee: Emerging Health Effects and Disease Prevention</i>, Wiley-Blackwell</li>
+<li>Illy, A. ve Viani, R. (2005) · <i>Espresso Coffee: The Science of Quality</i>, Elsevier</li>
+</ul>
+</div>
+</section>
+<footer class="mute">Rengimiz Kahve · Bir yudumun anatomisi</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>n.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const T={tat:'<span class="tag t-tat">Tat</span>',koku:'<span class="tag t-koku">Koku</span>',agiz:'<span class="tag t-agiz">Ağız hissi</span>',renk:'<span class="tag t-renk">Renk</span>',yok:'<span class="tag t-yok">Duyusal etkisi zayıf</span>'};
+
+/* ---------- hero lens ---------- */
+const ring='class="ring" fill="none" stroke="#7a5646" stroke-width="2"';
+const lensSvg=[
+`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#3a261d" ${ring}/><circle cx="60" cy="60" r="40" fill="#f3ece6"/><circle cx="60" cy="60" r="33" fill="#5b3420"/><circle cx="60" cy="60" r="33" fill="none" stroke="#c98b55" stroke-width="5" opacity=".75"/><ellipse cx="50" cy="52" rx="10" ry="5" fill="#d9a774" opacity=".55"/></svg>`,
+`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#3a261d" ${ring}/><g transform="translate(60 60)">${[['#8b6a4f',150],['#a9c27f',60],['#e0b25a',60],['#ef5b67',30],['#9db3c7',25],['#c98b55',35]].reduce((a,[c,d])=>{const s=a.t,e=s+d,r=38,f=x=>[r*Math.cos((x-90)*Math.PI/180),r*Math.sin((x-90)*Math.PI/180)];const[p,q]=f(s),[u,v]=f(e);a.h+=`<path d="M0 0L${p.toFixed(1)} ${q.toFixed(1)}A${r} ${r} 0 ${d>180?1:0} 1 ${u.toFixed(1)} ${v.toFixed(1)}Z" fill="${c}"/>`;a.t=e;return a},{t:0,h:''}).h}</g><circle cx="60" cy="60" r="14" fill="#3a261d"/></svg>`,
+`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#3a261d" ${ring}/><g stroke="#f3ece6" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M22 70 L38 60 L54 70 L70 60 L86 70 L98 62"/><path d="M38 60 V44 M41.5 60 V44"/><path d="M70 60 L70 46"/></g><g fill="#f3ece6" font-family="Figtree,sans-serif" font-size="10" font-weight="650" text-anchor="middle"><text x="70" y="42">OH</text><text x="39" y="40">O</text></g><g fill="#ef5b67" font-family="Figtree,sans-serif" font-size="10" font-weight="650"><text x="12" y="80">HOOC</text><text x="74" y="82">COOH</text></g></svg>`,
+`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#3a261d" ${ring}/><g stroke="#f3ece6" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M30 64 L52 64"/><path d="M52 64 L66 44 M55.5 66 L69.5 46"/><path d="M52 64 L68 80"/></g><circle cx="70" cy="40" r="9" fill="#ef5b67"/><circle cx="72" cy="84" r="9" fill="#ef5b67"/><circle cx="52" cy="64" r="8" fill="#f3ece6"/><circle cx="90" cy="92" r="6" fill="#d9d2cc"/><path d="M78 87 L86 90" stroke="#f3ece6" stroke-width="2" stroke-dasharray="3 3"/><g font-family="Figtree,sans-serif" font-size="9" font-weight="650" text-anchor="middle"><text x="70" y="43" fill="#fff">O</text><text x="72" y="87" fill="#fff">O</text><text x="52" y="67" fill="#3a261d">C</text><text x="90" y="95" fill="#3a261d">H⁺</text></g></svg>`,
+`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#3a261d" ${ring}/><g fill="none" stroke="#cdb9ab" stroke-width="1.2" opacity=".85"><ellipse cx="60" cy="60" rx="40" ry="15"/><ellipse cx="60" cy="60" rx="40" ry="15" transform="rotate(60 60 60)"/><ellipse cx="60" cy="60" rx="40" ry="15" transform="rotate(120 60 60)"/></g><circle cx="60" cy="60" r="9" fill="#ef5b67"/><circle cx="100" cy="60" r="4" fill="#a9c27f"/><circle cx="40" cy="25.4" r="4" fill="#a9c27f"/><circle cx="40" cy="94.6" r="4" fill="#a9c27f"/></svg>`];
+lensSvg.push(`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#3a261d" ${ring}/><path d="M36 34 Q60 24 84 34 L84 66 Q84 98 60 100 Q36 98 36 66 Z" fill="#e98a93"/><path d="M60 36 V86" stroke="#c45f6b" stroke-width="2.4" stroke-linecap="round"/>${[[47,46],[73,46],[45,62],[75,62],[50,78],[70,78]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.2" fill="#fbd3d7"/>`).join('')}<path d="M90 26 q8 6 0 12 M96 20 q12 12 0 24" stroke="#a9c27f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`);
+const lensOrder=[4,3,2,1,0,5];
+const lensData=[
+{l:'Element',n:'C, H, O, N…',id:'elementler',sci:'Kimya',h:'Element: maddenin alfabesi',p:'Bir yiyeceği ne kadar bölersen böl, sonunda elementlere ulaşırsın. Yaklaşık yirmi element önemlidir; kütlenin büyük kısmı dört harftir.',li:['C iskeleti kurar, H onu kaplar','O ve N molekülün suyla ve algılayıcılarımızla nasıl konuşacağını belirler','Mineraller az ama zorunlu: Ca, K, Mg, Fe…']},
+{l:'Grup',n:'–COOH, –OH…',id:'gruplar',sci:'Organik kimya',h:'Fonksiyonel grup: karakterin kaynağı',p:'Atomların molekül içinde tekrar tekrar kurduğu küçük kalıplar. Molekülün ekşi mi, tatlı mı, kokulu mu olacağını büyük ölçüde bunlar belirler.',li:['–COOH proton bırakır: asitlik','–OH suyu sever: şekerlerde tatlılık','Ester ve aldehitler uçar: meyve, çiçek kokusu']},
+{l:'Molekül',n:'ör. malik asit',id:'molekuller',sci:'Kimya ve biyokimya',h:'Molekül: grupların cümlesi',p:'Atomların bağlarla kurduğu birim. Küçük moleküller yapı taşıdır; yapı taşları zincirlenince büyük moleküller doğar.',li:['Malik asit: 4 karbonlu iskelet, 2 karboksil, 1 hidroksil','Glukozlar zincirlenince nişasta olur','Amino asitler zincirlenince protein olur']},
+{l:'Sınıf',n:'13 sınıf',id:'siniflar',sci:'Biyokimya ve beslenme bilimi',h:'Sınıf: benzer moleküllerin grubu',p:'Benzer yapıdaki moleküller sınıflara ayrılır. "Vitamin", "antioksidan", "uçucu" ve "asit" ise sınıf değil, roldür.',li:['Dört temel biyomolekül: karbonhidrat, protein, lipid, nükleik asit','Mikro besinler: vitamin ve mineral','Bitkinin özel molekülleri: fenolikler, terpenler, alkaloidler…']},
+{l:'Yiyecek',n:'ör. bir fincan',id:'yiyecek',sci:'Gıda bilimi',h:'Yiyecek: sınıfların sudaki karışımı',p:'Elma, yoğurt ya da bir fincan kahve aynı sınıflardan farklı oranlarda yapılır. Bir fincan filtre kahvenin yaklaşık %98,5’i sudur.',li:['Kütleyi su ve birkaç büyük sınıf belirler','Tadı ve kokuyu miktarca çok az moleküller verir','Kavurma ve pişirme yeni moleküller yaratır']},
+{l:'Algı',n:'dil, burun',id:'duyular',sci:'Duyu fizyolojisi',h:'Algı: molekülün dile ve buruna ulaşması',p:'Suda çözünen molekül dile, havaya geçen buruna, ağzı kaplayan dokunma sinirlerine ulaşır. Ekşi, acı, koku ve burukluk burada doğar.',li:['Beş tat: ekşi, tatlı, tuzlu, acı, umami','Koku: yaklaşık 400 tip reseptör','Burukluk ve gövde: dokunma duyusu']}];
+let lensI=0;
+function drawLens(){
+$('lens').innerHTML=lensData.map((d,i)=>`<button aria-pressed="${i===lensI}" data-i="${i}">${lensSvg[lensOrder[i]]}<span class="lab">${i+1} · ${d.l}</span><span class="num">${d.n}</span></button>`).join('');
+const d=lensData[lensI];
+$('lensInfo').innerHTML=`<div><p class="small" style="color:#ff8a92;margin:0 0 4px">${lensI+1}. basamak · ${d.sci}</p><h3>${d.h}</h3><p>${d.p}</p><a href="#${d.id}" style="color:#ffb3b8">Bu basamağa git ↓</a></div><ul>${d.li.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+}
+$('lens').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lensI=+b.dataset.i;drawLens()});
+drawLens();
+
+/* ---------- general map ---------- */
+const elTiers=[
+{h:'Dört ana harf',p:'Canlı kütlesinin yaklaşık %96’sı. İnsan vücudunda O %65, C %18, H %10, N %3.',e:['C','H','O','N'],big:1},
+{h:'İki yardımcı',p:'Az ama yapının kilit noktalarında: DNA, enerji taşıyıcıları, proteinlerin köprüleri.',e:['P','S']},
+{h:'Makro mineraller',p:'Günde yüzlerce miligram gereken iyonlar.',e:['Ca','K','Na','Cl','Mg']},
+{h:'Eser elementler',p:'Miligram ya da mikrogram düzeyinde; çoğu bir enzimin ya da molekülün merkezinde.',e:['Fe','Zn','Cu','Mn','I','Se','Mo','Cr','Co','F']}];
+const elNote={C:'Karbon: bütün organik moleküllerin iskeleti.',H:'Hidrojen: iskeleti kaplar; asitlerin bıraktığı proton.',O:'Oksijen: su, şekerler, asitler; suda çözünmeyi sağlar.',N:'Azot: amino asitler, proteinler, DNA, alkaloidler, klorofil.',P:'Fosfor: DNA, ATP, fosfolipitler; süt ve kemikte kalsiyum fosfat.',S:'Kükürt: sistein ve metiyonin, B1 ve B7 vitaminleri, sarımsak ve brokolinin keskinliği.',Ca:'Kalsiyum: kemik ve diş; sütün pıhtılaşması. Süt, yoğurt, susam.',K:'Potasyum: hücre içi sıvının ana iyonu. Muz, domates, kahve.',Na:'Sodyum: hücre dışı sıvı; tuzlu tadın kaynağı. Sofra tuzu.',Cl:'Klor: tuzun öbür yarısı; mide asidinin (HCl) parçası.',Mg:'Magnezyum: klorofilin merkezi, yüzlerce enzimin yardımcısı. Yeşil yapraklar, kuruyemiş.',Fe:'Demir: hem halkasının merkezi; kanda oksijen taşır, ete kırmızı rengini verir.',Zn:'Çinko: birçok enzimin parçası. Et, kabak çekirdeği.',Cu:'Bakır: bazı oksidasyon enzimlerinin parçası; kesilen elmanın kararmasını yapan enzim de bakırlıdır.',Mn:'Manganez: enzim yardımcısı. Tahıllar, çay.',I:'İyot: tiroit hormonlarının parçası. İyotlu tuz, deniz ürünleri.',Se:'Selenyum: antioksidan enzimlerin merkezi. Brezilya cevizi, balık.',Mo:'Molibden: birkaç enzimin parçası. Baklagiller.',Cr:'Krom: çok az miktarda; rolü hâlâ tartışılıyor.',Co:'Kobalt: yalnızca B12 vitamininin merkezinde. Hayvansal gıdalar.',F:'Flor: diş minesini güçlendirir. Su, çay.'};
+const cls=[
+{g:0,id:'su',n:'Su',c:'#4f86b8',ch:['H, O','H₂O'],el:['H','O'],ex:'Hemen her yiyeceğin en büyük parçası: domatesin %95’i, elmanın %86’sı, filtre kahvenin %99’u.',fn:'Çözücü: her şey onun içinde dağılır, tepkimeye girer, dile ve buruna ulaşır.',sense:'Kendi tadı yoktur; ama içindeki mineraller (sertlik, bikarbonat) tadı değiştirir.'},
+{g:0,id:'kh',n:'Karbonhidratlar',c:'#d79a1e',ch:['C, H, O','monosakkarit: glukoz, fruktoz, galaktoz','disakkarit: sakkaroz, laktoz','polisakkarit: nişasta, selüloz, pektin'],el:['C','H','O'],ex:'Tahıl, meyve, bal, patates, baklagil; sütte laktoz.',fn:'Enerji (gramda yaklaşık 4 kcal). Sindirilemeyenleri lif olur.',sense:'Küçük şekerler tatlı; büyükleri tatsız ama kıvam ve gövde verir. Isıyla karamel ve kavrulmuş kokulara dönüşür.'},
+{g:0,id:'pr',n:'Proteinler',c:'#c98b55',ch:['C, H, O, N, S','amino asit (20 çeşit)','peptit','protein: enzim, kazein, gluten'],el:['C','H','O','N','S'],ex:'Et, yumurta, süt, peynir, baklagil, tahıl.',fn:'Yapı ve iş: kas, enzim, hormon. Gramda yaklaşık 4 kcal.',sense:'Büyük proteinler tatsızdır. Serbest amino asitler umami, tatlı ya da acı olabilir; pişirmede Maillard tepkimesiyle koku ve renk verir.'},
+{g:0,id:'li',n:'Lipidler (yağlar)',c:'#6b7d4a',ch:['C, H, O (+P)','gliserol + yağ asitleri','trigliserit (yağ)','fosfolipit, sterol'],el:['C','H','O','P','N'],ex:'Zeytinyağı, tereyağı, kuruyemiş, et, yumurta sarısı, kahve yağı.',fn:'Yoğun enerji (gramda yaklaşık 9 kcal), hücre zarı, yağda çözünen vitaminlerin taşıyıcısı.',sense:'Tatsız ama ağızda kremamsılık verir ve kokuları tutar. Bozulunca ransit kokar.'},
+{g:0,id:'na',n:'Nükleik asitler',c:'#8a7f9c',ch:['C, H, O, N, P','baz + şeker + fosfat','nükleotit','DNA, RNA'],el:['C','H','O','N','P'],ex:'Her canlı hücrede; et, balık ve mayada daha bol.',fn:'Kalıtım bilgisi. Besin olarak küçük bir rolü vardır.',sense:'Parçalanınca oluşan bazı nükleotitler (IMP, GMP) umamiyi güçlendirir: et suyu, kurutulmuş mantar.'},
+{g:1,id:'vi',n:'Vitaminler',c:'#d63a48',ch:['farklı sınıflardan','tek, küçük moleküller','A, D, E, K (yağda) · B ve C (suda)'],el:['C','H','O','N','S','P','Co'],ex:'Meyve, sebze, tahıl, et, süt; B12 yalnızca hayvansal gıdada.',fn:'Vücudun kendisi yapamadığı ve çok az gereken organik moleküller; çoğu bir enzimin yardımcısıdır.',sense:'Çoğunun belirgin bir tadı yoktur. C vitamini ekşidir; B1 kükürtlü bir koku taşır.'},
+{g:1,id:'mi',n:'Mineraller',c:'#4e6478',ch:['tek element','iyon: Ca²⁺, K⁺, Na⁺','tuzlar ya da moleküle bağlı (hemde Fe)'],el:['Ca','K','Na','Cl','Mg','P','S','Fe','Zn','Cu','Mn','I','Se','Mo','Cr','F'],ex:'Süt (Ca), muz ve kahve (K), tuz (Na, Cl), yeşil yaprak (Mg), et (Fe, Zn).',fn:'Kemik, sinir iletimi, sıvı dengesi, enzimlerin merkezi.',sense:'Sodyum tuzlu tadı verir; diğerleri "mineralli" bir his bırakır, asitleri tamponlar.'},
+{g:2,id:'ko',n:'Küçük organik moleküller',c:'#ef5b67',ch:['C, H, O','asit, alkol, aldehit, keton','ester (asit + alkol)'],el:['C','H','O'],ex:'Meyvedeki sitrik ve malik asit, sirkedeki asetik asit, muzun ve elmanın esterleri.',fn:'Sitrik ve malik asit aslında hücrenin enerji döngüsünün (Krebs döngüsü) parçasıdır; esterler ve aldehitler daha çok koku ve çekicilik içindir.',sense:'Asitler ekşilik; küçük ve uçucu olanlar (ester, aldehit) meyve, çiçek, yeşil ot kokusu.'},
+{g:2,id:'fe',n:'Fenolikler (polifenoller)',c:'#5f7a3a',ch:['C, H, O','fenol halkası (–OH taşıyan benzen)','fenolik asit, flavonoid','tanen (polimer)'],el:['C','H','O'],ex:'Çay, kahve, kakao, üzüm kabuğu, elma kabuğu, soğan, zeytin, nar.',fn:'Bitkinin güneşe, mikroplara ve hayvanlara karşı kalkanı.',sense:'Burukluk ve acılık; antosiyaninler kırmızı-mor renk; bazıları baharatlı, isli koku.'},
+{g:2,id:'te',n:'Terpenler (izoprenoidler)',c:'#e0a43a',ch:['C, H (+O)','izopren birimi (5 karbon)','C10: limonen · C20: kafestol','C40: karotenoidler'],el:['C','H','O'],ex:'Narenciye kabuğu, nane, kekik, havuç, domates, kahve yağı.',fn:'Bitkinin koku ve renk dili; A, E ve K vitaminleri bu sınıfa akrabadır.',sense:'Küçükleri güçlü koku (limon, çam, nane); büyükleri sarı-turuncu-kırmızı renk.'},
+{g:2,id:'az',n:'Azotlu halkalar (alkaloidler, porfirinler)',c:'#8e5fb0',ch:['C, H, N, O (+Mg, Fe)','azotlu halka: pürin, piridin, pirol','alkaloid: kafein · porfirin: klorofil, hem'],el:['C','H','O','N','Mg','Fe'],ex:'Kahve, çay, kakao (kafein, teobromin), biber (kapsaisin), yeşil yapraklar (klorofil), et (hem).',fn:'Alkaloidler bitkinin kimyasal savunması; porfirinler ışık yakalar (klorofil) ya da oksijen taşır (hem).',sense:'Alkaloidler acı; kapsaisin yanma hissi; klorofil yeşil, hem kırmızı renk.'},
+{g:2,id:'ku',n:'Kükürtlü bileşikler',c:'#9a8a2e',ch:['C, H, O, N, S','kükürtlü amino asit (sistein)','glukozinolat, allisin, tiyol'],el:['C','H','O','N','S'],ex:'Sarımsak, soğan, brokoli, lahana, hardal, turp; kavrulmuş kahve.',fn:'Bitkinin savunması: doku ezilince keskin moleküller açığa çıkar.',sense:'Keskin, yakıcı koku ve tat; bazıları çok küçük miktarda bile kokar.'},
+{g:3,id:'pi',n:'Pişirme ve fermantasyon ürünleri',c:'#6a3f2c',ch:['şeker + amino asit + ısı','Maillard ara ürünleri: furan, pirazin','melanoidin (polimer)','mikroorganizma: alkol, laktik asit, CO₂'],el:['C','H','O','N','S'],ex:'Ekmek kabuğu, kavrulmuş kahve, kızarmış et, karamel; yoğurt, şarap, turşu, ekşi maya.',fn:'Doğada hazır bulunmaz; ısı ya da mikroorganizmalar hammaddeden yeni moleküller kurar.',sense:'Kavrulmuş, karamel, ekmek kokuları; kahverengi renk; fermantasyonda ekşilik ve yeni aromalar.'}];
+const grpNames=['Dört temel biyomolekül ve su','Mikro besinler: vitamin ve mineral','Bitkinin özel molekülleri (çoğu ikincil metabolit)','Pişirme ve fermantasyon ürünleri'];
+const roles=[
+{id:'enerji',n:'Enerji',t:'Vücudun yakıt olarak kullanabildiği moleküller.',cls:['kh','pr','li'],ex:'Karbonhidrat ve protein gramda yaklaşık 4, yağ 9, alkol 7 kcal verir.'},
+{id:'vitamin',n:'Vitamin',t:'Vücudun yapamadığı, çok az gereken organik moleküller. Tek bir kimyasal sınıf değildir: on üç vitamin altı ayrı sınıftan gelir.',cls:['vi','te','ko','az','li'],ex:'C vitamini şeker akrabası · A, E, K terpen akrabası · D sterol (lipid) türevi · niasin ve B12 azotlu halka · B12’nin merkezinde kobalt vardır.'},
+{id:'antioksidan',n:'Antioksidan',t:'Başka bir molekülün oksitlenmesini yavaşlatan ya da önleyen görev. Pek çok sınıfta üyesi vardır. Laboratuvarda ölçülen antioksidan gücü, vücuttaki sağlık etkisini tek başına göstermez.',cls:['vi','fe','te','mi','pi'],ex:'C ve E vitamini · polifenoller (kateşin, kuersetin, antosiyanin, klorojenik asit) · karotenoidler (likopen, β-karoten) · selenyumlu enzimler · bazı Maillard ürünleri.'},
+{id:'asit',n:'Asit',t:'Suya proton bırakabilen moleküller. Ekşilik serbest protondan gelir; adında "asit" geçen her molekül ekşi değildir.',cls:['ko','fe','vi','pr','li','mi'],ex:'Ekşi olanlar: sitrik, malik, laktik, asetik, C vitamini, fosforik asit. Ekşi olmayanlar: amino asitler, yağ asitleri; klorojenik asit az ekşi, daha çok buruk.'},
+{id:'ucucu',n:'Uçucu (koku)',t:'Havaya karışıp buruna ulaşabilecek kadar küçük ve hafif moleküller. Bir sınıf değil, fiziksel bir özelliktir.',cls:['ko','te','ku','fe','pi','az'],ex:'Esterler (muz, elma), aldehitler (yeşil ot), terpenler (limon, nane), tiyoller (sarımsak, kavrulmuş kahve), pirazinler (fındık), fenoller (duman, karanfil).'},
+{id:'pigment',n:'Pigment (renk)',t:'Işığın bir kısmını soğurarak yiyeceğe renk veren moleküller.',cls:['te','fe','az','pi'],ex:'Karotenoidler sarı-turuncu-kırmızı · antosiyaninler kırmızı-mor · klorofil yeşil · hem et kırmızısı · melanoidinler kahverengi.'},
+{id:'aci',n:'Acı',t:'Acı reseptörlerini (TAS2R) uyaran moleküller.',cls:['az','fe','pr','ku','pi'],ex:'Kafein, teobromin, kuersetin, bazı peptitler, glukozinolatlar (brokoli), kavrumda doğan laktonlar ve fenilindanlar.'},
+{id:'tatli',n:'Tatlı',t:'Tatlı reseptörünü (T1R2 + T1R3) uyaran moleküller.',cls:['kh','pr','li'],ex:'Şekerler, bazı amino asitler (glisin, alanin), gliserol.'},
+{id:'umami',n:'Umami',t:'Umami reseptörünü (T1R1 + T1R3) uyaran moleküller.',cls:['pr','na'],ex:'Serbest glutamat (domates, parmesan, et suyu) ve onu güçlendiren nükleotitler (IMP, GMP).'}];
+const molsAll=[
+{n:'Glukoz',f:'C₆H₁₂O₆',el:['C','H','O'],c:'kh',b:'monosakkarit',r:['Enerji','Tatlı'],w:'Bal, üzüm, meyveler; nişastanın yapı taşı.'},
+{n:'Nişasta',f:'(C₆H₁₀O₅)ₙ',el:['C','H','O'],c:'kh',b:'yüzlerce glukozun zinciri',r:['Enerji','Kıvam'],w:'Buğday, pirinç, patates, mısır.'},
+{n:'Selüloz (lif)',f:'(C₆H₁₀O₅)ₙ',el:['C','H','O'],c:'kh',b:'glukoz zinciri, sindirilemeyen bağlarla',r:['Lif'],w:'Sebze ve meyve kabukları, kepek.'},
+{n:'Glutamik asit',f:'C₅H₉NO₄',el:['C','H','O','N'],c:'pr',b:'amino asit',r:['Umami','Protein yapı taşı'],w:'Domates, parmesan, et suyu, soya sosu.'},
+{n:'Kazein',f:'amino asit zinciri + fosfat',el:['C','H','O','N','S','P'],c:'pr',b:'amino asitlerden protein',r:['Yapı','Peynirin pıhtısı'],w:'Süt, yoğurt, peynir.'},
+{n:'Linoleik asit',f:'C₁₈H₃₂O₂',el:['C','H','O'],c:'li',b:'yağ asidi (omega-6)',r:['Enerji','Zorunlu yağ asidi'],w:'Ayçiçek yağı, ceviz, kahve yağı.'},
+{n:'Kolesterol',f:'C₂₇H₄₆O',el:['C','H','O'],c:'li',b:'sterol (dört halkalı lipid)',r:['Hücre zarı','D vitamini öncülü'],w:'Yumurta sarısı, tereyağı, et.'},
+{n:'C vitamini',f:'C₆H₈O₆',el:['C','H','O'],c:'vi',b:'şeker akrabası küçük molekül (askorbik asit)',r:['Vitamin','Antioksidan','Asit'],w:'Kırmızı biber, kuşburnu, narenciye, maydanoz.'},
+{n:'B12 vitamini',f:'C₆₃H₈₈CoN₁₄O₁₄P',el:['C','H','O','N','P','Co'],c:'vi',b:'kobalt merkezli azotlu halka',r:['Vitamin'],w:'Et, balık, yumurta, süt. Bitkiler yapmaz; bakteriler yapar.'},
+{n:'D vitamini',f:'C₂₇H₄₄O',el:['C','H','O'],c:'vi',b:'kolesterolden türeyen sterol',r:['Vitamin'],w:'Yağlı balık, yumurta sarısı; güneş ışığında deride oluşur.'},
+{n:'Kalsiyum',f:'Ca²⁺',el:['Ca'],c:'mi',b:'tek elementin iyonu',r:['Yapı (kemik)'],w:'Süt, yoğurt, peynir, susam, yeşil yapraklar.'},
+{n:'Hem (demir)',f:'C₃₄H₃₂FeN₄O₄',el:['C','H','O','N','Fe'],c:'az',b:'porfirin halkası, merkezde demir',r:['Oksijen taşıma','Pigment'],w:'Kırmızı et, ciğer; etin kırmızı rengi.'},
+{n:'Klorofil',f:'C₅₅H₇₂MgN₄O₅',el:['C','H','O','N','Mg'],c:'az',b:'porfirin halkası, merkezde magnezyum',r:['Pigment'],w:'Ispanak, maydanoz, yeşil çay, zeytinyağı.'},
+{n:'β-karoten',f:'C₄₀H₅₆',el:['C','H'],c:'te',b:'sekiz izopren biriminden karotenoid',r:['Pigment','A vitamini öncülü','Antioksidan'],w:'Havuç, kayısı, balkabağı.'},
+{n:'Likopen',f:'C₄₀H₅₆',el:['C','H'],c:'te',b:'karotenoid',r:['Pigment','Antioksidan'],w:'Domates, karpuz, kırmızı greyfurt.'},
+{n:'Antosiyanin',f:'C₁₅H₁₁O₆⁺ (siyanidin)',el:['C','H','O'],c:'fe',b:'flavonoid + şeker',r:['Pigment','Antioksidan'],w:'Vişne, mor lahana, siyah üzüm, karadut.'},
+{n:'Kuersetin',f:'C₁₅H₁₀O₇',el:['C','H','O'],c:'fe',b:'flavonoid',r:['Antioksidan','Acı'],w:'Soğan, elma kabuğu, kapari.'},
+{n:'Klorojenik asit',f:'C₁₆H₁₈O₉',el:['C','H','O'],c:'fe',b:'kafeik asit + kinik asit',r:['Asit','Antioksidan','Burukluk'],w:'Kahve, enginar, patlıcan.'},
+{n:'Limonen',f:'C₁₀H₁₆',el:['C','H'],c:'te',b:'iki izopren birimi (monoterpen)',r:['Uçucu (koku)'],w:'Limon ve portakal kabuğu.'},
+{n:'Kafein',f:'C₈H₁₀N₄O₂',el:['C','H','O','N'],c:'az',b:'pürin halkalı alkaloid',r:['Acı','Uyarıcı'],w:'Kahve, çay, kakao, mate.'},
+{n:'Kapsaisin',f:'C₁₈H₂₇NO₃',el:['C','H','O','N'],c:'az',b:'fenolik halka + azotlu zincir',r:['Yanma hissi (TRPV1)'],w:'Acı biber, isot.'},
+{n:'Allisin',f:'C₆H₁₀OS₂',el:['C','H','O','S'],c:'ku',b:'sistein türevinden, ezilince oluşur',r:['Uçucu (koku)','Keskinlik'],w:'Ezilmiş ya da doğranmış çiğ sarımsak.'},
+{n:'İzoamil asetat',f:'C₇H₁₄O₂',el:['C','H','O'],c:'ko',b:'ester: asetik asit + izoamil alkol',r:['Uçucu (koku)'],w:'Muz; bazı bira ve şaraplar.'},
+{n:'Etanol',f:'C₂H₆O',el:['C','H','O'],c:'pi',b:'mayanın şekeri dönüştürmesiyle oluşan alkol',r:['Enerji','Uçucu'],w:'Şarap, bira; kefir ve bozada az miktarda.'},
+{n:'Melanoidinler',gc:'pi',f:'büyük, düzensiz polimer',el:['C','H','O','N'],c:'pi',b:'şeker + amino asit (Maillard)',r:['Pigment','Gövde','Antioksidan'],w:'Kavrulmuş kahve, ekmek kabuğu, kavrulmuş malt.'}];
+const foods=[
+{n:'Elma',v:[85.6,13.8,0.3,0.2,0.2],note:'13,8 g karbonhidratın 10,4 g’ı şeker (en çok fruktoz), 2,4 g’ı lif (pektin, selüloz).',sm:[['Malik asit','Küçük organik molekül','Ekşilik'],['Potasyum (107 mg)','Mineral','Sıvı dengesi'],['C vitamini (~5 mg)','Vitamin','Antioksidan'],['Kuersetin, klorojenik asit','Fenolik','Kabukta; burukluk, antioksidan'],['Etil 2-metilbütanoat, heksil asetat','Küçük organik (ester)','"Elma" kokusu'],['β-karoten (eser)','Terpen','Renk']]},
+{n:'Domates',v:[94.5,3.9,0.9,0.2,0.5],note:'3,9 g karbonhidratın 2,6 g’ı şeker, 1,2 g’ı lif.',sm:[['Likopen (~2,6 mg)','Terpen (karotenoid)','Kırmızı renk, antioksidan'],['Serbest glutamat','Amino asit','Umami: domatesin "lezzetli" tadı'],['Sitrik ve malik asit','Küçük organik molekül','Ekşilik'],['C vitamini (~14 mg)','Vitamin','Antioksidan'],['Potasyum (237 mg)','Mineral','Sıvı dengesi'],['(Z)-3-heksenal','Küçük organik (aldehit)','Kesilince çıkan yeşil, taze koku']]},
+{n:'Yoğurt',v:[87.9,4.7,3.5,3.3,0.7],note:'Karbonhidrat laktozdur (süt şekeri); bir kısmı bakterilerce laktik aside çevrilmiştir. Tam yağlı, sade.',sm:[['Kalsiyum (121 mg)','Mineral','Kemik; asitle pıhtının sıkılığı'],['Kazein, peynir altı suyu proteinleri','Protein','Kıvam'],['Süt yağı','Lipid','Kremamsılık; kısa zincirli yağ asitleri kokuya katılır'],['Laktik asit','Fermantasyon ürünü','Yumuşak ekşilik'],['Asetaldehit','Küçük organik (aldehit)','Yoğurdun tipik kokusu'],['B2 ve B12 vitamini','Vitamin','Enerji metabolizması']]},
+{n:'Filtre kahve',v:[99.4,0,0.1,0.02,0.5],note:'Kuru maddenin çoğu çözünmüş melanoidinler, asitler, mineraller ve kafeindir.',sm:[['Kafein (~40 mg)','Azotlu halka (alkaloid)','Acılık, uyarıcı'],['Klorojenik asitler','Fenolik','Burukluk, antioksidan'],['Sitrik, malik, asetik asit','Küçük organik molekül','Ekşilik'],['Melanoidinler','Pişirme ürünü','Renk, gövde'],['Potasyum (~49 mg)','Mineral','Asit tamponu'],['2-furfuriltiyol, pirazinler','Kükürtlü ve azotlu uçucular','Kavrulmuş kahve kokusu']]}];
+const fCol=['#7fa6c9','#d79a1e','#c98b55','#6b7d4a','#8a7f9c'],fLab=['Su','Karbonhidrat','Protein','Yağ','Mineraller ve diğerleri'];
+let elSel='C',clsSel='kh',roleSel='antioksidan',molSel=7,foodSel=0;
+const clsById=id=>cls.find(c=>c.id===id);
+function drawCls(){
+$('clsGroups').innerHTML=grpNames.map((g,gi)=>`<div class="clsGrp"><h4>${g}</h4><div class="clsRow">${cls.filter(c=>c.g===gi).map(c=>{const off=roleHi&&!roles.find(r=>r.id===roleSel).cls.includes(c.id);return `<button class="cls ${off?'off':''}" style="--cc:${c.c}" data-c="${c.id}" aria-pressed="${c.id===clsSel}">${c.n}</button>`}).join('')}</div></div>`).join('');
+const c=clsById(clsSel);
+$('clsInfo').innerHTML=`<p class="step" style="margin:0;color:${c.c}">${grpNames[c.g]}</p><h3>${c.n}</h3><div class="chain">${c.ch.map(x=>`<span>${x}</span>`).join('<i>→</i>')}</div><dl class="kv"><dt>Elementler</dt><dd><span class="elMini">${c.el.map(e=>`<b>${e}</b>`).join('')}</span></dd><dt>Yiyecekte</dt><dd>${c.ex}</dd><dt>Ne işe yarar</dt><dd>${c.fn}</dd><dt>Duyuda</dt><dd>${c.sense}</dd><dt>Rolleri</dt><dd>${roles.filter(r=>r.cls.includes(c.id)).map(r=>`<span class="rtag">${r.n}</span>`).join('')||'—'}</dd></dl>`;
+}
+let roleHi=false;
+function drawRoles(){
+$('roles').innerHTML=roles.map(r=>`<button class="role" data-r="${r.id}" aria-pressed="${r.id===roleSel}">${r.n}</button>`).join('');
+const r=roles.find(x=>x.id===roleSel);
+$('roleInfo').innerHTML=`<h3>${r.n}</h3><p>${r.t}</p><p><b>Örnekler:</b> ${r.ex}</p><p class="small"><span class="mute">Üyesi olan sınıflar:</span> ${r.cls.map(id=>`<span class="rtag" style="background:var(--soft);color:var(--ink);border:1px solid var(--line)">${clsById(id).n}</span>`).join('')}</p>`;
+}
+function drawMol(){
+$('molPick').innerHTML=molsAll.map((m,i)=>`<button data-i="${i}" aria-pressed="${i===molSel}">${m.n}</button>`).join('');
+const m=molsAll[molSel],c=clsById(m.c);
+$('molCard').innerHTML=`<h3>${m.n}</h3><div class="fx">${m.f}</div><div class="chain"><span>Elementler: <span class="elMini">${m.el.map(e=>`<b>${e}</b>`).join('')}</span></span><i>→</i><span>${m.b}</span><i>→</i><span style="border-left:4px solid ${c.c}">${c.n}</span></div><p><span class="mute small">Rolleri:</span> ${m.r.map(x=>`<span class="rtag">${x}</span>`).join('')}</p><p class="small" style="margin:0"><span class="mute">Nerede:</span> ${m.w}</p>`;
+}
+function drawFood(){
+$('foodBtns').innerHTML=foods.map((f,i)=>`<button class="role" data-i="${i}" aria-pressed="${i===foodSel}">${f.n}</button>`).join('');
+const f=foods[foodSel],dry=f.v.slice(1),dt=dry.reduce((a,b)=>a+b,0);
+const bar=(vals,tot,skip)=>`<div class="fbar">${vals.map((v,i)=>{const k=i+skip,p=v/tot*100;return p>0?`<span style="flex:0 0 ${p}%;background:${fCol[k]}" title="${fLab[k]}">${p>=9?fmt(p,0)+'%':''}</span>`:''}).join('')}</div>`;
+$('foodOut').innerHTML=`<p class="small" style="margin:0"><b>100 g’ın tamamı</b> · su %${fmt(f.v[0],1)}</p>${bar(f.v,100,0)}<p class="small" style="margin:10px 0 0"><b>Suyu çıkarınca: ${fmt(dt,1)} g kuru madde</b></p>${bar(dry,dt,1)}<div class="legend">${fLab.map((l,i)=>`<span><i style="background:${fCol[i]}"></i>${l}${i?` ${fmt(f.v[i],f.v[i]<1?2:1)} g`:''}</span>`).join('')}</div><p class="small">${f.note}</p><h4 style="margin:14px 0 6px">Az ama anlamlı olanlar</h4><table class="stack"><thead><tr><th>Molekül</th><th>Sınıf</th><th>Ne yapar</th></tr></thead><tbody>${f.sm.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td></tr>`).join('')}</tbody></table>`;
+}
+$('clsGroups').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;clsSel=b.dataset.c;roleHi=false;drawCls()});
+$('roles').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;roleSel=b.dataset.r;roleHi=true;drawRoles();drawCls()});
+$('molPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;molSel=+b.dataset.i;drawMol()});
+$('foodBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;foodSel=+b.dataset.i;drawFood()});
+drawCls();drawRoles();drawMol();drawFood();
+
+/* ---------- atoms ---------- */
+const atoms=[
+{s:'C',n:'Karbon',k:'org',r:'İskeletin ustası',t:'Dört bağ kurar; zincir, dal ve halka örer. Şekerin, yağın, kafeinin ve tüm organik asitlerin omurgasıdır.',e:'Kavrulmuş çekirdeğin rengi ve odunsu koku, karbon iskeletlerinin ısıyla yeniden düzenlenmesinden doğar.'},
+{s:'H',n:'Hidrojen',k:'org',r:'Ekşiliğin taşıyıcısı',t:'En küçük atomdur, iskeleti kaplar. Bir asit "proton bıraktı" dediğimizde, elektronunu geride bırakmış bir hidrojen çekirdeğinden söz ederiz.',e:'Dildeki ekşi hücreler doğrudan bu protonlara (H⁺) yanıt verir.'},
+{s:'O',n:'Oksijen',k:'org',r:'Suya köprü',t:'Elektronu kendine çeker. –OH, C=O ve –COOH gruplarının hepsinde vardır. Molekülü suda çözünür, tatlı ya da asidik yapar.',e:'Şekerlerdeki çok sayıda –OH tatlılık, karboksildeki iki oksijen ekşilik demektir.'},
+{s:'N',n:'Azot',k:'org',r:'Acılığın ve kavrumun atomu',t:'Amino asitlerde, proteinlerde, kafeinde ve trigonellinde bulunur. Kavrumda şekerle tepkimeye girip pirazinler gibi kokulu halkalar kurar.',e:'Kafeinin acılığı ve "kavrulmuş fındık" kokusu azotlu yapılardan gelir.'},
+{s:'S',n:'Kükürt',k:'org',r:'Az ama güçlü',t:'Sistein ve metiyonin amino asitlerinde bulunur. Kavrumda tiyollere dönüşür. Bazı tiyolleri burun çok küçük miktarlarda algılar.',e:'2-furfuriltiyol, "taze kavrulmuş kahve" dediğimiz kokunun anahtar molekülüdür.'},
+{s:'P',n:'Fosfor',k:'inorg',r:'Fosfat olarak gelir',t:'Topraktan fosfat iyonu olarak alınır. Hücrede DNA, ATP ve fitik asidin parçasıdır. Fincanda fosfat ve fosforik asit olarak ölçülür.',e:'Kokusuzdur. Ekşiliğe ve asitleri tamponlamaya katkı verir.'},
+{s:'K',n:'Potasyum',k:'inorg',r:'En bol mineral',t:'Kahve külünün en büyük payıdır. Asitlerin iyonlarıyla tuz oluşturarak (potasyum sitrat gibi) ekşiliği kısmen yumuşatır.',e:'Tek başına belirgin bir tat notu vermez; asit dengesinin sessiz ortağıdır.'},
+{s:'Mg',n:'Magnezyum',k:'inorg',r:'Çekirdekte ve suda',t:'Bitkide klorofilin merkezindedir. Demleme suyundaki magnezyum, ekstraksiyon tartışmalarında sıkça anılır.',e:'Suyun etkisi büyük ölçüde bikarbonata (alkalinite) bağlıdır: bikarbonat asitleri nötralize edip ekşiliği düşürür.'},
+{s:'Ca',n:'Kalsiyum',k:'inorg',r:'Sudan gelen sertlik',t:'Hücre duvarlarını sağlamlaştırır. Demleme suyunun sertliğinin ana parçasıdır, kirecin kaynağıdır.',e:'Sert ve bikarbonatlı su aynı kahveyi daha düz ve az ekşi gösterebilir.'}];
+const orgTag=e=>['C','H','O','N'].includes(e)?['t-canli','Organik iskeletin harfi']:['P','S'].includes(e)?['t-canli','Hem organik hem inorganik yapılarda']:['t-cansiz','İnorganik: mineral'];
+function drawEls(){
+$('els').innerHTML=elTiers.map(t=>`<div class="elTier"><h4>${t.h}</h4><p>${t.p}</p><div class="elRow">${t.e.map(e=>`<button class="el ${t.big?'big':''}" data-e="${e}" aria-pressed="${elSel===e}">${e}</button>`).join('')}</div></div>`).join('');
+const a=atoms.find(x=>x.s===elSel),note=elNote[elSel],nm=a?a.n:note.split(':')[0],tx=a?a.t:note.slice(note.indexOf(':')+1).trim(),[tc,tl]=orgTag(elSel),inCls=cls.filter(c=>c.el.includes(elSel));
+$('elInfo').innerHTML=`<span class="tag ${tc}">${tl}</span><h3>${nm} (${elSel})${a?' · '+a.r:''}</h3><p>${tx}</p>${a?`<p class="callout"><b>Kahvede:</b> ${a.e}</p>`:''}<p class="small"><span class="mute">4. basamakta bulunduğu sınıflar:</span> ${inCls.map(c=>`<span class="rtag" style="background:var(--soft);color:var(--ink);border:1px solid var(--line);border-left:4px solid ${c.c}">${c.n}</span>`).join('')}</p>`;
+}
+$('els').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;elSel=b.dataset.e;drawEls()});
+drawEls();
+
+/* ---------- functional groups ---------- */
+const groups=[
+{f:'–COOH',n:'Karboksil',s:['tat'],d:'Proton bırakır. Asitliğin ve ekşiliğin ana kaynağıdır.',x:'Sitrik, malik, asetik, laktik asit'},
+{f:'–OH',n:'Hidroksil',s:['tat','agiz'],d:'Suyu sever. Bir molekülde çok sayıda olunca tatlılık verir; asitlerde ekşiliği yuvarlar.',x:'Şekerler, gliserol, malik ve laktik asit'},
+{f:'R–CHO, R–CO–R',n:'Karbonil (aldehit, keton)',s:['koku'],d:'Küçük karbonilli moleküller kolay uçar. Kokuların büyük bölümünü taşırlar.',x:'Diasetil: tereyağı · heksanal: yeşil ot · furaneol: karamel'},
+{f:'R–COO–R′',n:'Ester',s:['koku'],d:'Bir asit ile bir alkolün birleşmesidir. Meyvelerin kokusu çoğunlukla esterlerdir.',x:'İzoamil asetat: muz · etil bütirat: ananas, elma'},
+{f:'–NH₂',n:'Amino',s:['tat'],d:'Bazik karakterlidir, proton alır. Kavrumda şekerle Maillard tepkimesini başlatır.',x:'Amino asitler, proteinler'},
+{f:'C₆ halkası',n:'Aromatik halka (fenolik)',s:['tat','koku','agiz'],d:'Halka üzerinde –OH taşıyanlar buruk ya da acıdır. Bazıları kavrumda baharatlı, dumanlı kokar.',x:'Klorojenik asitler · guaiakol: duman · 4-vinilguaiakol: karanfil'},
+{f:'–SH',n:'Tiyol',s:['koku'],d:'Kükürtlü grup. Burnun en hassas olduğu moleküller arasındadır.',x:'2-furfuriltiyol: kavrulmuş kahve · bazı tiyoller: frenk üzümü'},
+{f:'N'+'-halka',n:'Azotlu halka (pirazin, piridin)',s:['koku','tat'],d:'Kavrumda doğar ya da bitkide hazır bulunur. Kavrulmuş, fındıksı, topraksı ya da acı.',x:'Pirazinler: kavrulmuş fındık · kafein: acılık'}];
+$('groups').innerHTML=groups.map(g=>`<div class="grp"><div class="f">${g.f}</div><h3>${g.n}</h3><p>${g.d}</p><p class="mute">${g.x}</p>${g.s.map(s=>T[s]).join('')}</div>`).join('');
+
+/* ---------- families ---------- */
+const fam=[
+{n:'Polisakkaritler',gc:'kh',keepC:'#b98a2a',ac:'Pektinde galakturonik asit birimleri; zincire bağlı, ekşilik vermez.',c:'#8b6a4f',g:39,r:32,gr:'34–44',rr:'31–33',k:'canli',s:['agiz'],b:'Glukoz, mannoz, galaktoz, arabinoz birimleri',a:'C, H, O',d:'Selüloz, galaktomannan ve arabinogalaktan uzun şeker zincirleridir. Tatları yoktur ama demlemede gövdeye ve kıvama katılırlar, espressoda köpüğü desteklerler.',f:'Ekmek kabuğu lifi, elma kabuğu, keçiboynuzu sakızı',sense:'Tatsız. Ağızda gövde ve doluluk hissi.'},
+{n:'Sakkaroz ve şekerler',gc:'kh',keepC:'#e9c46a',c:'#e0b25a',g:7.5,r:.4,gr:'6–9',rr:'0–4,2',k:'canli',s:['tat','koku','renk'],b:'Glukoz + fruktoz',a:'C, H, O',d:'Yeşil çekirdeğin tatlılık deposudur. Kavrumda büyük kısmı yanar: karamelleşir, Maillard tepkimesine girer ve formik, asetik, glikolik, laktik asit üretir.',f:'Sofra şekeri, bal, olgun meyve',sense:'Fincanda serbest şeker azdır. Algıladığımız "tatlılık" çoğunlukla karamel ve meyve kokularının etkisidir.'},
+{n:'Proteinler ve amino asitler',gc:'pr',ac:'Amino asitler: karboksil ve amino grubu birbirini dengeler, ekşi değildir.',c:'#c98b55',g:10.5,r:8.8,gr:'10–11 (+0,5 serbest)',rr:'7,5–10',k:'canli',s:['koku','renk'],b:'20 amino asit, peptit bağlarıyla',a:'C, H, O, N, S',d:'Serbest amino asitler kavrumda şekerlerle buluşur: Maillard tepkimesi pirazinleri, tiyolleri ve kahverengi pigmentleri üretir. Kavrumdan sonra serbest amino asit kalmaz.',f:'Yumurta, mercimek, et kızartmasının kabuğu',sense:'Doğrudan tat vermekten çok, kavrum kokularının hammaddesidir.'},
+{n:'Lipidler (yağ)',gc:'li',ac:'Yağ asitleri: çoğu gliserole bağlı, suya karışmaz, ekşi değildir.',c:'#a9c27f',g:16,r:17,gr:'15–17',rr:'~17',k:'canli',s:['agiz','koku'],b:'Gliserol + 3 yağ asidi; diterpenler (kafestol, kahveol)',a:'C, H, O',d:'Trigliseritlerin en bol yağ asidi linoleik ve palmitik asittir. Yağ asitleri karboksil taşısa da uzun kuyrukları yüzünden suya karışmaz, ekşi değildir. Yağ, kokuları tutar; oksitlenince bayat ve ransit not verir.',f:'Zeytinyağı, fındık, tereyağı',sense:'Kremamsılık ve gövde. Espressoda krema ve doku. Eskiyince bayat koku.'},
+{n:'Fenolikler (klorojenik asitler)',gc:'fe',ac:'Fenolik asitler: proton verir ama burukluk ve acılık öne çıkar.',c:'#5f7a3a',g:6,r:2.2,gr:'4,1–7,9',rr:'1,9–2,5',k:'canli',s:['tat','agiz'],b:'Kafeik veya ferulik asit + kinik asit (ester)',a:'C, H, O',d:'Kahvenin en bol fenolik asitleridir. Kavrumda parçalanıp kinik asit, kafeik asit ve acı laktonlar verir; bir bölümü melanoidinlere bağlanır.',f:'Enginar, patlıcan, elma kabuğu, yaban mersini',sense:'Burukluk ve acılık. Ekşilikten çok ağızda kuruluk hissi.'},
+{n:'Ekşi asitler (küçük organik asitler)',gc:'ko',ac:'Ekşiliğin asıl kaynağı: sitrik, malik, laktik, asetik, kinik, formik…',c:'#ef5b67',g:1.4,r:2.4,gr:'1–2 (+0,4 kinik)',rr:'1,6–2,4 (+0,8 kinik)',k:'canli',s:['tat','koku'],b:'Karboksil (–COOH) taşıyan küçük moleküller',a:'C, H, O',d:'Sitrik ve malik ağaçta yapılır. Asetik ve laktik fermantasyonda, formik ve glikolik kavrumda şekerden doğar. Kinik asit klorojenik asitlerden açığa çıkar.',f:'Limon, elma, yoğurt, sirke',sense:'Ekşilik ve canlılık. Asetik ve formik asit ayrıca kokar.'},
+{n:'Azotlu halkalar (kafein, trigonellin)',gc:'az',ac:'Trigonellinden kavrumda nikotinik asit (B3 vitamini) oluşur; tatsızdır.',c:'#9b6fae',g:2.3,r:1.6,gr:'kafein 0,9–1,3 · trigonellin 0,6–2,0',rr:'kafein 1,1–1,3 · trigonellin 0,2–1,2',k:'canli',s:['tat','koku'],b:'Azotlu halkalar: kafein (pürin), trigonellin (piridin)',a:'C, H, O, N',d:'Kafein kavrumda büyük ölçüde korunur ve fincandaki acılığın bir bölümünü verir. Trigonellin ısıyla parçalanır; niasin (B3 vitamini) ve kokulu piridinler oluşur.',f:'Çay (kafein), bezelye ve çemen (trigonellin)',sense:'Acılık. Trigonellinin ürünleri kavrulmuş, topraksı koku.'},
+{n:'Mineraller',gc:'mi',ac:'Fosfat: fosforik asidin iyonu; ekşiliğe ve tamponlamaya katılır.',c:'#9db3c7',g:3.6,r:4.5,gr:'3,0–4,2',rr:'~4,5',k:'cansiz',s:['tat'],b:'K⁺, Mg²⁺, Ca²⁺ iyonları; fosfat, sülfat',a:'K, Mg, Ca, P, S…',d:'Topraktan gelen inorganik bileşenlerdir. Potasyum açık ara en bol olanıdır. Asitlerle tuz kurarak ekşiliği tamponlarlar.',f:'Muz (potasyum), maden suyu (Mg, Ca)',sense:'Hafif tuzlu ya da mineralli his; asit dengesi.'},
+{n:'Melanoidinler',ac:'Yapılarına bağlanmış klorojenik asit birimleri taşır.',c:'#6a3f2c',g:0,r:25,gr:'yok',rr:'~25',k:'canli',s:['renk','agiz','tat'],b:'Şeker + amino asit + klorojenik asit birimlerinden polimerler',a:'C, H, O, N',d:'Kavrumun ürünüdür, yeşil çekirdekte yoktur. Kahvenin kahverengi rengini verir ve fincandaki çözünmüş maddenin büyük bir kısmını oluşturur.',f:'Ekmek kabuğu, kavrulmuş malt, soya sosu',sense:'Renk, gövde, bir miktar acılık ve kavrulmuş karakter.'},
+{n:'Uçucular',ac:'Kısa zincirli uçucu asitler (asetik, izovalerik): ekşiden çok koku.',c:'#d7a6c4',g:.01,r:.1,gr:'iz',rr:'~0,1',k:'canli',s:['koku'],b:'Aldehit, keton, ester, furan, pirazin, tiyol, fenol',a:'C, H, O, N, S',d:'Kavrulmuş kahvede binden fazla uçucu tanımlanmıştır, ama kokuyu belirleyen birkaç düzinedir. Kütlenin binde birini bile oluşturmazlar.',f:'Çiçek, meyve kabuğu, taze ekmek',sense:'Aromanın kendisi: meyve, çiçek, karamel, kavrulmuş, baharat.'}];
+fam.forEach(f=>{f.c=f.keepC||(f.gc?clsById(f.gc).c:f.c)});
+let famI=5,state='g',sense='all';
+function drawFam(){
+const max=Math.max(...fam.map(f=>Math.max(f.g,f.r)));
+$('bars').innerHTML=fam.map((f,i)=>{const v=f[state],on=sense==='all'||(sense==='asit'?!!f.ac:f.s.includes(sense));
+return `<button class="bar ${on?'':'dim'}" aria-pressed="${i===famI}" data-i="${i}"><span class="n">${f.n}</span><span class="tr"><i style="width:${Math.max(v>0?1.2:0,v/max*100)}%;background:${f.c}"></i></span><span class="v">${v===0?'yok':v<.05?'iz':'%'+fmt(v,1)}</span></button>`}).join('');
+const f=fam[famI];
+$('famInfo').innerHTML=`<span class="tag" style="background:${f.c};color:#fff">${f.gc?'4. basamaktaki sınıfı: '+clsById(f.gc).n:'Sınıf değil, rol: birçok sınıftan uçucu moleküller'}</span><h3>${f.n}</h3><p>${f.d}</p><dl class="kv"><dt>Yapı taşı</dt><dd>${f.b}</dd><dt>Elementler</dt><dd>${f.a}</dd><dt>Yeşil / kavrulmuş</dt><dd>%${f.gr} / %${f.rr}</dd><dt>Mutfakta</dt><dd>${f.f}</dd><dt>Duyusal anlamı</dt><dd>${f.sense}</dd>${f.ac?`<dt>İçindeki asit</dt><dd>${f.ac}</dd>`:''}</dl>${f.s.map(s=>T[s]).join('')}`;
+}
+document.querySelectorAll('[data-state]').forEach(b=>b.addEventListener('click',()=>{state=b.dataset.state;document.querySelectorAll('[data-state]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawFam()}));
+document.querySelectorAll('[data-sense]').forEach(b=>b.addEventListener('click',()=>{sense=b.dataset.sense;document.querySelectorAll('[data-sense]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawFam()}));
+$('bars').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;famI=+b.dataset.i;drawFam()});
+drawFam();
+
+/* ---------- nose ---------- */
+const noseRows=[['Ekşilik','#ef5b67',70,70],['Acılık','#9b6fae',45,45],['Tatlılık hissi','#e0b25a',25,50],['Meyve, çiçek kokusu','#a9c27f',5,80],['Kavrulmuş, karamel','#c98b55',5,70]];
+function drawNose(open){
+$('noseOut').innerHTML=noseRows.map(([n,c,a,b])=>`<div class="small" style="color:#f6eee8">${n}</div><div class="meter"><i style="width:${open?b:a}%;background:${c}"></i></div>`).join('')+`<p class="small" style="color:#cdb9ab">${open?'Koku geri gelince tatlılık hissi de artar: beyin karamel ve meyve kokusunu tatlıyla eşleştirir.':'Burun kapalıyken kalan şey yalnızca tattır. Kahve "düz ve ekşi-acı" bir içeceğe dönüşür.'} Çubuklar temsilidir.</p>`;
+}
+document.querySelectorAll('[data-nose]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-nose]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawNose(b.dataset.nose==='acik')}));
+drawNose(false);
+
+/* ---------- taste gates ---------- */
+const gates=[
+{id:'eksi',n:'Ekşi',c:'#d63a48',rec:'OTOP1 proton kanalı',cell:'Tip III hücre (tomurcuğun yaklaşık %15’i)',how:'Fincandaki serbest protonlar (H⁺) OTOP1 kanalından doğrudan hücreye girer. Hücrenin içi asitleşir, sinir lifine sinyal gider. Asidin kendisi değil, bıraktığı proton okunur.',coffee:'Sitrik, malik, laktik, asetik, fosforik ve kinik asidin bıraktığı protonlar. Aynı hücrelerin yüzeyindeki karbonik anhidraz 4 enzimi CO₂’yi protona çevirir; gazlı içeceklerin "ısırığının" bir parçası buradan gelir.'},
+{id:'aci',n:'Acı',c:'#8e5fb0',rec:'TAS2R ailesi (yaklaşık 25 reseptör)',cell:'Tip II hücre',how:'Acı moleküller hücre zarındaki TAS2R reseptörlerine anahtar gibi oturur. Reseptör, hücre içinde bir sinyal zinciri başlatır. Bir reseptör birçok molekülü, bir molekül birçok reseptörü tanıyabilir.',coffee:'Kafein beş acı reseptörünü (TAS2R7, 10, 14, 43, 46) uyarır. Arabica’daki mozambiozid ve kavrum ürünleri ile kahve yağındaki kafestol ve kahveol, TAS2R43 ve TAS2R46’yı kafeinden çok daha düşük derişimde uyarır. Kavrumda klorojenik asitlerden doğan laktonlar, koyu kavrumda fenilindanlar ve proteinlerden doğan diketopiperazinler de bu kapıyı çalar. Ayrıntısı aşağıda.'},
+{id:'tatli',n:'Tatlı',c:'#d79a1e',rec:'T1R2 + T1R3 ikili reseptörü',cell:'Tip II hücre',how:'İki parçalı bir reseptördür; şekerler ve bazı tatlandırıcılar parçaların arasındaki cebe oturur.',coffee:'Kavrumdan sonra fincanda çok az şeker kalır. Kahvede hissedilen "tatlılık" büyük ölçüde karamel, meyve ve vanilya kokularının beyinde tatlıyla eşleşmesidir.'},
+{id:'umami',n:'Umami',c:'#9a6a46',rec:'T1R1 + T1R3 ikili reseptörü',cell:'Tip II hücre',how:'Serbest glutamatı ve bazı nükleotitleri tanır: et suyu, domates, olgun peynir tadı.',coffee:'Serbest amino asitler kavrumda Maillard tepkimesine girip tükenir. Kahvede umami belirgin bir kapı değildir.'},
+{id:'tuzlu',n:'Tuzlu',c:'#4f86b8',rec:'ENaC sodyum kanalı',cell:'Sodyuma duyarlı tat hücreleri',how:'Sodyum iyonları kanaldan hücreye girer. Yüksek tuz derişimlerinde başka hücreler de devreye girer.',coffee:'Kahvede sodyum çok azdır. Potasyum ve magnezyum tuzları "mineralli" bir his bırakabilir ama belirgin bir tuzluluk vermez.'},
+{id:'dokunma',n:'Dokunma ve ısı',c:'#6b7d4a',rec:'Trigeminal sinirler, mekanik algılayıcılar, TRPV1 ısı kanalı',cell:'Dil ve ağız boşluğundaki serbest sinir uçları',how:'Tat hücresi değil, ağzın dokunma ve sıcaklık sinirleridir. Kıvamı, kayganlığı, kuruluğu, sıcaklığı ve gazın karıncalanmasını algılar.',coffee:'Burukluk: klorojenik asitler ve fenolikler tükürük proteinlerini çöktürür. Gövde ve kremamsılık: yağlar, melanoidinler, polisakkaritler. Sıcaklık: TRPV1 kanalı yakıcı sıcaklıkta uyarılır; biberin kapsaisini de aynı kanalı uyarır, bu yüzden biber acısı bir tat değil, yanma hissidir.'},
+{id:'koku',n:'Koku (burun)',c:'#3f8f6a',rec:'Yaklaşık 400 tip koku reseptörü',cell:'Burnun tavanındaki koku epiteli',how:'Uçucu moleküller yudum sırasında geniz yolundan da buruna çıkar (retronazal koku). Her koku birçok reseptörü farklı güçte uyarır; beyin bu deseni "yasemin" ya da "karamel" diye okur.',coffee:'2-furfuriltiyol (kavrulmuş kahve), pirazinler (fındık, kavrulmuş), β-damaskenon (pişmiş elma, bal), furaneol (karamel), guaiakol (duman, baharat), diasetil (tereyağı), asetik asidin yüksüz kısmı (sirke).'}];
+const mols=[
+['Sitrik asit',['eksi']],['Malik asit',['eksi']],['Laktik asit',['eksi']],['Asetik asit',['eksi','koku']],['Fosforik asit',['eksi']],['Kinik asit',['eksi','dokunma']],['CO₂ (taze kahve)',['eksi','dokunma']],
+['Kafein',['aci']],['Mozambiozid',['aci']],['Kafestol, kahveol',['aci','dokunma']],['Klorojenik asit laktonları',['aci']],['Fenilindanlar',['aci']],['Diketopiperazinler',['aci']],['Trigonellin',['aci']],['Klorojenik asitler',['dokunma','aci']],
+['Sakkaroz kalıntısı',['tatli']],['Serbest glutamat',['umami']],['Potasyum, sodyum',['tuzlu']],['Melanoidinler',['dokunma','aci']],['Yağlar',['dokunma']],
+['2-furfuriltiyol',['koku']],['Pirazinler',['koku']],['β-damaskenon',['koku']],['Furaneol',['koku','tatli']]];
+const molNote={'Furaneol':'Furaneol bir koku molekülüdür ama karamel kokusu beyinde tatlılık algısını güçlendirir; tatlı reseptörünü kendisi uyarmaz.','Asetik asit':'Asetik asit iki kapıdan girer: iyonlaşınca proton olarak ekşi kanalından, yüksüz kalınca buhar olarak burundan.','Kafestol, kahveol':'Kahve yağının diterpenleri: TAS2R43 ve TAS2R46’yı uyarır; yağ olarak da gövdeye katılır. Filtre kâğıdı bunların çoğunu tutar.','CO₂ (taze kahve)':'Taze kavrulmuş kahvede çözünen CO₂ az miktarda karbonik aside, yani protona dönüşür; aynı zamanda karıncalanma hissi verir.','Klorojenik asitler':'Ağızda önce burukluk, sonra hafif acılık. Ekşiliğe katkıları küçüktür.'};
+let gSel=new Set(['eksi']),gTitle='eksi';
+const cells=['eksi','aci','tatli','umami','tuzlu'],ang=[36,18,0,-18,-36];
+function budSvg(){
+const on=id=>gSel.has(id)?'':'off';
+const g=id=>gates.find(x=>x.id===id);
+let c=`<ellipse cx="190" cy="168" rx="128" ry="102" style="fill:var(--bg);stroke:var(--line);stroke-width:2"/>`;
+c+=cells.map((id,i)=>`<g data-g="${id}" class="${on(id)}"><ellipse cx="190" cy="170" rx="14" ry="88" transform="rotate(${ang[i]} 190 80)" fill="${g(id).c}" opacity=".88"/></g>`).join('');
+c+=`<rect x="172" y="60" width="36" height="14" rx="7" style="fill:var(--soft);stroke:var(--line)"/><text x="164" y="64" class="sm" text-anchor="end">tat gözeneği</text>`;
+c+=cells.map((id,i)=>{const a=ang[i]*Math.PI/180,x=190-182*Math.sin(a);return `<text x="${x.toFixed(0)}" y="292" text-anchor="middle" data-g="${id}" class="${on(id)}" style="fill:${g(id).c};font-size:13px">${g(id).n}</text>`}).join('');
+c+=`<g data-g="eksi" class="${on('eksi')}"><circle cx="150" cy="28" r="7" fill="#d63a48"/><text x="150" y="31.5" text-anchor="middle" style="fill:#fff;font-size:8px">H⁺</text><circle cx="172" cy="44" r="7" fill="#d63a48"/><text x="172" y="47.5" text-anchor="middle" style="fill:#fff;font-size:8px">H⁺</text></g>`;
+c+=`<g data-g="aci" class="${on('aci')}"><rect x="200" y="22" width="22" height="14" rx="3" fill="#8e5fb0"/><rect x="226" y="40" width="16" height="12" rx="3" fill="#8e5fb0"/></g>`;
+c+=`<text x="35" y="132" class="sm">tat</text><text x="35" y="146" class="sm">tomurcuğu</text>`;
+c+=`<g data-g="koku" class="${on('koku')}"><rect x="352" y="20" width="158" height="112" rx="14" style="fill:var(--bg);stroke:#3f8f6a;stroke-width:2"/><text x="431" y="48" text-anchor="middle" style="fill:#3f8f6a">Burun</text><text x="431" y="66" text-anchor="middle" class="sm">~400 koku reseptörü</text>${[0,1,2,3,4].map(i=>`<circle cx="${380+i*26}" cy="${98+(i%2)*10}" r="6" fill="#3f8f6a" opacity="${.5+i*.1}"/>`).join('')}</g>`;
+c+=`<path d="M352 100 Q320 90 305 70" style="fill:none;stroke:#3f8f6a;stroke-width:2;stroke-dasharray:4 4" data-g="koku" class="${on('koku')}"/><text x="314" y="56" text-anchor="middle" data-g="koku" class="sm ${on('koku')}">geniz yolu</text>`;
+c+=`<g data-g="dokunma" class="${on('dokunma')}"><rect x="352" y="156" width="158" height="112" rx="14" style="fill:var(--bg);stroke:#6b7d4a;stroke-width:2"/><text x="431" y="184" text-anchor="middle" style="fill:#6b7d4a">Dokunma, ısı</text><text x="431" y="202" text-anchor="middle" class="sm">serbest sinir uçları</text><path d="M372 240 q12 -22 24 0 t24 0 t24 0 t24 0 t24 0" style="fill:none;stroke:#6b7d4a;stroke-width:2.4"/></g>`;
+return `<svg viewBox="0 0 520 304" role="img" aria-label="Tat tomurcuğu ve algı kapıları">${c}</svg>`;
+}
+function drawGate(){
+$('budFig').innerHTML=budSvg();
+$('gateBtns').innerHTML=gates.map(g=>`<button data-g="${g.id}" aria-pressed="${gSel.size===1&&gSel.has(g.id)}"><i style="background:${g.c}"></i>${g.n}</button>`).join('');
+const g=gates.find(x=>x.id===gTitle);
+$('gateInfo').innerHTML=`<p class="step" style="margin:0;color:${g.c}">${g.cell}</p><h3>${g.n} · ${g.rec}</h3><p>${g.how}</p><p class="callout" style="border-color:${g.c}"><b>Kahvede bu kapıdan girenler:</b> ${g.coffee}</p>`;
+}
+function pickGate(id){gSel=new Set([id]);gTitle=id;molPick=null;drawMols();drawGate()}
+$('budFig').addEventListener('click',e=>{const t=e.target.closest('[data-g]');if(t)pickGate(t.dataset.g)});
+$('gateBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickGate(b.dataset.g)});
+const molDef={
+'Sitrik asit':'Üç karboksilli meyve asidi (C₆H₈O₇). Kahve meyvesinde ve çekirdekte ağaçta yapılır. Limonun keskin, parlak ekşiliği. Kavrum koyulaştıkça azalır.',
+'Malik asit':'İki karboksilli meyve asidi (C₄H₆O₅). Ağaçta yapılır. Yeşil elmanın sulu, uzun süren ekşiliği. Kavrumla azalır.',
+'Laktik asit':'Tek karboksilli küçük asit (C₃H₆O₃). Fermantasyonda bakterilerce, kavrumda şekerden oluşur. Yoğurdun yumuşak ekşiliği.',
+'Asetik asit':'En basit asitlerden biri (CH₃COOH). Fermantasyonda ve kavrumda şekerden oluşur. Sirkenin hem ekşiliği hem kokusu.',
+'Fosforik asit':'Karbonsuz, inorganik asit (H₃PO₄). Topraktan gelen fosfatın asit hâlidir. Kokusuz, düz ve kuru bir ekşilik.',
+'Kinik asit':'Altı karbonlu halkalı asit (C₇H₁₂O₆). Klorojenik asitler parçalanınca açığa çıkar. Ekşiye karışan burukluk; bekleyen kahvede artar.',
+'CO₂ (taze kahve)':'Kavrumda oluşup çekirdekte tutulan karbondioksit gazı. Taze çekirdekte bol, zamanla dışarı kaçar. Suda bir kısmı karbonik aside döner.',
+'Kafein':'Azotlu halkalı bir alkaloit (pürin). Bitki onu böceklere karşı savunma için yapar. Kavrumda büyük ölçüde korunur; acılığın bir bölümünü verir.',
+'Mozambiozid':'Yalnız Arabica’da bulunan, şeker bağlı bir diterpen (glikozit). Kafeinden yaklaşık on kat acı. Kavrumda azalır, yerine acı yan ürünler doğar.',
+'Kafestol, kahveol':'Kahve yağında çözünmüş diterpenler. Filtre kâğıdında büyük ölçüde tutulur; espresso ve French press’te fincana daha çok geçer.',
+'Klorojenik asit laktonları':'Klorojenik asitlerin kavrumda su kaybedip halka kapatmasıyla oluşan moleküller (kinidler). Hafif ve orta kavrumun yuvarlak, kahveye özgü acılığı.',
+'Fenilindanlar':'Laktonlar ve kafeik asit ileri kavrumda parçalanınca oluşan halkalı yapılar (4-vinilkatekol oligomerleri). Koyu kavrumun sert, kalıcı acılığı.',
+'Diketopiperazinler':'İki amino asidin halka kurarak birleştiği küçük moleküller (halkalı dipeptitler). Kavrumda proteinlerin parçalanmasından doğar. Acı, hafif metalik.',
+'Trigonellin':'Azotlu bir alkaloit (piridin halkalı). Hafif acıdır. Kavrumda parçalanıp niasin (B3 vitamini) ve kokulu piridinler verir.',
+'Klorojenik asitler':'Kafeik asit ile kinik asidin birleşmesinden oluşan fenolik asitler. Yeşil çekirdeğin en bol asidi. Burukluk ve hafif acılık; kavrumda azalır.',
+'Sakkaroz kalıntısı':'Sofra şekeri: glukoz ile fruktozun birleşimi. Yeşil çekirdekte %6–9 bulunur, kavrumda neredeyse tamamen yanar.',
+'Serbest glutamat':'Bir amino asit; umaminin anahtar molekülü. Kahvede kavrum sonrası çok az kalır.',
+'Potasyum, sodyum':'Topraktan gelen mineral iyonları. Potasyum kahvenin en bol minerali, sodyum ise çok azdır. Asitlerle tuz kurup ekşiliği tamponlar.',
+'Melanoidinler':'Şeker, amino asit ve klorojenik asit birimlerinden kavrumda oluşan büyük kahverengi polimerler. Rengi, gövdeyi ve kavrulmuş karakteri verir.',
+'Yağlar':'Gliserole bağlı yağ asitleri (çoğu linoleik ve palmitik). Tadı yoktur; kremamsılık, gövde verir ve kokuları tutar.',
+'2-furfuriltiyol':'Kükürtlü küçük bir koku molekülü. Kavrumda şeker ve sisteinden oluşur. "Taze kavrulmuş kahve" kokusunun anahtarı; çok küçük miktarda algılanır.',
+'Pirazinler':'Azotlu halkalı koku molekülleri. Maillard tepkimesinde oluşur. Kavrulmuş fındık, ekmek kabuğu, topraksı notalar.',
+'β-damaskenon':'Karotenoidlerin parçalanmasından doğan koku molekülü. Pişmiş elma, bal, gül benzeri; çok düşük eşikle algılanır.',
+'Furaneol':'Şekerin ısıyla parçalanmasından doğan koku molekülü. Karamel ve pamuk şeker kokusu; çilekte de bulunur.'};
+let molPick=null;
+function drawMols(){
+$('mols').innerHTML=mols.map(([n],i)=>`<button data-i="${i}" aria-pressed="${molPick===i}">${n}</button>`).join('');
+if(molPick===null){$('molOut').textContent='';return}
+const [n,gs]=mols[molPick];
+$('molOut').innerHTML=`<span class="panel" style="display:block;margin-top:4px"><b style="font-size:18px">${n}</b><br>${molDef[n]||''}<br><span class="small mute">Girdiği kapı:</span> ${gs.map(id=>{const g=gates.find(x=>x.id===id);return `<span class="tag" style="background:${g.c};color:#fff">${g.n}</span>`}).join('')} ${molNote[n]?`<br><span class="small">${molNote[n]}</span>`:''}</span>`;
+}
+$('mols').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;molPick=+b.dataset.i;const gs=mols[molPick][1];gSel=new Set(gs);gTitle=gs[0];drawMols();drawGate()});
+drawMols();drawGate();
+
+/* ---------- taste glossary ---------- */
+const gloss=[
+{id:'eksi',c:'#d63a48',n:'Ekşi',d:'Asitlerin, yani serbest protonların tadı. Ağzı sulandırır, yüzü buruşturur. Limon, yoğurt, koruk, sirke.',e:'Ne anlatır: olgunlaşmamış ya da fermente olmuş yiyecek. Kahvede: canlılık, parlaklık.'},
+{id:'tatli',c:'#d79a1e',n:'Tatlı',d:'Şekerlerin tadı. Yumuşak, hoş, insanın bir daha istediği his. Bal, olgun meyve, şeker.',e:'Ne anlatır: enerji kaynağı. Kahvede: çoğunlukla karamel ve meyve kokusunun yarattığı tatlılık hissi.'},
+{id:'tuzlu',c:'#4f86b8',n:'Tuzlu',d:'Başta sodyum olmak üzere tuzların tadı. Az miktarda lezzeti açar, fazlası iter. Sofra tuzu, peynir, zeytin.',e:'Ne anlatır: vücudun mineral dengesi. Kahvede: belirgin değil; hafif "mineralli" his.'},
+{id:'aci',c:'#8e5fb0',n:'Acı',d:'Keskin, sert ve yavaş sönen tat; yutkunduktan sonra da boğazda sürer. Kahve, greyfurt kabuğu, hindiba, bitter çikolata, bira şerbetçiotu.',e:'Ne anlatır: olası zehir uyarısı; bu yüzden en çok çeşit reseptör acıya ayrılmış. Kahvede: gövde ve derinlik ya da sertlik.'},
+{id:'umami',c:'#9a6a46',n:'Umami',d:'Japoncada "lezzetli tat". Ağzı dolduran, tükürüğü artıran, uzun süren et suyu derinliği. Et suyu, domates, parmesan, mantar, soya sosu, tarhana.',e:'Ne anlatır: protein. Tek başına zayıf ve "tuzlu-et suyumsu" gelir; asıl gücünü öteki tatları derinleştirirken gösterir.'},
+{id:'dokunma',c:'#6b7d4a',n:'Biber acısı bir tat değildir',d:'Türkçede iki ayrı şeye "acı" deriz. Kahvenin acısı bir tattır, tat hücresinden girer. Biberin acısı ise kapsaisinin ağızdaki ısı ve ağrı kanalını (TRPV1) uyarmasıdır: yanma hissidir.',e:'İngilizcede bu ikisi ayrı kelimelerdir: bitter ve hot/pungent. Sayfadaki "acı" hep ilk anlamdadır.'}];
+$('gloss').innerHTML=gloss.map(g=>`<button data-g="${g.id}" style="--gc:${g.c}"><b>${g.n}</b>${g.d}<em>${g.e}</em></button>`).join('');
+$('gloss').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pickGate(b.dataset.g);$('budFig').scrollIntoView({block:'nearest'})});
+
+/* ---------- roast bitterness ---------- */
+const bit=[
+{n:'Kafein',v:[100,100,100],t:'Kavrumda büyük ölçüde korunur. Beş acı reseptörünü uyarır ama yüksek derişim ister. Temiz, kısa bir acılık.'},
+{n:'Klorojenik asit laktonları',v:[65,100,35],t:'Klorojenik asitlerin ısıyla halka kapatmasından doğar. Hafif ve orta kavrumda zirve yapar. Kahveye özgü, yuvarlak acılık.'},
+{n:'Fenilindanlar (4-vinilkatekol oligomerleri)',v:[5,35,100],t:'Laktonlar ve kafeik asit ileri kavrumda parçalanıp bunları oluşturur. Sert, kuru, uzun süren acılık: koyu kavrum ve espresso karakteri.'},
+{n:'Diketopiperazinler',v:[20,55,100],t:'Yeşil çekirdeğin acı olmayan proteinlerinin kavrumda halkalı dipeptitlere dönüşmesiyle oluşur. Acı ve hafif metalik; kakaodaki acılığın da bir parçası.'},
+{n:'Mozambiozid ve kavrum ürünleri',v:[100,75,50],t:'Yalnız Arabica’da bulunan acı bir diterpen glikozidi. Kavrumda azalır ama yerine yine acı ürünler doğar. TAS2R43 ve TAS2R46’yı kafeinden çok daha düşük derişimde uyarır.'},
+{n:'Melanoidinler',v:[20,60,100],t:'Maillard tepkimesinin kahverengi polimerleri. Gövdeye ve koyu kavrumdaki kavrulmuş, hafif acı karaktere katılır.'}];
+const bLev=[['Açık','#c58a52'],['Orta','#8a5232'],['Koyu','#3a2016']];
+const bTxt=['Açık kavrumda acılık kısa ve temizdir. Kafein ile ilk oluşan laktonlar öne çıkar; ekşilik ve meyve aroması acılığı dengeler.','Orta kavrumda klorojenik asit laktonları en yüksek düzeydedir. "Kahve gibi kahve" dediğimiz yuvarlak, çikolatamsı acılık büyük ölçüde bunlardır.','Koyu kavrumda laktonlar parçalanır, yerini fenilindanlar alır. Acılık sertleşir, yutkunduktan sonra da sürer. Diketopiperazinler metalik bir iz, melanoidinler kavrulmuş karakter ekler.'];
+let bI=1;
+function drawBitter(){
+$('roastSeg').innerHTML=bLev.map(([n,c],i)=>`<button data-i="${i}" aria-pressed="${i===bI}" style="${i===bI?`background:${c}`:''}">${n}</button>`).join('');
+$('bitterRows').innerHTML=bit.map(b=>`<div class="brow"><span>${b.n}</span><span class="tr"><i style="width:${b.v[bI]}%"></i></span><small>${b.t}</small></div>`).join('');
+$('bitterNote').textContent=bTxt[bI];
+}
+$('roastSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bI=+b.dataset.i;drawBitter()});
+drawBitter();
+
+/* ---------- proton schema ---------- */
+const defs=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--cherry)"/></marker></defs>`;
+const hp=(x,y,r=13)=>`<circle class="hp" cx="${x}" cy="${y}" r="${r}"/><text x="${x}" y="${y+4.5}" text-anchor="middle" style="fill:#fff;font-size:12px">H⁺</text>`;
+const pro=[
+{b:'Proton',h:'Proton: elektronunu bırakmış hidrojen',p:'Hidrojen en basit atomdur: ortada bir proton, çevresinde tek bir elektron. Elektron gidince geriye yalnızca artı yüklü çıplak çekirdek kalır. Kimyada buna proton ya da H⁺ denir. Asit-baz dünyasının bütün hikâyesi bu küçük parçacığın el değiştirmesidir.',
+svg:`<circle class="orb" cx="90" cy="100" r="46"/><circle class="hp" cx="90" cy="100" r="13"/><text x="90" y="104.5" text-anchor="middle" style="fill:#fff;font-size:11px">p⁺</text><circle class="el" cx="136" cy="100" r="7"/><text x="90" y="176" text-anchor="middle">Hidrojen atomu</text><text x="90" y="194" text-anchor="middle" class="t-s">1 proton + 1 elektron</text><path class="arr" d="M165 100 H222"/><text x="194" y="88" text-anchor="middle" class="t-s">elektron ayrılır</text>${hp(275,100,16)}<circle class="el" cx="330" cy="60" r="7" opacity=".45"/><text x="275" y="176" text-anchor="middle">Proton (H⁺)</text><text x="275" y="194" text-anchor="middle" class="t-s">artı yüklü çekirdek</text>`},
+{b:'Asit verir',h:'Asit protonunu suya verir',p:'Sitrik ya da malik asidin karboksil grubundaki (–COOH) hidrojen, elektronunu oksijene bırakıp proton olarak suya geçer. Su molekülü protonu alır (H₃O⁺). Geride eksi yüklü bir iyon kalır: sitrat, malat. Suda ne kadar çok serbest proton varsa pH o kadar düşer, fincan o kadar asidiktir.',
+svg:`<text x="70" y="96" text-anchor="middle" style="font-size:18px">R–COO</text>${hp(128,90)}<text x="70" y="140" text-anchor="middle" class="t-s">asit (–COOH)</text><path class="arr" d="M142 82 Q200 30 252 76"/><circle class="wat" cx="280" cy="96" r="34"/><text x="280" y="102" text-anchor="middle" style="font-size:18px">H₂O</text><text x="280" y="150" text-anchor="middle" class="t-s">su protonu alır → H₃O⁺</text><text x="70" y="182" text-anchor="middle" style="font-size:15px">R–COO⁻</text><text x="70" y="200" text-anchor="middle" class="t-s">geriye kalan iyon</text>`},
+{b:'Baz alır',h:'Baz protonu yakalar',p:'Baz, proton alan moleküldür. Demleme suyundaki bikarbonat (HCO₃⁻) en önemli örnektir: kahvenin asitlerinin bıraktığı protonları yakalar, karbonik asit üzerinden CO₂ ve suya dönüşür. Serbest proton azalınca ekşilik düşer. Bikarbonatı yüksek "sert" su kahveyi bu yüzden düzleştirir.',
+svg:`${hp(60,96)}<text x="60" y="140" text-anchor="middle" class="t-s">asitten gelen</text><path class="arr" d="M78 96 H150"/><circle class="wat" cx="200" cy="96" r="40"/><text x="200" y="102" text-anchor="middle" style="font-size:17px">HCO₃⁻</text><text x="200" y="156" text-anchor="middle" class="t-s">bikarbonat (sudan)</text><path class="arr" d="M246 96 H300"/><text x="330" y="88" text-anchor="middle" style="font-size:15px">CO₂</text><text x="330" y="110" text-anchor="middle" style="font-size:15px">+ H₂O</text><text x="200" y="194" text-anchor="middle">Proton yakalandı: ekşilik azalır</text>`},
+{b:'İkisi birden',h:'Hem veren hem alan: amino asit',p:'Bazı moleküller iki işi birden yapar. Amino asidin karboksil ucu (–COOH) proton bırakır, amino ucu (–NH₂) aynı protonu alır. Proton molekülün içinde el değiştirir, dışarıya serbest proton çıkmaz. Su da böyledir: hem proton verebilir hem alabilir. Bu yüzden amino asitler adında "asit" geçse de ekşi değildir.',
+svg:`<text x="60" y="106" text-anchor="middle" style="font-size:18px">H₂N</text><path class="ln" d="M88 100 H130"/><text x="160" y="106" text-anchor="middle" style="font-size:18px">CH–R</text><path class="ln" d="M190 100 H232"/><text x="270" y="106" text-anchor="middle" style="font-size:18px">COO</text>${hp(318,100)}<path class="arr" d="M314 82 Q190 0 70 78"/><text x="190" y="30" text-anchor="middle" class="t-s">proton molekül içinde yer değiştirir</text><text x="190" y="160" text-anchor="middle">Sonuç: H₃N⁺–CH–COO⁻</text><text x="190" y="182" text-anchor="middle" class="t-s">artı ve eksi yük birbirini dengeler</text>`},
+{b:'Dil okur',h:'Dil protonu ekşi diye okur',p:'Dildeki ekşi tat hücrelerinin zarında protonlara özgü kanallar (OTOP1) bulunur. Serbest protonlar bu kanallardan hücreye girer, hücre beyne sinyal yollar ve biz "ekşi" deriz. Yani ekşilik, fincandaki serbest protonların doğrudan algısıdır. Asidin geri kalanı (sitrat, malat, laktat) karakteri, kalıcılığı ve diğer tatlarla dengeyi belirler.',
+svg:`<rect x="150" y="40" width="190" height="130" rx="40" style="fill:var(--cherryBg);stroke:var(--cherry);stroke-width:2"/><text x="250" y="110" text-anchor="middle">Ekşi tat hücresi</text><rect x="142" y="86" width="16" height="36" rx="4" style="fill:var(--cherry)"/><text x="150" y="150" text-anchor="middle" class="t-s" style="font-size:11px">OTOP1</text>${hp(40,70,11)}${hp(70,120,11)}${hp(105,90,11)}<path class="arr" d="M118 96 H170"/><path class="arr pulse" d="M300 70 Q340 30 350 20"/><text x="290" y="28" text-anchor="end" class="t-s">sinyal: "ekşi"</text><text x="70" y="180" text-anchor="middle" class="t-s">fincandaki serbest H⁺</text>`}];
+let proI=0;
+function drawPro(){
+$('proSteps').innerHTML=pro.map((x,i)=>`<button aria-pressed="${i===proI}" data-i="${i}">${i+1}. ${x.b}</button>`).join('');
+const x=pro[proI];
+$('proFig').innerHTML=`<svg viewBox="0 0 380 210" role="img" aria-label="${x.h}">${defs}${x.svg}</svg>`;
+$('proH').textContent=x.h;$('proP').textContent=x.p;
+}
+$('proSteps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;proI=+b.dataset.i;drawPro()});
+drawPro();
+
+/* ---------- acid kinds ---------- */
+const kinds=[
+{n:'Malik asit',fm:'<b>HOOC</b>–CH₂–CH(<u>OH</u>)–<b>COOH</b>',t:'Küçük, suda çözünen, iki karboksilli. Protonları kolayca dile ulaşır.',v:'Ekşi ✔ · Kokusuz',c:'var(--cherry)'},
+{n:'Amino asit (glutamik asit)',fm:'<b>HOOC</b>–CH₂–CH₂–CH(<u>NH₂</u>)–<b>COOH</b>',t:'Hem proton veren karboksil hem proton alan amino grubu taşır. Molekül kendi içinde dengelenir (zwitteriyon). Protein yapı taşıdır.',v:'Ekşi değil · Umami, tatlı ya da acı',c:'var(--bean)'},
+{n:'Yağ asidi (linoleik asit)',fm:'CH₃–(CH₂)₄–CH=CH–CH₂–CH=CH–(CH₂)₇–<b>COOH</b>',t:'Karboksil var ama 17 karbonluk yağlı kuyruk suyu iter. Çoğu yağın içinde gliserole bağlı durur.',v:'Ekşi değil · Yağlılık; bozulunca ransit koku',c:'var(--gold)'},
+{n:'Kısa zincirli yağ asidi (bütirik)',fm:'CH₃–CH₂–CH₂–<b>COOH</b>',t:'Kuyruk kısa olunca molekül uçar. Bazı kısa asitler ekşiden çok kokuyla tanınır.',v:'Az ekşi · Güçlü koku: peynir, tereyağı',c:'var(--bean)'},
+{n:'Klorojenik asit',fm:'kafeoil–O–kinik halka–<b>COOH</b>',t:'Büyük, fenolik halkalı bir ester. Proton verir ama halkası buruk ve acı karakteri öne çıkarır.',v:'Az ekşi · Buruk, acı',c:'var(--gold)'},
+{n:'Fosforik asit',fm:'O=P(<b>OH</b>)₃',t:'Hiç karbon içermez: inorganik bir asit. Protonları P–OH gruplarından gelir.',v:'Ekşi ✔ · Kokusuz, düz',c:'var(--min)'},
+{n:'Askorbik asit (C vitamini)',fm:'enol –C(<u>OH</u>)=C(<u>OH</u>)– halkası',t:'Karboksil taşımaz. Asitliğini halkadaki enol grubu verir. "Asit" adı bir grubun değil, proton verme yeteneğinin adıdır.',v:'Ekşi ✔ · Kokusuz',c:'var(--cherry)'}];
+$('kinds').innerHTML=kinds.map(k=>`<div class="kind"><h3>${k.n}</h3><div class="fm">${k.fm}</div><p class="small">${k.t}</p><div class="verdict" style="color:${k.c}">${k.v}</div></div>`).join('');
+
+/* ---------- acids atlas ---------- */
+const acids=[
+{id:'sitrik',n:'Sitrik asit',fx:'C₆H₈O₇',pka:3.13,src:'Ağaçta, meyvede yapılır',fd:['Limon','Misket limonu','Portakal','Greyfurt','Ananas','Kızılcık'],ch:{h:90,u:35,k:0,y:15},chs:'Parlak, keskin, hızlı başlar ve çabuk çekilir.',cup:'Yıkanmış Kenya ve Etiyopya kahvelerinde, açık kavrumda belirgindir. "Turunçgil", "limonumsu canlılık" notlarının ekşi tarafı.',nose:'Kokusuzdur. Limon kabuğunun kokusu ayrı moleküllerden, terpenlerden (limonen) gelir.',roast:'Kavrum koyulaştıkça azalır.',tip:'Limon tuzunun kendisi sitrik asittir: saf referans için en kolay asit.'},
+{id:'malik',n:'Malik asit',fx:'C₄H₆O₅',pka:3.40,src:'Ağaçta, meyvede yapılır',fd:['Yeşil elma','Ayva','Erik','Koruk','Kayısı','Ravent'],ch:{h:60,u:75,k:0,y:30},chs:'Yuvarlak, sulu, ağzın kenarlarında daha uzun süren ekşilik.',cup:'Yüksek rakımlı yıkanmış Arabicalarda "yeşil elma", "taş çekirdekli meyve" notlarının ekşi gövdesi.',nose:'Kokusuzdur. Elmanın kokusunu esterler ve aldehitler verir; ekşi tat ile meyve kokusu birleşince beyin "elma" der.',roast:'Kavrum koyulaştıkça azalır.',tip:'Gıda katkısı olarak E296 adıyla satılır. Ekşi şeker tozlarında sıkça kullanılır.'},
+{id:'tartarik',n:'Tartarik asit',fx:'C₄H₆O₆',pka:2.98,src:'Ağaçta, az miktarda',fd:['Üzüm','Demirhindi','Şarap','Kuru üzüm'],ch:{h:80,u:45,k:0,y:55},chs:'Sert, kuru, hafif buruklukla karışan ekşilik.',cup:'Kahvede az bulunur. Fincandaki "şarapsı" not genellikle fermantasyon kokularından gelir; tek başına tartarik asidi göstermez.',nose:'Kokusuzdur.',roast:'Espresso serilerinde kavrum koyulaştıkça azalmıştır.',tip:'Krem tartar (potasyum bitartrat) bu asidin tuzudur; pastacılıkta kullanılır.'},
+{id:'fosforik',n:'Fosforik asit',fx:'H₃PO₄',pka:2.15,src:'İnorganik; topraktaki fosfattan',fd:['Kola','Eritme peynir (fosfat tuzları)'],ch:{h:55,u:50,k:0,y:40},chs:'Düz, kuru, "mineralli" diye tarif edilen ekşilik.',cup:'Kenya kahveleri için sıkça "fosforik" denir, ama bir deneyde uzmanlar kahveye eklenen fosforik asidi adıyla güvenilir biçimde tanıyamadı.',nose:'Kokusuzdur. Kolanın karıncalanması çözünmüş CO₂ kaynaklıdır, asitten değil.',roast:'Fincanda hafifçe artar.',tip:'Evde saf referansı bulmak zordur; tadım çalışmasında öncelik vermeye gerek yok.'},
+{id:'laktik',n:'Laktik asit',fx:'C₃H₆O₃',pka:3.86,src:'Fermantasyon (laktik asit bakterileri) ve kavrum',fd:['Yoğurt','Ayran','Turşu','Ekşi maya','Tarhana','Kefir'],ch:{h:30,u:60,k:5,y:10},chs:'Yumuşak, kremamsı, geç başlayan ekşilik.',cup:'Uzun ya da anaerobik fermantasyonlu işlemlerde ve "honey" işlemde artabilir. Kremamsı gövde tek başına bu aside bağlanamaz.',nose:'Uçuculuğu düşüktür. Yoğurdun kokusu asetaldehit ve diasetil gibi başka moleküllerden gelir.',roast:'Kavrum koyulaştıkça artar: şekerin ısıyla parçalanması laktik asit üretir.',tip:'Peynir yapımı için %80 laktik asit çözeltisi satılır.'},
+{id:'asetik',n:'Asetik asit',fx:'C₂H₄O₂',pka:4.76,src:'Fermantasyon (asetik bakteriler, maya) ve kavrum',fd:['Sirke','Elma sirkesi','Kombucha','Turşu suyu'],ch:{h:75,u:40,k:85,y:20},chs:'Keskin, batıcı; dilden önce burna gelir.',cup:'Doğal ve anaerobik işlemlerde, düşük dozda "şarapsı canlılık". Fazlası "sirkemsi", "aşırı fermente" kusur notu olur.',nose:'Kokan tek yaygın kahve asididir. Kahve pH’ında önemli bir bölümü yüksüz kalır ve havaya geçer.',roast:'Kavrum koyulaştıkça artar; aynı anda bir kısmı buharlaşıp kaybolur.',tip:'Mutfak sirkesi yaklaşık %4–5 asetik asittir: hesaplayıcıda hazır.'},
+{id:'kinik',n:'Kinik asit',fx:'C₇H₁₂O₆',pka:3.46,src:'Klorojenik asitlerin parçalanmasından',fd:['Kızılcık','Kivi','Bayat, ısıtılmış filtre kahve'],ch:{h:45,u:65,k:0,y:70},chs:'Ekşiye karışan acılık ve burukluk; ağızda kuruluk.',cup:'Koyu kavrumda ve termosta, ocakta uzun süre bekleyen kahvede artar. "Bayat, keskin, kuru" bitişle ilişkilendirilir.',nose:'Kokusuzdur.',roast:'Kavrum koyulaştıkça artar; uzun süre sıcak beklemede kinik asit laktonu hidrolizlenip yeniden oluşabilir.',tip:'Aynı filtre kahveyi taze ve 1 saat ocakta bekletilmiş olarak karşılaştır.'},
+{id:'klorojenik',n:'Klorojenik asit (5-CQA)',fx:'C₁₆H₁₈O₉',pka:null,src:'Ağaçta yapılır; yeşil çekirdeğin en bol asidi',fd:['Enginar','Patlıcan','Elma kabuğu','Yaban mersini','Yeşil kahve'],ch:{h:20,u:60,k:0,y:85},chs:'Az ekşi; buruk ve hafif acı.',cup:'Az kavrulmuş, "yeşil" ve "bitkisel" kahvelerde burukluk olarak hissedilir. Kavrumda laktonlara dönüşüp acılığa katkı verir.',nose:'Uçmaz, kokmaz.',roast:'Kavrum koyulaştıkça güçlü biçimde azalır.',tip:'Kesilip kararan patlıcan ve enginarın renk değişimi bu moleküllerin oksidasyonudur.'},
+{id:'formik',n:'Formik asit',fx:'CH₂O₂',pka:3.75,src:'Kavrumda şekerin parçalanmasından',fd:['Karınca (adını oradan alır)','Isırgan otu','Bazı ballar'],ch:{h:85,u:25,k:50,y:15},chs:'Keskin, iğneleyici.',cup:'Fincanda tek başına teşhis edilemez; genel keskinliğe katılır.',nose:'Saf maddede batıcı kokuludur; fincandaki katkısı sınırlıdır.',roast:'Kavrum dereceleri arasında belirgin değişmemiştir.',tip:'Evde güvenli bir referansı yoktur; yalnız bilgi için.'},
+{id:'glikolik',n:'Glikolik asit',fx:'C₂H₄O₃',pka:3.83,src:'Kavrumda şekerin parçalanmasından',fd:['Şeker kamışı','Pancar','Olgunlaşmamış üzüm'],ch:{h:40,u:40,k:0,y:10},chs:'Hafif, yumuşak ekşilik.',cup:'Toplam ekşiliğe küçük bir katkı verir; ayrı bir tadım notu yoktur.',nose:'Kokusuzdur.',roast:'Kavrum koyulaştıkça artar.',tip:'Kozmetikte bilinen bir asittir; gıda referansı olarak kullanma.'},
+{id:'suksinik',n:'Süksinik asit',fx:'C₄H₆O₄',pka:4.21,src:'Fermantasyon ve kavrum',fd:['Şarap','Sake','Midye, istiridye','Olgun peynir'],ch:{h:35,u:55,k:0,y:30},chs:'Ekşiye karışan acımsı, tuzlumsu, "et suyu" benzeri bir derinlik.',cup:'Bazı yaş işlem örneklerinde artmıştır. Fincanda düşük düzeydedir.',nose:'Uçuculuğu düşüktür.',roast:'Kavrumda sitrik asitten de oluşabilir.',tip:'Şarap ve sakenin "lezzetli ekşi" tarafının bir parçasıdır.'}];
+let acidI=0;
+const chL={h:'Keskinlik',u:'Kalıcılık',k:'Koku',y:'Burukluk, acılık'};
+function drawAcid(){
+$('acidList').innerHTML=acids.map((a,i)=>`<button aria-pressed="${i===acidI}" data-i="${i}"><span>${a.n}</span><small>${a.pka?'pKₐ '+fmt(a.pka):''}</small></button>`).join('');
+const a=acids[acidI];
+$('acidCard').innerHTML=`<p class="step" style="margin:0">${a.src}</p><h3>${a.n}</h3><p class="mute" style="margin-top:-4px">${a.fx}${a.pka?' · pKₐ '+fmt(a.pka):''}</p>
+<p class="small mute" style="margin:6px 0 0">Mutfakta nerede?</p><div class="foods">${a.fd.map(x=>`<span>${x}</span>`).join('')}</div>
+<p><b>Dildeki karakteri:</b> ${a.chs}</p>
+<div class="profile">${Object.keys(chL).map(k=>`<div><div class="pl"><span>${chL[k]}</span></div><div class="meter"><i style="width:${a.ch[k]}%;background:${k==='k'?'var(--bean)':k==='y'?'var(--gold)':'var(--cherry)'}"></i></div></div>`).join('')}</div>
+<dl class="kv"><dt>Fincanda</dt><dd>${a.cup}</dd><dt>Koku</dt><dd>${a.nose}</dd><dt>Kavrumla</dt><dd>${a.roast}</dd></dl>
+<p class="callout small">${a.tip}</p>`;
+}
+$('acidList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;acidI=+b.dataset.i;drawAcid()});
+drawAcid();
+
+/* ---------- pH ---------- */
+const phAcids=acids.filter(a=>a.pka);
+$('phAcid').innerHTML=phAcids.map(a=>`<option value="${a.id}" ${a.id==='asetik'?'selected':''}>${a.n} (pKₐ ${fmt(a.pka)})</option>`).join('');
+const volatile={asetik:1,formik:1};
+function drawPh(){
+const ph=+$('ph').value,a=phAcids.find(x=>x.id===$('phAcid').value),ha=100/(1+10**(ph-a.pka));
+$('phVal').textContent=fmt(ph);
+$('split').innerHTML=`<span style="width:${ha}%;background:var(--bean);color:#fff">${ha>14?'HA %'+fmt(ha,0):''}</span><span style="width:${100-ha}%;background:var(--cherry);color:#fff">${100-ha>14?'A⁻ %'+fmt(100-ha,0):''}</span>`;
+$('phScale').innerHTML=[2,3,4,5,6,7].map(v=>`<span style="left:${(v-2)/5*100}%">${v}</span>`).join('')+`<span style="left:${(4.5-2)/5*100}%;transform:none;border-left:2px dashed currentColor;height:20px;top:-6px"></span><span style="left:${(5.5-2)/5*100}%;transform:none;border-left:2px dashed currentColor;height:20px;top:-6px"></span>`;
+$('phText').innerHTML=`pH ${fmt(ph)} çözeltide ${a.n.toLowerCase()} moleküllerinin yaklaşık <b>%${fmt(ha,0)}</b> kadarı yüksüz (HA) durumda. `+(volatile[a.id]?`Bu biçim uçabildiği için kahvede <b>kokuya</b> dönüşebilir: sirke notası buradan gelir.`:`Bu asit uçucu olmadığı için iki biçim de fincanda kalır; duyusal etkisi tat üzerinden olur.`)+` Kesikli çizgiler çoğu demlemenin pH aralığını gösterir.`;
+}
+$('ph').addEventListener('input',drawPh);$('phAcid').addEventListener('change',drawPh);drawPh();
+
+/* ---------- roast ---------- */
+const roast=[['Klorojenik asitler',[1.207,.792,.423]],['Kinik asit',[.644,.661,.731]],['Sitrik asit',[.493,.396,.316]],['Asetik asit',[.235,.288,.31]],['Fosforik asit',[.244,.274,.286]],['Malik asit',[.204,.156,.118]],['Laktik asit',[.144,.169,.186]],['Formik asit',[.168,.177,.172]],['Glikolik asit',[.067,.094,.121]],['Ölçülen asitlerin toplamı',[3.404,3.007,2.66]]];
+$('roastPick').innerHTML=roast.map((r,i)=>`<option value="${i}" ${i===2?'selected':''}>${r[0]}</option>`).join('');
+const rCol=['#d9a774','#9c6236','#4a2a1b'],rLab=['Daha açık','Orta','Daha koyu'];
+function drawRoast(){
+const [n,v]=roast[+$('roastPick').value],m=Math.max(...v);
+$('roastRows').innerHTML=v.map((x,i)=>`<div class="rrow"><span>${rLab[i]}</span><span class="tr"><i style="width:${x/m*100}%;background:${rCol[i]};${i===2?'box-shadow:inset 0 0 0 1px #8a6a5a':''}"></i></span><span class="v">${fmt(x,3)} g/L</span></div>`).join('');
+const ch=(v[2]-v[0])/v[0]*100;
+$('roastNote').innerHTML=Math.abs(ch)<5?`<b>${n}</b> üç kavrumda belirgin değişmedi.`:`<b>${n}</b> en açıktan en koyuya yaklaşık <b>%${fmt(Math.abs(ch),0)} ${ch<0?'azaldı':'arttı'}</b>.`;
+}
+$('roastPick').addEventListener('change',drawRoast);drawRoast();
+
+/* ---------- threshold table ---------- */
+const thr=[['Sitrik','0,16 g/L’den az','Limon suyu'],['Malik','0,20 g/L','Yeşil elma'],['Laktik','0,20 g/L','Yoğurt, ayran'],['Fosforik','0,25 g/L','Kola'],['Asetik','0,31 g/L’den fazla','Sirke']];
+$('thrBody').innerHTML=thr.map(r=>`<tr><td>${r[0]}</td><td class="r">${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+/* ---------- calculator ---------- */
+const srcs=[
+{n:'Saf toz: limon tuzu, malik, tartarik',k:'toz'},
+{n:'Sirke (%5 asetik ≈ 50 g/L)',k:'sivi',c:50},
+{n:'Taze limon suyu (≈ 50 g/L sitrik)',k:'sivi',c:50},
+{n:'Laktik asit %80 çözelti (≈ 950 g/L)',k:'sivi',c:950}];
+$('cSrc').innerHTML=srcs.map((s,i)=>`<option value="${i}">${s.n}</option>`).join('');
+function drawCalc(){
+const s=srcs[+$('cSrc').value],vol=+$('cVol').value,t=+$('cTgt').value;
+if(!(vol>0&&t>0)){$('cOut').textContent='—';$('cHow').textContent='Hacim ve hedef değeri gir.';return}
+const g=t*vol/1000;
+if(s.k==='toz'){
+const ml=g/10*1000;
+$('cOut').textContent=fmt(g*1000,0)+' mg';
+$('cHow').innerHTML=`Bu kadar küçük bir miktarı tartmak zor. Önce <b>1 g tozu 100 mL suda</b> çöz (10 g/L stok). Sonra fincana bu stoktan <b>${fmt(ml,1)} mL</b> ekle. Kontrol fincanlarına aynı hacimde sade su koy.`;
+}else{
+const ml=g/s.c*1000;
+$('cOut').textContent=fmt(ml,ml<1?2:1)+' mL';
+$('cHow').innerHTML=ml<1?`Çok küçük bir hacim: önce 1 mL’yi 9 mL suyla seyrelt, fincana bu karışımdan <b>${fmt(ml*10,1)} mL</b> ekle.`:`Bir şırınga ya da ölçü kaşığıyla doğrudan ekle. Limon suyu ve sirkenin asitliği markaya ve meyveye göre değişir; sonuç yaklaşıktır.`;
+}}
+['cSrc','cVol','cTgt'].forEach(id=>$(id).addEventListener('input',drawCalc));drawCalc();
+}
+</script>
+</body>
+</html>
