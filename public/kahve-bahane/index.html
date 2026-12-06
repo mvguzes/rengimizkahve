@@ -3,7 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kahve Bahane</title>
+<title>Kahvehanelerin Tarihi: Kahve Bahane | Rengimiz Kahve</title>
+<meta name="description" content="Kahvehanelerin tarihi: kahvenin yolculuğu, Osmanlı&#x27;dan Avrupa&#x27;ya kahvehane masaları, iktidarın kahveden korkusu ve masanın bugün neden hâlâ işlediği üzerine.">
+<link rel="canonical" href="https://rengimizkahve.com/kahve-bahane/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Rengimiz Kahve">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Kahvehanelerin Tarihi: Kahve Bahane | Rengimiz Kahve">
+<meta property="og:description" content="Kahvehanelerin tarihi: kahvenin yolculuğu, Osmanlı&#x27;dan Avrupa&#x27;ya kahvehane masaları, iktidarın kahveden korkusu ve masanın bugün neden hâlâ işlediği üzerine.">
+<meta property="og:url" content="https://rengimizkahve.com/kahve-bahane/">
+<meta property="og:image" content="https://rengimizkahve.com/ortak/logo.webp">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kahvehanelerin Tarihi: Kahve Bahane | Rengimiz Kahve">
+<meta name="twitter:description" content="Kahvehanelerin tarihi: kahvenin yolculuğu, Osmanlı&#x27;dan Avrupa&#x27;ya kahvehane masaları, iktidarın kahveden korkusu ve masanın bugün neden hâlâ işlediği üzerine.">
+<meta name="twitter:image" content="https://rengimizkahve.com/ortak/logo.webp">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Kahvehanelerin Tarihi: Kahve Bahane", "description": "Kahvehanelerin tarihi: kahvenin yolculuğu, Osmanlı'dan Avrupa'ya kahvehane masaları, iktidarın kahveden korkusu ve masanın bugün neden hâlâ işlediği üzerine.", "url": "https://rengimizkahve.com/kahve-bahane/", "mainEntityOfPage": "https://rengimizkahve.com/kahve-bahane/", "inLanguage": "tr", "image": "https://rengimizkahve.com/ortak/logo.webp", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "Rengimiz Kahve", "url": "https://rengimizkahve.com/"}, "publisher": {"@type": "Organization", "name": "Rengimiz Kahve", "url": "https://rengimizkahve.com/", "logo": {"@type": "ImageObject", "url": "https://rengimizkahve.com/ortak/logo.webp"}}, "isPartOf": {"@type": "WebSite", "name": "Rengimiz Kahve", "url": "https://rengimizkahve.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Rengimiz Kahve", "item": "https://rengimizkahve.com/"}, {"@type": "ListItem", "position": 2, "name": "Kahvehanelerin Tarihi: Kahve Bahane", "item": "https://rengimizkahve.com/kahve-bahane/"}]}]</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/ortak/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -2097,7 +2111,7 @@ function setLang(lang,first){
   var app=$('app'); app.textContent='';
   app.appendChild(document.importNode($('tpl-'+lang).content,true));
   document.documentElement.lang=lang;
-  document.title=lang==='en'?'Coffee, the Excuse':'Kahve Bahane';
+  document.title=lang==='en'?'Coffee, the Excuse':'Kahvehanelerin Tarihi: Kahve Bahane | Rengimiz Kahve';
   all('[data-lang]').forEach(function(b){
     b.addEventListener('click',function(){var l=b.getAttribute('data-lang'); if(l!==document.documentElement.lang){store('kahve-lang',l); setLang(l,false);}});
   });
@@ -2107,7 +2121,7 @@ function setLang(lang,first){
 var h=(location.hash||'').slice(1), start=null;
 if(h==='en'||h==='tr') start=h;
 if(!start) start=store('kahve-lang');
-if(start!=='en'&&start!=='tr') start=/^tr/i.test(navigator.language||'tr')?'tr':'en';
+if(start!=='en'&&start!=='tr') start='tr';
 setLang(start,true);
 if(h&&h!=='en'&&h!=='tr'){var t=$(h); if(t) t.scrollIntoView();}
 })();
