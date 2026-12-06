@@ -366,8 +366,25 @@ h2 { font-weight: 700; font-size: 1.55rem; line-height: 1.15; letter-spacing: -.
   * { transition: none !important; scroll-behavior: auto !important; }
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ortak/kabuk.css">
+<style>:root{--rk-bg:#EDF2EC;--rk-ink:#14231B;--rk-accent:#B3322A}@media (prefers-color-scheme:dark){:root{--rk-bg:#0E1612;--rk-ink:#E2ECE5;--rk-accent:#FF7B6B}}</style>
 </head>
 <body>
+<header class="rk-top">
+  <div class="rk-wrap">
+    <a class="rk-brand" href="/"><img src="/ortak/logo.webp" alt="" width="38" height="38"><span><b>Rengimiz Kahve</b><small>Kahve rehberleri</small></span></a>
+    <nav class="rk-nav" aria-label="Site menüsü">
+      <a class="rk-hide" href="/#sayfalar">Rehberler</a>
+      <a href="mailto:rengimizkahve@gmail.com">İletişim</a>
+      <a class="rk-ig" href="https://instagram.com/rengimizkahve" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    </nav>
+  </div>
+</header>
+<div class="rk-wrap"><nav class="rk-crumb" aria-label="Kırıntı menü"><a href="/">Ana sayfa</a><span>·</span><a href="/#sayfalar">Kavurma &amp; Kaynak</a><span>·</span><b aria-current="page">Kahvenin Ailesi</b></nav></div>
+
 <div class="wrap" lang="tr">
   <header class="top">
     <p class="eyebrow">Coffea cinsi · 133 tür</p>
@@ -1191,5 +1208,46 @@ const TREE = [
   });
 })();
 </script>
+
+<div class="rk-wrap">
+  <nav class="rk-related" aria-label="İlgili sayfalar">
+    <p>Okumaya devam et</p>
+    <h2>İlgili sayfalar</h2>
+    <ul>
+      <li><a href="/kahvenin-katmanlari-ve-islenmesi"><i>Kavurma &amp; Kaynak</i><b>Kahvenin Katmanları ve İşlenmesi</b><small>Kirazın altı katmanı ve işleme yöntemleri</small></a></li>
+      <li><a href="/kirazdan-fincana"><i>Kavurma &amp; Kaynak</i><b>Kirazdan Fincana</b><small>Kirazdan fincana altı duraklı fiyat yolculuğu</small></a></li>
+      <li><a href="/kesfin-epistemolojisi"><i>Kültür &amp; Fikir</i><b>Keşfin Epistemolojisi</b><small>Keşif ve bilgi üzerine felsefi bir okuma</small></a></li>
+    </ul>
+  </nav>
+</div>
+<footer class="rk-foot">
+  <div class="rk-wrap">
+    <div class="rk-foot-in">
+      <div class="rk-foot-brand">
+        <a class="rk-brand" href="/"><img src="/ortak/logo.webp" alt="" width="38" height="38"><span><b>Rengimiz Kahve</b><small>Kahve rehberleri</small></span></a>
+        <p>Kahveyi ekipmandan fincana kadar, kaynaklarıyla anlatan Türkçe rehberler.</p>
+      </div>
+      <div>
+        <p class="rk-foot-h">Site</p>
+        <ul>
+          <li><a href="/">Ana sayfa</a></li>
+          <li><a href="/#sayfalar">Bütün rehberler</a></li>
+          <li><a href="https://kavurma.rengimizkahve.com">Kavurma Günlüğü</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="rk-foot-h">İletişim</p>
+        <ul>
+          <li><a href="https://instagram.com/rengimizkahve" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="mailto:rengimizkahve@gmail.com">rengimizkahve@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rk-foot-alt">
+      <span>© 2026 Rengimiz Kahve · rengimizkahve.com</span>
+      <a href="#">Başa dön ↑</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

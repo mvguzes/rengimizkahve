@@ -149,8 +149,25 @@ footer{padding:28px max(5vw,16px);font-size:14px;border-top:1px solid var(--line
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.br{grid-template-columns:minmax(0,7.4em) minmax(0,1fr) 2.4em}.fig{min-height:280px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ortak/kabuk.css">
+<style>:root{--rk-bg:#ffffff;--rk-ink:#1f1612;--rk-accent:#1d70b8}</style>
 </head>
 <body>
+<header class="rk-top">
+  <div class="rk-wrap">
+    <a class="rk-brand" href="/"><img src="/ortak/logo.webp" alt="" width="38" height="38"><span><b>Rengimiz Kahve</b><small>Kahve rehberleri</small></span></a>
+    <nav class="rk-nav" aria-label="Site menüsü">
+      <a class="rk-hide" href="/#sayfalar">Rehberler</a>
+      <a href="mailto:rengimizkahve@gmail.com">İletişim</a>
+      <a class="rk-ig" href="https://instagram.com/rengimizkahve" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    </nav>
+  </div>
+</header>
+<div class="rk-wrap"><nav class="rk-crumb" aria-label="Kırıntı menü"><a href="/">Ana sayfa</a><span>·</span><a href="/#sayfalar">Demleme &amp; Bilim</a><span>·</span><b aria-current="page">Kahvenin Suyu</b></nav></div>
+
 
 <nav class="scroll" aria-label="Bölümler">
 <a href="#ozet">Özet</a><a href="#mesele">Asıl mesele</a><a href="#birimler">Birimler</a><a href="#kavramlar">Sertlik ve alkalinite</a><a href="#iyonlar">İyonlar</a><a href="#formlar">Mineral formları</a><a href="#kanit">Kanıt</a><a href="#standart">SCA ve yarışmalar</a><a href="#tarifler">V60 ve espresso</a><a href="#hazir">Hazır kitler</a><a href="#saha">Forumdan notlar</a><a href="#araclar">Araçlar</a><a href="#kaynaklar">Kaynaklar</a>
@@ -942,5 +959,46 @@ const draw=()=>{chips('yM',M,'m');chips('yE',EF,'e');chips('yT',T,'t');$('yTrow'
 $('yol').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.m)Y.m=b.dataset.m;if(b.dataset.e)Y.e=b.dataset.e;if(b.dataset.t!==undefined)Y.t=+b.dataset.t;draw()});
 draw();}
 </script>
+
+<div class="rk-wrap">
+  <nav class="rk-related" aria-label="İlgili sayfalar">
+    <p>Okumaya devam et</p>
+    <h2>İlgili sayfalar</h2>
+    <ul>
+      <li><a href="/ekstraksiyon"><i>Demleme &amp; Bilim</i><b>Extraction</b><small>Kahvede çözünme ve ekstraksiyon rehberi</small></a></li>
+      <li><a href="/fincanda-payi"><i>Demleme &amp; Bilim</i><b>Fincanda Payı</b><small>Fincanı neyin belirlediği ve suyun payı</small></a></li>
+      <li><a href="/bir-yudumun-anatomisi"><i>Demleme &amp; Bilim</i><b>Bir Yudumun Anatomisi</b><small>Tek bir yudumun içinde olup bitenler</small></a></li>
+    </ul>
+  </nav>
+</div>
+<footer class="rk-foot">
+  <div class="rk-wrap">
+    <div class="rk-foot-in">
+      <div class="rk-foot-brand">
+        <a class="rk-brand" href="/"><img src="/ortak/logo.webp" alt="" width="38" height="38"><span><b>Rengimiz Kahve</b><small>Kahve rehberleri</small></span></a>
+        <p>Kahveyi ekipmandan fincana kadar, kaynaklarıyla anlatan Türkçe rehberler.</p>
+      </div>
+      <div>
+        <p class="rk-foot-h">Site</p>
+        <ul>
+          <li><a href="/">Ana sayfa</a></li>
+          <li><a href="/#sayfalar">Bütün rehberler</a></li>
+          <li><a href="https://kavurma.rengimizkahve.com">Kavurma Günlüğü</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="rk-foot-h">İletişim</p>
+        <ul>
+          <li><a href="https://instagram.com/rengimizkahve" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="mailto:rengimizkahve@gmail.com">rengimizkahve@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rk-foot-alt">
+      <span>© 2026 Rengimiz Kahve · rengimizkahve.com</span>
+      <a href="#">Başa dön ↑</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
