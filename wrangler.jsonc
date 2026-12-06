@@ -6,6 +6,7 @@
     { "pattern": "rengimizkahve.com", "custom_domain": true },
     { "pattern": "www.rengimizkahve.com", "custom_domain": true }
   ],
+  "previews": {},
   "assets": {
     "directory": "./public",
     "html_handling": "auto-trailing-slash",
