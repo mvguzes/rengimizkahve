@@ -151,8 +151,25 @@ tbody th{font-weight:700;width:11em}
 @media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}tbody th{width:auto}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack th,.stack td{border:0;padding:3px 0}.stack td{display:flex;justify-content:space-between;gap:14px;text-align:right}.stack td::before{content:attr(data-l);font-weight:700;text-align:left;flex:none;max-width:45%}.pc{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan||1;const h=c.closest('table').tHead;c.dataset.l=h?.rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ortak/kabuk.css">
+<style>:root{--rk-bg:#ffffff;--rk-ink:#1d1510;--rk-accent:#ee5a37}@media (prefers-color-scheme:dark){:root{--rk-bg:#14100d;--rk-ink:#f2ebe4;--rk-accent:#ee5a37}}</style>
 </head>
 <body>
+<header class="rk-top">
+  <div class="rk-wrap">
+    <a class="rk-brand" href="/"><img src="/ortak/logo.webp" alt="" width="38" height="38"><span><b>Rengimiz Kahve</b><small>Kahve rehberleri</small></span></a>
+    <nav class="rk-nav" aria-label="Site menüsü">
+      <a class="rk-hide" href="/#sayfalar">Rehberler</a>
+      <a href="mailto:rengimizkahve@gmail.com">İletişim</a>
+      <a class="rk-ig" href="https://instagram.com/rengimizkahve" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    </nav>
+  </div>
+</header>
+<div class="rk-wrap"><nav class="rk-crumb" aria-label="Kırıntı menü"><a href="/">Ana sayfa</a><span>·</span><a href="/#sayfalar">Ekipman</a><span>·</span><b aria-current="page">Otomatik Espresso Makinesi</b></nav></div>
+
 
 <section class="band hero">
 <div class="wrap">
@@ -710,5 +727,46 @@ $("qs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)re
 draw();
 }
 </script>
+
+<div class="rk-wrap">
+  <nav class="rk-related" aria-label="İlgili sayfalar">
+    <p>Okumaya devam et</p>
+    <h2>İlgili sayfalar</h2>
+    <ul>
+      <li><a href="/hangi-espresso-makinesi"><i>Ekipman</i><b>Hangi Espresso Makinesi</b><small>Alışkanlığına göre makine seçimi</small></a></li>
+      <li><a href="/kahve-degirmenleri"><i>Ekipman</i><b>Kahve Değirmenleri</b><small>Değirmen türleri ve bıçak setleri</small></a></li>
+      <li><a href="/espresso-sepetleri"><i>Ekipman</i><b>Espresso Sepetleri</b><small>45 sepet, modern yöntemler, TDS hesaplayıcı</small></a></li>
+    </ul>
+  </nav>
+</div>
+<footer class="rk-foot">
+  <div class="rk-wrap">
+    <div class="rk-foot-in">
+      <div class="rk-foot-brand">
+        <a class="rk-brand" href="/"><img src="/ortak/logo.webp" alt="" width="38" height="38"><span><b>Rengimiz Kahve</b><small>Kahve rehberleri</small></span></a>
+        <p>Kahveyi ekipmandan fincana kadar, kaynaklarıyla anlatan Türkçe rehberler.</p>
+      </div>
+      <div>
+        <p class="rk-foot-h">Site</p>
+        <ul>
+          <li><a href="/">Ana sayfa</a></li>
+          <li><a href="/#sayfalar">Bütün rehberler</a></li>
+          <li><a href="https://kavurma.rengimizkahve.com">Kavurma Günlüğü</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="rk-foot-h">İletişim</p>
+        <ul>
+          <li><a href="https://instagram.com/rengimizkahve" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="mailto:rengimizkahve@gmail.com">rengimizkahve@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rk-foot-alt">
+      <span>© 2026 Rengimiz Kahve · rengimizkahve.com</span>
+      <a href="#">Başa dön ↑</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

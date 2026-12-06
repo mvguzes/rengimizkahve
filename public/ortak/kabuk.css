@@ -2,29 +2,32 @@
    Bütün sayfalarda aynı kalan üst şerit, kırıntı menü, ilgili sayfalar ve alt bilgi.
    Sınıflar rk- ile başlar; sayfaların kendi CSS'iyle çakışmaz.
 
-   Sayfaya özel olan tek şey, sayfanın kendi <style> bloğunda ezdiği değişkenlerdir:
-     :root{ --rk-accent:#3f8f5e; --rk-bg:#f6efe4; --rk-card:#fffaf2;
-            --rk-ink:#241810; --rk-muted:#6f5a49; --rk-line:#e2d3bd }
-   Şerit ve alt bilgi yüzeyleri --rk-bg ve --rk-ink'ten türetilir; koyu zeminli
-   sayfada kabuk da kendiliğinden koyu olur.
+   Sayfaya özel olan tek şey, sayfanın kendi <style> bloğunda ezdiği üç değişkendir:
+     --rk-bg (zemin), --rk-ink (metin), --rk-accent (vurgu)
+   Koyu temaya geçen sayfa bunları prefers-color-scheme:dark içinde yeniden verir.
+   Kart, çizgi, soluk metin, şerit ve alt bilgi yüzeyleri bu üçünden türetilir;
+   koyu zeminli sayfada kabuk da kendiliğinden koyu olur. İsteyen sayfa --rk-card,
+   --rk-line, --rk-muted'ı da ayrıca ezebilir.
    Ölçüler bilerek px: sayfanın kök puntosu ne olursa olsun kabuk aynı boyutta kalır.
    Buraya sayfaya özel kural YAZILMAZ. */
 
 :root{
-  --rk-bg:#f6efe4; --rk-card:#fffaf2; --rk-ink:#241810; --rk-muted:#6f5a49;
-  --rk-line:#e2d3bd; --rk-accent:#b8672a;
+  --rk-bg:#f6efe4; --rk-ink:#241810; --rk-accent:#b8672a;
   --rk-serif:'Fraunces',Georgia,'Times New Roman',serif;
   --rk-sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --rk-wrap:1120px;
-  /* türetilen yüzeyler */
-  --rk-bar:color-mix(in srgb,var(--rk-bg) 86%,transparent);
-  --rk-soft:color-mix(in srgb,var(--rk-ink) 6%,transparent);
+  /* türetilen yüzeyler: sayfa yalnızca zemin, metin ve vurgu verirse yeter */
+  --rk-card:color-mix(in srgb,var(--rk-bg) 93%,var(--rk-ink));
+  --rk-muted:color-mix(in srgb,var(--rk-ink) 78%,var(--rk-bg));
+  --rk-line:color-mix(in srgb,var(--rk-ink) 14%,var(--rk-bg));
+  --rk-bar:color-mix(in srgb,var(--rk-bg) 96%,var(--rk-ink));
+  --rk-soft:color-mix(in srgb,var(--rk-ink) 7%,transparent);
   --rk-foot-bg:color-mix(in srgb,var(--rk-bg) 95%,var(--rk-ink));
   /* küçük yazıda vurgu: koyu bir vurgu rengi zeminde de okunsun diye metin rengiyle yumuşatılır */
   --rk-accent-ink:color-mix(in srgb,var(--rk-accent) 62%,var(--rk-ink));
 }
 @media (prefers-color-scheme:dark){
-  :root{--rk-bg:#150d08;--rk-card:#221710;--rk-ink:#f1e7d8;--rk-muted:#b9a58f;--rk-line:#35261b;--rk-accent:#d98a45}
+  :root{--rk-bg:#150d08;--rk-ink:#f1e7d8;--rk-accent:#d98a45}
 }
 
 /* Tarayıcının varsayılan 8px gövde boşluğunu sıfırlar; sayfanın kendi kuralı varsa o kazanır. */
@@ -40,9 +43,8 @@ body>.rk-wrap{width:min(var(--rk-wrap),92vw);margin-inline:calc((100% - min(var(
   outline:2px solid var(--rk-accent);outline-offset:3px}
 
 /* ── üst şerit ───────────────────────────────────────────── */
-.rk-top{position:sticky;top:0;z-index:50;font-family:var(--rk-sans);
-  background:var(--rk-bar);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);
-  border-bottom:1px solid var(--rk-line)}
+/* Şerit yapışkan değildir: birçok sayfanın kendi yapışkan menüsü var, üst üste binmesinler. */
+.rk-top{position:relative;z-index:50;font-family:var(--rk-sans);background:var(--rk-bar);border-bottom:1px solid var(--rk-line)}
 .rk-top .rk-wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .rk-brand{display:flex;align-items:center;gap:12px;color:var(--rk-ink);text-decoration:none;line-height:1;
   font-family:var(--rk-serif);font-size:19px;font-weight:600;letter-spacing:-.005em}
@@ -59,8 +61,8 @@ body>.rk-wrap{width:min(var(--rk-wrap),92vw);margin-inline:calc((100% - min(var(
 .rk-nav a.rk-ig{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;
   margin-left:4px;border:1px solid var(--rk-line);color:var(--rk-ink)}
 .rk-nav a.rk-ig:hover{border-color:transparent;color:#fff;background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}
-/* okuma çubuğu: destekleyen tarayıcıda şeridin altında vurgu renginde ilerler, JS yok */
-.rk-top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--rk-accent);
+/* okuma çubuğu: destekleyen tarayıcıda ekranın tepesinde vurgu renginde ilerler, JS yok */
+.rk-top::after{content:"";position:fixed;z-index:1000;left:0;right:0;top:0;height:3px;background:var(--rk-accent);pointer-events:none;
   transform-origin:0 50%;transform:scaleX(0)}
 @supports (animation-timeline:scroll()){
   .rk-top::after{animation:rk-ilerle linear both;animation-timeline:scroll(root block)}
@@ -113,7 +115,9 @@ body>.rk-wrap{width:min(var(--rk-wrap),92vw);margin-inline:calc((100% - min(var(
 .rk-foot .rk-brand,.rk-foot .rk-brand:hover{color:var(--rk-ink)}
 .rk-foot-in{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:32px;padding:48px 0 36px}
 .rk-foot-brand .rk-brand{margin-bottom:14px}
-.rk-foot-brand p{margin:0;max-width:34ch}
+.rk-foot .rk-foot-brand p{margin:0;max-width:34ch;color:var(--rk-muted);font-size:14px}
+/* sayfanın footer/p/li/a için yazdığı genel kurallar kabuğa sızmasın */
+.rk-foot .rk-foot-in li,.rk-foot .rk-foot-alt{color:var(--rk-muted)}
 .rk-foot-h{font-family:var(--rk-sans);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
   color:var(--rk-ink);margin:6px 0 14px}
 .rk-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -123,6 +127,3 @@ body>.rk-wrap{width:min(var(--rk-wrap),92vw);margin-inline:calc((100% - min(var(
   .rk-foot-in{grid-template-columns:1fr 1fr;gap:28px 24px;padding:40px 0 28px}
   .rk-foot-brand{grid-column:1/-1}
 }
-
-/* ── eski işaretleme (v1) için geçiş desteği; bütün sayfalar v2'ye geçince silinecek ── */
-.rk-foot>.rk-wrap:has(>span){display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:24px 0 32px}
